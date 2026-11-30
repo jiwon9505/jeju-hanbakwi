@@ -34,7 +34,8 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
         <span className="font-display text-[22px]">{t.crewTitle}</span>
         <span className="text-sm text-kid-ink/70">{t.crewSub}</span>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+      {/* 카드가 232px 보다 좁아지면 한 줄에 하나씩 — 역할 줄이 두 줄로 꺾이거나 카드 밖으로 나가지 않게 */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(232px,1fr))] gap-4">
         {CREW_ORDER.map((id) => {
           const { name, sub, role, quote } = CREW_TEXT[lang][id];
           const on = speaking === id;
@@ -48,7 +49,7 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
                 on ? "ring-4 ring-white outline-[3px] outline-kid-ink outline" : "shadow-pop"
               }`}
             >
-              <CrewCharacter id={id} />
+              <CrewCharacter id={id} size={80} />
               <span className="min-w-0">
                 <span className="block font-display text-[26px] leading-tight">
                   {name}{" "}
@@ -58,7 +59,8 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
                     </span>
                   )}
                 </span>
-                <span className="block text-sm">{role}</span>
+                {/* 역할("암호 해독 · 서쪽 해안")은 자간을 조금 좁혀 한 줄로. 영어는 더 길어 글자를 한 단계 작게 */}
+                <span className={`block whitespace-nowrap tracking-[-0.04em] ${lang === "en" ? "text-xs" : "text-[13px]"}`}>{role}</span>
                 <span className="mt-1 block font-round text-[15px]">{quote}</span>
               </span>
               <span
