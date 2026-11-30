@@ -20,6 +20,18 @@ function StarSticker({ color, className = "" }: { color: string; className?: str
   );
 }
 
+/** 원형 배지 아래쪽에 깔리는 바다: 두 겹 물결 + 흰 거품 줄 */
+function BadgeSea() {
+  return (
+    <svg viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] w-full">
+      <path d="M0 18 Q20 8 40 18 T80 18 T120 18 T160 18 V60 H0 Z" fill="#7cc4ff" />
+      <path d="M0 30 Q20 20 40 30 T80 30 T120 30 T160 30 V60 H0 Z" fill="var(--color-kid-blue)" />
+      <path d="M0 18 Q20 8 40 18 T80 18 T120 18 T160 18" fill="none" stroke="#fff" strokeWidth="3" />
+      <path d="M22 44 q6 -5 12 0 M96 48 q6 -5 12 0" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Manners({ t }: { t: UiText }) {
   // 세 가지 약속마다 앞에 별 스티커를 붙여 눈에 띄게 합니다(색·기울기를 조금씩 다르게).
   const rules = [
@@ -31,16 +43,21 @@ export function Manners({ t }: { t: UiText }) {
     <section id="manners" className="scroll-mt-4 bg-kid-ink text-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
         <div className="min-w-0 flex-[1_1_420px]">
-          <div className="text-base text-white/80">{t.sec3Label}</div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-6">
+          {/* 머리말·제목·배지를 가운데로 */}
+          <div className="text-center text-base text-white/80">{t.sec3Label}</div>
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-6 text-center">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             <div
               role="img"
               aria-label={t.badge}
-              className="flex h-[156px] w-[156px] shrink-0 rotate-[8deg] flex-col items-center justify-center gap-1 rounded-full border-[3px] border-white bg-kid-yellow p-3.5 text-center text-kid-ink outline outline-[3px] outline-kid-ink"
+              className="relative flex h-[156px] w-[156px] shrink-0 rotate-[8deg] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-[3px] border-white bg-kid-yellow px-3.5 pb-11 pt-1 text-center text-kid-ink outline outline-[3px] outline-kid-ink"
             >
-              <LookOnlyIcon width={96} />
-              <span className="font-display text-lg leading-tight">{t.badge}</span>
+              {/* 원판 아랫부분에 바다 물결 — 바다에서 지킬 약속이라는 걸 한눈에 */}
+              <BadgeSea />
+              <span className="relative">
+                <LookOnlyIcon width={88} />
+              </span>
+              <span className="relative font-display text-lg leading-tight">{t.badge}</span>
             </div>
           </div>
           <div className="mt-6 flex flex-col gap-2.5 text-kid-ink">
