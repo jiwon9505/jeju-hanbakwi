@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle } from "./explorer";
 import { SPOTS, WORDS } from "./explorer-data";
-import { UI_TEXT } from "./explorer-i18n";
+import { CREW_TEXT, UI_TEXT } from "./explorer-i18n";
 
 describe("mapPercent", () => {
   it("지도 가운데는 50%", () => {
@@ -50,6 +50,16 @@ describe("자료 점검", () => {
     const keys = Object.keys(UI_TEXT.ko).sort();
     for (const lang of ["en", "ja", "zh"] as const) {
       expect(Object.keys(UI_TEXT[lang]).sort()).toEqual(keys);
+    }
+  });
+  it("크루 이름은 언어마다 발음대로 적고, 한국어가 아니면 원래 이름을 곁에 둔다", () => {
+    expect(CREW_TEXT.en.tewagi.name).toBe("Tewagi");
+    expect(CREW_TEXT.ja.sumbi.name).toBe("スムビ");
+    for (const lang of ["en", "ja", "zh"] as const) {
+      for (const line of Object.values(CREW_TEXT[lang])) {
+        expect(line.name.length).toBeGreaterThan(0);
+        expect(line.sub.length).toBeGreaterThan(0);
+      }
     }
   });
   it("낱말 뜻은 네 언어 모두 비어 있지 않다", () => {

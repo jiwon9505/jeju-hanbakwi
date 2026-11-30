@@ -131,10 +131,40 @@ export const KIND_TEXT: Record<SpotKind, Localized> = {
   island: { ko: "섬", en: "Island", ja: "島", zh: "島嶼" },
 };
 
-/** 크루 소개: [로마자 이름, 역할, 대사]. 한국어는 이름을 따로 적지 않습니다. */
-export const CREW_TEXT: Record<Lang, Record<CrewId, [string, string, string]>> = {
-  ko: { tewagi: ["", "대장 · 동쪽 해안", "“혼저 옵서예!”"], gujaengi: ["", "암호 해독 · 서쪽 해안", "“○△ 는 바당!”"], sungsungi: ["", "지도 담당 · 북쪽 해안", "“길은 내가 알아!”"], sumbi: ["", "신호 담당 · 남쪽 해안", "“휘— 모여라!”"] },
-  en: { tewagi: ["Tewagi", "Leader · East coast", "“Honjeo opseoye! (Welcome!)”"], gujaengi: ["Gujaengi", "Codebreaker · West coast", "“○△ means badang — sea!”"], sungsungi: ["Sungsungi", "Map keeper · North coast", "“I know the way!”"], sumbi: ["Sumbi", "Signaler · South coast", "“Whee— gather round!”"] },
-  ja: { tewagi: ["テワギ", "隊長・東海岸", "「ホンジョ オプソエ!(ようこそ!)」"], gujaengi: ["クジェンイ", "暗号解読・西海岸", "「○△はバダン(海)!」"], sungsungi: ["スンスンイ", "地図係・北海岸", "「道はまかせて!」"], sumbi: ["スムビ", "合図係・南海岸", "「ヒュー、集まれ!」"] },
-  zh: { tewagi: ["Tewagi", "隊長・東海岸", "「Honjeo opseoye！（歡迎！）」"], gujaengi: ["Gujaengi", "解碼員・西海岸", "「○△ 就是 badang（海）！」"], sungsungi: ["Sungsungi", "地圖員・北海岸", "「路我最熟！」"], sumbi: ["Sumbi", "信號員・南海岸", "「咻——集合囉！」"] },
+/**
+ * 크루 소개. name 은 그 언어로 '소리 나는 대로' 적은 이름(뜻 번역이 아님),
+ * sub 는 이름 옆에 작게 붙이는 원래 한국어 이름입니다(한국어 화면에서는 비움).
+ */
+export interface CrewLine {
+  name: string;
+  sub: string;
+  role: string;
+  quote: string;
+}
+
+export const CREW_TEXT: Record<Lang, Record<CrewId, CrewLine>> = {
+  ko: {
+    tewagi: { name: "테왁이", sub: "", role: "대장 · 동쪽 해안", quote: "“혼저 옵서예!”" },
+    gujaengi: { name: "구쟁이", sub: "", role: "암호 해독 · 서쪽 해안", quote: "“○△ 는 바당!”" },
+    sungsungi: { name: "숭숭이", sub: "", role: "지도 담당 · 북쪽 해안", quote: "“길은 내가 알아!”" },
+    sumbi: { name: "숨비", sub: "", role: "신호 담당 · 남쪽 해안", quote: "“휘— 모여라!”" },
+  },
+  en: {
+    tewagi: { name: "Tewagi", sub: "테왁이", role: "Leader · East coast", quote: "“Honjeo opseoye! (Welcome!)”" },
+    gujaengi: { name: "Gujaengi", sub: "구쟁이", role: "Codebreaker · West coast", quote: "“○△ means badang — sea!”" },
+    sungsungi: { name: "Sungsungi", sub: "숭숭이", role: "Map keeper · North coast", quote: "“I know the way!”" },
+    sumbi: { name: "Sumbi", sub: "숨비", role: "Signaler · South coast", quote: "“Whee— gather round!”" },
+  },
+  ja: {
+    tewagi: { name: "テワギ", sub: "테왁이", role: "隊長・東海岸", quote: "「ホンジョ オプソエ!(ようこそ!)」" },
+    gujaengi: { name: "クジェンイ", sub: "구쟁이", role: "暗号解読・西海岸", quote: "「○△はバダン(海)!」" },
+    sungsungi: { name: "スンスンイ", sub: "숭숭이", role: "地図係・北海岸", quote: "「道はまかせて!」" },
+    sumbi: { name: "スムビ", sub: "숨비", role: "合図係・南海岸", quote: "「ヒュー、集まれ!」" },
+  },
+  zh: {
+    tewagi: { name: "特瓦吉", sub: "테왁이", role: "隊長・東海岸", quote: "「Honjeo opseoye！（歡迎！）」" },
+    gujaengi: { name: "古爭伊", sub: "구쟁이", role: "解碼員・西海岸", quote: "「○△ 就是 badang（海）！」" },
+    sungsungi: { name: "松松伊", sub: "숭숭이", role: "地圖員・北海岸", quote: "「路我最熟！」" },
+    sumbi: { name: "孫比", sub: "숨비", role: "信號員・南海岸", quote: "「咻——集合囉！」" },
+  },
 };

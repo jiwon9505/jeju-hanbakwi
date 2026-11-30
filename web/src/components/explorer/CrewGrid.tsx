@@ -36,22 +36,27 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
         {CREW_ORDER.map((id) => {
-          const [roman, role, quote] = CREW_TEXT[lang][id];
+          const { name, sub, role, quote } = CREW_TEXT[lang][id];
           const on = speaking === id;
           return (
             <button
               key={id}
               type="button"
               onClick={() => greet(id)}
-              aria-label={`${CREW_SPEECH[id].name} — ${t.crewListen}`}
+              aria-label={`${name} — ${t.crewListen}`}
               className={`relative flex w-full items-center gap-2.5 rounded-[20px] border-[2.5px] border-kid-ink px-3.5 pb-3.5 pt-2.5 text-left ${CARD_STYLE[id]} ${
                 on ? "ring-4 ring-white outline-[3px] outline-kid-ink outline" : "shadow-pop"
               }`}
             >
               <CrewCharacter id={id} />
               <span className="min-w-0">
-                <span className="block font-display text-[26px]">
-                  {CREW_SPEECH[id].name} {roman && <span className="font-kid text-[13px]">{roman}</span>}
+                <span className="block font-display text-[26px] leading-tight">
+                  {name}{" "}
+                  {sub && (
+                    <span lang="ko" className="font-kid text-[13px] font-normal">
+                      {sub}
+                    </span>
+                  )}
                 </span>
                 <span className="block text-sm">{role}</span>
                 <span className="mt-1 block font-round text-[15px]">{quote}</span>
