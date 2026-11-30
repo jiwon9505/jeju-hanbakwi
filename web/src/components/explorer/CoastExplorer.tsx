@@ -1,0 +1,139 @@
+"use client";
+
+// 핵심 구성 1 — 4대 권역 해안. 권역 탭과 명소를 누르면 같은 자리에서 내용이 바뀝니다.
+import { useState } from "react";
+import { JejuMap } from "./JejuMap";
+import { LookOnlyIcon } from "./LookOnlyIcon";
+import { clampIndex, missionLabel, spotListTitle } from "@/lib/explorer";
+import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
+import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
+import type { Lang, RegionKey } from "@/lib/explorer-types";
+
+const TAB_ON: Record<RegionKey, string> = {
+  north: "bg-kid-mint",
+  east: "bg-kid-yellow",
+  south: "bg-kid-coral",
+  west: "bg-kid-lime",
+};
+const CARD_LIGHT: Record<RegionKey, string> = {
+  north: "bg-kid-mint-light",
+  east: "bg-kid-yellow-light",
+  south: "bg-kid-coral-light",
+  west: "bg-kid-lime-light",
+};
+
+export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
+  const [region, setRegion] = useState<RegionKey>("west");
+  const [spotIndex, setSpotIndex] = useState(0);
+
+  const spots = SPOTS[region];
+  const selected = clampIndex(spotIndex, spots.length);
+  const sel = spots[selected];
+
+  function pickRegion(key: RegionKey) {
+    setRegion(key);
+    setSpotIndex(0); // 새 권역은 첫 명소부터
+  }
+
+  return (
+    <section id="coast" className="scroll-mt-4 border-y-[2.5px] border-kid-ink bg-kid-sky">
+      <div className="mx-auto max-w-[1200px] px-6 py-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="text-base text-kid-ink/70">{t.sec1Label}</div>
+            <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec1Title}</h2>
+            <p className="mt-2.5 max-w-[640px] text-lg text-kid-ink/80">{t.sec1Desc}</p>
+          </div>
+          <div role="tablist" aria-label={t.sec1Title} className="flex flex-wrap gap-2">
+            {REGION_ORDER.map((key) => {
+              const on = key === region;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  onClick={() => pickRegion(key)}
+                  className={`min-h-[52px] min-w-[76px] rounded-[14px] border-[2.5px] border-kid-ink px-3 text-xl ${
+                    on ? `${TAB_ON[key]} shadow-[3px_3px_0_var(--color-kid-ink)]` : "bg-white"
+                  }`}
+                >
+                  {REGION_TEXT[key][lang][0]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-7 flex flex-wrap gap-6">
+          {/* 지도 + 고른 명소 자세히 */}
+          <div className="min-w-0 flex-[3_1_480px] rounded-[22px] border-[2.5px] border-kid-ink bg-white px-5 pb-5 pt-6">
+            <JejuMap region={region} spots={spots} selected={selected} label={REGION_TEXT[region][lang][1]} />
+            <div className="mt-2.5 flex flex-wrap justify-between gap-2 text-[15px] text-kid-ink/70">
+              <span>{REGION_TEXT[region][lang][2]}</span>
+              <span>{t.mapNote}</span>
+            </div>
+
+            <div aria-live="polite" className="mt-4 flex flex-col gap-2.5 border-t-[2.5px] border-dashed border-kid-ink pt-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-orange text-lg text-white">
+                  {selected + 1}
+                </span>
+                <h3 lang="ko" className="font-display text-[32px] leading-tight">{sel.name}</h3>
+                <span className="rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
+                <span lang="ko" className="text-[15px] text-kid-ink/70">{sel.area}</span>
+              </div>
+              <p lang="ko" className="text-lg leading-relaxed">{sel.overview}</p>
+              {sel.word && (
+                <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
+                  <span className="text-[15px]">{t.wordHere}</span>
+                  <span lang="ko" className="font-display text-[22px]">{sel.word}</span>
+                  <a href="#words" className="ml-auto text-sm text-white underline">{t.wordLink}</a>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 명소 목록 */}
+          <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-2.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-display text-2xl">{spotListTitle(region, spots.length, lang)}</h3>
+              <span className="text-[15px] text-kid-ink/70">{t.tapHint}</span>
+            </div>
+            {spots.map((s, i) => {
+              const on = i === selected;
+              return (
+                <button
+                  key={s.name}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setSpotIndex(i)}
+                  className={`flex w-full items-center gap-3.5 rounded-2xl border-2 border-kid-ink px-4 py-3 text-left ${
+                    on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
+                  }`}
+                >
+                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-kid-ink text-[17px] text-white">{i + 1}</span>
+                  <span className="flex min-w-0 grow flex-col gap-0.5">
+                    <span lang="ko" className="text-xl">{s.name}</span>
+                    <span className="text-[15px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · <span lang="ko">{s.area}</span></span>
+                  </span>
+                  {s.mission && (
+                    <span className="shrink-0 rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{missionLabel(s.mission, lang)}</span>
+                  )}
+                </button>
+              );
+            })}
+            <a
+              href="#manners"
+              className="flex min-h-12 flex-wrap items-center gap-2.5 rounded-3xl border-2 border-kid-ink bg-kid-yellow px-4 py-2 no-underline"
+            >
+              <LookOnlyIcon />
+              <span className="font-display text-lg">{t.badge}</span>
+              <span className="ml-auto text-sm">{t.badgeSide}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

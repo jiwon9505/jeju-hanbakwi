@@ -1,3 +1,5 @@
+/* 첫 화면 제목·대사용 한글 글꼴 + 일본어·중국어 글꼴. 불러오지 못하면 아래 --font-* 의 다음 글꼴로 대체됩니다. */
+@import url("https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@700&family=Jua&family=Noto+Sans+JP:wght@500;800&family=Noto+Sans+TC:wght@500;800&display=swap");
 @import "tailwindcss";
 
 /*
@@ -19,6 +21,41 @@
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
     "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  /* 꼬마 탐험대 첫 화면 — 원색 카드 콜라주 */
+  --color-kid-ink: #141414; /* 굵은 테두리·글자 */
+  --color-kid-orange: #ff4d12; /* 주요 버튼·강조 점 */
+  --color-kid-tangerine: #ff8a00; /* 테왁이 몸 */
+  --color-kid-yellow: #ffd21a; /* 동쪽 해안 · 눈으로만 배지 */
+  --color-kid-mint: #6fe6c8; /* 북쪽 해안 */
+  --color-kid-coral: #ff7a45; /* 남쪽 해안 */
+  --color-kid-lime: #c6ff1a; /* 서쪽 해안 */
+  --color-kid-blue: #3d8bff; /* 숨비 몸 */
+  --color-kid-sky: #f4fbff; /* 지도 구역 바탕 */
+  --color-kid-yellow-light: #fff6cc;
+  --color-kid-mint-light: #e3faf3;
+  --color-kid-coral-light: #ffe4d8;
+  --color-kid-lime-light: #f1ffc4;
+  --color-kid-gray: #e6e6e6; /* 고르지 않은 권역 */
+  --color-kid-red: #e5262b; /* 금지 표시 */
+
+  --shadow-pop: 4px 4px 0 #141414;
+  --shadow-pop-lg: 5px 5px 0 #141414;
+
+  --font-display: "Black Han Sans", "Pretendard Variable", sans-serif; /* 큰 제목 */
+  --font-round: "Jua", "Pretendard Variable", sans-serif; /* 캐릭터 대사 */
+  --font-kr-serif: "Gowun Batang", serif; /* 작은 머리말 */
+  --font-kid: "Do Hyeon", "Pretendard Variable", sans-serif; /* 본문 */
+  --font-jp: "Noto Sans JP", "Pretendard Variable", sans-serif;
+  --font-tc: "Noto Sans TC", "Pretendard Variable", sans-serif;
+}
+
+/* 일본어·중국어일 때는 한글 전용 글꼴 대신 그 언어 글꼴로 제목을 씁니다. */
+.lang-cjk .font-display,
+.lang-cjk .font-kr-serif,
+.lang-cjk .font-round {
+  font-family: inherit;
+  font-weight: 800;
 }
 
 body {
