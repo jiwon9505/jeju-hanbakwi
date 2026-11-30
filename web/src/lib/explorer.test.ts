@@ -87,17 +87,22 @@ describe("번역 점검 — 한국어가 아닌 화면에 한글이 남지 않�
 });
 
 describe("근처 어린이 체험·박물관", () => {
-  it("모든 해안 명소에 1~2곳, 있는 장소만, 가까운 순서", () => {
+  it("모든 해안 명소에 한 곳씩, 있는 장소만", () => {
     for (const list of Object.values(SPOTS)) {
       for (const s of list) {
         const near = NEARBY[s.name.ko];
         expect(near, s.name.ko).toBeDefined();
-        expect(near.length).toBeGreaterThanOrEqual(1);
-        expect(near.length).toBeLessThanOrEqual(2);
-        for (const n of near) expect(KID_PLACES[n.id]).toBeDefined();
-        if (near.length === 2) expect(near[0].km).toBeLessThanOrEqual(near[1].km);
+        expect(KID_PLACES[near.id]).toBeDefined();
       }
     }
+  });
+  it("장소가 두 해안에 겹치지 않는다", () => {
+    const ids = Object.values(NEARBY).map((n) => n.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  it("쓰지 않는 장소 자료는 남기지 않는다", () => {
+    const used = new Set(Object.values(NEARBY).map((n) => n.id));
+    expect(Object.keys(KID_PLACES).filter((id) => !used.has(id as never))).toEqual([]);
   });
   it("다른 언어에 한글이 남지 않는다", () => {
     for (const p of Object.values(KID_PLACES)) {
