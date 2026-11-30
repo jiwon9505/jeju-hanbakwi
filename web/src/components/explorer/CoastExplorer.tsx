@@ -23,7 +23,7 @@ const CARD_LIGHT: Record<RegionKey, string> = {
 };
 
 export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
-  const [region, setRegion] = useState<RegionKey>("west");
+  const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [spotIndex, setSpotIndex] = useState(0);
 
   const spots = SPOTS[region];

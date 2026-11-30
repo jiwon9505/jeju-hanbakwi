@@ -10,7 +10,8 @@ function sound(ko: string, roman: string, kana: string): Localized {
   return { ko, en: roman, ja: kana, zh: roman };
 }
 
-export const REGION_ORDER: RegionKey[] = ["north", "east", "south", "west"];
+/** 권역 탭 순서: 동 → 서 → 남 → 북 */
+export const REGION_ORDER: RegionKey[] = ["east", "west", "south", "north"];
 
 export const SPOTS: Record<RegionKey, Spot[]> = {
   north: [
@@ -306,7 +307,8 @@ export const CREW_SPEECH: Record<CrewId, { name: string; text: string; pitch: nu
   sumbi: { name: "숨비", text: "휘이~ 모여라!", pitch: 1.6, rate: 1.1 },
 };
 
-export const CREW_ORDER: CrewId[] = ["tewagi", "gujaengi", "sungsungi", "sumbi"];
+/** 크루도 맡은 해안의 동 → 서 → 남 → 북 순서로 */
+export const CREW_ORDER: CrewId[] = ["tewagi", "gujaengi", "sumbi", "sungsungi"];
 
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [

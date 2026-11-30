@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { MISSION_NAME, SPOTS, WORDS } from "./explorer-data";
+import { CREW_ORDER, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import type { Localized } from "./explorer-types";
 
@@ -82,6 +82,13 @@ describe("번역 점검 — 한국어가 아닌 화면에 한글이 남지 않�
         expect(HANGUL.test(c.name + c.role + c.quote), `${lang}: ${c.name}`).toBe(false);
       }
     }
+  });
+});
+
+describe("순서", () => {
+  it("권역 탭과 크루는 동 → 서 → 남 → 북", () => {
+    expect(REGION_ORDER).toEqual(["east", "west", "south", "north"]);
+    expect(CREW_ORDER).toEqual(["tewagi", "gujaengi", "sumbi", "sungsungi"]);
   });
 });
 
