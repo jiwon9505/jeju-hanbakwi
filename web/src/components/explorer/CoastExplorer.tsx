@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { JejuMap } from "./JejuMap";
 import { LookOnlyIcon } from "./LookOnlyIcon";
+import { NearbyKids } from "./NearbyKids";
 import { clampIndex, missionLabel, spotListTitle, wordReading } from "@/lib/explorer";
 import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -96,6 +97,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   <a href="#words" className="ml-auto text-sm text-white underline">{t.wordLink}</a>
                 </div>
               )}
+              <NearbyKids spotKo={sel.name.ko} lang={lang} t={t} />
             </div>
           </div>
 

@@ -34,6 +34,8 @@ const KO = {
   kma: "기상청 날씨누리", kmaD: "바다 날씨 · 풍랑 특보",
   foot1: "꼬마 탐험대 · 학습용 샘플", foot2: "제주어 뜻과 지킬 것은 공식 안내와 함께 확인해 주세요",
   missionWord: "미션",
+  nearbyTitle: "근처 어린이 체험 · 박물관",
+  nearbyNote: "거리는 지도 위 직선거리예요. 가는 길 · 운영 시간 · 요금은 공식 안내에서 확인해요.",
 };
 
 export type UiText = Record<keyof typeof KO, string>;
@@ -65,6 +67,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     kma: "KMA Weather", kmaD: "Korea Meteorological Administration · marine weather",
     foot1: "Little Explorers · learning sample", foot2: "Please also check word meanings and rules with official sources",
     missionWord: "mission",
+    nearbyTitle: "Kid-friendly spots nearby",
+    nearbyNote: "Distances are straight-line on the map. Check routes, opening hours and fees on official sites.",
   },
   ja: {
     brand: "ちびっこ探検隊",
@@ -91,6 +95,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     kma: "韓国気象庁", kmaD: "海の天気・波浪警報",
     foot1: "ちびっこ探検隊・学習用サンプル", foot2: "ことばの意味と約束は公式案内でも確認してね",
     missionWord: "ミッション",
+    nearbyTitle: "近くの子ども向け体験・博物館",
+    nearbyNote: "距離は地図上の直線距離です。行き方・営業時間・料金は公式案内で確認してね。",
   },
   zh: {
     brand: "小小探險隊",
@@ -117,6 +123,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     kma: "韓國氣象廳", kmaD: "海上天氣・風浪特報",
     foot1: "小小探險隊・學習用範例", foot2: "詞語意思與守則請一併參考官方資訊",
     missionWord: "任務",
+    nearbyTitle: "附近的兒童體驗・博物館",
+    nearbyNote: "距離為地圖上的直線距離。路線、營業時間和費用請查看官方資訊。",
   },
 };
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
 import { CREW_ORDER, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
+import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
 
 const HANGUL = /[가-힣]/;
@@ -82,6 +83,32 @@ describe("번역 점검 — 한국어가 아닌 화면에 한글이 남지 않�
         expect(HANGUL.test(c.name + c.role + c.quote), `${lang}: ${c.name}`).toBe(false);
       }
     }
+  });
+});
+
+describe("근처 어린이 체험·박물관", () => {
+  it("모든 해안 명소에 1~2곳, 있는 장소만, 가까운 순서", () => {
+    for (const list of Object.values(SPOTS)) {
+      for (const s of list) {
+        const near = NEARBY[s.name.ko];
+        expect(near, s.name.ko).toBeDefined();
+        expect(near.length).toBeGreaterThanOrEqual(1);
+        expect(near.length).toBeLessThanOrEqual(2);
+        for (const n of near) expect(KID_PLACES[n.id]).toBeDefined();
+        if (near.length === 2) expect(near[0].km).toBeLessThanOrEqual(near[1].km);
+      }
+    }
+  });
+  it("다른 언어에 한글이 남지 않는다", () => {
+    for (const p of Object.values(KID_PLACES)) {
+      for (const lang of OTHER_LANGS) {
+        expect(HANGUL.test(p.name[lang] + p.area[lang] + p.desc[lang]), `${p.name.ko} (${lang})`).toBe(false);
+      }
+    }
+  });
+  it("거리 글자", () => {
+    expect(distanceLabel(3.14, "ko")).toBe("직선 약 3.1km");
+    expect(distanceLabel(3, "en")).toBe("about 3.0 km (straight line)");
   });
 });
 
