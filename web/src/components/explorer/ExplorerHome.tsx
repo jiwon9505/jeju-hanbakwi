@@ -10,7 +10,6 @@ import { WordCards } from "./WordCards";
 import { htmlLang } from "@/lib/explorer";
 import { LANG_OPTIONS, UI_TEXT } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
-import { BRAND } from "@/lib/brand";
 
 const LANG_FONT: Record<Lang, string> = {
   ko: "font-kid",
@@ -31,7 +30,7 @@ export function ExplorerHome() {
             <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
               <polygon points="50,0 61,30 95,20 72,46 100,62 66,66 70,100 50,74 30,100 34,66 0,62 28,46 5,20 39,30" fill="var(--color-kid-orange)" />
             </svg>
-            <span lang="ko" className="font-display text-2xl">{BRAND.name}</span>
+            <span className="font-display text-2xl">{t.brand}</span>
           </a>
           <div className="flex flex-wrap items-center gap-3">
             <nav aria-label={t.navLabel} className="flex flex-wrap gap-1.5">

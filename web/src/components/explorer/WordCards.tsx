@@ -3,6 +3,7 @@ import { Volume2 } from "lucide-react";
 import { WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang, SeaWord } from "@/lib/explorer-types";
+// SeaWord: word(한국어) · reading · place · meaning · story
 
 const TONE: Record<SeaWord["tone"], string> = {
   coral: "bg-kid-coral",
@@ -21,12 +22,12 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
         {WORDS.map((w) => (
           <article key={w.word} className={`flex flex-col gap-3 rounded-[22px] border-[2.5px] border-kid-ink p-[18px] shadow-pop-lg ${TONE[w.tone]}`}>
             <div className="flex items-center justify-between gap-2">
-              <span lang="ko" className="rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{w.place}</span>
-              <span className="text-[13px]">{w.roman}</span>
+              <span className="rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{w.place[lang]}</span>
             </div>
+            {/* 제주어 낱말은 번역하지 않고 한국어로 크게, 아래에 그 언어로 읽는 법 */}
             <div lang="ko" className="font-display text-[64px] leading-[0.95] tracking-tight">{w.word}</div>
             <div className="flex items-center gap-2">
-              <span lang="ko" className="text-xl">{w.say}</span>
+              <span className="text-xl">{w.reading[lang]}</span>
               {/* 발음 녹음은 아직 없어 모양만 둡니다. */}
               <button
                 type="button"
@@ -42,7 +43,7 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
             </div>
             <div className="grow rounded-[14px] bg-kid-ink px-3.5 py-3 text-white">
               <div className="text-base">{t.storyLabel}</div>
-              <p lang="ko" className="mt-1.5 text-base leading-relaxed">{w.story}</p>
+              <p className="mt-1.5 text-base leading-relaxed">{w.story[lang]}</p>
             </div>
           </article>
         ))}

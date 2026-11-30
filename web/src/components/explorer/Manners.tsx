@@ -4,11 +4,28 @@ import { LookOnlyIcon } from "./LookOnlyIcon";
 import { OFFICIAL_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 
+/** 별 모양 스티커: 굵은 테두리 + 흰 반짝이 점 */
+function StarSticker({ color, className = "" }: { color: string; className?: string }) {
+  return (
+    <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true" className={`shrink-0 drop-shadow-[2px_2px_0_var(--color-kid-ink)] ${className}`}>
+      <polygon
+        points="50,4 61,34 94,26 72,50 96,68 63,70 66,96 50,76 34,96 37,70 4,68 28,50 6,26 39,34"
+        fill={color}
+        stroke="var(--color-kid-ink)"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <circle cx="44" cy="44" r="6" fill="#fff" />
+    </svg>
+  );
+}
+
 export function Manners({ t }: { t: UiText }) {
+  // 세 가지 약속마다 앞에 별 스티커를 붙여 눈에 띄게 합니다(색·기울기를 조금씩 다르게).
   const rules = [
-    { title: t.r1, desc: t.r1d, bg: "bg-kid-coral-light" },
-    { title: t.r2, desc: t.r2d, bg: "bg-kid-mint-light" },
-    { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light" },
+    { title: t.r1, desc: t.r1d, bg: "bg-kid-coral-light", star: "var(--color-kid-orange)", tilt: "-rotate-12" },
+    { title: t.r2, desc: t.r2d, bg: "bg-kid-mint-light", star: "var(--color-kid-yellow)", tilt: "rotate-6" },
+    { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6" },
   ];
   return (
     <section id="manners" className="scroll-mt-4 bg-kid-ink text-white">
@@ -28,9 +45,12 @@ export function Manners({ t }: { t: UiText }) {
           </div>
           <div className="mt-6 flex flex-col gap-2.5 text-kid-ink">
             {rules.map((r) => (
-              <div key={r.title} className={`rounded-2xl px-4 py-3.5 ${r.bg}`}>
-                <div className="text-xl">{r.title}</div>
-                <div className="mt-0.5 text-base text-kid-ink/80">{r.desc}</div>
+              <div key={r.title} className={`flex items-center gap-3.5 rounded-2xl px-4 py-3.5 ${r.bg}`}>
+                <StarSticker color={r.star} className={r.tilt} />
+                <div className="min-w-0">
+                  <div className="text-xl">{r.title}</div>
+                  <div className="mt-0.5 text-base text-kid-ink/80">{r.desc}</div>
+                </div>
               </div>
             ))}
           </div>

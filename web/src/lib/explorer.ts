@@ -1,4 +1,5 @@
 // 첫 화면의 계산 — 화면 없이 테스트할 수 있게 순수 함수로 모았습니다.
+import { MISSION_NAME, WORDS } from "./explorer-data";
 import { REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import type { Lang, RegionKey } from "./explorer-types";
 
@@ -22,9 +23,16 @@ export function spotListTitle(region: RegionKey, count: number, lang: Lang): str
   return `${name}・${count}處`;
 }
 
-/** "바당 미션" / "바당 mission" */
+/** "바당 미션" / "Badang mission" / "バダン ミッション" — 미션 이름은 소리 나는 대로 */
 export function missionLabel(mission: string, lang: Lang): string {
-  return `${mission} ${UI_TEXT[lang].missionWord}`;
+  const name = MISSION_NAME[mission]?.[lang] ?? mission;
+  return `${name} ${UI_TEXT[lang].missionWord}`;
+}
+
+/** 바다 낱말의 읽는 법. 한국어 화면에서는 따로 붙이지 않습니다. */
+export function wordReading(word: string, lang: Lang): string {
+  if (lang === "ko") return "";
+  return WORDS.find((w) => w.word === word)?.reading[lang] ?? "";
 }
 
 /** html lang 속성 값. 중국어는 번체라서 zh-Hant. */

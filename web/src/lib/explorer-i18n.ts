@@ -1,5 +1,5 @@
-// 첫 화면 문구 — 한국어 · 영어 · 일본어 · 중국어(번체).
-// 명소 소개글과 해녀 이야기는 아직 한국어만 있습니다(번역 검수 전).
+// 첫 화면 문구 — 한국어 · 영어 · 일본어 · 중국어(번체). (번역 검수 전)
+// 번역할 수 없는 고유 이름·제주어는 explorer-data.ts 에서 소리 나는 대로 적습니다.
 import type { CrewId, Lang, Localized, RegionKey, SpotKind } from "./explorer-types";
 
 export const LANG_OPTIONS: { code: Lang; label: string }[] = [
@@ -10,6 +10,7 @@ export const LANG_OPTIONS: { code: Lang; label: string }[] = [
 ];
 
 const KO = {
+  brand: "꼬마 탐험대",
   navLabel: "주 메뉴", navCoast: "해안 지도", navWords: "바다 낱말", navManners: "약속 · 안내", langLabel: "언어 선택",
   heroPre: "꼬마 탐험대의", heroTitle1: "제주 바다", heroTitle2: "암호해독",
   heroLead: "제주 해안의 포구 · 항 · 해변을 돌며 암호를 풀면, 해녀 삼춘들이 쓰던 제주어 바다 낱말이 나타나요.",
@@ -40,12 +41,13 @@ export type UiText = Record<keyof typeof KO, string>;
 export const UI_TEXT: Record<Lang, UiText> = {
   ko: KO,
   en: {
+    brand: "Little Explorers",
     navLabel: "Main menu", navCoast: "Coast Map", navWords: "Sea Words", navManners: "Rules & Info", langLabel: "Choose language",
     heroPre: "The Little Explorers’", heroTitle1: "Jeju Sea", heroTitle2: "Code Quest",
     heroLead: "Travel around Jeju’s ports, harbors and beaches, crack the codes, and discover the Jeju-language sea words used by haenyeo divers.",
     btnMap: "Open the coast map", btnWords: "See today’s sea word",
     crewTitle: "Meet the Little Explorers", crewSub: "Tap a friend to hear a Jeju greeting", crewListen: "hear greeting",
-    koOnlyNote: "Spot descriptions and haenyeo stories are in Korean for now.",
+    koOnlyNote: "Names and Jeju words that can’t be translated are written as they sound, with the Korean beside them.",
     sec1Label: "Feature 1", sec1Title: "151 Coastal Spots in 4 Areas", sec1Desc: "Pick the north, east, south or west sea and explore ports, harbors, beaches and coastal sights on the map and cards.",
     mapNote: "The map is a simplified drawing", tapHint: "Tap for details", wordHere: "Sea word here", wordLink: "See word card ›",
     badge: "Please look, don’t touch", badgeSide: "Workplace & fishery rules ›",
@@ -65,12 +67,13 @@ export const UI_TEXT: Record<Lang, UiText> = {
     missionWord: "mission",
   },
   ja: {
+    brand: "ちびっこ探検隊",
     navLabel: "メインメニュー", navCoast: "海岸マップ", navWords: "海のことば", navManners: "約束・案内", langLabel: "言語を選ぶ",
     heroPre: "ちびっこ探検隊の", heroTitle1: "済州の海", heroTitle2: "暗号解読",
     heroLead: "済州の港や浜辺をめぐって暗号を解くと、海女(ヘニョ)さんたちが使っていた済州語の海のことばが現れます。",
     btnMap: "海岸マップを開く", btnWords: "今日のことばを見る",
     crewTitle: "いっしょに行く探検隊クルー", crewSub: "タップすると済州語であいさつ", crewListen: "あいさつを聞く",
-    koOnlyNote: "名所の紹介と海女さんの話は、いまは韓国語のみです。",
+    koOnlyNote: "訳せない名前や済州のことばは、読み方どおりにカタカナで書き、韓国語をそえています。",
     sec1Label: "機能 1", sec1Title: "4エリアの海岸151選", sec1Desc: "北・東・南・西の海を選んで、港や浜辺、海岸の名所を地図とカードで探そう。",
     mapNote: "地図は位置をかんたんに表した絵です", tapHint: "タップで詳しく", wordHere: "ここの海のことば", wordLink: "ことばカードへ ›",
     badge: "見るだけにしてください", badgeSide: "作業場・漁場の案内 ›",
@@ -90,12 +93,13 @@ export const UI_TEXT: Record<Lang, UiText> = {
     missionWord: "ミッション",
   },
   zh: {
+    brand: "小小探險隊",
     navLabel: "主選單", navCoast: "海岸地圖", navWords: "海洋詞語", navManners: "守則與資訊", langLabel: "選擇語言",
     heroPre: "小小探險隊的", heroTitle1: "濟州海洋", heroTitle2: "密碼解謎",
     heroLead: "走訪濟州的漁港、港口與海灘，解開密碼，就能發現海女們使用的濟州話海洋詞語。",
     btnMap: "打開海岸地圖", btnWords: "看今日詞語",
     crewTitle: "同行的小小探險隊", crewSub: "點一下聽濟州話問候", crewListen: "聽問候",
-    koOnlyNote: "景點介紹與海女故事目前僅提供韓文。",
+    koOnlyNote: "無法翻譯的名稱和濟州話依發音以羅馬字標示，並附上韓文。",
     sec1Label: "功能 1", sec1Title: "四大區域海岸151選", sec1Desc: "選擇北、東、南、西的海，用地圖和卡片探索漁港、港口、海灘與海岸景點。",
     mapNote: "地圖為簡化示意圖", tapHint: "點選看詳情", wordHere: "此地的海洋詞語", wordLink: "看詞語卡 ›",
     badge: "請只用眼睛欣賞", badgeSide: "作業場與漁場說明 ›",

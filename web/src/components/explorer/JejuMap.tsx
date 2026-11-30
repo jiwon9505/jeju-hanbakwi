@@ -53,7 +53,7 @@ export function JejuMap({
         const on = i === selected;
         return (
           <span
-            key={s.name}
+            key={s.name.ko}
             aria-hidden="true"
             style={{ left: `${pos.left}%`, top: `${pos.top}%` }}
             className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[2.5px] border-white text-sm text-white ${

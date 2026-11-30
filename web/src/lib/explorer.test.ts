@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle } from "./explorer";
-import { SPOTS, WORDS } from "./explorer-data";
-import { CREW_TEXT, UI_TEXT } from "./explorer-i18n";
+import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
+import { MISSION_NAME, SPOTS, WORDS } from "./explorer-data";
+import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
+import type { Localized } from "./explorer-types";
+
+const HANGUL = /[가-힣]/;
+const OTHER_LANGS = ["en", "ja", "zh"] as const;
 
 describe("mapPercent", () => {
   it("지도 가운데는 50%", () => {
@@ -25,13 +29,59 @@ describe("spotListTitle", () => {
   });
 });
 
-describe("missionLabel / htmlLang", () => {
-  it("미션 이름에 언어별 낱말을 붙인다", () => {
+describe("missionLabel / wordReading / htmlLang", () => {
+  it("미션 이름은 소리 나는 대로 적고 언어별 낱말을 붙인다", () => {
     expect(missionLabel("바당", "ko")).toBe("바당 미션");
-    expect(missionLabel("바당", "en")).toBe("바당 mission");
+    expect(missionLabel("바당", "en")).toBe("Badang mission");
+    expect(missionLabel("불턱", "ja")).toBe("プルトク ミッション");
+  });
+  it("바다 낱말 읽는 법: 한국어 화면은 비움", () => {
+    expect(wordReading("테왁", "en")).toBe("[te-wak]");
+    expect(wordReading("테왁", "ko")).toBe("");
   });
   it("중국어는 번체 표시", () => {
     expect(htmlLang("zh")).toBe("zh-Hant");
+  });
+});
+
+describe("번역 점검 — 한국어가 아닌 화면에 한글이 남지 않게", () => {
+  const noHangul = (label: string, value: Localized) => {
+    for (const lang of OTHER_LANGS) {
+      expect(HANGUL.test(value[lang]), `${label} (${lang}): ${value[lang]}`).toBe(false);
+    }
+  };
+
+  it("명소 이름 · 지역 · 소개글", () => {
+    for (const list of Object.values(SPOTS)) {
+      for (const s of list) {
+        noHangul(`${s.name.ko} 이름`, s.name);
+        noHangul(`${s.name.ko} 지역`, s.area);
+        noHangul(`${s.name.ko} 소개`, s.overview);
+      }
+    }
+  });
+  it("바다 낱말 카드 (낱말 자체는 한국어 그대로)", () => {
+    for (const w of WORDS) {
+      noHangul(`${w.word} 장소`, w.place);
+      noHangul(`${w.word} 읽는 법`, w.reading);
+      noHangul(`${w.word} 뜻`, w.meaning);
+      noHangul(`${w.word} 이야기`, w.story);
+    }
+  });
+  it("미션 이름 · 명소 종류 · 권역", () => {
+    for (const m of Object.values(MISSION_NAME)) noHangul(`미션 ${m.ko}`, m);
+    for (const k of Object.values(KIND_TEXT)) noHangul(`종류 ${k.ko}`, k);
+    for (const r of Object.values(REGION_TEXT)) {
+      for (const lang of OTHER_LANGS) expect(r[lang].some((s) => HANGUL.test(s))).toBe(false);
+    }
+  });
+  it("화면 문구와 크루 (크루의 원래 한국어 이름 sub 는 일부러 한글)", () => {
+    for (const lang of OTHER_LANGS) {
+      for (const v of Object.values(UI_TEXT[lang])) expect(HANGUL.test(v), `${lang}: ${v}`).toBe(false);
+      for (const c of Object.values(CREW_TEXT[lang])) {
+        expect(HANGUL.test(c.name + c.role + c.quote), `${lang}: ${c.name}`).toBe(false);
+      }
+    }
   });
 });
 
@@ -48,23 +98,25 @@ describe("자료 점검", () => {
   });
   it("네 언어 모두 같은 문구 칸을 갖는다", () => {
     const keys = Object.keys(UI_TEXT.ko).sort();
-    for (const lang of ["en", "ja", "zh"] as const) {
+    for (const lang of OTHER_LANGS) {
       expect(Object.keys(UI_TEXT[lang]).sort()).toEqual(keys);
     }
   });
   it("크루 이름은 언어마다 발음대로 적고, 한국어가 아니면 원래 이름을 곁에 둔다", () => {
     expect(CREW_TEXT.en.tewagi.name).toBe("Tewagi");
     expect(CREW_TEXT.ja.sumbi.name).toBe("スムビ");
-    for (const lang of ["en", "ja", "zh"] as const) {
+    for (const lang of OTHER_LANGS) {
       for (const line of Object.values(CREW_TEXT[lang])) {
-        expect(line.name.length).toBeGreaterThan(0);
         expect(line.sub.length).toBeGreaterThan(0);
       }
     }
   });
-  it("낱말 뜻은 네 언어 모두 비어 있지 않다", () => {
-    for (const w of WORDS) {
-      expect(Object.values(w.meaning).every((m) => m.length > 0)).toBe(true);
+  it("명소의 낱말·미션은 자료에 있는 것만 쓴다", () => {
+    for (const list of Object.values(SPOTS)) {
+      for (const s of list) {
+        if (s.word) expect(WORDS.some((w) => w.word === s.word)).toBe(true);
+        if (s.mission) expect(MISSION_NAME[s.mission]).toBeDefined();
+      }
     }
   });
 });

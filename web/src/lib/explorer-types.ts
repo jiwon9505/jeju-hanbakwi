@@ -6,28 +6,33 @@ export type Localized = Record<Lang, string>;
 export type RegionKey = "north" | "east" | "south" | "west";
 export type SpotKind = "beach" | "sight" | "port" | "island";
 
-/** 해안 명소. x, y 는 330×170 크기 지도 그림 위의 자리입니다. */
+/**
+ * 해안 명소. 이름·지역은 번역하지 않고 그 언어로 '소리 나는 대로' 적습니다
+ * (영어·중국어는 로마자, 일본어는 가타카나). 소개글은 번역합니다.
+ * x, y 는 330×170 크기 지도 그림 위의 자리입니다.
+ */
 export interface Spot {
-  name: string;
+  name: Localized;
   kind: SpotKind;
-  area: string;
+  area: Localized;
   x: number;
   y: number;
-  overview: string;
-  /** 이곳에서 떠올려 볼 바다 낱말 */
+  overview: Localized;
+  /** 이곳에서 떠올려 볼 바다 낱말(한국어, WORDS 의 word) */
   word?: string;
-  /** 포스터의 암호 미션 이름 (예: 바당) */
+  /** 포스터의 암호 미션 이름(한국어, MISSION_NAME 의 키) */
   mission?: string;
 }
 
 export interface SeaWord {
+  /** 제주어 낱말 — 화면에는 늘 한국어로 크게 보여 줍니다 */
   word: string;
-  roman: string;
-  say: string;
-  place: string;
+  /** 읽는 법: 영어·중국어는 로마자, 일본어는 가타카나 */
+  reading: Localized;
+  place: Localized;
   tone: "coral" | "yellow" | "mint" | "lime";
   meaning: Localized;
-  story: string;
+  story: Localized;
 }
 
 export type CrewId = "tewagi" | "gujaengi" | "sungsungi" | "sumbi";

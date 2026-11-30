@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { JejuMap } from "./JejuMap";
 import { LookOnlyIcon } from "./LookOnlyIcon";
-import { clampIndex, missionLabel, spotListTitle } from "@/lib/explorer";
+import { clampIndex, missionLabel, spotListTitle, wordReading } from "@/lib/explorer";
 import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
@@ -79,15 +79,20 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-orange text-lg text-white">
                   {selected + 1}
                 </span>
-                <h3 lang="ko" className="font-display text-[32px] leading-tight">{sel.name}</h3>
+                <h3 className="font-display text-[32px] leading-tight">
+                  {sel.name[lang]}
+                  {/* 다른 언어에서는 소리 나는 대로 적은 이름 옆에 원래 한국어 이름을 작게 */}
+                  {lang !== "ko" && <span lang="ko" className="ml-2 font-kid text-base font-normal text-kid-ink/70">{sel.name.ko}</span>}
+                </h3>
                 <span className="rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
-                <span lang="ko" className="text-[15px] text-kid-ink/70">{sel.area}</span>
+                <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
               </div>
-              <p lang="ko" className="text-lg leading-relaxed">{sel.overview}</p>
+              <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
                   <span className="text-[15px]">{t.wordHere}</span>
                   <span lang="ko" className="font-display text-[22px]">{sel.word}</span>
+                  {lang !== "ko" && <span className="text-[15px]">{wordReading(sel.word, lang)}</span>}
                   <a href="#words" className="ml-auto text-sm text-white underline">{t.wordLink}</a>
                 </div>
               )}
@@ -104,7 +109,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
               const on = i === selected;
               return (
                 <button
-                  key={s.name}
+                  key={s.name.ko}
                   type="button"
                   aria-pressed={on}
                   onClick={() => setSpotIndex(i)}
@@ -114,8 +119,11 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 >
                   <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-kid-ink text-[17px] text-white">{i + 1}</span>
                   <span className="flex min-w-0 grow flex-col gap-0.5">
-                    <span lang="ko" className="text-xl">{s.name}</span>
-                    <span className="text-[15px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · <span lang="ko">{s.area}</span></span>
+                    <span className="text-xl">
+                      {s.name[lang]}
+                      {lang !== "ko" && <span lang="ko" className="ml-1.5 text-[13px] text-kid-ink/70">{s.name.ko}</span>}
+                    </span>
+                    <span className="text-[15px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · {s.area[lang]}</span>
                   </span>
                   {s.mission && (
                     <span className="shrink-0 rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{missionLabel(s.mission, lang)}</span>

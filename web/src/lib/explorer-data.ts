@@ -1,64 +1,300 @@
 // 꼬마 탐험대 첫 화면의 임시 자료.
-// 명소 소개글은 api/data/sample_spots.json(샘플 관광지)에서 옮겼습니다.
+// 한국어 소개글은 api/data/sample_spots.json(샘플 관광지)에서 옮겼고, 영어·일본어·중국어는 번역했습니다(검수 전).
+// 이름·지역처럼 번역할 수 없는 말은 소리 나는 대로 적습니다: 영어·중국어는 로마자, 일본어는 가타카나.
 // 배편 시간·요금처럼 자주 바뀌는 정보는 지어내지 않고 공식 페이지 링크로만 안내합니다.
 // 서버(api)에 해안 명소 주소가 생기면 이 파일 대신 lib/api.ts 로 불러옵니다.
-import type { CrewId, RegionKey, SeaWord, Spot } from "./explorer-types";
+import type { CrewId, Localized, RegionKey, SeaWord, Spot } from "./explorer-types";
+
+/** 고유 이름: 한국어 · 로마자 · 가타카나. 중국어 화면은 로마자를 씁니다. */
+function sound(ko: string, roman: string, kana: string): Localized {
+  return { ko, en: roman, ja: kana, zh: roman };
+}
 
 export const REGION_ORDER: RegionKey[] = ["north", "east", "south", "west"];
 
 export const SPOTS: Record<RegionKey, Spot[]> = {
   north: [
-    { name: "이호테우해수욕장", kind: "beach", area: "제주시 이호일동", x: 118, y: 28, overview: "빨간색과 흰색 말 모양 등대로 알려진 해변입니다. 해 질 무렵 노을 사진을 찍으러 많이 찾습니다." },
-    { name: "도두봉", kind: "sight", area: "제주시 도두일동", x: 134, y: 22, overview: "공항 옆 바닷가에 있는 낮은 오름입니다. 10분이면 올라 비행기가 뜨고 내리는 모습과 바다 전망을 볼 수 있습니다." },
-    { name: "용두암", kind: "sight", area: "제주시 용담이동", x: 152, y: 20, overview: "용이 머리를 든 모양의 바위입니다. 공항에서 가까워 여행 첫날이나 마지막 날 잠깐 들르기 좋습니다." },
-    { name: "함덕해수욕장", kind: "beach", area: "제주시 조천읍", x: 206, y: 24, overview: "맑고 얕은 바다와 서우봉 산책로가 이어지는 해변입니다. 해변 앞에 카페가 많아 쉬어 가기 좋습니다." },
+    {
+      name: sound("이호테우해수욕장", "Iho Tewoo Beach", "イホテウ海水浴場"), kind: "beach",
+      area: sound("제주시 이호일동", "Iho 1-dong, Jeju-si", "チェジュ市 イホ1洞"), x: 118, y: 28,
+      overview: {
+        ko: "빨간색과 흰색 말 모양 등대로 알려진 해변입니다. 해 질 무렵 노을 사진을 찍으러 많이 찾습니다.",
+        en: "A beach known for its red and white horse-shaped lighthouses. Many people come at sunset to take photos.",
+        ja: "赤と白の馬の形の灯台で知られる浜辺です。夕方には夕焼けの写真を撮りに多くの人が訪れます。",
+        zh: "以紅白兩色馬形燈塔聞名的海灘。傍晚有很多人來拍夕陽。",
+      },
+    },
+    {
+      name: sound("도두봉", "Dodubong Peak", "トドゥボン"), kind: "sight",
+      area: sound("제주시 도두일동", "Dodu 1-dong, Jeju-si", "チェジュ市 トドゥ1洞"), x: 134, y: 22,
+      overview: {
+        ko: "공항 옆 바닷가에 있는 낮은 오름입니다. 10분이면 올라 비행기가 뜨고 내리는 모습과 바다 전망을 볼 수 있습니다.",
+        en: "A low hill (oreum) by the sea next to the airport. Climb up in about 10 minutes to watch planes take off and land over the sea.",
+        ja: "空港のそばの海辺にある低いオルム(小さな山)です。10分ほどで登れ、飛行機の離着陸と海が見えます。",
+        zh: "機場旁海邊的低矮小山（oreum）。約10分鐘就能登頂，看飛機起降和大海。",
+      },
+    },
+    {
+      name: sound("용두암", "Yongduam Rock", "ヨンドゥアム"), kind: "sight",
+      area: sound("제주시 용담이동", "Yongdam 2-dong, Jeju-si", "チェジュ市 ヨンダム2洞"), x: 152, y: 20,
+      overview: {
+        ko: "용이 머리를 든 모양의 바위입니다. 공항에서 가까워 여행 첫날이나 마지막 날 잠깐 들르기 좋습니다.",
+        en: "A rock shaped like a dragon raising its head. It is close to the airport, so it is an easy stop on your first or last day.",
+        ja: "竜が頭をもたげたような形の岩です。空港に近いので、旅の初日や最終日に立ち寄りやすい場所です。",
+        zh: "形狀像龍抬頭的岩石。離機場很近，適合在旅行第一天或最後一天順路看看。",
+      },
+    },
+    {
+      name: sound("함덕해수욕장", "Hamdeok Beach", "ハムドク海水浴場"), kind: "beach",
+      area: sound("제주시 조천읍", "Jocheon-eup, Jeju-si", "チェジュ市 チョチョン邑"), x: 206, y: 24,
+      overview: {
+        ko: "맑고 얕은 바다와 서우봉 산책로가 이어지는 해변입니다. 해변 앞에 카페가 많아 쉬어 가기 좋습니다.",
+        en: "A beach with clear, shallow water and a walking trail up Seoubong. Lots of cafés by the beach for a rest.",
+        ja: "澄んだ浅い海とソウボンの散歩道が続く浜辺です。浜辺の前にカフェが多く、ひと休みにぴったりです。",
+        zh: "海水清澈又淺，還連著Seoubong散步道的海灘。海邊咖啡店很多，適合休息。",
+      },
+    },
   ],
   east: [
-    { name: "월정리해변", kind: "beach", area: "제주시 구좌읍", x: 262, y: 40, overview: "밝은 물빛과 해변 카페 거리로 알려진 곳입니다. 바다를 보며 쉬고 해안도로를 따라 달려 보기 좋습니다." },
-    { name: "우도", kind: "island", area: "제주시 우도면", x: 324, y: 40, word: "구쟁기", mission: "테왁", overview: "성산항에서 배를 타고 들어가는 섬입니다. 해안도로를 한 바퀴 돌며 하얀 해변과 등대를 둘러봅니다. 배편은 공식 안내에서 확인하세요." },
-    { name: "성산일출봉", kind: "sight", area: "서귀포시 성산읍", x: 305, y: 75, word: "테왁", mission: "물질", overview: "바다 위로 솟은 분화구에 올라 일출을 보는 제주의 대표 명소입니다. 정상까지 계단길로 30분쯤 걸리며 유네스코 세계자연유산입니다." },
-    { name: "섭지코지", kind: "sight", area: "서귀포시 성산읍", x: 300, y: 92, overview: "바다로 길게 뻗은 해안 언덕을 따라 걷는 산책로입니다. 등대와 성산일출봉이 한눈에 들어와 사진 찍기 좋습니다." },
-    { name: "표선해수욕장", kind: "beach", area: "서귀포시 표선면", x: 268, y: 128, overview: "썰물 때 둥글고 넓은 모래밭이 드러나는 해변입니다. 물이 얕고 잔잔해 아이와 물놀이하기 좋습니다." },
+    {
+      name: sound("월정리해변", "Woljeong-ri Beach", "ウォルジョンリ海辺"), kind: "beach",
+      area: sound("제주시 구좌읍", "Gujwa-eup, Jeju-si", "チェジュ市 クジャ邑"), x: 262, y: 40,
+      overview: {
+        ko: "밝은 물빛과 해변 카페 거리로 알려진 곳입니다. 바다를 보며 쉬고 해안도로를 따라 달려 보기 좋습니다.",
+        en: "Known for its bright water and beachside cafés. Relax by the sea and ride along the coastal road.",
+        ja: "明るい水の色と浜辺のカフェ通りで知られる場所です。海を見ながら休み、海岸道路を走るのも楽しいです。",
+        zh: "以明亮的海水顏色和海邊咖啡街聞名。可以看海休息，也適合沿著海岸道路兜風。",
+      },
+    },
+    {
+      name: sound("우도", "Udo Island", "ウド"), kind: "island",
+      area: sound("제주시 우도면", "Udo-myeon, Jeju-si", "チェジュ市 ウド面"), x: 324, y: 40, word: "구쟁기", mission: "테왁",
+      overview: {
+        ko: "성산항에서 배를 타고 들어가는 섬입니다. 해안도로를 한 바퀴 돌며 하얀 해변과 등대를 둘러봅니다. 배편은 공식 안내에서 확인하세요.",
+        en: "An island you reach by boat from Seongsan Port. Go around the coastal road to see white beaches and a lighthouse. Check ferries on the official site.",
+        ja: "ソンサン港から船で渡る島です。海岸道路を一周して白い浜辺や灯台を見て回ります。船の時刻は公式案内で確認してね。",
+        zh: "從Seongsan港搭船前往的島。沿海岸道路繞一圈，看白色海灘和燈塔。船班請查看官方資訊。",
+      },
+    },
+    {
+      name: sound("성산일출봉", "Seongsan Ilchulbong", "ソンサン・イルチュルボン"), kind: "sight",
+      area: sound("서귀포시 성산읍", "Seongsan-eup, Seogwipo-si", "ソギポ市 ソンサン邑"), x: 305, y: 75, word: "테왁", mission: "물질",
+      overview: {
+        ko: "바다 위로 솟은 분화구에 올라 일출을 보는 제주의 대표 명소입니다. 정상까지 계단길로 30분쯤 걸리며 유네스코 세계자연유산입니다.",
+        en: "Jeju's famous crater rising from the sea, where people climb to see the sunrise. About 30 minutes of stairs to the top. It is a UNESCO World Natural Heritage site.",
+        ja: "海からそびえる火口に登って日の出を見る、済州を代表する名所です。頂上まで階段で約30分。ユネスコ世界自然遺産です。",
+        zh: "登上聳立於海面的火山口看日出，是濟州的代表景點。走階梯約30分鐘到頂，是聯合國教科文組織世界自然遺產。",
+      },
+    },
+    {
+      name: sound("섭지코지", "Seopjikoji", "ソプチコジ"), kind: "sight",
+      area: sound("서귀포시 성산읍", "Seongsan-eup, Seogwipo-si", "ソギポ市 ソンサン邑"), x: 300, y: 92,
+      overview: {
+        ko: "바다로 길게 뻗은 해안 언덕을 따라 걷는 산책로입니다. 등대와 성산일출봉이 한눈에 들어와 사진 찍기 좋습니다.",
+        en: "A walking path along a hill stretching into the sea. You can see a lighthouse and Seongsan Ilchulbong at once — great for photos.",
+        ja: "海に長く突き出た丘を歩く散歩道です。灯台とソンサン・イルチュルボンがひと目で見え、写真にぴったりです。",
+        zh: "沿著伸入海中的海岸山丘散步的步道。燈塔和Seongsan Ilchulbong一覽無遺，很適合拍照。",
+      },
+    },
+    {
+      name: sound("표선해수욕장", "Pyoseon Beach", "ピョソン海水浴場"), kind: "beach",
+      area: sound("서귀포시 표선면", "Pyoseon-myeon, Seogwipo-si", "ソギポ市 ピョソン面"), x: 268, y: 128,
+      overview: {
+        ko: "썰물 때 둥글고 넓은 모래밭이 드러나는 해변입니다. 물이 얕고 잔잔해 아이와 물놀이하기 좋습니다.",
+        en: "At low tide a wide, round sandy beach appears. The water is shallow and calm, good for playing with kids.",
+        ja: "引き潮になると丸く広い砂浜が現れる浜辺です。水が浅く穏やかで、子どもと水遊びしやすいです。",
+        zh: "退潮時會露出又圓又寬的沙灘。海水淺又平靜，適合和孩子玩水。",
+      },
+    },
   ],
   south: [
-    { name: "용머리해안", kind: "sight", area: "서귀포시 안덕면", x: 78, y: 136, overview: "파도가 깎은 층층의 사암 절벽을 따라 걷는 해안입니다. 물때와 날씨에 따라 출입이 제한되니 미리 확인해야 합니다." },
-    { name: "중문색달해수욕장", kind: "beach", area: "서귀포시 색달동", x: 114, y: 146, overview: "여러 색 모래와 높은 파도로 서핑하는 사람이 많은 해변입니다. 중문 관광단지와 가까워 함께 둘러보기 좋습니다." },
-    { name: "대포 주상절리대", kind: "sight", area: "서귀포시 중문동", x: 142, y: 148, overview: "육각형 돌기둥이 병풍처럼 늘어선 해안 절벽입니다. 전망대에서 파도가 기둥에 부딪히는 모습을 볼 수 있습니다." },
-    { name: "외돌개", kind: "sight", area: "서귀포시 서홍동", x: 172, y: 153, overview: "바다 한가운데 홀로 선 바위기둥입니다. 올레길 해안 산책로를 따라 걸으며 절벽과 바다 풍경을 봅니다." },
-    { name: "정방폭포", kind: "sight", area: "서귀포시 동홍동", x: 188, y: 152, overview: "폭포수가 바다로 바로 떨어지는 보기 드문 해안 폭포입니다. 계단을 내려가면 폭포 가까이에서 물보라를 느낄 수 있습니다." },
-    { name: "쇠소깍", kind: "sight", area: "서귀포시 하효동", x: 208, y: 149, overview: "민물과 바닷물이 만나는 깊은 물웅덩이 계곡입니다. 전통 배 테우나 카약 체험으로 계곡을 가까이에서 볼 수 있습니다." },
+    {
+      name: sound("용머리해안", "Yongmeori Coast", "ヨンモリ海岸"), kind: "sight",
+      area: sound("서귀포시 안덕면", "Andeok-myeon, Seogwipo-si", "ソギポ市 アンドク面"), x: 78, y: 136,
+      overview: {
+        ko: "파도가 깎은 층층의 사암 절벽을 따라 걷는 해안입니다. 물때와 날씨에 따라 출입이 제한되니 미리 확인해야 합니다.",
+        en: "A coastal walk along layered sandstone cliffs carved by waves. Entry may close depending on tides and weather, so check first.",
+        ja: "波が削った層状の砂岩の崖に沿って歩く海岸です。潮や天気によって立ち入りが制限されるので、事前に確認してね。",
+        zh: "沿著被海浪侵蝕出層層紋路的砂岩懸崖散步的海岸。依潮汐和天氣可能限制進入，請先確認。",
+      },
+    },
+    {
+      name: sound("중문색달해수욕장", "Jungmun Saekdal Beach", "チュンムン・セクタル海水浴場"), kind: "beach",
+      area: sound("서귀포시 색달동", "Saekdal-dong, Seogwipo-si", "ソギポ市 セクタル洞"), x: 114, y: 146,
+      overview: {
+        ko: "여러 색 모래와 높은 파도로 서핑하는 사람이 많은 해변입니다. 중문 관광단지와 가까워 함께 둘러보기 좋습니다.",
+        en: "A beach with sand of many colors and big waves, popular with surfers. It is close to the Jungmun tourist area.",
+        ja: "いろいろな色の砂と高い波で、サーフィンをする人が多い浜辺です。チュンムン観光団地に近く、一緒に回れます。",
+        zh: "沙子有多種顏色、浪又高，衝浪的人很多。離Jungmun旅遊區很近，可以一起逛。",
+      },
+    },
+    {
+      name: sound("대포 주상절리대", "Daepo Jusangjeolli Cliff", "テポ・チュサンジョルリ"), kind: "sight",
+      area: sound("서귀포시 중문동", "Jungmun-dong, Seogwipo-si", "ソギポ市 チュンムン洞"), x: 142, y: 148,
+      overview: {
+        ko: "육각형 돌기둥이 병풍처럼 늘어선 해안 절벽입니다. 전망대에서 파도가 기둥에 부딪히는 모습을 볼 수 있습니다.",
+        en: "Coastal cliffs of hexagonal stone columns standing like a folding screen. From the viewing deck you can watch waves crash against them.",
+        ja: "六角形の石柱が屏風のように並ぶ海岸の崖です。展望台から波が石柱にぶつかる様子が見られます。",
+        zh: "六角形石柱像屏風般排列的海岸懸崖。從觀景台可以看到海浪拍打石柱。",
+      },
+    },
+    {
+      name: sound("외돌개", "Oedolgae Rock", "ウェドルゲ"), kind: "sight",
+      area: sound("서귀포시 서홍동", "Seohong-dong, Seogwipo-si", "ソギポ市 ソホン洞"), x: 172, y: 153,
+      overview: {
+        ko: "바다 한가운데 홀로 선 바위기둥입니다. 올레길 해안 산책로를 따라 걸으며 절벽과 바다 풍경을 봅니다.",
+        en: "A lone rock pillar standing in the sea. Walk the Olle coastal trail to see the cliffs and the sea.",
+        ja: "海の中にひとりで立つ岩の柱です。オルレの海岸散歩道を歩きながら崖と海の景色を見ます。",
+        zh: "獨自矗立在海中的岩柱。沿著Olle海岸步道散步，欣賞懸崖和海景。",
+      },
+    },
+    {
+      name: sound("정방폭포", "Jeongbang Falls", "チョンバン瀑布"), kind: "sight",
+      area: sound("서귀포시 동홍동", "Donghong-dong, Seogwipo-si", "ソギポ市 トンホン洞"), x: 188, y: 152,
+      overview: {
+        ko: "폭포수가 바다로 바로 떨어지는 보기 드문 해안 폭포입니다. 계단을 내려가면 폭포 가까이에서 물보라를 느낄 수 있습니다.",
+        en: "A rare waterfall that falls straight into the sea. Walk down the stairs to feel the spray up close.",
+        ja: "滝の水がそのまま海に落ちる珍しい海岸の滝です。階段を下りると、すぐ近くで水しぶきを感じられます。",
+        zh: "瀑布直接落入大海，是少見的海岸瀑布。走下階梯就能近距離感受水花。",
+      },
+    },
+    {
+      name: sound("쇠소깍", "Soesokkak", "セソッカク"), kind: "sight",
+      area: sound("서귀포시 하효동", "Hahyo-dong, Seogwipo-si", "ソギポ市 ハヒョ洞"), x: 208, y: 149,
+      overview: {
+        ko: "민물과 바닷물이 만나는 깊은 물웅덩이 계곡입니다. 전통 배 테우나 카약 체험으로 계곡을 가까이에서 볼 수 있습니다.",
+        en: "A deep pool where fresh water meets the sea. You can see it up close on a traditional raft (teu) or a kayak.",
+        ja: "淡水と海水が出会う深い淵の渓谷です。伝統の筏(テウ)やカヤックで間近に見られます。",
+        zh: "淡水與海水交會的深潭溪谷。可以搭傳統木筏（teu）或划獨木舟近距離欣賞。",
+      },
+    },
   ],
   west: [
-    { name: "한담해안산책로", kind: "sight", area: "제주시 애월읍", x: 76, y: 44, overview: "애월 바다를 바로 옆에 두고 걷는 해안 산책로입니다. 주변 카페에서 바다를 보며 쉬어 가기 좋습니다." },
-    { name: "곽지해수욕장", kind: "beach", area: "제주시 애월읍", x: 62, y: 42, overview: "넓은 모래밭과 차가운 용천수 노천탕이 있는 해변입니다. 서쪽 해안도로 드라이브 중에 들르기 좋습니다." },
-    { name: "협재해수욕장", kind: "beach", area: "제주시 한림읍", x: 40, y: 52, word: "갯것", mission: "바당", overview: "에메랄드빛 얕은 바다와 흰 모래, 건너편 비양도 풍경으로 사랑받는 해변입니다. 물이 얕아 아이와 놀기에도 좋습니다." },
-    { name: "수월봉", kind: "sight", area: "제주시 한경면", x: 20, y: 90, overview: "제주 서쪽 끝의 낮은 봉우리입니다. 화산재가 쌓인 절벽 지층과 차귀도로 지는 노을을 볼 수 있습니다." },
-    { name: "모슬포항", kind: "port", area: "서귀포시 대정읍", x: 50, y: 122, word: "불턱", mission: "불턱", overview: "겨울 방어로 유명한 항구입니다. 송악산과 마라도 여객선 터미널이 가까워 함께 들르기 좋습니다." },
-    { name: "송악산 둘레길", kind: "sight", area: "서귀포시 대정읍", x: 62, y: 132, overview: "바다 절벽을 따라 한 바퀴 도는 둘레길입니다. 가파르지 않고 마라도와 산방산이 보이는 풍경이 이어집니다." },
-    { name: "마라도", kind: "island", area: "서귀포시 대정읍", x: 66, y: 164, overview: "우리나라 가장 남쪽의 작은 섬입니다. 배로 들어가 한 시간쯤이면 섬 둘레를 한 바퀴 걸을 수 있습니다." },
+    {
+      name: sound("한담해안산책로", "Handam Coastal Walk", "ハンダム海岸散歩道"), kind: "sight",
+      area: sound("제주시 애월읍", "Aewol-eup, Jeju-si", "チェジュ市 エウォル邑"), x: 76, y: 44,
+      overview: {
+        ko: "애월 바다를 바로 옆에 두고 걷는 해안 산책로입니다. 주변 카페에서 바다를 보며 쉬어 가기 좋습니다.",
+        en: "A coastal walk right beside the Aewol sea. Cafés nearby let you rest while looking at the sea.",
+        ja: "エウォルの海をすぐそばに歩く海岸の散歩道です。近くのカフェで海を見ながら休めます。",
+        zh: "緊鄰Aewol海邊的海岸步道。可以在附近咖啡店看海休息。",
+      },
+    },
+    {
+      name: sound("곽지해수욕장", "Gwakji Beach", "クァクチ海水浴場"), kind: "beach",
+      area: sound("제주시 애월읍", "Aewol-eup, Jeju-si", "チェジュ市 エウォル邑"), x: 62, y: 42,
+      overview: {
+        ko: "넓은 모래밭과 차가운 용천수 노천탕이 있는 해변입니다. 서쪽 해안도로 드라이브 중에 들르기 좋습니다.",
+        en: "A beach with a wide sandy shore and an outdoor pool of cold spring water. A nice stop on a west-coast drive.",
+        ja: "広い砂浜と冷たい湧き水の露天の水場がある浜辺です。西海岸ドライブの途中に寄りやすいです。",
+        zh: "有寬闊沙灘和冰涼湧泉露天水池的海灘。適合西海岸兜風時順道停留。",
+      },
+    },
+    {
+      name: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), kind: "beach",
+      area: sound("제주시 한림읍", "Hallim-eup, Jeju-si", "チェジュ市 ハルリム邑"), x: 40, y: 52, word: "갯것", mission: "바당",
+      overview: {
+        ko: "에메랄드빛 얕은 바다와 흰 모래, 건너편 비양도 풍경으로 사랑받는 해변입니다. 물이 얕아 아이와 놀기에도 좋습니다.",
+        en: "Loved for its emerald shallow water, white sand and the view of Biyangdo island. The water is shallow, good for kids.",
+        ja: "エメラルド色の浅い海と白い砂、向かいのピヤンドの景色で人気の浜辺です。水が浅く、子どもとも遊びやすいです。",
+        zh: "以翡翠色淺海、白沙和對面Biyangdo島的景色而受喜愛。海水淺，適合和孩子玩。",
+      },
+    },
+    {
+      name: sound("수월봉", "Suwolbong Peak", "スウォルボン"), kind: "sight",
+      area: sound("제주시 한경면", "Hangyeong-myeon, Jeju-si", "チェジュ市 ハンギョン面"), x: 20, y: 90,
+      overview: {
+        ko: "제주 서쪽 끝의 낮은 봉우리입니다. 화산재가 쌓인 절벽 지층과 차귀도로 지는 노을을 볼 수 있습니다.",
+        en: "A low peak at Jeju's western tip. See cliff layers of piled-up volcanic ash and the sunset over Chagwido island.",
+        ja: "済州の西の端にある低い峰です。火山灰が積もった崖の地層と、チャグィドに沈む夕日が見られます。",
+        zh: "位於濟州西端的低矮山峰。可以看到火山灰堆積的懸崖地層，以及落向Chagwido島的夕陽。",
+      },
+    },
+    {
+      name: sound("모슬포항", "Moseulpo Port", "モスルポ港"), kind: "port",
+      area: sound("서귀포시 대정읍", "Daejeong-eup, Seogwipo-si", "ソギポ市 テジョン邑"), x: 50, y: 122, word: "불턱", mission: "불턱",
+      overview: {
+        ko: "겨울 방어로 유명한 항구입니다. 송악산과 마라도 여객선 터미널이 가까워 함께 들르기 좋습니다.",
+        en: "A port famous for winter yellowtail fish. Songaksan and the Marado ferry terminal are nearby.",
+        ja: "冬のブリで有名な港です。ソンアクサンやマラド行きの旅客船ターミナルが近くにあります。",
+        zh: "以冬季鰤魚聞名的港口。附近有Songaksan和前往Marado的客船碼頭。",
+      },
+    },
+    {
+      name: sound("송악산 둘레길", "Songaksan Trail", "ソンアクサン・トゥレギル"), kind: "sight",
+      area: sound("서귀포시 대정읍", "Daejeong-eup, Seogwipo-si", "ソギポ市 テジョン邑"), x: 62, y: 132,
+      overview: {
+        ko: "바다 절벽을 따라 한 바퀴 도는 둘레길입니다. 가파르지 않고 마라도와 산방산이 보이는 풍경이 이어집니다.",
+        en: "A trail looping along sea cliffs. It is not steep, with views of Marado and Sanbangsan all the way.",
+        ja: "海の崖に沿って一周する遊歩道です。急ではなく、マラドやサンバンサンが見える景色が続きます。",
+        zh: "沿著海邊懸崖繞一圈的步道。坡度不陡，沿途可以看到Marado和Sanbangsan。",
+      },
+    },
+    {
+      name: sound("마라도", "Marado Island", "マラド"), kind: "island",
+      area: sound("서귀포시 대정읍", "Daejeong-eup, Seogwipo-si", "ソギポ市 テジョン邑"), x: 66, y: 164,
+      overview: {
+        ko: "우리나라 가장 남쪽의 작은 섬입니다. 배로 들어가 한 시간쯤이면 섬 둘레를 한 바퀴 걸을 수 있습니다.",
+        en: "Korea's southernmost small island. Take a boat there and walk all the way around it in about an hour.",
+        ja: "韓国でいちばん南の小さな島です。船で渡り、1時間ほどで島を一周歩けます。",
+        zh: "韓國最南端的小島。搭船過去，大約一小時就能繞島走一圈。",
+      },
+    },
   ],
+};
+
+/** 포스터 암호 미션 이름(제주어). 번역하지 않고 소리 나는 대로. */
+export const MISSION_NAME: Record<string, Localized> = {
+  바당: sound("바당", "Badang", "バダン"),
+  물질: sound("물질", "Muljil", "ムルジル"),
+  불턱: sound("불턱", "Bulteok", "プルトク"),
+  테왁: sound("테왁", "Tewak", "テワク"),
 };
 
 export const WORDS: SeaWord[] = [
   {
-    word: "불턱", roman: "bulteok", say: "[불턱]", place: "모슬포항", tone: "coral",
+    word: "불턱", reading: { ko: "[불턱]", en: "[bul-teok]", ja: "[プルトク]", zh: "[bul-teok]" },
+    place: sound("모슬포항", "Moseulpo Port", "モスルポ港"), tone: "coral",
     meaning: { ko: "해녀가 물질 앞뒤로 불을 쬐며 쉬던, 돌담을 두른 자리", en: "A stone-walled spot where haenyeo warmed up by a fire before and after diving", ja: "海女が潜る前後に火にあたって休んだ、石垣で囲まれた場所", zh: "海女潛水前後烤火休息、以石牆圍起的地方" },
-    story: "차가운 바다에서 나온 해녀 삼춘들은 바람을 막는 돌담 안에 불을 피워 몸을 녹였어요. 옷을 갈아입고 오늘 바다가 어땠는지 이야기를 나누던 쉼터예요.",
+    story: {
+      ko: "차가운 바다에서 나온 해녀 삼춘들은 바람을 막는 돌담 안에 불을 피워 몸을 녹였어요. 옷을 갈아입고 오늘 바다가 어땠는지 이야기를 나누던 쉼터예요.",
+      en: "Coming out of the cold sea, haenyeo warmed up by a fire inside a stone wall that blocked the wind. It was a resting place where they changed clothes and talked about the sea that day.",
+      ja: "冷たい海から上がった海女さんたちは、風をさえぎる石垣の中で火をたいて体を温めました。着替えをして、今日の海の様子を話し合った休み場所です。",
+      zh: "從冰冷的海裡上來後，海女們在擋風的石牆裡生火取暖。這是她們換衣服、聊聊今天海況的休息處。",
+    },
   },
   {
-    word: "테왁", roman: "tewak", say: "[테왁]", place: "성산일출봉 앞바다", tone: "yellow",
+    word: "테왁", reading: { ko: "[테왁]", en: "[te-wak]", ja: "[テワク]", zh: "[te-wak]" },
+    place: { ko: "성산일출봉 앞바다", en: "Sea off Seongsan Ilchulbong", ja: "ソンサン・イルチュルボンの前の海", zh: "Seongsan Ilchulbong 前方海域" }, tone: "yellow",
     meaning: { ko: "물 위에서 몸을 기대어 쉬는 둥근 뜸", en: "A round float haenyeo hold onto to rest on the water", ja: "海女が水面でつかまって休む丸い浮き", zh: "海女在水面上抓著休息的圓形浮球" },
-    story: "해녀는 테왁을 붙잡고 물 위에 떠서 숨을 골라요. 딴 해산물은 테왁 아래에 단 그물 자루, 망사리에 담아요. 옛날에는 박을 말려 테왁을 만들었어요.",
+    story: {
+      ko: "해녀는 테왁을 붙잡고 물 위에 떠서 숨을 골라요. 딴 해산물은 테왁 아래에 단 그물 자루, 망사리에 담아요. 옛날에는 박을 말려 테왁을 만들었어요.",
+      en: "Haenyeo hold on to the tewak and float to catch their breath. The seafood they gather goes into a net bag called mangsari, hanging under the tewak. Long ago, tewak were made from dried gourds.",
+      ja: "海女さんはテワクにつかまって水に浮かび、息を整えます。とった海産物はテワクの下につけた網の袋、マンサリに入れます。昔はひょうたんを干してテワクを作りました。",
+      zh: "海女抓著tewak浮在水面上調整呼吸。採到的海產放進掛在下面的網袋mangsari。以前是把葫蘆曬乾做成tewak。",
+    },
   },
   {
-    word: "구쟁기", roman: "gujaengi", say: "[구쟁기]", place: "우도", tone: "mint",
-    meaning: { ko: "‘소라’를 부르는 제주말", en: "The Jeju word for turban shell (sora)", ja: "サザエ(소라)を指す済州のことば", zh: "濟州話的「海螺（蠑螺）」" },
-    story: "해녀는 숨을 꾹 참고 바닷속으로 들어가 바위 틈의 구쟁기를 찾아요. 숨이 차면 물 위로 올라와 휘— 숨비소리를 내고, 다시 바닷속으로 들어가요.",
+    word: "구쟁기", reading: { ko: "[구쟁기]", en: "[gu-jaeng-gi]", ja: "[クジェンギ]", zh: "[gu-jaeng-gi]" },
+    place: sound("우도", "Udo Island", "ウド"), tone: "mint",
+    meaning: { ko: "‘소라’를 부르는 제주말", en: "The Jeju word for turban shell (sora)", ja: "サザエ(ソラ)を指す済州のことば", zh: "濟州話的「海螺（蠑螺）」" },
+    story: {
+      ko: "해녀는 숨을 꾹 참고 바닷속으로 들어가 바위 틈의 구쟁기를 찾아요. 숨이 차면 물 위로 올라와 휘— 숨비소리를 내고, 다시 바닷속으로 들어가요.",
+      en: "Haenyeo hold their breath, dive down and look for gujaengi between the rocks. When out of breath, they come up, let out a whistling sumbisori — “hwee—” — and dive again.",
+      ja: "海女さんは息をぐっと止めて海にもぐり、岩のすき間のクジェンギを探します。息が苦しくなると水面に上がって「ヒュー」とスムビソリを出し、また海にもぐります。",
+      zh: "海女屏住呼吸潛入海中，在岩縫裡找gujaengi。快喘不過氣時浮上水面，發出「咻——」的sumbisori（換氣聲），再潛回海裡。",
+    },
   },
   {
-    word: "갯것", roman: "gaetgeot", say: "[갣껃]", place: "협재해수욕장", tone: "lime",
+    word: "갯것", reading: { ko: "[갣껃]", en: "[gaet-kkeot]", ja: "[ケッコッ]", zh: "[gaet-kkeot]" },
+    place: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), tone: "lime",
     meaning: { ko: "바닷가(갯가)에서 나는 해산물", en: "Seafood found along the seashore", ja: "海辺(磯)でとれる海の幸", zh: "海邊採得的海產" },
-    story: "물이 빠지면 바닷가 돌 틈에 작은 갯것들이 모습을 드러내요. 마을 어장은 해녀 삼춘들이 가꾸는 바다 밭이라, 우리는 눈으로만 보고 그대로 두어요.",
+    story: {
+      ko: "물이 빠지면 바닷가 돌 틈에 작은 갯것들이 모습을 드러내요. 마을 어장은 해녀 삼춘들이 가꾸는 바다 밭이라, 우리는 눈으로만 보고 그대로 두어요.",
+      en: "When the tide goes out, small gaetgeot appear between the shore rocks. The village fishing ground is a sea farm the haenyeo take care of, so we only look and leave everything as it is.",
+      ja: "潮が引くと、海辺の石のすき間に小さなケッコッが姿を見せます。村の漁場は海女さんたちが育てる海の畑なので、見るだけにしてそのままにしておこうね。",
+      zh: "退潮後，海邊石縫裡會出現小小的gaetgeot。村莊漁場是海女們照顧的海中田地，我們只用眼睛看，不去動它。",
+    },
   },
 ];
 
