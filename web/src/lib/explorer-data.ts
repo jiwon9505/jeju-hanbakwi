@@ -309,8 +309,11 @@ export const WORDS: SeaWord[] = [
 ];
 
 /** 크루를 누르면 읽어 줄 제주어 인사. 캐릭터마다 목소리 높이(pitch)·빠르기(rate)를 다르게 둡니다. */
-/** 시작 화면 바당이 목소리: 크루보다 조금 낮은 씩씩한 아이 목소리 */
-export const BADANG_VOICE = { pitch: 1.6, rate: 1.0 };
+/**
+ * 시작 화면 바당이 목소리: 남자아이처럼 — 기기에 있는 자연스러운 남자 음성을 먼저 고르고(speech.ts pickVoice),
+ * 높이는 살짝만 올려(1.25) 어른 목소리보다 어리게, 빠르기는 보통으로 자연스럽게.
+ */
+export const BADANG_VOICE = { pitch: 1.25, rate: 1.0, gender: "male" as const };
 
 /** 바다 낱말 소리: 녹음 대신 브라우저 음성으로, 높고 느리게 읽어 귀여운 아이 목소리처럼 들리게 합니다. */
 export const WORD_VOICE = { pitch: 1.8, rate: 0.85 };

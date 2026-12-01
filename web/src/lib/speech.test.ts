@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickVoice } from "./speech";
+import { isMaleVoice, pickVoice } from "./speech";
 
 const v = (name: string, lang: string) => ({ name, lang });
 
@@ -17,5 +17,26 @@ describe("자연스러운 음성 고르기", () => {
     const zh = [v("Google 普通话", "zh-CN"), v("Microsoft HanHan", "zh-TW")];
     expect(pickVoice(zh, "zh-TW")?.name).toBe("Microsoft HanHan");
     expect(pickVoice([v("Android ko", "ko_KR")], "ko-KR")?.name).toBe("Android ko");
+  });
+});
+
+describe("남자아이 목소리(바당이)", () => {
+  const ko = [
+    v("Microsoft SunHi Online (Natural) - Korean", "ko-KR"),
+    v("Microsoft InJoon Online (Natural) - Korean", "ko-KR"),
+    v("Google 한국의", "ko-KR"),
+  ];
+
+  it("남자 음성 이름을 알아봐요", () => {
+    expect(isMaleVoice("Microsoft InJoon Online (Natural) - Korean")).toBe(true);
+    expect(isMaleVoice("Microsoft Hyunsu Online (Natural)")).toBe(true);
+    expect(isMaleVoice("Microsoft SunHi Online (Natural) - Korean")).toBe(false);
+    expect(isMaleVoice("Google UK English Female")).toBe(false);
+  });
+
+  it("male 이면 자연스러운 남자 음성을 먼저, 없으면 자연스러운 음성", () => {
+    expect(pickVoice(ko, "ko-KR", "male")?.name).toContain("InJoon");
+    expect(pickVoice(ko, "ko-KR")?.name).toContain("SunHi"); // 고르지 않으면 원래 순서(먼저 나온 자연스러운 음성)
+    expect(pickVoice([ko[0], ko[2]], "ko-KR", "male")?.name).toContain("SunHi");
   });
 });
