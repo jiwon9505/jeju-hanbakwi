@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { clampIndex, htmlLang, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { CREW_ORDER, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
+import { clampIndex, htmlLang, introLine, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
+import { CREW_ORDER, CREW_SPEECH, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
@@ -156,6 +156,24 @@ describe("자료 점검", () => {
         if (s.word) expect(WORDS.some((w) => w.word === s.word)).toBe(true);
         if (s.mission) expect(MISSION_NAME[s.mission]).toBeDefined();
       }
+    }
+  });
+});
+
+describe("크루 인사 — 나는 ○○야!", () => {
+  it("받침이 없으면 '야', 있으면 '이야'", () => {
+    expect(introLine("테왁이", "혼저 옵서예!")).toBe("나는 테왁이야! 혼저 옵서예!");
+    expect(introLine("숨비", "휘이~ 모여라!")).toBe("나는 숨비야! 휘이~ 모여라!");
+    expect(introLine("바당", "안녕!")).toBe("나는 바당이야! 안녕!");
+    expect(introLine("Tom", "Hi")).toBe("나는 Tom야! Hi");
+  });
+
+  it("크루마다 목소리가 서로 다르고, 모두 귀엽게 높은 목소리(높이 1.2 이상)", () => {
+    const voices = CREW_ORDER.map((id) => `${CREW_SPEECH[id].pitch}/${CREW_SPEECH[id].rate}`);
+    expect(new Set(voices).size).toBe(CREW_ORDER.length);
+    for (const id of CREW_ORDER) {
+      expect(CREW_SPEECH[id].pitch).toBeGreaterThanOrEqual(1.2);
+      expect(CREW_SPEECH[id].pitch).toBeLessThanOrEqual(2); // 브라우저 음성 높이는 0~2
     }
   });
 });

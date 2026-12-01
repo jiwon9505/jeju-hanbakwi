@@ -312,11 +312,13 @@ export const WORDS: SeaWord[] = [
 /** 바다 낱말 소리: 녹음 대신 브라우저 음성으로, 높고 느리게 읽어 귀여운 아이 목소리처럼 들리게 합니다. */
 export const WORD_VOICE = { pitch: 1.8, rate: 0.85 };
 
+// 누르면 "나는 ○○야!" 하고 자기 인사를 해요(lib/explorer.ts 의 introLine). 넷 다 높고 귀엽게, 서로 다르게:
+// 테왁이 — 씩씩한 대장, 구쟁이 — 제일 높고 앙증맞게, 숨비 — 빠르고 신나게, 숭숭이 — 느긋하고 동글동글하게
 export const CREW_SPEECH: Record<CrewId, { name: string; text: string; pitch: number; rate: number }> = {
-  tewagi: { name: "테왁이", text: "혼저 옵서예!", pitch: 1.25, rate: 1.0 },
-  gujaengi: { name: "구쟁이", text: "동그라미 세모는, 바당!", pitch: 1.5, rate: 1.05 },
-  sungsungi: { name: "숭숭이", text: "길은 내가 알아!", pitch: 0.8, rate: 0.9 },
-  sumbi: { name: "숨비", text: "휘이~ 모여라!", pitch: 1.6, rate: 1.1 },
+  tewagi: { name: "테왁이", text: "혼저 옵서예!", pitch: 1.5, rate: 1.0 },
+  gujaengi: { name: "구쟁이", text: "동그라미 세모는, 바당!", pitch: 1.95, rate: 1.05 },
+  sungsungi: { name: "숭숭이", text: "길은 내가 알아!", pitch: 1.3, rate: 0.85 },
+  sumbi: { name: "숨비", text: "휘이~ 모여라!", pitch: 1.75, rate: 1.2 },
 };
 
 /** 크루도 맡은 해안의 동 → 서 → 남 → 북 순서로 */

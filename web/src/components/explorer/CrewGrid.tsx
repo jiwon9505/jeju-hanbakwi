@@ -1,12 +1,13 @@
 "use client";
 
-// 크루 카드 네 장. 누르면 브라우저 음성으로 제주어 인사를 읽어 줍니다.
+// 크루 카드 네 장. 누르면 브라우저 음성으로 "나는 ○○야!" 하고 제주어 인사를 읽어 줍니다(크루마다 다른 귀여운 목소리).
 import { useEffect, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { CrewCharacter } from "./Characters";
 import { CREW_ORDER, CREW_SPEECH } from "@/lib/explorer-data";
 import { CREW_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { CrewId, Lang } from "@/lib/explorer-types";
+import { introLine } from "@/lib/explorer";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
 
 const CARD_STYLE: Record<CrewId, string> = {
@@ -27,7 +28,7 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
   function greet(id: CrewId) {
     setPump((p) => ({ id, n: (p?.n ?? 0) + 1 }));
     const voice = CREW_SPEECH[id];
-    const started = speakKorean(voice.text, voice, () => setSpeaking(null));
+    const started = speakKorean(introLine(voice.name, voice.text), voice, () => setSpeaking(null));
     setSpeaking(started ? id : null);
   }
 

@@ -36,6 +36,17 @@ export function wordReading(word: string, lang: Lang): string {
 }
 
 /** html lang 속성 값. 중국어는 번체라서 zh-Hant. */
+/**
+ * 크루가 누르면 하는 말: "나는 테왁이야! 혼저 옵서예!"
+ * 이름 끝 글자에 받침이 있으면 '이야', 없으면 '야' (숨비야 / 숭숭이야 / 바당이야). 한글이 아니면 '야'.
+ */
+export function introLine(name: string, greeting: string): string {
+  const last = name.charCodeAt(name.length - 1);
+  const isHangul = last >= 0xac00 && last <= 0xd7a3;
+  const hasFinal = isHangul && (last - 0xac00) % 28 !== 0;
+  return `나는 ${name}${hasFinal ? "이야" : "야"}! ${greeting}`;
+}
+
 export function htmlLang(lang: Lang): string {
   return lang === "zh" ? "zh-Hant" : lang;
 }
