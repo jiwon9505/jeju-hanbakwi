@@ -35,6 +35,33 @@
 - `category`: 관광지 · 문화시설 · 축제 · 레포츠 · 쇼핑 · 음식점
 - `area`: 제주시 · 서귀포시 · 동부 · 서부
 
+### CoastSpot (해안 명소 — 꼬마 탐험대)
+
+아이와 함께 가는 제주 바닷가 명소입니다. `Spot` 과 따로 둔 이유: 공공데이터에는 포구·항·해안 명소를 한데 모은 자료가 없어 직접 만든 자료이고, 아이와 지킬 것(`kid_tip`)처럼 이 주제에만 있는 칸이 있기 때문입니다.
+
+```json
+{
+  "id": "C002",
+  "name": "용두암",
+  "kind": "sight",
+  "region": "north",
+  "area": "제주시 용담이동",
+  "lat": 33.5163,
+  "lng": 126.512,
+  "overview": "용이 머리를 든 모양의 바위입니다.",
+  "kid_tip": "바위 위로 올라가지 말고 난간 안에서 봐요.",
+  "image_url": "https://upload.wikimedia.org/...",
+  "image_credit": "Abasaa",
+  "image_license": "퍼블릭 도메인",
+  "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongduam_01.JPG"
+}
+```
+
+- `id`: `C001` 처럼 글자로 된 번호입니다.
+- `kind`: `beach`(해변) · `sight`(명소) · `port`(포구·항) · `island`(섬)
+- `region`: `east` · `west` · `south` · `north` (화면 탭 순서도 동 → 서 → 남 → 북)
+- 사진 네 칸(`image_url`, `image_credit`, `image_license`, `image_source_url`)은 모두 `null` 일 수 있습니다. 화면은 **네 칸이 다 있을 때만** 사진을 보여 주고, 출처를 사진 아래에 함께 적습니다.
+
 ### Itinerary (일정)
 
 ```json
@@ -62,6 +89,8 @@
 | GET | `/meta` | - | 화면에서 쓰는 선택지 |
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
+| GET | `/coast-spots` | - | 해안 명소 목록 (꼬마 탐험대) |
+| GET | `/coast-spots/{id}` | - | 해안 명소 한 곳 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -92,9 +121,13 @@
 {
   "themes": ["바다", "오름", "숲", "폭포", "박물관", "체험", "카페", "시장", "역사", "아이와", "사진", "드라이브"],
   "areas": ["제주시", "서귀포시", "동부", "서부"],
-  "categories": ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음식점"]
+  "categories": ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음식점"],
+  "regions": ["east", "west", "south", "north"],
+  "kinds": ["beach", "sight", "port", "island"]
 }
 ```
+
+- `regions`, `kinds` 는 해안 명소(`/coast-spots`)의 선택지입니다.
 
 ### GET /spots
 
@@ -115,6 +148,29 @@
 ```json
 { "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
 ```
+
+### GET /coast-spots
+
+해안 명소는 20곳 남짓이라 쪽을 나누지 않고 한 번에 돌려줍니다. `id` 순서입니다.
+
+쿼리(모두 선택):
+
+| 이름 | 예 | 뜻 |
+|---|---|---|
+| `region` | `east` | 권역 (`east` · `west` · `south` · `north`) |
+| `kind` | `beach` | 종류 (`beach` · `sight` · `port` · `island`) |
+
+목록에 없는 값을 넣으면 `422` 입니다.
+
+응답:
+
+```json
+{ "items": [ CoastSpot, ... ], "total": 20 }
+```
+
+### GET /coast-spots/{id}
+
+`CoastSpot` 하나. 없으면 `404`.
 
 ### GET /weather
 

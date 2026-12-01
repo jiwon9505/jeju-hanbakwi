@@ -8,3 +8,9 @@ THEMES = ["바다", "오름", "숲", "폭포", "박물관", "체험", "카페", 
 AREAS = ["제주시", "서귀포시", "동부", "서부"]
 
 CATEGORIES = ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음식점"]
+
+# ---------- 꼬마 탐험대: 해안 명소(/coast-spots) ----------
+# 권역은 화면 탭 순서(동 → 서 → 남 → 북)대로 적습니다. DB 의 check 조건(003_coast_spots.sql)과 같아야 합니다.
+REGIONS = ["east", "west", "south", "north"]
+
+KINDS = ["beach", "sight", "port", "island"]

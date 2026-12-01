@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from constants import AREAS, CATEGORIES, THEMES
+from constants import AREAS, CATEGORIES, KINDS, REGIONS, THEMES
 from repo import get_repo
 from schemas import Meta, Spot, SpotList
 
@@ -11,7 +11,7 @@ router = APIRouter(tags=["관광지"])
 
 @router.get("/meta", response_model=Meta)
 def meta():
-    return {"themes": THEMES, "areas": AREAS, "categories": CATEGORIES}
+    return {"themes": THEMES, "areas": AREAS, "categories": CATEGORIES, "regions": REGIONS, "kinds": KINDS}
 
 
 @router.get("/spots", response_model=SpotList)

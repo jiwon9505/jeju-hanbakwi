@@ -7,6 +7,8 @@ def test_health_and_meta(client):
     assert "바다" in meta["themes"]
     assert meta["areas"] == ["제주시", "서귀포시", "동부", "서부"]
     assert "쇼핑" in meta["categories"]
+    assert meta["regions"] == ["east", "west", "south", "north"]
+    assert meta["kinds"] == ["beach", "sight", "port", "island"]
 
 
 # ---------------------------------------------------------------- 관광지
@@ -36,5 +38,43 @@ def test_spots_bad_query_is_rejected(client):
 def test_spot_detail_and_404(client):
     assert client.get("/spots/1").json()["title"] == "성산일출봉"
     missing = client.get("/spots/9999")
+    assert missing.status_code == 404
+    assert "detail" in missing.json()
+
+
+# ---------------------------------------------------------------- 해안 명소 (꼬마 탐험대)
+
+def test_coast_spots_all(client):
+    body = client.get("/coast-spots").json()
+    assert body["total"] == 5
+    assert [s["id"] for s in body["items"]] == ["C001", "C002", "C004", "C005", "C010"]
+    assert set(body["items"][0]) == {
+        "id", "name", "kind", "region", "area", "lat", "lng", "overview", "kid_tip",
+        "image_url", "image_credit", "image_license", "image_source_url",
+    }
+
+
+def test_coast_spots_filter_by_region_and_kind(client):
+    east = client.get("/coast-spots", params={"region": "east"}).json()
+    assert [s["name"] for s in east["items"]] == ["월정리해변", "우도"]
+    beaches = client.get("/coast-spots", params={"kind": "beach"}).json()
+    assert beaches["total"] == 2
+    both = client.get("/coast-spots", params={"region": "north", "kind": "sight"}).json()
+    assert [s["id"] for s in both["items"]] == ["C002"]
+    assert client.get("/coast-spots", params={"region": "south"}).json() == {"items": [], "total": 0}
+
+
+def test_coast_spots_bad_query_is_rejected(client):
+    # 선택지에 없는 값은 DB 까지 가지 않고 422
+    assert client.get("/coast-spots", params={"region": "동부"}).status_code == 422
+    assert client.get("/coast-spots", params={"kind": "mountain"}).status_code == 422
+
+
+def test_coast_spot_detail_and_404(client):
+    spot = client.get("/coast-spots/C002").json()
+    assert spot["name"] == "용두암"
+    assert spot["kid_tip"]
+    assert spot["image_credit"] and spot["image_license"]
+    missing = client.get("/coast-spots/C999")
     assert missing.status_code == 404
     assert "detail" in missing.json()

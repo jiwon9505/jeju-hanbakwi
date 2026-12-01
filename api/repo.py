@@ -6,6 +6,8 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_coast_spots(region, kind) → (해안 명소 목록, 전체 개수)
+  get_coast_spot(spot_id) → 해안 명소 한 곳 또는 None
 """
 
 from functools import lru_cache
@@ -37,6 +39,24 @@ class SupabaseRepo:
 
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 해안 명소 (꼬마 탐험대) ----------
+    # updated_at 은 화면에 필요 없어서 고르는 칸에서 뺍니다.
+    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url"
+
+    def list_coast_spots(self, region=None, kind=None):
+        """해안 명소를 id 순서로 돌려줍니다. 20곳 남짓이라 쪽을 나누지 않습니다. → (목록, 전체 개수)"""
+        query = self.db.table("coast_spots").select(self.COAST_COLUMNS, count="exact")
+        if region:
+            query = query.eq("region", region)
+        if kind:
+            query = query.eq("kind", kind)
+        result = query.order("id").execute()
+        return result.data, result.count or 0
+
+    def get_coast_spot(self, spot_id: str):
+        result = self.db.table("coast_spots").select(self.COAST_COLUMNS).eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None
 
 

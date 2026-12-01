@@ -38,9 +38,39 @@ SPOTS = [
 ]
 
 
+def make_coast(spot_id: str, name: str, kind: str, region: str, photo: bool = False) -> dict:
+    """필드는 schemas.CoastSpot 과 같습니다."""
+    return {
+        "id": spot_id,
+        "name": name,
+        "kind": kind,
+        "region": region,
+        "area": "제주시",
+        "lat": 33.5,
+        "lng": 126.5,
+        "overview": f"{name} 소개 글입니다.",
+        "kid_tip": "어른 손을 꼭 잡아요.",
+        "image_url": "https://example.com/a.jpg" if photo else None,
+        "image_credit": "찍은 사람" if photo else None,
+        "image_license": "퍼블릭 도메인" if photo else None,
+        "image_source_url": "https://example.com/a" if photo else None,
+    }
+
+
+# 테스트 안에 직접 적은 해안 명소 5건 (권역·종류가 고루 섞이게)
+COAST_SPOTS = [
+    make_coast("C001", "이호테우해수욕장", "beach", "north"),
+    make_coast("C002", "용두암", "sight", "north", photo=True),
+    make_coast("C004", "월정리해변", "beach", "east"),
+    make_coast("C005", "우도", "island", "east"),
+    make_coast("C010", "모슬포항", "port", "west"),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.coast_spots = [dict(spot) for spot in COAST_SPOTS]
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -48,3 +78,10 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    def list_coast_spots(self, region=None, kind=None):
+        items = [s for s in self.coast_spots if (not region or s["region"] == region) and (not kind or s["kind"] == kind)]
+        return items, len(items)
+
+    def get_coast_spot(self, spot_id):
+        return next((s for s in self.coast_spots if s["id"] == spot_id), None)
