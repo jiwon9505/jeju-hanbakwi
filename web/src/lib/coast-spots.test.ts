@@ -1,0 +1,51 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchCoastSpots } from "./api";
+import { photoFor, type CoastSpot } from "./coast-spots";
+
+function spot(over: Partial<CoastSpot>): CoastSpot {
+  return {
+    id: "C001", name: "용두암", kind: "sight", region: "north", area: "제주시", lat: 33.5, lng: 126.5,
+    overview: "", kid_tip: "", image_url: null, image_credit: null, image_license: null, image_source_url: null,
+    ...over,
+  };
+}
+
+const withPhoto = spot({
+  image_url: "https://upload.wikimedia.org/a.jpg", image_credit: "찍은 사람",
+  image_license: "퍼블릭 도메인", image_source_url: "https://commons.wikimedia.org/wiki/File:a.jpg",
+});
+
+describe("photoFor", () => {
+  it("사진이 있는 곳은 주소와 출처를 돌려줘요", () => {
+    expect(photoFor("용두암", [withPhoto])).toEqual({
+      url: "https://upload.wikimedia.org/a.jpg", credit: "찍은 사람",
+      license: "퍼블릭 도메인", sourceUrl: "https://commons.wikimedia.org/wiki/File:a.jpg",
+    });
+  });
+
+  it("사진이 없거나 모르는 곳, 아직 못 불러온 경우는 null", () => {
+    expect(photoFor("용두암", [spot({})])).toBeNull();
+    expect(photoFor("없는 곳", [withPhoto])).toBeNull();
+    expect(photoFor("용두암", [])).toBeNull();
+  });
+
+  it("출처가 빠진 사진은 보여 주지 않아요", () => {
+    expect(photoFor("용두암", [{ ...withPhoto, image_credit: null }])).toBeNull();
+  });
+});
+
+describe("fetchCoastSpots", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("/coast-spots 를 불러 items 만 돌려줘요", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ items: [withPhoto], total: 1 })));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await fetchCoastSpots()).toEqual([withPhoto]);
+    expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/coast-spots$/);
+  });
+
+  it("서버가 오류를 주면 던져요 (hook 이 오류 상태로 바꿉니다)", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 500 })));
+    await expect(fetchCoastSpots()).rejects.toThrow("500");
+  });
+});

@@ -5,6 +5,9 @@ import { useState } from "react";
 import { JejuMap } from "./JejuMap";
 import { LookOnlyIcon } from "./LookOnlyIcon";
 import { NearbyKids } from "./NearbyKids";
+import { SpotPhoto } from "./SpotPhoto";
+import { useCoastSpots } from "@/hooks/useCoastSpots";
+import { photoFor } from "@/lib/coast-spots";
 import { clampIndex, missionLabel, spotListTitle, wordReading } from "@/lib/explorer";
 import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -26,6 +29,7 @@ const CARD_LIGHT: Record<RegionKey, string> = {
 export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [spotIndex, setSpotIndex] = useState(0);
+  const coast = useCoastSpots(); // 사진·출처는 서버(DB)에서
 
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
@@ -88,6 +92,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
                 <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
               </div>
+              <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">

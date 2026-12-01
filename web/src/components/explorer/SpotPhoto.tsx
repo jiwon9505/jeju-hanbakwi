@@ -1,0 +1,29 @@
+// 고른 해안 명소의 사진. 저작권 없는 사진만 쓰고, 사진 아래에 찍은 사람과 라이선스를 늘 적습니다.
+// 사진 정보는 서버(/coast-spots)에서 오고, 불러오는 중 · 오류 · 사진 없음을 따로 보여 줍니다.
+import Image from "next/image";
+import type { LoadStatus } from "@/hooks/useCoastSpots";
+import type { SpotPhotoInfo } from "@/lib/coast-spots";
+import type { UiText } from "@/lib/explorer-i18n";
+
+const BOX = "flex aspect-[16/9] w-full items-center justify-center rounded-2xl border-2 border-dashed border-kid-ink bg-kid-sky px-4 text-center text-[15px] text-kid-ink/70";
+
+export function SpotPhoto({ status, photo, alt, t }: { status: LoadStatus; photo: SpotPhotoInfo | null; alt: string; t: UiText }) {
+  // 사진이 없는 경우에도 자리를 비워 두지 않고 대체 그림을 보여 줍니다(카드 높이가 들쭉날쭉하지 않게).
+  if (status === "loading") return <div className={`${BOX} animate-pulse`} aria-busy="true">📷 {t.photoLoading}</div>;
+  if (status === "error") return <div className={BOX} role="status">🔌 {t.photoError}</div>;
+  if (!photo) return <div className={BOX}>🌊 {t.noPhoto}</div>;
+
+  return (
+    <figure className="flex flex-col gap-1">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border-2 border-kid-ink">
+        <Image src={photo.url} alt={alt} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover" />
+      </div>
+      <figcaption className="text-right text-[13px] text-kid-ink/70">
+        {t.photoBy}: {photo.credit} ·{" "}
+        <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+          {photo.license}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}

@@ -36,6 +36,8 @@ const KO = {
   missionWord: "미션",
   nearbyTitle: "가까운 어린이 갈 곳",
   nearbyNote: "해안마다 겹치지 않게 가장 가까운 한 곳을 골랐어요. 거리는 지도 위 직선거리이고, 가는 길 · 운영 시간 · 요금은 공식 안내에서 확인해요.",
+  photoBy: "사진", noPhoto: "아직 저작권 없는 사진을 찾지 못했어요",
+  photoLoading: "사진을 불러오는 중이에요", photoError: "서버에 연결하지 못해 사진을 못 불러왔어요",
 };
 
 export type UiText = Record<keyof typeof KO, string>;
@@ -69,6 +71,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     missionWord: "mission",
     nearbyTitle: "Nearest place for kids",
     nearbyNote: "Each coast gets its own nearest place, with no repeats. Distances are straight-line on the map; check routes, opening hours and fees on official sites.",
+    photoBy: "Photo", noPhoto: "No copyright-free photo yet",
+    photoLoading: "Loading photo…", photoError: "Could not reach the server, so no photo",
   },
   ja: {
     brand: "ちびっこ探検隊",
@@ -97,6 +101,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     missionWord: "ミッション",
     nearbyTitle: "いちばん近い子ども向けスポット",
     nearbyNote: "海岸ごとに重ならないよう、いちばん近い1か所を選びました。距離は地図上の直線距離です。行き方・営業時間・料金は公式案内で確認してね。",
+    photoBy: "写真", noPhoto: "著作権フリーの写真はまだありません",
+    photoLoading: "写真を読み込み中です", photoError: "サーバーにつながらず、写真を読み込めませんでした",
   },
   zh: {
     brand: "小小探險隊",
@@ -125,6 +131,8 @@ export const UI_TEXT: Record<Lang, UiText> = {
     missionWord: "任務",
     nearbyTitle: "最近的兒童好去處",
     nearbyNote: "每段海岸各選一個最近、且不重複的地點。距離為地圖上的直線距離；路線、營業時間和費用請查看官方資訊。",
+    photoBy: "照片", noPhoto: "尚未找到無版權照片",
+    photoLoading: "照片載入中", photoError: "無法連線到伺服器，照片載入失敗",
   },
 };
 

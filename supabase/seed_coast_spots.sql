@@ -1,6 +1,6 @@
 -- seed_coast_spots.sql — 꼬마 탐험대 해안 명소 20건
 -- 003_coast_spots.sql 다음에 실행합니다. 같은 id 는 덮어쓰므로 여러 번 실행해도 안전합니다.
--- 원본: web/src/lib/sample-spots.json (직접 만든 샘플. 좌표는 대략값, 사진은 CC0·퍼블릭 도메인만)
+-- 원본: supabase/coast_spots.json (직접 만든 샘플. 좌표는 대략값, 사진은 CC0·퍼블릭 도메인만)
 
 insert into public.coast_spots
   (id, name, kind, region, area, lat, lng, overview, kid_tip, image_url, image_credit, image_license, image_source_url)
