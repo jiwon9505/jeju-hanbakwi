@@ -4,11 +4,23 @@
 const INK = "var(--color-kid-ink)";
 const SKIN = "#ffd9b8";
 
+/** 서 있는 바당이 (지킬 것 구역의 말풍선 옆) */
 export function IntroKid({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 300" className={className} aria-hidden="true">
       <ellipse cx="120" cy="290" rx="64" ry="8" fill={INK} opacity="0.15" />
-      <g className="intro-bob">
+      <IntroKidBody bob />
+    </svg>
+  );
+}
+
+/**
+ * 바당이 몸 그림(좌표 0~240 × 0~300). 배에 태울 때(IntroBoat)도 이 그림을 그대로 씁니다.
+ * bob: 통통 튀는 등장 움직임을 붙일지 — 배 위에서는 배가 흔들리므로 끕니다.
+ */
+export function IntroKidBody({ bob = false }: { bob?: boolean }) {
+  return (
+      <g className={bob ? "intro-bob" : undefined}>
         {/* 다리 + 노란 샌들 */}
         <path d="M100 244 V280 M140 244 V280" stroke={INK} strokeWidth="22" strokeLinecap="round" />
         <path d="M100 244 V280 M140 244 V280" stroke={SKIN} strokeWidth="11" strokeLinecap="round" />
@@ -60,6 +72,5 @@ export function IntroKid({ className = "" }: { className?: string }) {
         <path d="M84 56 Q120 48 156 56" stroke="var(--color-kid-orange)" strokeWidth="8" fill="none" />
         <ellipse cx="120" cy="68" rx="66" ry="11" fill="var(--color-kid-yellow)" stroke={INK} strokeWidth="6" />
       </g>
-    </svg>
   );
 }

@@ -3,7 +3,8 @@
 // 꼬마 탐험대 시작 화면. 바당이를 누르거나 '탐험 시작'을 누르면 걷히고 전체 화면이 나타납니다.
 // 상태(언제 보이고 걷히는지)는 hooks/useExplorerIntro.ts 가 들고, 여기는 그림만 그립니다.
 import { useEffect, useRef } from "react";
-import { IntroKid } from "./IntroKid";
+import { IntroBoat } from "./IntroBoat";
+import { IntroSky } from "./IntroSky";
 import { LangSwitch } from "./LangSwitch";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
@@ -30,8 +31,10 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
       aria-modal="true"
       aria-labelledby="intro-title"
       aria-describedby="intro-hello"
-      className={`intro-screen fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-kid-sky ${leaving ? "intro-leave" : ""}`}
+      className={`intro-screen fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-kid-sea-light ${leaving ? "intro-leave" : ""}`}
     >
+      {/* 밝은 하늘: 해 · 구름 · 새 · 비행기 (꾸밈) */}
+      <IntroSky />
       <div className="relative flex min-h-full flex-col items-center px-4 pb-36 pt-4 sm:px-6">
         <div className="flex w-full max-w-[1200px] justify-end">
           <LangSwitch lang={lang} label={t.langLabel} onChange={onLang} />
@@ -57,9 +60,9 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
           type="button"
           onClick={onStart}
           aria-label={t.introKidLabel}
-          className="intro-kid mt-4 w-[min(62vw,250px,30vh)] cursor-pointer rounded-[28px] bg-transparent p-1"
+          className="intro-kid mt-2 w-[min(84vw,360px,40vh)] cursor-pointer rounded-[28px] bg-transparent p-1"
         >
-          <IntroKid className="h-auto w-full" />
+          <IntroBoat className="h-auto w-full" />
         </button>
 
         <button

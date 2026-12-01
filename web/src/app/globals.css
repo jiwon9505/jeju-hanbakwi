@@ -153,6 +153,16 @@ body {
 .intro-kid { transition: transform 0.15s; }
 .intro-kid:hover { transform: rotate(-3deg) scale(1.04); }
 .intro-leave { animation: intro-leave 0.65s ease-in forwards; pointer-events: none; }
+/* 배 타고 흔들흔들 · 테왁 둥실 · 새 날갯짓 · 비행기 지나가기 · 해 빙글 (IntroBoat · IntroSky) */
+.intro-boat,
+.intro-float,
+.intro-flap,
+.intro-sun { transform-box: fill-box; }
+.intro-boat { transform-origin: 50% 90%; animation: intro-rock 3s ease-in-out infinite; }
+.intro-float { transform-origin: center; animation: intro-bob 2.4s ease-in-out infinite; }
+.intro-flap { transform-origin: center; animation: intro-flap 0.9s ease-in-out infinite; }
+.intro-sun { transform-origin: center; animation: intro-spin 24s linear infinite; }
+.intro-plane { animation: intro-fly 26s linear infinite; }
 .intro-leave .intro-kid { animation: intro-jump 0.65s ease-in forwards; }
 
 @keyframes intro-drop {
@@ -165,6 +175,10 @@ body {
 @keyframes intro-tide { 50% { transform: translateX(-24px); } }
 @keyframes intro-bubble { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
 @keyframes intro-jump { 40% { transform: translateY(24px) scale(1.1, 0.9); } to { transform: translateY(-120vh); } }
+@keyframes intro-rock { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@keyframes intro-flap { 50% { transform: scaleY(0.4); } }
+@keyframes intro-spin { to { transform: rotate(360deg); } }
+@keyframes intro-fly { from { transform: translateX(-900px); } to { transform: translateX(900px); } }
 @keyframes intro-leave { 60% { opacity: 1; } to { opacity: 0; transform: translateY(-40px); } }
 
 /* 크루 카드를 누르면 캐릭터가 꾹 눌렸다가 통 튀어 오르는 '펌핑' (CrewGrid) */
