@@ -70,7 +70,8 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap gap-6">
+        {/* 지도와 명소 목록을 너무 양 끝으로 벌리지 않게 폭을 줄여 페이지 가운데로 모읍니다 */}
+        <div className="mx-auto mt-7 flex max-w-[1000px] flex-wrap gap-6">
           {/* 지도 + 고른 명소 자세히 */}
           <div className="min-w-0 flex-[3_1_480px] rounded-[22px] border-[2.5px] border-kid-ink bg-white px-5 pb-5 pt-6">
             <JejuMap region={region} spots={spots} selected={selected} label={REGION_TEXT[region][lang][1]} />
