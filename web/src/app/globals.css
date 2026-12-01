@@ -169,3 +169,12 @@ body {
   .intro-screen { animation: none !important; transition: none !important; }
   .intro-kid:hover { transform: none; }
 }
+
+/* ---------- 바닷속 친구 달력 바탕 무늬 ----------
+   물고기 · 구쟁기 무늬(public/patterns/sea-friends.svg)를 넓게 띄워 옅게 깔아 바닷속 느낌만 냅니다.
+   그림 자체를 옅게 그려서 글과 카드는 그대로 잘 읽힙니다. 움직이지 않는 무늬라 움직임 설정과 상관없어요. */
+.sea-pattern {
+  background-image: url("/patterns/sea-friends.svg");
+  background-size: 320px 320px;
+  background-repeat: repeat;
+}
