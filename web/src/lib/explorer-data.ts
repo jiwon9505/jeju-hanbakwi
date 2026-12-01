@@ -309,6 +309,9 @@ export const WORDS: SeaWord[] = [
 ];
 
 /** 크루를 누르면 읽어 줄 제주어 인사. 캐릭터마다 목소리 높이(pitch)·빠르기(rate)를 다르게 둡니다. */
+/** 바다 낱말 소리: 녹음 대신 브라우저 음성으로, 높고 느리게 읽어 귀여운 아이 목소리처럼 들리게 합니다. */
+export const WORD_VOICE = { pitch: 1.8, rate: 0.85 };
+
 export const CREW_SPEECH: Record<CrewId, { name: string; text: string; pitch: number; rate: number }> = {
   tewagi: { name: "테왁이", text: "혼저 옵서예!", pitch: 1.25, rate: 1.0 },
   gujaengi: { name: "구쟁이", text: "동그라미 세모는, 바당!", pitch: 1.5, rate: 1.05 },

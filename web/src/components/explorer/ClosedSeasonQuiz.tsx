@@ -5,6 +5,7 @@
 // 문제 만들기 · 날짜 계산은 lib/closed-season.ts 의 순수 함수가 맡습니다.
 import { useState } from "react";
 import { useClosedSeasons } from "@/hooks/useClosedSeasons";
+import { playChime } from "@/lib/chime";
 import { buildQuiz, formatPeriod, isClosedOn } from "@/lib/closed-season";
 import { TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
@@ -77,7 +78,10 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
               type="button"
               disabled={done}
               aria-pressed={i === picked}
-              onClick={() => setStep({ view, n: cur.n, picked: i })}
+              onClick={() => {
+                setStep({ view, n: cur.n, picked: i });
+                if (isAnswer) playChime(); // 맞히면 딩동댕 (누르는 순간이라 브라우저가 소리를 허락해요)
+              }}
               className={`flex min-h-12 items-center gap-2 rounded-[14px] border-[2.5px] border-kid-ink px-3 py-2 text-left text-[17px] ${state} ${!done ? "shadow-pop" : ""}`}
             >
               <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-kid-ink text-[13px] text-white">

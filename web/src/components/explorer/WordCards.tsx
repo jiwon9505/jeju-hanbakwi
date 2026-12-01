@@ -1,14 +1,32 @@
 // 핵심 구성 2 — 오늘의 바다 낱말 카드 네 장(장소 · 낱말 · 읽는 법 · 뜻).
 // 해녀 삼춘 이야기와 그림 영상은 카드 아래 한 곳(HaenyeoStories)에 모았습니다.
+// 🔊 단추를 누르면 낱말을 귀여운 목소리(브라우저 음성, WORD_VOICE)로 읽고, 큰 낱말이 통 튀어요(crew-pump).
+"use client";
+
+import { useEffect, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { HaenyeoStories } from "./HaenyeoStories";
 import { ToolStickerRow } from "./HaenyeoToolStickers";
 import { WORD_TONE } from "./wordTone";
-import { WORDS } from "@/lib/explorer-data";
+import { WORD_VOICE, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
+import { speakKorean, stopSpeaking } from "@/lib/speech";
 
 export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
+  const [speaking, setSpeaking] = useState<string | null>(null);
+  // 누를 때마다 번호를 올려, 같은 낱말을 또 눌러도 통 튀는 움직임이 처음부터 다시 나오게 합니다.
+  const [pump, setPump] = useState<{ word: string; n: number } | null>(null);
+
+  // 화면을 떠나면 읽던 소리를 멈춥니다.
+  useEffect(() => stopSpeaking, []);
+
+  function say(word: string) {
+    setPump((p) => ({ word, n: (p?.n ?? 0) + 1 }));
+    const started = speakKorean(word, WORD_VOICE, () => setSpeaking(null));
+    setSpeaking(started ? word : null);
+  }
+
   return (
     <section id="words" className="mx-auto max-w-[1200px] scroll-mt-4 px-6 py-14">
       {/* 제목 왼쪽 · 오른쪽 빈자리에는 해녀 물질 도구 스티커(좁은 화면에서는 제목 아래 줄로) */}
@@ -27,14 +45,21 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
               <span className="rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{w.place[lang]}</span>
             </div>
             {/* 제주어 낱말은 번역하지 않고 한국어로 크게, 아래에 그 언어로 읽는 법 */}
-            <div lang="ko" className="font-display text-[64px] leading-[0.95] tracking-tight">{w.word}</div>
+            <div lang="ko" className="font-display text-[64px] leading-[0.95] tracking-tight">
+              <span key={pump?.word === w.word ? pump.n : 0} className={`inline-block ${pump?.word === w.word ? "crew-pump" : ""}`}>
+                {w.word}
+              </span>
+            </div>
             <div className="flex items-center gap-2">
               <span className="text-xl">{w.reading[lang]}</span>
-              {/* 발음 녹음은 아직 없어 모양만 둡니다. */}
+              {/* 녹음 파일 대신 브라우저 음성이라 제주 억양이 아닌 표준어 억양이에요. 음성이 없는 브라우저면 통 튀기만 해요. */}
               <button
                 type="button"
+                onClick={() => say(w.word)}
                 aria-label={`${w.word} — ${t.listen}`}
-                className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-kid-ink bg-white"
+                className={`flex h-11 w-11 items-center justify-center rounded-full border-2 border-kid-ink ${
+                  speaking === w.word ? "bg-kid-ink text-white" : "bg-white text-kid-ink shadow-pop"
+                }`}
               >
                 <Volume2 size={20} strokeWidth={2.2} aria-hidden="true" />
               </button>
