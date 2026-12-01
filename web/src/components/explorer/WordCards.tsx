@@ -2,6 +2,7 @@
 // 해녀 삼춘 이야기와 그림 영상은 카드 아래 한 곳(HaenyeoStories)에 모았습니다.
 import { Volume2 } from "lucide-react";
 import { HaenyeoStories } from "./HaenyeoStories";
+import { ToolStickerRow } from "./HaenyeoToolStickers";
 import { WORD_TONE } from "./wordTone";
 import { WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
@@ -10,9 +11,15 @@ import type { Lang } from "@/lib/explorer-types";
 export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <section id="words" className="mx-auto max-w-[1200px] scroll-mt-4 px-6 py-14">
-      <div className="text-base text-kid-ink/70">{t.sec2Label}</div>
-      <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec2Title}</h2>
-      <p className="mt-2.5 text-lg text-kid-ink/80">{t.sec2Desc}</p>
+      {/* 제목 왼쪽 · 오른쪽 빈자리에는 해녀 물질 도구 스티커(좁은 화면에서는 제목 아래 줄로) */}
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="min-w-0 flex-[1_1_420px]">
+          <div className="text-base text-kid-ink/70">{t.sec2Label}</div>
+          <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec2Title}</h2>
+          <p className="mt-2.5 text-lg text-kid-ink/80">{t.sec2Desc}</p>
+        </div>
+        <ToolStickerRow lang={lang} label={t.toolsLabel} />
+      </div>
       <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
         {WORDS.map((w) => (
           <article key={w.word} className={`flex flex-col gap-3 rounded-[22px] border-[2.5px] border-kid-ink p-[18px] shadow-pop-lg ${WORD_TONE[w.tone]}`}>

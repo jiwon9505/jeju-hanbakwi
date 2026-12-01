@@ -244,6 +244,15 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
   ],
 };
 
+/** 해녀 삼춘의 물질 도구(낱말 카드 구역 스티커). 이름은 제주어 그대로, 뜻풀이만 네 언어로. */
+export type HaenyeoToolId = "tewak" | "bitchang" | "golgaengi" | "nun";
+export const HAENYEO_TOOLS: Record<HaenyeoToolId, { name: string; gloss: Localized }> = {
+  tewak: { name: "테왁 · 망사리", gloss: { ko: "뜨는 공 · 그물 자루", en: "float & net bag", ja: "浮き・網袋", zh: "浮球・網袋" } },
+  bitchang: { name: "빗창", gloss: { ko: "전복 따는 쇠", en: "abalone bar", ja: "アワビをはがす鉄", zh: "撬鮑魚的鐵條" } },
+  golgaengi: { name: "골갱이", gloss: { ko: "작은 갈고리 호미", en: "little hook hoe", ja: "小さなかぎ鍬", zh: "小鉤鋤" } },
+  nun: { name: "눈", gloss: { ko: "해녀 물안경", en: "diving goggles", ja: "海女の水中めがね", zh: "海女潛水鏡" } },
+};
+
 /** 포스터 암호 미션 이름(제주어). 번역하지 않고 소리 나는 대로. */
 export const MISSION_NAME: Record<string, Localized> = {
   바당: sound("바당", "Badang", "バダン"),

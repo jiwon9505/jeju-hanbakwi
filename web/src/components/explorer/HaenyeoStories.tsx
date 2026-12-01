@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { Clapperboard } from "lucide-react";
 import { StoryPlayer } from "./haenyeo/StoryPlayer";
+import { ToolSticker } from "./HaenyeoToolStickers";
 import { WORD_TONE, WORD_TONE_LIGHT } from "./wordTone";
 import { WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
@@ -29,7 +30,11 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
   }
 
   return (
-    <div className={`mt-8 rounded-[22px] border-[2.5px] border-kid-ink p-5 text-kid-ink shadow-pop-lg sm:p-6 ${WORD_TONE_LIGHT[w.tone]}`}>
+    <div className={`relative mt-8 rounded-[22px] border-[2.5px] border-kid-ink p-5 text-kid-ink shadow-pop-lg sm:p-6 ${WORD_TONE_LIGHT[w.tone]}`}>
+      {/* 묶음 오른쪽 위 모서리에 붙인 테왁 · 망사리 스티커 */}
+      <div className="absolute -right-2 -top-9 sm:right-4">
+        <ToolSticker id="tewak" lang={lang} tilt={8} size={84} />
+      </div>
       <h3 className="font-display text-[clamp(24px,3vw,32px)] leading-tight">{t.storyLabel}</h3>
       <div role="group" aria-label={t.storyLabel} className="mt-4 flex flex-wrap gap-2">
         {WORDS.map((x, i) => (
