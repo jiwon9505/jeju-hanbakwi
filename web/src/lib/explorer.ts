@@ -47,6 +47,9 @@ export function introLine(name: string, greeting: string): string {
   return `나는 ${name}${hasFinal ? "이야" : "야"}! ${greeting}`;
 }
 
+/** 브라우저 음성에 넘길 언어 표시 (영상 자막 읽기 · 바당이 목소리) */
+export const SPEECH_LANG: Record<Lang, string> = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-TW" };
+
 export function htmlLang(lang: Lang): string {
   return lang === "zh" ? "zh-Hant" : lang;
 }

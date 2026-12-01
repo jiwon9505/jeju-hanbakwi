@@ -14,7 +14,9 @@ import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
-import { htmlLang } from "@/lib/explorer";
+import { BADANG_VOICE } from "@/lib/explorer-data";
+import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
+import { speakText } from "@/lib/speech";
 import { UI_TEXT } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -33,6 +35,7 @@ export function ExplorerHome() {
 
   function startExploring() {
     music.playIfWanted(); // 누르는 순간이어야 브라우저가 소리를 허락합니다
+    speakText(t.introGo, SPEECH_LANG[lang], BADANG_VOICE, () => {}); // 바당이: "좋아, 날 따라와!"
     intro.start();
   }
 
@@ -51,13 +54,15 @@ export function ExplorerHome() {
               </svg>
               <span className="font-display text-2xl">{t.brand}</span>
             </a>
-            <div className="flex flex-wrap items-center gap-3">
-              <nav aria-label={t.navLabel} className="flex flex-wrap gap-1.5">
-                <a href="#coast" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navCoast}</a>
-                <a href="#words" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navWords}</a>
-                <a href="#sealife" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navSea}</a>
-                <a href="#manners" className="rounded-pill border-2 border-kid-ink bg-kid-ink px-3.5 py-2.5 text-[17px] text-white no-underline">{t.navManners}</a>
+            {/* 휴대폰: 메뉴 네 칸이 한 줄(칸 안에서만 글이 줄바꿈), 그 아래 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <nav aria-label={t.navLabel} className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:gap-1.5">
+                <a href="#coast" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navCoast}</a>
+                <a href="#words" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navWords}</a>
+                <a href="#sealife" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navSea}</a>
+                <a href="#manners" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5 bg-kid-ink text-white">{t.navManners}</a>
               </nav>
+              <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />
               <button
                 type="button"
@@ -65,10 +70,11 @@ export function ExplorerHome() {
                 aria-label={t.musicLabel}
                 title={music.playing ? t.musicOff : t.musicOn}
                 onClick={music.toggle}
-                className={`flex min-h-12 min-w-12 items-center justify-center rounded-pill border-2 border-kid-ink ${music.playing ? "bg-kid-yellow" : "bg-white"}`}
+                className={`flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-pill border-2 border-kid-ink ${music.playing ? "bg-kid-yellow" : "bg-white"}`}
               >
                 {music.playing ? <Music size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
               </button>
+              </div>
             </div>
           </div>
         </header>

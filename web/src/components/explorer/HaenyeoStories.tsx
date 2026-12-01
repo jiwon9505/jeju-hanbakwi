@@ -36,7 +36,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
         <ToolSticker id="tewak" lang={lang} tilt={8} size={84} />
       </div>
       <h3 className="font-display text-[clamp(24px,3vw,32px)] leading-tight">{t.storyLabel}</h3>
-      <div role="group" aria-label={t.storyLabel} className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label={t.storyLabel} className="mt-4 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
         {WORDS.map((x, i) => (
           <button
             key={x.word}
@@ -44,7 +44,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
             lang="ko"
             aria-pressed={i === picked}
             onClick={() => pick(i)}
-            className={`min-h-11 rounded-pill border-2 px-4 text-lg border-kid-ink ${i === picked ? `${WORD_TONE[x.tone]} shadow-pop` : "bg-white"}`}
+            className={`min-h-11 whitespace-nowrap rounded-pill border-2 px-2 text-lg sm:px-4 border-kid-ink ${i === picked ? `${WORD_TONE[x.tone]} shadow-pop` : "bg-white"}`}
           >
             {x.word}
           </button>

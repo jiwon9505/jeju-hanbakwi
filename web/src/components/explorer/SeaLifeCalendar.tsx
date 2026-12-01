@@ -38,7 +38,8 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
         <p className="mt-2.5 max-w-[680px] text-lg text-kid-ink/80">{t.sec4Desc}</p>
 
         {/* 무엇을 볼까: 수산 생물 / 물고기 / 해조류 */}
-        <div role="group" className="mt-6 flex flex-wrap gap-2.5">
+        {/* 휴대폰에서는 세 칸 한 줄(설명은 숨기고 아이콘 + 이름만), 넓은 화면은 설명까지 */}
+        <div role="group" className="mt-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
           {VIEWS.map((x) => {
             const on = x === view;
             return (
@@ -47,14 +48,14 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setView(x)}
-                className={`flex min-h-[56px] items-center gap-2 rounded-[14px] border-[2.5px] border-kid-ink px-4 text-left ${
+                className={`flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] border-[2.5px] border-kid-ink px-1 py-1.5 text-center sm:flex-row sm:gap-2 sm:px-4 sm:text-left ${
                   on ? "bg-kid-orange text-white shadow-[3px_3px_0_var(--color-kid-ink)]" : "bg-white"
                 }`}
               >
                 <span className="text-2xl" aria-hidden="true">{TAXON_TEXT[x].icon}</span>
                 <span>
-                  <span className="block text-xl leading-tight">{TAXON_TEXT[x].name[lang]}</span>
-                  <span className={`block text-[13px] ${on ? "text-white/90" : "text-kid-ink/70"}`}>{TAXON_TEXT[x].hint[lang]}</span>
+                  <span className="block whitespace-nowrap text-lg leading-tight sm:text-xl">{TAXON_TEXT[x].name[lang]}</span>
+                  <span className={`hidden text-[13px] sm:block ${on ? "text-white/90" : "text-kid-ink/70"}`}>{TAXON_TEXT[x].hint[lang]}</span>
                 </span>
               </button>
             );

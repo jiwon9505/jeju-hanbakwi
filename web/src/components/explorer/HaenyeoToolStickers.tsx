@@ -82,12 +82,12 @@ export function ToolSticker({ id, lang, tilt = 0, size = 96 }: { id: HaenyeoTool
   const Drawing = DRAWINGS[id];
   return (
     <figure className="tool-sticker m-0 flex shrink-0 flex-col items-center" style={{ transform: `rotate(${tilt}deg)` }}>
-      <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" className="drop-shadow-[2px_3px_0_rgba(20,20,20,0.3)]">
+      <svg viewBox="0 0 100 100" aria-hidden="true" className="drop-shadow-[2px_3px_0_rgba(20,20,20,0.3)]" style={{ width: `min(${size}px, 21vw)`, height: `min(${size}px, 21vw)` }}>
         <Drawing />
       </svg>
       <figcaption className="-mt-1 flex flex-col items-center rounded-[10px] border-2 border-kid-ink bg-white px-2 py-0.5 leading-tight shadow-pop">
         <span lang="ko" className="font-display text-[17px]">{tool.name}</span>
-        <span className="text-[12px] text-kid-ink/70">{tool.gloss[lang]}</span>
+        <span className="whitespace-nowrap text-[11px] text-kid-ink/70 sm:text-[12px]">{tool.gloss[lang]}</span>
       </figcaption>
     </figure>
   );
@@ -99,7 +99,7 @@ export function ToolStickerRow({ lang, label }: { lang: Lang; label: string }) {
   return (
     <div role="group" aria-label={label} className="flex flex-col items-end gap-1">
       <span className="text-[13px] text-kid-ink/70">{label}</span>
-      <div className="flex flex-wrap items-end justify-end gap-4">
+      <div className="flex items-end justify-end gap-2 sm:gap-4">
         {tilts.map(([id, tilt]) => (
           <ToolSticker key={id} id={id} lang={lang} tilt={tilt} />
         ))}

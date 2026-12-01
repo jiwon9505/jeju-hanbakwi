@@ -2,6 +2,34 @@
 // 녹음 파일이 아니라서 제주 억양이 아닌 표준어 억양으로 들립니다.
 // 음성을 지원하지 않는 브라우저에서는 조용히 아무 일도 하지 않습니다(화면이 죽지 않게).
 
+/**
+ * 그 언어 음성 중 가장 자연스러운 것을 고릅니다(순수 함수).
+ * Edge 의 "… Online (Natural)" · 이름에 Neural · Natural 이 든 음성 > Google 음성 > 나머지 순.
+ * 언어가 정확히 같은 음성(ko-KR)을 앞 두 글자만 같은 음성(ko)보다 먼저 봐요. 없으면 null(브라우저 기본 음성).
+ */
+export function pickVoice<V extends { name: string; lang: string }>(voices: V[], langTag: string): V | null {
+  const want = langTag.toLowerCase();
+  const prefix = want.slice(0, 2);
+  const score = (v: V) => {
+    const lang = v.lang.toLowerCase().replace("_", "-");
+    if (!lang.startsWith(prefix)) return -1;
+    let s = lang === want ? 10 : 0;
+    if (/natural|neural|online/i.test(v.name)) s += 5;
+    else if (/google/i.test(v.name)) s += 3;
+    return s;
+  };
+  let best: V | null = null;
+  let bestScore = -1;
+  for (const v of voices) {
+    const s = score(v);
+    if (s > bestScore) {
+      best = v;
+      bestScore = s;
+    }
+  }
+  return best;
+}
+
 export function canSpeak(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 }
@@ -29,8 +57,7 @@ export function speakText(
     u.lang = langTag;
     u.pitch = voice.pitch;
     u.rate = voice.rate;
-    const prefix = langTag.slice(0, 2).toLowerCase();
-    const match = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(prefix));
+    const match = pickVoice(synth.getVoices(), langTag);
     if (match) u.voice = match;
     u.onend = onDone;
     u.onerror = onDone;

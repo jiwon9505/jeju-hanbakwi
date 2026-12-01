@@ -78,7 +78,7 @@ export function Manners({ t }: { t: UiText }) {
                   <span className="text-sm text-kid-ink/70">{desc}</span>
                 </>
               );
-              // 주소를 정하지 못한 해운사 칸은 링크 대신 자리만 보여 줍니다.
+              // 주소를 아직 정하지 못한 칸(href: null)은 링크 대신 자리만 보여 줍니다(지어내지 않음).
               return link.href ? (
                 <a
                   key={link.id}

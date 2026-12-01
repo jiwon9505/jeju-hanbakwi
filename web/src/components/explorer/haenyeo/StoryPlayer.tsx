@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX, X } from "lucide-react";
 import { useStoryPlayer } from "@/hooks/useStoryPlayer";
-import { htmlLang } from "@/lib/explorer";
+import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
 import { STORY_CAPTIONS, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, StoryId } from "@/lib/explorer-types";
 import { canSpeak, speakText, stopSpeaking } from "@/lib/speech";
@@ -30,7 +30,7 @@ const SHOTS: Record<StoryId, number[]> = {
   muljil: evenShots(STORY_CAPTIONS.muljil.ko.length),
 };
 
-const SPEECH_LANG: Record<Lang, string> = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-TW" };
+const STORY_VOICE = { pitch: 1.0, rate: 0.9 };
 const BTN = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink";
 
 interface Props {
@@ -55,7 +55,8 @@ export function StoryPlayer({ id, word, lang, t, onClose }: Props) {
   // 자막 읽어 주기: 컷이 바뀔 때마다 그 컷의 자막을 읽고, 멈추거나 닫으면 그칩니다.
   useEffect(() => {
     if (!readAloud || !player.playing) return;
-    speakText(caption, SPEECH_LANG[lang], { pitch: 1.1, rate: 0.95 }, () => {});
+    // 이야기 읽어 주기는 꾸미지 않은 높이로 조금 천천히 — 동화 들려주듯 자연스럽게
+    speakText(caption, SPEECH_LANG[lang], STORY_VOICE, () => {});
     return stopSpeaking;
   }, [readAloud, player.playing, caption, lang, player.seek]);
 

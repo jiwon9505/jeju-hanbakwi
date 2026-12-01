@@ -309,6 +309,9 @@ export const WORDS: SeaWord[] = [
 ];
 
 /** 크루를 누르면 읽어 줄 제주어 인사. 캐릭터마다 목소리 높이(pitch)·빠르기(rate)를 다르게 둡니다. */
+/** 시작 화면 바당이 목소리: 크루보다 조금 낮은 씩씩한 아이 목소리 */
+export const BADANG_VOICE = { pitch: 1.6, rate: 1.0 };
+
 /** 바다 낱말 소리: 녹음 대신 브라우저 음성으로, 높고 느리게 읽어 귀여운 아이 목소리처럼 들리게 합니다. */
 export const WORD_VOICE = { pitch: 1.8, rate: 0.85 };
 
@@ -327,7 +330,8 @@ export const CREW_ORDER: CrewId[] = ["tewagi", "gujaengi", "sumbi", "sungsungi"]
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
   { id: "visitjeju", href: "https://www.visitjeju.net" },
-  { id: "ferry", href: null },
+  // 한국해운조합 여객선 예매 사이트의 실시간 운항 정보(제주 오가는 여객선 포함, 2026-12-01 확인)
+  { id: "ferry", href: "https://island.theksa.co.kr/page/ferry_status" },
   { id: "khoa", href: "https://www.khoa.go.kr/oceangrid/khoa/intro.do" },
   { id: "kma", href: "https://www.weather.go.kr" },
 ];

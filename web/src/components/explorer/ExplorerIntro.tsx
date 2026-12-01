@@ -3,10 +3,14 @@
 // 꼬마 탐험대 시작 화면. 바당이를 누르거나 '탐험 시작'을 누르면 걷히고 전체 화면이 나타납니다.
 // 상태(언제 보이고 걷히는지)는 hooks/useExplorerIntro.ts 가 들고, 여기는 그림만 그립니다.
 import { useEffect, useRef } from "react";
+import { Volume2 } from "lucide-react";
 import { IntroBoat } from "./IntroBoat";
 import { IntroSky } from "./IntroSky";
 import { LangSwitch } from "./LangSwitch";
+import { BADANG_VOICE } from "@/lib/explorer-data";
+import { SPEECH_LANG } from "@/lib/explorer";
 import type { UiText } from "@/lib/explorer-i18n";
+import { speakText } from "@/lib/speech";
 import type { Lang } from "@/lib/explorer-types";
 
 type Props = {
@@ -53,6 +57,16 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
           className="intro-pop relative mt-7 max-w-[440px] break-keep rounded-[32px] border-[3px] border-kid-ink bg-white px-6 py-4 text-center font-round text-lg leading-snug shadow-pop-lg sm:text-xl"
         >
           {t.introHello}
+          {/* 🔊 바당이 말 듣기 — 브라우저는 누르기 전엔 말을 못 하게 해서, 단추로 들려줘요.
+              서버 그림과 같도록 늘 그리고, 음성이 없는 브라우저에서는 눌러도 조용히 지나가요. */}
+          <button
+            type="button"
+            onClick={() => speakText(t.introHello, SPEECH_LANG[lang], BADANG_VOICE, () => {})}
+            aria-label={t.introListen}
+            className="ml-2 inline-flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
+          >
+            <Volume2 size={18} strokeWidth={2.4} aria-hidden="true" />
+          </button>
           <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute -left-3 -top-4 h-8 w-8 -rotate-12">
             <path d="M12 1 L15 9 L23 9 L16.5 14 L19 22 L12 17 L5 22 L7.5 14 L1 9 L9 9 Z" fill="var(--color-kid-yellow)" stroke="var(--color-kid-ink)" strokeWidth="2" strokeLinejoin="round" />
           </svg>

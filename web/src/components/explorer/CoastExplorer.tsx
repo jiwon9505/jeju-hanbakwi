@@ -49,7 +49,8 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
             <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec1Title}</h2>
             <p className="mt-2.5 max-w-[640px] text-lg text-kid-ink/80">{t.sec1Desc}</p>
           </div>
-          <div role="tablist" aria-label={t.sec1Title} className="flex flex-wrap gap-2">
+          {/* 휴대폰에서는 네 칸 한 줄(북쪽만 아래로 떨어지지 않게) */}
+          <div role="tablist" aria-label={t.sec1Title} className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
             {REGION_ORDER.map((key) => {
               const on = key === region;
               return (
@@ -59,7 +60,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   role="tab"
                   aria-selected={on}
                   onClick={() => pickRegion(key)}
-                  className={`min-h-[52px] min-w-[76px] rounded-[14px] border-[2.5px] border-kid-ink px-3 text-xl ${
+                  className={`min-h-[52px] min-w-0 whitespace-nowrap rounded-[14px] border-[2.5px] border-kid-ink px-2 text-lg sm:min-w-[76px] sm:px-3 sm:text-xl ${
                     on ? `${TAB_ON[key]} shadow-[3px_3px_0_var(--color-kid-ink)]` : "bg-white"
                   }`}
                 >
@@ -81,17 +82,22 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
             </div>
 
             <div aria-live="polite" className="mt-4 flex flex-col gap-2.5 border-t-[2.5px] border-dashed border-kid-ink pt-4">
-              <div className="flex flex-wrap items-center gap-2.5">
+              {/* 번호 + 이름은 한 줄로 붙이고, 종류 · 지역은 그 옆(좁으면 아래 줄)에 */}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-orange text-lg text-white">
                   {selected + 1}
                 </span>
-                <h3 className="font-display text-[32px] leading-tight">
+                <h3 className="min-w-0 break-keep font-display text-[clamp(24px,7vw,32px)] leading-tight">
                   {sel.name[lang]}
                   {/* 다른 언어에서는 소리 나는 대로 적은 이름 옆에 원래 한국어 이름을 작게 */}
                   {lang !== "ko" && <span lang="ko" className="ml-2 font-kid text-base font-normal text-kid-ink/70">{sel.name.ko}</span>}
                 </h3>
-                <span className="rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
-                <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
+                  <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
+                </span>
               </div>
               <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>

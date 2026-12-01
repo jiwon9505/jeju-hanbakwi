@@ -15,8 +15,8 @@ const BUTTON_FONT: Record<Lang, string> = {
 
 export function LangSwitch({ lang, label, onChange }: { lang: Lang; label: string; onChange: (l: Lang) => void }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky p-1">
-      <Globe size={20} className="mx-1" aria-hidden="true" />
+    <div role="group" aria-label={label} className="flex min-w-0 items-center gap-0.5 rounded-pill border-2 border-kid-ink bg-kid-sky p-1 sm:gap-1">
+      <Globe size={20} className="mx-1 shrink-0" aria-hidden="true" />
       {LANG_OPTIONS.map((o) => (
         <button
           key={o.code}
@@ -24,7 +24,7 @@ export function LangSwitch({ lang, label, onChange }: { lang: Lang; label: strin
           lang={htmlLang(o.code)}
           aria-pressed={o.code === lang}
           onClick={() => onChange(o.code)}
-          className={`min-h-10 min-w-11 rounded-pill px-3 text-[15px] ${BUTTON_FONT[o.code]} ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
+          className={`min-h-10 min-w-10 whitespace-nowrap rounded-pill px-2 text-[15px] sm:min-w-11 sm:px-3 ${BUTTON_FONT[o.code]} ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
         >
           {o.label}
         </button>
