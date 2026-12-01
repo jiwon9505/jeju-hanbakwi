@@ -42,7 +42,8 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <section id="coast" className="coast-pattern scroll-mt-4 border-y-[2.5px] border-kid-ink bg-kid-sky">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        {/* 소개 글과 동 · 서 · 남 · 북 고르기를 한 덩어리로 묶어 페이지 가운데에. 글은 왼쪽 정렬 그대로 */}
+        <div className="mx-auto flex w-fit max-w-full flex-col gap-5">
           <div>
             <div className="text-base text-kid-ink/70">{t.sec1Label}</div>
             <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec1Title}</h2>
