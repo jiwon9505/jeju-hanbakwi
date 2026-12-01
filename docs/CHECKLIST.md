@@ -227,5 +227,10 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 - [ ] 진짜 Supabase 로 실측 점검 다시 실행, 구글 로그인 → 찜·일정 저장 흐름 확인 (웹·앱)
 - [ ] 앱: 로그인 후 앱으로 돌아오기(딥링크), 한글 입력
 - [ ] Vercel 배포 3종과 배포 주소 등록(CORS, 로그인 돌아올 주소), 배포 서버에 실측 점검
+  - ✅ 2026-12-01 서버·웹 2종 배포 (my-jeju, 꼬마 탐험대): 서버 https://jeju-hanbakwi-api-rho.vercel.app · 웹 https://jeju-hanbakwi-web-gold.vercel.app · DB Supabase `qpxpgrioowlobqcpopyy`
+    - 로컬 도커 DB 의 spots 12 · coast_spots 22 · sea_life_stats 32 줄을 Supabase 로 옮기고 같은 수 확인
+    - 배포 서버 /health · /coast-spots · /sea-life 응답, 웹 주소에서 CORS 허용 헤더 확인
+    - 배포 웹: 해안 그림(서버 → DB), 바닷속 친구 계절 카드 16칩, 오류 문구 없음, 가로 넘침 없음
+    - ⏳ 구글 로그인(Supabase Redirect URLs·Google 설정), 앱(Flutter) 웹 빌드 배포, `tools.check_live` 실측 점검은 아직
 - [ ] AI 일정 2~3일(14~21초)이 Vercel 함수 제한 안에 드는지 확인
 - [ ] 일차별 교안·실습지·요청문 카드, 구글 로그인 설정 안내서(화면 캡처)
