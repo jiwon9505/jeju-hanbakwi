@@ -41,7 +41,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   }
 
   return (
-    <section id="coast" className="scroll-mt-4 border-y-[2.5px] border-kid-ink bg-kid-sky">
+    <section id="coast" className="coast-pattern scroll-mt-4 border-y-[2.5px] border-kid-ink bg-kid-sky">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

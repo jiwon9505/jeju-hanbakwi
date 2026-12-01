@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- 4대 권역 해안 바탕 무늬: 감귤 하나 · 돌하르방 하나만, 넓게 띄워서 단순하게. 직접 그린 그림.
+       글과 지도가 잘 보이도록 색과 테두리를 옅게 둡니다. -->
+  <g stroke="#141414" stroke-opacity="0.16" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.24">
+    <!-- 감귤 + 잎 -->
+    <g transform="translate(72 82)">
+      <circle cx="0" cy="0" r="15" fill="#ff8a00"/>
+      <path d="M0 -15 Q8 -26 18 -22 Q10 -12 0 -15 Z" fill="#7fbf00"/>
+      <path d="M0 -15 V-19" fill="none"/>
+    </g>
+    <!-- 돌하르방: 벙거지 모자 · 큰 눈 · 주먹코 · 배 위의 두 손 -->
+    <g transform="translate(236 232)">
+      <path d="M-13 -22 Q-13 -38 0 -38 Q13 -38 13 -22 Z" fill="#8a8a92"/>
+      <path d="M-15 -22 H15" fill="none"/>
+      <rect x="-12" y="-22" width="24" height="44" rx="10" fill="#8a8a92"/>
+      <circle cx="-5" cy="-14" r="2.6" fill="#141414" fill-opacity="0.3" stroke="none"/>
+      <circle cx="5" cy="-14" r="2.6" fill="#141414" fill-opacity="0.3" stroke="none"/>
+      <path d="M-2.5 -10 Q0 -5 2.5 -10" fill="none"/>
+      <path d="M-9 6 H-1 M1 10 H9" fill="none"/>
+    </g>
+  </g>
+</svg>

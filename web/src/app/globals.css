@@ -178,3 +178,10 @@ body {
   background-size: 320px 320px;
   background-repeat: repeat;
 }
+
+/* 4대 권역 해안 바탕 무늬: 감귤 · 돌하르방(public/patterns/jeju-coast.svg). 바닷속 친구 무늬와 같은 방식으로 옅고 넓게. */
+.coast-pattern {
+  background-image: url("/patterns/jeju-coast.svg");
+  background-size: 320px 320px;
+  background-repeat: repeat;
+}
