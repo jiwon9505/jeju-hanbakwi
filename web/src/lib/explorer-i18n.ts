@@ -1,6 +1,6 @@
 // 첫 화면 문구 — 한국어 · 영어 · 일본어 · 중국어(번체). (번역 검수 전)
 // 번역할 수 없는 고유 이름·제주어는 explorer-data.ts 에서 소리 나는 대로 적습니다.
-import type { CrewId, Lang, Localized, RegionKey, SpotKind } from "./explorer-types";
+import type { CrewId, Lang, Localized, RegionKey, SpotKind, StoryId } from "./explorer-types";
 
 export const LANG_OPTIONS: { code: Lang; label: string }[] = [
   { code: "ko", label: "한국어" },
@@ -22,6 +22,9 @@ const KO = {
   badge: "눈으로만 감상해 주세요", badgeSide: "작업장 · 어장 안내 ›",
   sec2Label: "핵심 구성 2", sec2Title: "오늘의 바다 낱말 카드", sec2Desc: "장소에서 떠올려 볼 제주어의 뜻, 발음, 해녀 삼춘의 일하는 이야기를 짧게 읽어요.",
   meaningLabel: "뜻", storyLabel: "해녀 삼춘 이야기", listen: "소리 내어 듣기",
+  videoOpen: "해녀 삼춘 영상 보기", videoClose: "영상 닫기", videoLabel: "해녀 삼춘 그림 영상",
+  videoPlay: "재생", videoPause: "일시정지", videoReplay: "처음부터 다시 보기", videoPrev: "앞 장면", videoNext: "다음 장면",
+  videoShot: "장면", videoReadAloud: "자막 읽어 주기", videoKeys: "스페이스: 재생 · 멈춤, ← →: 장면 넘기기, Esc: 닫기",
   sec3Label: "핵심 구성 3", sec3Title: "바다에서 지킬 것",
   r1: "해녀 작업장 (불턱 · 탈의장)", r1d: "해녀 삼춘의 일터예요. 들어가지 않아요.",
   r2: "마을어장", r2d: "마을이 가꾸는 바다 밭이에요. 해산물을 따지 않아요.",
@@ -68,6 +71,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     badge: "Please look, don’t touch", badgeSide: "Workplace & fishery rules ›",
     sec2Label: "Feature 2", sec2Title: "Today’s Sea Word Cards", sec2Desc: "Short cards about Jeju words: meaning, pronunciation, and how haenyeo divers work.",
     meaningLabel: "Meaning", storyLabel: "Haenyeo story", listen: "Listen",
+    videoOpen: "Watch the haenyeo video", videoClose: "Close video", videoLabel: "Haenyeo picture video",
+    videoPlay: "Play", videoPause: "Pause", videoReplay: "Watch again from the start", videoPrev: "Previous scene", videoNext: "Next scene",
+    videoShot: "Scene", videoReadAloud: "Read captions aloud", videoKeys: "Space: play/pause, ← →: change scene, Esc: close",
     sec3Label: "Feature 3", sec3Title: "Rules by the Sea",
     r1: "Haenyeo workplaces (bulteok, changing rooms)", r1d: "These are haenyeo workplaces. Please don’t go in.",
     r2: "Village fishing grounds", r2d: "The village tends this sea like a farm. Don’t take any seafood.",
@@ -109,6 +115,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     badge: "見るだけにしてください", badgeSide: "作業場・漁場の案内 ›",
     sec2Label: "機能 2", sec2Title: "今日の海のことばカード", sec2Desc: "場所にちなむ済州語の意味・発音・海女さんの仕事の話を短く読もう。",
     meaningLabel: "意味", storyLabel: "海女さんの話", listen: "聞く",
+    videoOpen: "海女さんの動画を見る", videoClose: "動画を閉じる", videoLabel: "海女さんの絵の動画",
+    videoPlay: "再生", videoPause: "一時停止", videoReplay: "最初からもう一度見る", videoPrev: "前の場面", videoNext: "次の場面",
+    videoShot: "場面", videoReadAloud: "字幕を読み上げる", videoKeys: "スペース: 再生・停止、← →: 場面を変える、Esc: 閉じる",
     sec3Label: "機能 3", sec3Title: "海での約束",
     r1: "海女の作業場(ブルトク・更衣所)", r1d: "海女さんの仕事場です。入らないでね。",
     r2: "村の漁場", r2d: "村が育てる海の畑です。海産物をとらないでね。",
@@ -150,6 +159,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     badge: "請只用眼睛欣賞", badgeSide: "作業場與漁場說明 ›",
     sec2Label: "功能 2", sec2Title: "今日海洋詞語卡", sec2Desc: "簡短閱讀濟州話詞語的意思、發音與海女工作的故事。",
     meaningLabel: "意思", storyLabel: "海女的故事", listen: "聆聽",
+    videoOpen: "觀看海女影片", videoClose: "關閉影片", videoLabel: "海女圖畫影片",
+    videoPlay: "播放", videoPause: "暫停", videoReplay: "從頭再看一次", videoPrev: "上一個場景", videoNext: "下一個場景",
+    videoShot: "場景", videoReadAloud: "朗讀字幕", videoKeys: "空白鍵：播放・暫停，← →：切換場景，Esc：關閉",
     sec3Label: "功能 3", sec3Title: "海邊守則",
     r1: "海女作業場（火爐石圍、更衣室）", r1d: "這是海女的工作場所，請不要進入。",
     r2: "村莊漁場", r2d: "這是村莊照顧的海中田地，請不要採集海產。",
@@ -252,4 +264,116 @@ export const SEASON_TEXT: Record<"spring" | "summer" | "autumn" | "winter", { ic
   summer: { icon: "☀️", name: { ko: "여름", en: "Summer", ja: "夏", zh: "夏" } },
   autumn: { icon: "🍁", name: { ko: "가을", en: "Autumn", ja: "秋", zh: "秋" } },
   winter: { icon: "❄️", name: { ko: "겨울", en: "Winter", ja: "冬", zh: "冬" } },
+};
+
+// ---------- 핵심 구성 2: 해녀 삼춘 그림 영상 자막 ----------
+/**
+ * 영상 한 편 = 자막 줄 수만큼의 장면(컷). 줄 순서가 그림 장면 순서입니다.
+ * 자막은 그림에 보이는 것을 그대로 말해서, 화면 읽기 프로그램 사용자에게 장면 설명도 됩니다.
+ */
+export const STORY_CAPTIONS: Record<StoryId, Record<Lang, string[]>> = {
+  bulteok: {
+    ko: [
+      "차가운 바다에서 해녀 삼춘이 올라와요. 부르르, 추워요!",
+      "바람을 막는 둥근 돌담 안에 모닥불을 피워요.",
+      "불을 쬐며 삼춘들끼리 오늘 바다 이야기를 나눠요.",
+      "몸이 따뜻해지면 다시 힘이 나요. 여기가 불턱이에요!",
+    ],
+    en: [
+      "A haenyeo comes up out of the cold sea. Brrr, so cold!",
+      "Inside a round stone wall that blocks the wind, she lights a fire.",
+      "Warming by the fire, the haenyeo talk about the sea today.",
+      "Once warm, they feel strong again. This place is a bulteok!",
+    ],
+    ja: [
+      "冷たい海から海女さんが上がってきたよ。ブルブル、寒い!",
+      "風をさえぎる丸い石垣の中で、たき火をおこすよ。",
+      "火にあたりながら、今日の海のことを話し合うよ。",
+      "体が温まると、また元気が出るね。ここがプルトクだよ!",
+    ],
+    zh: [
+      "海女從冰冷的海裡上來了。哆嗦哆嗦，好冷！",
+      "在擋風的圓形石牆裡，生起一堆火。",
+      "大家一邊烤火，一邊聊今天的海。",
+      "身體暖和了，又有力氣了。這裡就是 bulteok！",
+    ],
+  },
+  tewak: {
+    ko: [
+      "해녀 삼춘의 둥근 뜸, 주황색 테왁이에요.",
+      "테왁을 꼭 안고 물 위에 둥둥 떠서 숨을 골라요.",
+      "딴 해산물은 테왁 아래 그물 자루, 망사리에 쏙!",
+      "옛날에는 박을 말려서 테왁을 만들었대요.",
+    ],
+    en: [
+      "This round orange float is the haenyeo’s tewak.",
+      "Hugging the tewak, she bobs on the water and catches her breath.",
+      "Seafood goes into the net bag under the tewak — the mangsari!",
+      "Long ago, people dried gourds to make a tewak.",
+    ],
+    ja: [
+      "海女さんの丸い浮き、オレンジ色のテワクだよ。",
+      "テワクをぎゅっと抱いて水にぷかぷか浮かび、息を整えるよ。",
+      "とった海の幸は、テワクの下の網の袋マンサリにポン!",
+      "昔はひょうたんを干してテワクを作ったんだって。",
+    ],
+    zh: [
+      "這是海女圓圓的橘色浮球 tewak。",
+      "緊緊抱著 tewak，在水面上漂浮，調整呼吸。",
+      "採到的海產放進 tewak 下面的網袋 mangsari！",
+      "聽說以前是把葫蘆曬乾做成 tewak。",
+    ],
+  },
+  gujaengi: {
+    ko: [
+      "숨을 꾹 참고, 바닷속으로 쏙 들어가요.",
+      "바위 틈에서 뿔 달린 구쟁기를 찾았어요!",
+      "구쟁기를 망사리에 살짝 담아요.",
+      "물 위로 올라와 휘— 숨비소리를 내요.",
+    ],
+    en: [
+      "Holding her breath, she dives down into the sea.",
+      "Between the rocks — she finds a spiky gujaengi shell!",
+      "She gently puts the gujaengi into her mangsari net bag.",
+      "Back at the surface, she whistles “hwee—”: the sumbisori.",
+    ],
+    ja: [
+      "息をぐっと止めて、海の中へすっともぐるよ。",
+      "岩のすき間で、角のあるクジェンギを見つけた!",
+      "クジェンギをマンサリにそっと入れるよ。",
+      "水の上に出て「ヒュー」とスムビソリを出すよ。",
+    ],
+    zh: [
+      "屏住呼吸，咻地潛進海裡。",
+      "在岩縫裡找到長著角的 gujaengi！",
+      "把 gujaengi 輕輕放進網袋 mangsari。",
+      "浮出水面，發出「咻——」的 sumbisori。",
+    ],
+  },
+  gaetgeot: {
+    ko: [
+      "물이 빠지면 바닷가 돌 틈이 드러나요.",
+      "작은 갯것들이 꼼지락꼼지락 나와요.",
+      "삼춘은 다 줍지 않고, 작은 친구들은 남겨 두어요.",
+      "마을 바다 밭은 삼춘들이 가꿔요. 우리는 눈으로만 봐요!",
+    ],
+    en: [
+      "When the tide goes out, the rocks on the shore appear.",
+      "Little gaetgeot creatures wiggle out.",
+      "She doesn’t take them all — the little ones are left to grow.",
+      "The haenyeo care for this sea farm. We just look with our eyes!",
+    ],
+    ja: [
+      "潮が引くと、海辺の石のすき間が見えてくるよ。",
+      "小さなケッコッたちがもぞもぞ出てくるよ。",
+      "海女さんは全部はとらずに、小さい仲間は残しておくよ。",
+      "村の海の畑は海女さんたちが育てているよ。わたしたちは見るだけ!",
+    ],
+    zh: [
+      "退潮後，海邊的石縫露出來了。",
+      "小小的 gaetgeot 慢慢爬出來。",
+      "海女不會全部撿走，小朋友們要留下來長大。",
+      "村莊的海中田地由海女照顧。我們只用眼睛看！",
+    ],
+  },
 };

@@ -254,7 +254,7 @@ export const MISSION_NAME: Record<string, Localized> = {
 
 export const WORDS: SeaWord[] = [
   {
-    word: "불턱", reading: { ko: "[불턱]", en: "[bul-teok]", ja: "[プルトク]", zh: "[bul-teok]" },
+    word: "불턱", video: "bulteok", reading: { ko: "[불턱]", en: "[bul-teok]", ja: "[プルトク]", zh: "[bul-teok]" },
     place: sound("모슬포항", "Moseulpo Port", "モスルポ港"), tone: "coral",
     meaning: { ko: "해녀가 물질 앞뒤로 불을 쬐며 쉬던, 돌담을 두른 자리", en: "A stone-walled spot where haenyeo warmed up by a fire before and after diving", ja: "海女が潜る前後に火にあたって休んだ、石垣で囲まれた場所", zh: "海女潛水前後烤火休息、以石牆圍起的地方" },
     story: {
@@ -265,7 +265,7 @@ export const WORDS: SeaWord[] = [
     },
   },
   {
-    word: "테왁", reading: { ko: "[테왁]", en: "[te-wak]", ja: "[テワク]", zh: "[te-wak]" },
+    word: "테왁", video: "tewak", reading: { ko: "[테왁]", en: "[te-wak]", ja: "[テワク]", zh: "[te-wak]" },
     place: { ko: "성산일출봉 앞바다", en: "Sea off Seongsan Ilchulbong", ja: "ソンサン・イルチュルボンの前の海", zh: "Seongsan Ilchulbong 前方海域" }, tone: "yellow",
     meaning: { ko: "물 위에서 몸을 기대어 쉬는 둥근 뜸", en: "A round float haenyeo hold onto to rest on the water", ja: "海女が水面でつかまって休む丸い浮き", zh: "海女在水面上抓著休息的圓形浮球" },
     story: {
@@ -276,7 +276,7 @@ export const WORDS: SeaWord[] = [
     },
   },
   {
-    word: "구쟁기", reading: { ko: "[구쟁기]", en: "[gu-jaeng-gi]", ja: "[クジェンギ]", zh: "[gu-jaeng-gi]" },
+    word: "구쟁기", video: "gujaengi", reading: { ko: "[구쟁기]", en: "[gu-jaeng-gi]", ja: "[クジェンギ]", zh: "[gu-jaeng-gi]" },
     place: sound("우도", "Udo Island", "ウド"), tone: "mint",
     meaning: { ko: "‘소라’를 부르는 제주말", en: "The Jeju word for turban shell (sora)", ja: "サザエ(ソラ)を指す済州のことば", zh: "濟州話的「海螺（蠑螺）」" },
     story: {
@@ -287,7 +287,7 @@ export const WORDS: SeaWord[] = [
     },
   },
   {
-    word: "갯것", reading: { ko: "[갣껃]", en: "[gaet-kkeot]", ja: "[ケッコッ]", zh: "[gaet-kkeot]" },
+    word: "갯것", video: "gaetgeot", reading: { ko: "[갣껃]", en: "[gaet-kkeot]", ja: "[ケッコッ]", zh: "[gaet-kkeot]" },
     place: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), tone: "lime",
     meaning: { ko: "바닷가(갯가)에서 나는 해산물", en: "Seafood found along the seashore", ja: "海辺(磯)でとれる海の幸", zh: "海邊採得的海產" },
     story: {

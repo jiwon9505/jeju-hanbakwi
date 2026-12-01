@@ -33,6 +33,11 @@ export interface SeaWord {
   tone: "coral" | "yellow" | "mint" | "lime";
   meaning: Localized;
   story: Localized;
+  /** 이 낱말을 해녀 삼춘이 몸으로 보여 주는 짧은 그림 영상 */
+  video: StoryId;
 }
+
+/** 해녀 삼춘 그림 영상 네 편 */
+export type StoryId = "bulteok" | "tewak" | "gujaengi" | "gaetgeot";
 
 export type CrewId = "tewagi" | "gujaengi" | "sungsungi" | "sumbi";

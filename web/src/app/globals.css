@@ -77,3 +77,50 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------- 해녀 삼춘 그림 영상 (StoryPlayer) ----------
+   그림 요소의 '움직이지 않은 모습'이 장면의 마지막 모습이 되도록 그렸습니다.
+   그래서 움직임을 끄면(prefers-reduced-motion) 장면의 완성된 그림만 컷마다 넘어갑니다. */
+.st {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.story-stage[data-paused="true"] .st {
+  animation-play-state: paused;
+}
+.st-bob { animation: st-bob 2.4s infinite; }
+.st-shiver { animation: st-shiver 0.35s infinite; }
+.st-flicker { transform-origin: 50% 100%; animation: st-flicker 0.7s infinite; }
+.st-wave { transform-origin: 30% 100%; animation: st-wave 1s infinite; }
+.st-sway { transform-origin: 50% 100%; animation: st-sway 2.6s infinite; }
+.st-bubble { animation: st-bubble 2.2s infinite ease-out; }
+.st-puff { transform-origin: 0% 50%; animation: st-puff 1.6s infinite ease-out; }
+.st-rise { animation: st-rise 2.2s ease-out both; }
+.st-sink { animation: st-sink 3s ease-in both; }
+.st-pop { animation: st-pop 0.7s ease-out both; }
+.st-fade { animation: st-fade 1.2s ease-out both; }
+.st-slide-left { animation: st-slide-left 2.4s ease-out both; }
+.st-slide-right { animation: st-slide-right 2.4s ease-out both; }
+.st-tide { animation: st-tide 4s ease-out both; }
+.st-glow { animation: st-glow 1.6s infinite; }
+
+@keyframes st-bob { 50% { transform: translateY(-5px); } }
+@keyframes st-shiver { 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+@keyframes st-flicker { 50% { transform: scale(0.9, 1.15); } }
+@keyframes st-wave { 50% { transform: rotate(-30deg); } }
+@keyframes st-sway { 50% { transform: rotate(8deg); } }
+@keyframes st-bubble { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-36px); opacity: 0; } }
+@keyframes st-puff { from { transform: scaleX(0.2); opacity: 0; } 30% { opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+@keyframes st-rise { from { transform: translateY(46px); } }
+@keyframes st-sink { from { transform: translateY(-80px); } }
+@keyframes st-pop { from { transform: scale(0); } 70% { transform: scale(1.15); } }
+@keyframes st-fade { from { opacity: 0; } }
+@keyframes st-slide-left { from { transform: translateX(70px); } }
+@keyframes st-slide-right { from { transform: translateX(-70px); } }
+@keyframes st-tide { from { transform: translateX(-120px); } }
+@keyframes st-glow { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-stage .st { animation: none !important; }
+  .story-progress { transition: none !important; }
+}
