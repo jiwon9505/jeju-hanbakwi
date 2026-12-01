@@ -11,15 +11,15 @@ import type { Lang, StoryId } from "@/lib/explorer-types";
 import { canSpeak, speakText, stopSpeaking } from "@/lib/speech";
 import { evenShots, formatClock } from "@/lib/story-timeline";
 import { BulteokScene } from "./BulteokScene";
-import { GaetgeotScene } from "./GaetgeotScene";
 import { GujaengiScene } from "./GujaengiScene";
+import { MuljilScene } from "./MuljilScene";
 import { TewakScene } from "./TewakScene";
 
 const SCENES: Record<StoryId, (p: { shot: number }) => ReactNode> = {
   bulteok: BulteokScene,
   tewak: TewakScene,
   gujaengi: GujaengiScene,
-  gaetgeot: GaetgeotScene,
+  muljil: MuljilScene,
 };
 
 // 컷 수 = 자막 줄 수. 모듈에서 한 번만 만들어 재생 시계가 다시 걸리지 않게 합니다.
@@ -27,7 +27,7 @@ const SHOTS: Record<StoryId, number[]> = {
   bulteok: evenShots(STORY_CAPTIONS.bulteok.ko.length),
   tewak: evenShots(STORY_CAPTIONS.tewak.ko.length),
   gujaengi: evenShots(STORY_CAPTIONS.gujaengi.ko.length),
-  gaetgeot: evenShots(STORY_CAPTIONS.gaetgeot.ko.length),
+  muljil: evenShots(STORY_CAPTIONS.muljil.ko.length),
 };
 
 const SPEECH_LANG: Record<Lang, string> = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-TW" };

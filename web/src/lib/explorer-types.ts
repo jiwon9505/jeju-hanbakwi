@@ -38,6 +38,6 @@ export interface SeaWord {
 }
 
 /** 해녀 삼춘 그림 영상 네 편 */
-export type StoryId = "bulteok" | "tewak" | "gujaengi" | "gaetgeot";
+export type StoryId = "bulteok" | "tewak" | "gujaengi" | "muljil";
 
 export type CrewId = "tewagi" | "gujaengi" | "sungsungi" | "sumbi";

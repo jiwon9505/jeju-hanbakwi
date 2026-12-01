@@ -193,7 +193,7 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
     },
     {
       name: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), kind: "beach",
-      area: sound("제주시 한림읍", "Hallim-eup, Jeju-si", "チェジュ市 ハルリム邑"), x: 40, y: 52, word: "갯것", mission: "바당",
+      area: sound("제주시 한림읍", "Hallim-eup, Jeju-si", "チェジュ市 ハルリム邑"), x: 40, y: 52, word: "물질", mission: "바당",
       overview: {
         ko: "에메랄드빛 얕은 바다와 흰 모래, 건너편 비양도 풍경으로 사랑받는 해변입니다. 물이 얕아 아이와 놀기에도 좋습니다.",
         en: "Loved for its emerald shallow water, white sand and the view of Biyangdo island. The water is shallow, good for kids.",
@@ -287,14 +287,14 @@ export const WORDS: SeaWord[] = [
     },
   },
   {
-    word: "갯것", video: "gaetgeot", reading: { ko: "[갣껃]", en: "[gaet-kkeot]", ja: "[ケッコッ]", zh: "[gaet-kkeot]" },
+    word: "물질", video: "muljil", reading: { ko: "[물찔]", en: "[mul-jjil]", ja: "[ムルチル]", zh: "[mul-jjil]" },
     place: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), tone: "lime",
-    meaning: { ko: "바닷가(갯가)에서 나는 해산물", en: "Seafood found along the seashore", ja: "海辺(磯)でとれる海の幸", zh: "海邊採得的海產" },
+    meaning: { ko: "해녀가 바닷속에 들어가 해산물을 따는 일", en: "The work of haenyeo diving into the sea to gather seafood", ja: "海女が海にもぐって海産物をとる仕事", zh: "海女潛入海中採集海產的工作" },
     story: {
-      ko: "물이 빠지면 바닷가 돌 틈에 작은 갯것들이 모습을 드러내요. 마을 어장은 해녀 삼춘들이 가꾸는 바다 밭이라, 우리는 눈으로만 보고 그대로 두어요.",
-      en: "When the tide goes out, small gaetgeot appear between the shore rocks. The village fishing ground is a sea farm the haenyeo take care of, so we only look and leave everything as it is.",
-      ja: "潮が引くと、海辺の石のすき間に小さなケッコッが姿を見せます。村の漁場は海女さんたちが育てる海の畑なので、見るだけにしてそのままにしておこうね。",
-      zh: "退潮後，海邊石縫裡會出現小小的gaetgeot。村莊漁場是海女們照顧的海中田地，我們只用眼睛看，不去動它。",
+      ko: "해녀 삼춘들은 테왁을 들고 여럿이 함께 바다로 나가요. 숨이 긴 삼춘은 깊은 곳에서, 처음 배우는 해녀는 얕은 곳에서 서로를 살피며 물질해요. 끝나면 딴 것을 나누며 마을 바다를 함께 가꿔요.",
+      en: "Haenyeo carry their tewak and head out to sea together. Those who can hold their breath long dive deep, while beginners stay in the shallows, and everyone keeps an eye on each other. Afterward they share the catch and care for the village sea together.",
+      ja: "海女さんたちはテワクを持って、みんなでいっしょに海へ出ます。息の長い海女さんは深いところ、習いはじめの海女さんは浅いところで、おたがいを見守りながらムルチルをします。終わったらとったものを分け合い、村の海をいっしょに守ります。",
+      zh: "海女們帶著tewak，一起出海。憋氣久的海女潛到深處，剛開始學的海女留在淺處，大家互相照看著進行muljil。結束後分享採到的海產，一起守護村莊的海。",
     },
   },
 ];
