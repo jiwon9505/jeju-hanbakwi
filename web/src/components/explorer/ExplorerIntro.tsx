@@ -47,20 +47,31 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
           {t.heroTitle1} {t.heroTitle2}
         </p>
 
-        {/* 말풍선 */}
+        {/* 말풍선 — 동글동글한 모양 + 꼬불 꼬리 + 반짝 별 · 하트 */}
         <p
           id="intro-hello"
-          className="intro-pop relative mt-6 max-w-[420px] rounded-[18px] border-[2.5px] border-kid-ink bg-white px-5 py-3 text-center font-round text-lg leading-snug shadow-pop sm:text-xl"
+          className="intro-pop relative mt-7 max-w-[440px] break-keep rounded-[32px] border-[3px] border-kid-ink bg-white px-6 py-4 text-center font-round text-lg leading-snug shadow-pop-lg sm:text-xl"
         >
           {t.introHello}
-          <span aria-hidden="true" className="absolute -bottom-[11px] left-1/2 h-5 w-5 -translate-x-1/2 rotate-45 border-b-[2.5px] border-r-[2.5px] border-kid-ink bg-white" />
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute -left-3 -top-4 h-8 w-8 -rotate-12">
+            <path d="M12 1 L15 9 L23 9 L16.5 14 L19 22 L12 17 L5 22 L7.5 14 L1 9 L9 9 Z" fill="var(--color-kid-yellow)" stroke="var(--color-kid-ink)" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 24 22" className="absolute -right-3 -top-3 h-6 w-6 rotate-12">
+            <path d="M12 21 C-4 10 4 -2 12 6 C20 -2 28 10 12 21 Z" fill="var(--color-kid-coral)" stroke="var(--color-kid-ink)" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          {/* 꼬리: 위쪽 선은 그리지 않아 말풍선 테두리와 이어져 보여요 */}
+          <svg aria-hidden="true" viewBox="0 0 34 24" className="absolute -bottom-[21px] left-[46%] h-6 w-9">
+            <path d="M2 1 Q14 7 10 22 Q22 9 32 1 Z" fill="#fff" stroke="none" />
+            <path d="M2 1 Q14 7 10 22 Q22 9 32 1" fill="none" stroke="var(--color-kid-ink)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+          </svg>
         </p>
 
+        {/* 바당이가 말풍선 꼬리 아래에 오도록 간격을 둡니다(모자와 겹치지 않게) */}
         <button
           type="button"
           onClick={onStart}
           aria-label={t.introKidLabel}
-          className="intro-kid mt-2 w-[min(84vw,360px,40vh)] cursor-pointer rounded-[28px] bg-transparent p-1"
+          className="intro-kid mt-6 w-[min(84vw,360px,40vh)] cursor-pointer rounded-[28px] bg-transparent p-1"
         >
           <IntroBoat className="h-auto w-full" />
         </button>

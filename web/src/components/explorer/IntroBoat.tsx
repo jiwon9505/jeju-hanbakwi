@@ -8,7 +8,8 @@ const LINE = { stroke: INK, strokeWidth: 6, strokeLinejoin: "round", strokeLinec
 
 export function IntroBoat({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 400 320" className={className} aria-hidden="true">
+    // 위로 40 만큼 여유를 둬서 바당이 모자 꼭대기(y ≈ -10)가 그림 밖으로 잘리거나 말풍선에 붙지 않게 합니다.
+    <svg viewBox="0 -40 400 360" className={className} aria-hidden="true">
       {/* 뒤쪽 물결 */}
       <path d="M0 236 Q25 222 50 236 T100 236 T150 236 T200 236 T250 236 T300 236 T350 236 T400 236 V320 H0 Z" fill="var(--color-kid-mint)" {...LINE} strokeWidth={4} />
       <g className="intro-boat">

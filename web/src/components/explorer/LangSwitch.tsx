@@ -4,6 +4,15 @@ import { htmlLang } from "@/lib/explorer";
 import { LANG_OPTIONS } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
+// 단추 글자 두께를 맞추려고: 한글 글꼴(Do Hyeon)에는 일본어 · 중국어 글자가 없어 얇은 글꼴로 바뀌므로,
+// 그 두 단추는 globals.css 에서 불러오는 Noto Sans JP · TC 의 굵은 두께(800)로 그립니다.
+const BUTTON_FONT: Record<Lang, string> = {
+  ko: "font-kid",
+  en: "font-kid",
+  ja: "font-jp font-extrabold",
+  zh: "font-tc font-extrabold",
+};
+
 export function LangSwitch({ lang, label, onChange }: { lang: Lang; label: string; onChange: (l: Lang) => void }) {
   return (
     <div role="group" aria-label={label} className="flex items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky p-1">
@@ -15,7 +24,7 @@ export function LangSwitch({ lang, label, onChange }: { lang: Lang; label: strin
           lang={htmlLang(o.code)}
           aria-pressed={o.code === lang}
           onClick={() => onChange(o.code)}
-          className={`min-h-10 min-w-11 rounded-pill px-3 text-[15px] ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
+          className={`min-h-10 min-w-11 rounded-pill px-3 text-[15px] ${BUTTON_FONT[o.code]} ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
         >
           {o.label}
         </button>
