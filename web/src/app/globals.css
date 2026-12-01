@@ -69,6 +69,10 @@ body {
   outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
 }
+/* 누를 수 없는 제목에 코드로 옮긴 초점(tabIndex=-1)은 테두리를 그리지 않습니다. 화면 읽기용이에요. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 /* 칩 가로 스크롤 줄에서 스크롤바를 숨깁니다. */
 .no-scrollbar {
@@ -123,4 +127,45 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .story-stage .st { animation: none !important; }
   .story-progress { transition: none !important; }
+}
+
+/* ---------- 꼬마 탐험대 시작 화면 (ExplorerIntro) ----------
+   그림의 '움직이지 않은 모습'이 완성된 모습입니다. 움직임을 끄면 그대로 서 있고, 누르면 바로 열립니다.
+   .intro-leave 시간은 lib/explorer-intro.ts 의 INTRO_LEAVE_MS(650ms)와 맞춥니다. */
+.intro-bob,
+.intro-wave,
+.intro-tide,
+.intro-bubble {
+  transform-box: fill-box;
+}
+.intro-bob {
+  transform-origin: 50% 100%;
+  animation: intro-drop 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) both, intro-bob 2.2s 0.8s ease-in-out infinite;
+}
+.intro-wave { transform-origin: 0% 100%; animation: intro-wave 0.9s ease-in-out infinite; }
+.intro-pop { animation: intro-pop 0.5s 0.6s ease-out both; }
+.intro-tide { animation: intro-tide 5s ease-in-out infinite; }
+.intro-bubble { animation: intro-bubble 3s ease-out infinite; }
+.intro-bubble-late { animation-delay: 1.4s; }
+.intro-kid { transition: transform 0.15s; }
+.intro-kid:hover { transform: rotate(-3deg) scale(1.04); }
+.intro-leave { animation: intro-leave 0.65s ease-in forwards; pointer-events: none; }
+.intro-leave .intro-kid { animation: intro-jump 0.65s ease-in forwards; }
+
+@keyframes intro-drop {
+  from { transform: translateY(-60px) scale(1, 1); opacity: 0; }
+  60% { transform: translateY(0) scale(1.08, 0.9); opacity: 1; }
+}
+@keyframes intro-bob { 50% { transform: translateY(-8px); } }
+@keyframes intro-wave { 50% { transform: rotate(16deg); } }
+@keyframes intro-pop { from { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); } }
+@keyframes intro-tide { 50% { transform: translateX(-24px); } }
+@keyframes intro-bubble { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+@keyframes intro-jump { 40% { transform: translateY(24px) scale(1.1, 0.9); } to { transform: translateY(-120vh); } }
+@keyframes intro-leave { 60% { opacity: 1; } to { opacity: 0; transform: translateY(-40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen *,
+  .intro-screen { animation: none !important; transition: none !important; }
+  .intro-kid:hover { transform: none; }
 }

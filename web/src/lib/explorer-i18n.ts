@@ -52,6 +52,9 @@ const KO = {
   seaSource: "자료: 제주특별자치도 해양수산연구원 마을어장 생태환경 조사 (공공데이터포털)",
   seaMethod: "생물량 · 개체수는 조사 한 번의 평균이에요. 출현종 수는 조사가 많을수록 커져요. 대표 친구는 그 바다 · 계절에 유난히 많이 보인 생물이고, 한 바다 안에서 계절끼리 겹치지 않게 골랐어요. 위치를 알 수 없는 '용운' 정점은 뺐어요.",
   seaKoNames: "",
+  introHello: "혼저 옵서예! 나는 꼬마 탐험대원 바당이야. 같이 제주 바다 탐험 갈래?",
+  introStart: "탐험 시작", introKidLabel: "바당이 — 눌러서 탐험 시작", introHint: "바당이를 눌러도 시작해요",
+  musicLabel: "배경음악", musicOn: "배경음악 켜기", musicOff: "배경음악 끄기",
 };
 
 export type UiText = Record<keyof typeof KO, string>;
@@ -101,6 +104,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     seaSource: "Data: Jeju Marine and Fisheries Research Institute, village fishing ground survey (data.go.kr)",
     seaMethod: "Weight and head count are averages per survey. Species counts grow with more surveys. Signature friends are the ones seen unusually often in that sea and season, with no repeats between seasons. One station ('Yongun') was left out because its location is unknown.",
     seaKoNames: "Living things are named in Korean only.",
+    introHello: "Honjeo opseoye! (Welcome!) I’m Badang, a Little Explorer. Shall we explore Jeju’s sea together?",
+    introStart: "Start exploring", introKidLabel: "Badang — tap to start exploring", introHint: "You can tap Badang to start, too",
+    musicLabel: "Background music", musicOn: "Turn music on", musicOff: "Turn music off",
   },
   ja: {
     brand: "ちびっこ探検隊",
@@ -145,6 +151,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     seaSource: "資料：済州特別自治道 海洋水産研究院 村の漁場 生態環境調査（公共データポータル）",
     seaMethod: "重さと数は1回の調査の平均です。種の数は調査が多いほど大きくなります。代表の友だちはその海・季節に特に多く見られた生き物で、季節どうしで重ならないように選びました。場所がわからない「ヨンウン」地点は除きました。",
     seaKoNames: "生き物の名前は韓国語だけで書いています。",
+    introHello: "ホンジョ オプソイェ！（ようこそ！）ぼくはちびっこ探検隊のパダン。いっしょに済州の海を探検しよう！",
+    introStart: "探検スタート", introKidLabel: "パダン — 押すと探検スタート", introHint: "パダンを押してもスタートできるよ",
+    musicLabel: "BGM", musicOn: "BGMをつける", musicOff: "BGMを消す",
   },
   zh: {
     brand: "小小探險隊",
@@ -189,6 +198,9 @@ export const UI_TEXT: Record<Lang, UiText> = {
     seaSource: "資料：濟州特別自治道海洋水產研究院 村落漁場生態環境調查（公共資料入口網）",
     seaMethod: "生物量和個體數是每次調查的平均。物種數會隨調查次數增加。代表朋友是在該海域與季節特別常見的生物，各季節之間不重複。位置不明的「Yongun」測點已排除。",
     seaKoNames: "生物名稱只以韓文標示。",
+    introHello: "Honjeo opseoye！（歡迎！）我是小小探險隊員 Badang。一起去探險濟州的海吧！",
+    introStart: "開始探險", introKidLabel: "Badang — 點一下開始探險", introHint: "點 Badang 也可以開始喔",
+    musicLabel: "背景音樂", musicOn: "開啟背景音樂", musicOff: "關閉背景音樂",
   },
 };
 
