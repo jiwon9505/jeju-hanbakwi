@@ -59,3 +59,15 @@ describe("fetchCoastSpots", () => {
     await expect(fetchCoastSpots()).rejects.toThrow("500");
   });
 });
+
+describe("화면의 해안 명소 ↔ 서버 DB 자료", () => {
+  it("화면에 나오는 곳은 모두 DB 자료(supabase/coast_spots.json)에 있어 그림을 받을 수 있어요", async () => {
+    // 화면 목록(explorer-data.ts)에만 있고 DB 에 없으면 그림이 비어 보입니다 (도두봉 · 수월봉이 그랬음)
+    const { readFileSync } = await import("node:fs");
+    const { SPOTS } = await import("./explorer-data");
+    const db = JSON.parse(readFileSync(new URL("../../../supabase/coast_spots.json", import.meta.url), "utf-8")) as CoastSpot[];
+    const dbNames = new Set(db.map((s) => s.name));
+    const missing = Object.values(SPOTS).flat().map((s) => s.name.ko).filter((n) => !dbNames.has(n));
+    expect(missing).toEqual([]);
+  });
+});

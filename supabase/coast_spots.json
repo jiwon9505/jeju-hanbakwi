@@ -298,5 +298,35 @@
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
     "image_source_url": "/coast/C020.svg"
+  },
+  {
+    "id": "C021",
+    "name": "도두봉",
+    "kind": "sight",
+    "region": "north",
+    "area": "제주시 도두일동",
+    "lat": 33.5076,
+    "lng": 126.4669,
+    "overview": "공항 옆 바닷가에 있는 낮은 오름입니다. 10분이면 올라 비행기가 뜨고 내리는 모습과 바다 전망을 볼 수 있습니다.",
+    "kid_tip": "계단이 가파른 곳은 난간을 잡고 올라요.",
+    "image_url": "/coast/C021.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C021.svg"
+  },
+  {
+    "id": "C022",
+    "name": "수월봉",
+    "kind": "sight",
+    "region": "west",
+    "area": "제주시 한경면",
+    "lat": 33.295,
+    "lng": 126.163,
+    "overview": "제주 서쪽 끝의 낮은 봉우리입니다. 화산재가 쌓인 절벽 지층과 차귀도로 지는 노을을 볼 수 있습니다.",
+    "kid_tip": "절벽 아래 길은 돌이 떨어질 수 있으니 안쪽으로 걸어요.",
+    "image_url": "/coast/C022.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C022.svg"
   }
 ]

@@ -61,7 +61,7 @@
 - `kind`: `beach`(해변) · `sight`(명소) · `port`(포구·항) · `island`(섬)
 - `region`: `east` · `west` · `south` · `north` (화면 탭 순서도 동 → 서 → 남 → 북)
 - 사진 네 칸(`image_url`, `image_credit`, `image_license`, `image_source_url`)은 모두 `null` 일 수 있습니다. 화면은 **네 칸이 다 있을 때만** 사진을 보여 주고, 출처를 사진 아래에 함께 적습니다.
-- 지금 20곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
+- 지금 22곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
 
 ### Itinerary (일정)
 

@@ -13,9 +13,10 @@ SPOTS = json.loads((ROOT / "supabase" / "coast_spots.json").read_text(encoding="
 SEED = (ROOT / "supabase" / "seed_coast_spots.sql").read_text(encoding="utf-8")
 
 
-def test_twenty_spots_with_unique_ids():
-    assert len(SPOTS) == 20
-    assert len({s["id"] for s in SPOTS}) == 20
+def test_twenty_two_spots_with_unique_ids():
+    # 웹 화면(explorer-data.ts)의 22곳과 같은 수. 웹 쪽 이름 대조는 web/src/lib/coast-spots.test.ts
+    assert len(SPOTS) == 22
+    assert len({s["id"] for s in SPOTS}) == 22
 
 
 def test_every_spot_is_in_seed_sql():
@@ -32,7 +33,7 @@ def test_choices_and_coordinates_are_in_jeju():
 
 
 def test_drawn_pictures_exist_in_web_public():
-    # 20곳 모두 직접 그린 그림이고, 웹(web/public)이 내주는 상대 경로입니다.
+    # 22곳 모두 직접 그린 그림이고, 웹(web/public)이 내주는 상대 경로입니다.
     # 파일 이름을 잘못 적으면 화면에 빈 그림이 나오므로 여기서 잡습니다.
     for s in SPOTS:
         assert s["image_url"].startswith("/coast/") and s["image_url"].endswith(".svg")
