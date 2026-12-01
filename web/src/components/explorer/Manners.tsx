@@ -2,6 +2,7 @@
 // 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
 // 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
+import { IntroKid } from "./IntroKid";
 import { LookOnlyIcon } from "./LookOnlyIcon";
 import { OFFICIAL_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
@@ -22,18 +23,6 @@ function StarSticker({ color, className = "" }: { color: string; className?: str
   );
 }
 
-/** 원형 배지 아래쪽에 깔리는 바다: 두 겹 물결 + 흰 거품 줄 */
-function BadgeSea() {
-  return (
-    <svg viewBox="0 0 160 60" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] w-full">
-      <path d="M0 18 Q20 8 40 18 T80 18 T120 18 T160 18 V60 H0 Z" fill="#7cc4ff" />
-      <path d="M0 30 Q20 20 40 30 T80 30 T120 30 T160 30 V60 H0 Z" fill="var(--color-kid-blue)" />
-      <path d="M0 18 Q20 8 40 18 T80 18 T120 18 T160 18" fill="none" stroke="#fff" strokeWidth="3" />
-      <path d="M22 44 q6 -5 12 0 M96 48 q6 -5 12 0" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function Manners({ t }: { t: UiText }) {
   // 세 가지 약속마다 앞에 별 스티커를 붙여 눈에 띄게 합니다(색·기울기를 조금씩 다르게).
   const rules = [
@@ -48,17 +37,14 @@ export function Manners({ t }: { t: UiText }) {
           <div className="text-base text-kid-ink/70">{t.sec4Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
-            <div
-              role="img"
-              aria-label={t.badge}
-              className="relative flex h-[156px] w-[156px] shrink-0 rotate-[8deg] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-[3px] border-white bg-kid-yellow shadow-pop-lg px-3.5 pb-11 pt-1 text-center text-kid-ink outline outline-[3px] outline-kid-ink"
-            >
-              {/* 원판 아랫부분에 바다 물결 — 바다에서 지킬 약속이라는 걸 한눈에 */}
-              <BadgeSea />
-              <span className="relative">
-                <LookOnlyIcon width={88} />
-              </span>
-              <span className="relative font-display text-lg leading-tight">{t.badge}</span>
+            {/* 시작 화면의 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요 */}
+            <div role="img" aria-label={t.badge} className="flex items-end gap-1">
+              <IntroKid className="h-auto w-[112px] shrink-0" />
+              <p className="relative mb-16 flex max-w-[260px] items-center gap-2 break-keep rounded-[18px] border-[2.5px] border-kid-ink bg-white px-4 py-3 font-round text-lg leading-snug shadow-pop">
+                <LookOnlyIcon width={56} />
+                <span>{t.badge}</span>
+                <span aria-hidden="true" className="absolute -left-[11px] bottom-4 h-5 w-5 rotate-45 border-b-[2.5px] border-l-[2.5px] border-kid-ink bg-white" />
+              </p>
             </div>
           </div>
           <div className="mt-6 flex flex-col gap-2.5 text-kid-ink">
