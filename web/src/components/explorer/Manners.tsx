@@ -1,4 +1,6 @@
-// 핵심 구성 3 — 지킬 것과 공식 안내 링크. 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
+// 핵심 구성 4 — 지킬 것과 공식 안내 링크.
+// 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
+// 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
 import { LookOnlyIcon } from "./LookOnlyIcon";
 import { OFFICIAL_LINKS } from "@/lib/explorer-data";
@@ -40,16 +42,16 @@ export function Manners({ t }: { t: UiText }) {
     { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6" },
   ];
   return (
-    <section id="manners" className="scroll-mt-4 bg-kid-ink text-white">
+    <section id="manners" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light text-kid-ink">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
         <div className="min-w-0 flex-[1_1_420px]">
-          <div className="text-base text-white/80">{t.sec4Label}</div>
+          <div className="text-base text-kid-ink/70">{t.sec4Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             <div
               role="img"
               aria-label={t.badge}
-              className="relative flex h-[156px] w-[156px] shrink-0 rotate-[8deg] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-[3px] border-white bg-kid-yellow px-3.5 pb-11 pt-1 text-center text-kid-ink outline outline-[3px] outline-kid-ink"
+              className="relative flex h-[156px] w-[156px] shrink-0 rotate-[8deg] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-[3px] border-white bg-kid-yellow shadow-pop-lg px-3.5 pb-11 pt-1 text-center text-kid-ink outline outline-[3px] outline-kid-ink"
             >
               {/* 원판 아랫부분에 바다 물결 — 바다에서 지킬 약속이라는 걸 한눈에 */}
               <BadgeSea />
@@ -61,7 +63,7 @@ export function Manners({ t }: { t: UiText }) {
           </div>
           <div className="mt-6 flex flex-col gap-2.5 text-kid-ink">
             {rules.map((r) => (
-              <div key={r.title} className={`flex items-center gap-3.5 rounded-2xl px-4 py-3.5 ${r.bg}`}>
+              <div key={r.title} className={`flex items-center gap-3.5 rounded-2xl border-2 border-kid-ink px-4 py-3.5 ${r.bg}`}>
                 <StarSticker color={r.star} className={r.tilt} />
                 <div className="min-w-0">
                   <div className="text-xl">{r.title}</div>
@@ -70,12 +72,12 @@ export function Manners({ t }: { t: UiText }) {
               </div>
             ))}
           </div>
-          <p className="mt-3.5 text-base text-white/85">{t.wave}</p>
+          <p className="mt-3.5 text-base text-kid-ink/80">{t.wave}</p>
         </div>
 
         <div className="min-w-0 flex-[1_1_420px]">
           <h3 className="font-display text-[28px]">{t.officialTitle}</h3>
-          <p className="mt-2.5 text-base leading-relaxed text-white/85">{t.officialNote}</p>
+          <p className="mt-2.5 text-base leading-relaxed text-kid-ink/80">{t.officialNote}</p>
           <div className="mt-[18px] grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5">
             {OFFICIAL_LINKS.map((link) => {
               const title = t[link.id];
@@ -96,12 +98,12 @@ export function Manners({ t }: { t: UiText }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 flex-col gap-1 rounded-[14px] bg-white px-4 py-3.5 text-kid-ink no-underline"
+                  className="flex min-h-12 flex-col gap-1 rounded-[14px] border-2 border-kid-ink bg-white px-4 py-3.5 text-kid-ink no-underline shadow-pop"
                 >
                   {body}
                 </a>
               ) : (
-                <div key={link.id} className="flex min-h-12 flex-col gap-1 rounded-[14px] bg-kid-yellow px-4 py-3.5 text-kid-ink">
+                <div key={link.id} className="flex min-h-12 flex-col gap-1 rounded-[14px] border-2 border-dashed border-kid-ink bg-white/60 px-4 py-3.5 text-kid-ink">
                   {body}
                 </div>
               );
