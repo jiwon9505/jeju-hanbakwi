@@ -4,6 +4,7 @@
 // 수산 생물(저서동물) · 물고기(수협 위판) · 해조류를 골라 한눈에 보기 판에서 권역을 누르면, 아래에 계절 카드 네 장이 펼쳐집니다.
 import { useState } from "react";
 import { SeaGlance } from "./SeaGlance";
+import { ClosedSeasonQuiz } from "./ClosedSeasonQuiz";
 import { FishSeasonCard } from "./FishSeasonCard";
 import { SeaViewPicture } from "./SeaViewPicture";
 import { SeasonCard } from "./SeasonCard";
@@ -111,6 +112,9 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
             </div>
           </div>
         )}
+
+        {/* 금어기 퀴즈 — 고른 보기의 친구들을 차례로 물어요 */}
+        <ClosedSeasonQuiz view={view} lang={lang} t={t} />
 
         <div className="mt-6 flex flex-col gap-1 text-[13px] text-kid-ink/70">
           <span>{t.seaMethod}</span>
