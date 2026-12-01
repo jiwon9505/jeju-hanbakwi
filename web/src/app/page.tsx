@@ -1,5 +1,5 @@
 // 첫 화면: 꼬마 탐험대의 제주 바다 암호해독
-// 크루 소개 → 4대 권역 해안 → 오늘의 바다 낱말 → 지킬 것·공식 안내 (언어 전환 포함)
+// 시작 화면 → 크루 소개 → 4대 권역 해안 → 오늘의 바다 낱말 → 바닷속 친구 달력 → 지킬 것·공식 안내 (언어 전환 포함)
 import { ExplorerHome } from "@/components/explorer/ExplorerHome";
 
 export default function HomePage() {

@@ -26,7 +26,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <section id="sealife" className="sea-pattern scroll-mt-4 border-y-[2.5px] border-kid-ink bg-kid-sky">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
-        <div className="text-base text-kid-ink/70">{t.sec4Label}</div>
+        <div className="text-base text-kid-ink/70">{t.sec3Label}</div>
         <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">
           <span aria-hidden="true">🐠 </span>
           {t.sec4Title}

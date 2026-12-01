@@ -43,7 +43,7 @@ export function Manners({ t }: { t: UiText }) {
     <section id="manners" className="scroll-mt-4 bg-kid-ink text-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
         <div className="min-w-0 flex-[1_1_420px]">
-          <div className="text-base text-white/80">{t.sec3Label}</div>
+          <div className="text-base text-white/80">{t.sec4Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             <div

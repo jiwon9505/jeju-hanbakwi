@@ -10,6 +10,7 @@ export const LANG_OPTIONS: { code: Lang; label: string }[] = [
 ];
 
 const KO = {
+  // sec1~4Label 의 숫자는 화면에 나오는 순서: 1 해안 → 2 낱말 → 3 바닷속 친구 → 4 지킬 것 · 안내
   brand: "꼬마 탐험대",
   navLabel: "주 메뉴", navCoast: "해안 지도", navWords: "바다 낱말", navManners: "약속 · 안내", langLabel: "언어 선택",
   heroPre: "꼬마 탐험대의", heroTitle1: "제주 바다", heroTitle2: "암호해독",
@@ -95,7 +96,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
     photoBy: "Photo", noPhoto: "No copyright-free photo yet",
     photoLoading: "Loading photo…", photoError: "Could not reach the server, so no photo",
     navSea: "Sea friends",
-    sec4Label: "Part 4", sec4Title: "Sea friends calendar",
+    sec4Label: "Feature 4", sec4Title: "Sea friends calendar",
     sec4Desc: "Who lives in Jeju's village fishing grounds, and how many — east, west, south and north, in every season? Let's look at real survey data.",
     seaGlance: "At a glance", seaGlanceNote: "Bigger circle = more living weight per ㎡. The number inside is how many species were found. Tap a row to look closer.",
     seaSpecies: "Species", seaSpeciesUnit: "", seaDensity: "Animals per ㎡", seaDensityUnit: "",
@@ -143,7 +144,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
     photoBy: "写真", noPhoto: "著作権フリーの写真はまだありません",
     photoLoading: "写真を読み込み中です", photoError: "サーバーにつながらず、写真を読み込めませんでした",
     navSea: "海の中の友だち",
-    sec4Label: "主な内容 4", sec4Title: "海の中の友だちカレンダー",
+    sec4Label: "機能 4", sec4Title: "海の中の友だちカレンダー",
     sec4Desc: "村の漁場の海の中には、東・西・南・北、春・夏・秋・冬ごとに、どんな友だちがどれくらいいるのかな？本当の調査データで見てみよう。",
     seaGlance: "ひと目で見る", seaGlanceNote: "丸が大きいほど㎡あたりの重さが多いよ。中の数字は見つかった種の数。行を押すとくわしく見られるよ。",
     seaSpecies: "出現種", seaSpeciesUnit: "種", seaDensity: "㎡あたりの数", seaDensityUnit: "匹",
@@ -191,7 +192,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
     photoBy: "照片", noPhoto: "尚未找到無版權照片",
     photoLoading: "照片載入中", photoError: "無法連線到伺服器，照片載入失敗",
     navSea: "海裡的朋友",
-    sec4Label: "核心內容 4", sec4Title: "海裡的朋友月曆",
+    sec4Label: "功能 4", sec4Title: "海裡的朋友月曆",
     sec4Desc: "村落漁場的海裡，東、西、南、北，春、夏、秋、冬各有哪些朋友、有多少呢？用真正的調查資料來看看吧。",
     seaGlance: "一眼看懂", seaGlanceNote: "圓圈越大，每平方公尺的生物量越多。裡面的數字是出現的物種數。點一列可以看詳細。",
     seaSpecies: "出現物種", seaSpeciesUnit: "種", seaDensity: "每㎡個體數", seaDensityUnit: "隻",
