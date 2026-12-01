@@ -3,6 +3,7 @@
 // 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
 import { IntroKid } from "./IntroKid";
+import { WalkingCrab } from "./WalkingCrab";
 import { LookOnlyIcon } from "./LookOnlyIcon";
 import { OFFICIAL_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
@@ -95,6 +96,8 @@ export function Manners({ t }: { t: UiText }) {
               );
             })}
           </div>
+          {/* 링크 아래를 꽃게가 옆걸음으로 왔다 갔다 (꾸밈) */}
+          <WalkingCrab />
         </div>
       </div>
     </section>

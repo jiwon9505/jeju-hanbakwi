@@ -193,8 +193,25 @@ body {
   85% { transform: scale(0.98, 1.02); }
 }
 
+/* 지킬 것 구역의 꽃게(WalkingCrab): 끝에서 잠깐 쉬었다가 옆걸음으로 왔다 갔다 + 다리 꼼지락 · 집게 까딱 · 통통 */
+.crab-walk { left: 0; animation: crab-walk 9s ease-in-out infinite alternate; }
+.crab-bob { animation: crab-bob 0.5s ease-in-out infinite; }
+.crab-legs,
+.crab-claw { transform-box: fill-box; }
+.crab-legs { transform-origin: center; animation: crab-scuttle 0.25s ease-in-out infinite alternate; }
+.crab-claw { transform-origin: 90% 95%; animation: crab-snip 1.4s ease-in-out infinite; }
+.crab-claw-right { transform-origin: 10% 95%; animation-delay: 0.7s; }
+@keyframes crab-walk { 0%, 12% { left: 0; } 88%, 100% { left: calc(100% - 78px); } }
+@keyframes crab-bob { 50% { transform: translateY(-3px); } }
+@keyframes crab-scuttle { to { transform: translateY(6px) scaleX(0.96); } }
+@keyframes crab-snip { 50% { transform: rotate(-10deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .crew-pump { animation: none !important; }
+  .crab-walk { left: calc(50% - 39px); animation: none !important; }
+  .crab-bob,
+  .crab-legs,
+  .crab-claw { animation: none !important; }
   .intro-screen *,
   .intro-screen,
   .intro-bob,
