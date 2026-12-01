@@ -24,10 +24,10 @@
     "lng": 126.512,
     "overview": "용이 머리를 든 모양의 바위입니다. 공항에서 가까워 여행 첫날이나 마지막 날 잠깐 들르기 좋습니다.",
     "kid_tip": "바위 위로 올라가지 말고 난간 안에서 봐요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Yongduam_01.JPG/960px-Yongduam_01.JPG",
-    "image_credit": "Abasaa",
-    "image_license": "퍼블릭 도메인",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongduam_01.JPG"
+    "image_url": "/coast/C002.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C002.svg"
   },
   {
     "id": "C003",
@@ -39,10 +39,10 @@
     "lng": 126.6696,
     "overview": "맑고 얕은 바다와 서우봉 산책로가 이어지는 해변입니다. 해변 앞에 카페가 많아 쉬어 가기 좋습니다.",
     "kid_tip": "물이 얕아도 구명조끼를 입고 놀아요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Hamdeok_Beach.jpg/960px-Hamdeok_Beach.jpg",
-    "image_credit": "Hong Da Hyeon",
+    "image_url": "/coast/C003.svg",
+    "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg"
+    "image_source_url": "/coast/C003.svg"
   },
   {
     "id": "C004",
@@ -69,10 +69,10 @@
     "lng": 126.953,
     "overview": "성산항에서 배를 타고 들어가는 섬입니다. 해안도로를 한 바퀴 돌며 하얀 해변과 등대를 둘러봅니다. 배편은 공식 안내에서 확인하세요.",
     "kid_tip": "배를 타기 전에 멀미약과 모자를 챙겨요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Udo_Island_01.JPG/960px-Udo_Island_01.JPG",
-    "image_credit": "Abasaa",
-    "image_license": "퍼블릭 도메인",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Udo_Island_01.JPG"
+    "image_url": "/coast/C005.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C005.svg"
   },
   {
     "id": "C006",
@@ -84,10 +84,10 @@
     "lng": 126.9425,
     "overview": "바다 위로 솟은 분화구에 올라 일출을 보는 제주의 대표 명소입니다. 정상까지 계단길로 30분쯤 걸리며 유네스코 세계자연유산입니다.",
     "kid_tip": "계단이 많으니 물과 편한 신발을 챙겨요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Seongsan_Ilchulbong_03.jpg/960px-Seongsan_Ilchulbong_03.jpg",
-    "image_credit": "Bernard Gagnon",
+    "image_url": "/coast/C006.svg",
+    "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_03.jpg"
+    "image_source_url": "/coast/C006.svg"
   },
   {
     "id": "C007",
@@ -129,10 +129,10 @@
     "lng": 126.3146,
     "overview": "파도가 깎은 층층의 사암 절벽을 따라 걷는 해안입니다. 물때와 날씨에 따라 출입이 제한되니 미리 확인해야 합니다.",
     "kid_tip": "출입이 막힌 날이 있으니 가기 전에 확인해요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Yongmeori_Coast.jpg/960px-Yongmeori_Coast.jpg",
-    "image_credit": "Bernard Gagnon",
+    "image_url": "/coast/C009.svg",
+    "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongmeori_Coast.jpg"
+    "image_source_url": "/coast/C009.svg"
   },
   {
     "id": "C010",
@@ -159,10 +159,10 @@
     "lng": 126.4253,
     "overview": "육각형 돌기둥이 병풍처럼 늘어선 해안 절벽입니다. 전망대에서 파도가 기둥에 부딪히는 모습을 볼 수 있습니다.",
     "kid_tip": "전망대 난간 밖으로 몸을 내밀지 않아요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Daepo_Jusangjeolli_Cliff_01.jpg/960px-Daepo_Jusangjeolli_Cliff_01.jpg",
-    "image_credit": "Bernard Gagnon",
+    "image_url": "/coast/C011.svg",
+    "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg"
+    "image_source_url": "/coast/C011.svg"
   },
   {
     "id": "C012",
@@ -189,10 +189,10 @@
     "lng": 126.5717,
     "overview": "폭포수가 바다로 바로 떨어지는 보기 드문 해안 폭포입니다. 계단을 내려가면 폭포 가까이에서 물보라를 느낄 수 있습니다.",
     "kid_tip": "바위가 미끄러우니 천천히 걸어요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Jeongbang_Waterfall_01.JPG/960px-Jeongbang_Waterfall_01.JPG",
-    "image_credit": "Abasaa",
-    "image_license": "퍼블릭 도메인",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Jeongbang_Waterfall_01.JPG"
+    "image_url": "/coast/C013.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C013.svg"
   },
   {
     "id": "C014",
@@ -234,10 +234,10 @@
     "lng": 126.3049,
     "overview": "넓은 모래밭과 차가운 용천수 노천탕이 있는 해변입니다. 서쪽 해안도로 드라이브 중에 들르기 좋습니다.",
     "kid_tip": "용천수는 아주 차가우니 조금씩 들어가요.",
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Gwakji_Beach_in_Jeju_Island%2C_2022.jpg/960px-Gwakji_Beach_in_Jeju_Island%2C_2022.jpg",
-    "image_credit": "Jeong seolah",
+    "image_url": "/coast/C016.svg",
+    "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg"
+    "image_source_url": "/coast/C016.svg"
   },
   {
     "id": "C017",

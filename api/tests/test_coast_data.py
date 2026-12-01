@@ -31,18 +31,10 @@ def test_choices_and_coordinates_are_in_jeju():
         assert s["kid_tip"]
 
 
-def test_photos_are_copyright_free_with_credit():
-    for s in [x for x in SPOTS if x["image_url"] and x["image_url"].startswith("https://")]:
-        assert s["image_license"] in ("CC0", "퍼블릭 도메인")
-        assert s["image_credit"]
-        assert s["image_source_url"].startswith("https://commons.wikimedia.org/")
-
-
 def test_drawn_pictures_exist_in_web_public():
-    # 직접 그린 그림은 웹(web/public)이 내주는 상대 경로입니다. 파일 이름을 잘못 적으면 화면에 빈 그림이 나오므로 여기서 잡습니다.
-    drawn = [x for x in SPOTS if x["image_url"] and not x["image_url"].startswith("https://")]
-    assert drawn
-    for s in drawn:
+    # 20곳 모두 직접 그린 그림이고, 웹(web/public)이 내주는 상대 경로입니다.
+    # 파일 이름을 잘못 적으면 화면에 빈 그림이 나오므로 여기서 잡습니다.
+    for s in SPOTS:
         assert s["image_url"].startswith("/coast/") and s["image_url"].endswith(".svg")
         assert (ROOT / "web" / "public" / s["image_url"].lstrip("/")).is_file()
         assert s["image_credit"] == "직접 그린 그림" and s["image_license"] == "CC0"

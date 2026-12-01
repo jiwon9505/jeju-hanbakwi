@@ -66,24 +66,9 @@
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
 
-## 꼬마 탐험대 해안 명소 샘플 사진 (`supabase/coast_spots.json` → DB `coast_spots`)
+## 꼬마 탐험대 해안 명소 그림 (`supabase/coast_spots.json` → DB `coast_spots`)
 
-저작권 없는 사진(CC0 · 퍼블릭 도메인)만 골랐습니다. 사진 파일은 저장소에 두지 않고 위키미디어 주소(가로 960px)로 불러옵니다. 20곳 중 8곳은 아래 사진이고, 나머지 12곳은 직접 그린 그림입니다(맨 아래 표).
-
-| 해안 명소 | 저작자 | 라이선스 | 원본 |
-|---|---|---|---|
-| 용두암 | Abasaa | 퍼블릭 도메인 | [보기](https://commons.wikimedia.org/wiki/File:Yongduam_01.JPG) |
-| 함덕해수욕장 | Hong Da Hyeon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg) |
-| 우도 | Abasaa | 퍼블릭 도메인 | [보기](https://commons.wikimedia.org/wiki/File:Udo_Island_01.JPG) |
-| 성산일출봉 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_03.jpg) |
-| 용머리해안 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Yongmeori_Coast.jpg) |
-| 대포 주상절리대 | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_01.jpg) |
-| 정방폭포 | Abasaa | 퍼블릭 도메인 | [보기](https://commons.wikimedia.org/wiki/File:Jeongbang_Waterfall_01.JPG) |
-| 곽지해수욕장 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg) |
-
-### 직접 그린 그림 (12곳)
-
-알맞은 저작권 없는 사진을 찾지 못한 곳은 이 저장소에서 직접 그린 SVG 그림을 씁니다. 색은 `docs/design.md` 의 `kid-*` 색, 모양은 굵은 검은 테두리로 화면과 맞췄습니다. 실제 풍경을 단순하게 나타낸 그림이라 모양이 정확하지는 않습니다.
+20곳 모두 이 저장소에서 직접 그린 SVG 그림을 씁니다(2026-12-01, 처음에는 위키미디어 CC0·퍼블릭 도메인 사진 8장과 섞어 썼으나 모양을 맞추려고 모두 그림으로 바꿈). 색은 `docs/design.md` 의 `kid-*` 색, 모양은 굵은 검은 테두리로 화면과 맞췄습니다. 실제 풍경을 단순하게 나타낸 그림이라 모양이 정확하지는 않습니다.
 
 - 파일은 `web/public/coast/` 에 있고, 웹이 `/coast/C001.svg` 같은 주소로 바로 내줍니다. DB 의 `image_url` · `image_source_url` 에도 이 상대 경로를 넣었습니다.
 - 출처 칸은 `image_credit` = "직접 그린 그림", `image_license` = "CC0" 입니다. 누구나 자유롭게 고치고 다시 써도 됩니다.
@@ -91,13 +76,21 @@
 | 파일 | 해안 명소 | 그린 것 |
 |---|---|---|
 | `C001.svg` | 이호테우해수욕장 | 방파제 끝에 마주 선 빨강·하양 말 등대, 해 질 녘 |
+| `C002.svg` | 용두암 | 바다에서 머리를 든 용 모양 바위, 공항 가까운 하늘의 비행기 |
+| `C003.svg` | 함덕해수욕장 | 얕고 맑은 바다, 흰 모래, 서우봉, 구명조끼 입은 아이 |
 | `C004.svg` | 월정리해변 | 맑은 물빛, 해변 카페, 파라솔, 풍력 발전기 |
+| `C005.svg` | 우도 | 누운 소를 닮은 섬, 하얀 해변, 등대, 배 |
+| `C006.svg` | 성산일출봉 | 바다 위로 솟은 분화구 봉우리 뒤로 떠오르는 해 |
 | `C007.svg` | 섭지코지 | 바다로 뻗은 언덕의 흰 등대, 멀리 성산일출봉 |
 | `C008.svg` | 표선해수욕장 | 썰물 때 드러난 둥근 모래밭, 모래 놀이 도구 |
+| `C009.svg` | 용머리해안 | 파도가 깎은 층층의 사암 절벽과 바닷가 길 |
 | `C010.svg` | 중문색달해수욕장 | 큰 파도와 서핑하는 아이, 여러 색 모래 |
+| `C011.svg` | 대포 주상절리대 | 육각형 돌기둥과 부서지는 파도, 전망대 난간 |
 | `C012.svg` | 외돌개 | 바다에 홀로 선 바위기둥과 소나무, 절벽 산책로 |
+| `C013.svg` | 정방폭포 | 절벽에서 바다로 바로 떨어지는 폭포와 물보라 |
 | `C014.svg` | 쇠소깍 | 바위 계곡 사이 초록 물, 전통 배 테우 |
 | `C015.svg` | 한담해안산책로 | 검은 바위 옆을 굽이도는 산책로, 바닷가 카페 |
+| `C016.svg` | 곽지해수욕장 | 넓은 모래밭과 돌로 둘러싼 용천수 노천탕 |
 | `C017.svg` | 협재해수욕장 | 에메랄드빛 바다, 흰 모래, 건너편 비양도 |
 | `C018.svg` | 모슬포항 | 고깃배, 빨간 등대, 겨울 방어 |
 | `C019.svg` | 송악산 둘레길 | 바다 절벽 위 둘레길, 멀리 산방산과 마라도 |

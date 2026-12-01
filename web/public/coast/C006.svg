@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="바다 위로 솟은 성산일출봉과 떠오르는 해 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#ffe4d8"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="320" cy="96" r="48" fill="#ff8a00"/>
+<path d="M320 30 V14 M262 48 L250 36 M378 48 L390 36 M240 96 H222 M400 96 H418" fill="none" stroke="#ff8a00" stroke-width="6"/>
+<path d="M-10 250 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M90 260 L170 150 Q320 118 470 150 L550 260 Z" fill="#c6ff1a"/>
+<path d="M170 150 Q320 182 470 150" fill="none"/>
+<path d="M200 170 L190 250 M250 178 L246 252 M300 182 V254 M350 182 L354 254 M400 178 L408 252 M445 168 L460 250" fill="none" stroke-width="4"/>
+<path d="M60 262 Q120 250 180 262 L150 290 L70 290 Z" fill="#c6ff1a"/>
+<path d="M60 320 q20 -10 40 0 t40 0 M420 310 q20 -10 40 0 t40 0 M260 340 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+<path d="M520 70 q12 -10 24 0 q12 -10 24 0" fill="none" stroke-width="4"/>
+</g>
+</svg>
