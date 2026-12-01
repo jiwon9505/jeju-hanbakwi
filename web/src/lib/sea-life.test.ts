@@ -6,7 +6,7 @@ import { bubbleSize, cellFor, levelOf, maxOf, roundNumber, yearRange, type SeaLi
 function cell(over: Partial<SeaLifeStat>): SeaLifeStat {
   return {
     taxon: "benthos", region: "east", season: "spring", samples: 100, species_count: 200,
-    density: 60, biomass: 600, top_species: ["소라"], years: [2015, 2021], ...over,
+    density: 60, biomass: 600, top_species: ["소라"], catch_species: ["소라"], years: [2015, 2021], ...over,
   };
 }
 
@@ -72,6 +72,8 @@ describe("글자 만들기", () => {
       expect(t.sec4Title).toBeTruthy();
       expect(t.seaError).toBeTruthy();
       expect(t.seaNoData).toBeTruthy();
+      expect(t.seaCatch).toBeTruthy();
+      expect(t.seaCatchNote).toContain("🧺");
     }
   });
 });

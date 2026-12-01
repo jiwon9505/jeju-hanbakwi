@@ -1,4 +1,4 @@
-// 계절 카드 하나 — 출현종 수, ㎡당 개체수, ㎡당 생물량(아이콘 다섯 칸), 자주 만난 친구.
+// 계절 카드 하나 — 출현종 수, ㎡당 개체수, ㎡당 생물량(아이콘 다섯 칸), 이 계절 대표 친구(수산물은 바구니 표시).
 import { SEASON_TEXT, TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 import { FEW_SAMPLES, levelOf, roundNumber, yearRange, type Season, type SeaLifeStat, type Taxon } from "@/lib/sea-life";
@@ -67,13 +67,22 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
         )}
       </div>
 
-      {/* 자주 만난 친구 */}
+      {/* 이 계절 대표 친구 — 수산물(어종)은 바구니 표시 */}
       <div>
         <div className="text-[15px]">{t.seaTop}</div>
         <ul className="mt-1 flex flex-wrap gap-1.5" lang="ko">
-          {cell.top_species.map((name) => (
-            <li key={name} className="rounded-pill border-2 border-kid-ink bg-white px-2.5 py-0.5 text-[15px]">{name}</li>
-          ))}
+          {cell.top_species.map((name) => {
+            const isCatch = cell.catch_species.includes(name);
+            return (
+              <li
+                key={name}
+                className={`rounded-pill border-2 border-kid-ink px-2.5 py-0.5 text-[15px] ${isCatch ? "bg-kid-yellow" : "bg-white"}`}
+              >
+                {isCatch && <span role="img" aria-label={t.seaCatch}>🧺 </span>}
+                {name}
+              </li>
+            );
+          })}
         </ul>
       </div>
 

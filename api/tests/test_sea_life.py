@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 from constants import REGIONS, SEASONS, TAXA
-from sea_life import STATION_REGION, month_season, round_seasons, summarize
+from collections import Counter
+
+from sea_life import STATION_REGION, is_catch, month_season, pick_signature, round_seasons, summarize
 
 
 def row(station="평대", date="2019-04-10", rnd="1", line="1", depth="5", species="소라", density="", biomass=""):
@@ -66,6 +68,38 @@ def test_built_summary_matches_choices():
     assert len(items) == len(TAXA) * len(REGIONS) * len(SEASONS)
     for it in items:
         assert it["taxon"] in TAXA and it["region"] in REGIONS and it["season"] in SEASONS
-        assert it["samples"] > 0 and len(it["top_species"]) <= 3
+        assert it["samples"] > 0 and len(it["top_species"]) <= 4
+        assert set(it["catch_species"]) <= set(it["top_species"])
+    # 한 권역 안에서는 계절끼리 대표 생물이 겹치지 않음
+    for taxon in TAXA:
+        for region in REGIONS:
+            picks = [sp for it in items if it["taxon"] == taxon and it["region"] == region for sp in it["top_species"]]
+            assert len(picks) == len(set(picks)), (taxon, region)
         if it["taxon"] == "seaweed":
             assert it["density"] is None
+
+
+def test_signature_never_repeats_across_seasons_in_a_region():
+    # 소라는 네 계절 모두 가장 흔하지만 한 계절에만 들어가고, 나머지 계절은 그 계절 특유의 종이 채움
+    cells = {
+        ("east", "spring"): (Counter({"소라": 10, "봄군소": 6}), 10),
+        ("east", "summer"): (Counter({"소라": 10, "여름해면": 6}), 10),
+        ("east", "autumn"): (Counter({"소라": 10, "가을산호": 6}), 10),
+        ("east", "winter"): (Counter({"소라": 3, "겨울불가사리": 2}), 3),
+    }
+    got = pick_signature(cells, "benthos", picks=2)
+    all_picks = [sp for v in got.values() for sp in v]
+    assert all_picks.count("소라") == 1
+    assert "여름해면" in got[("east", "summer")] and "가을산호" in got[("east", "autumn")]
+    # 겨울은 흔한 소라보다 겨울에만 유난히 많은 종을 먼저 대표로 고름
+    assert got[("east", "winter")][0] == "겨울불가사리"
+
+
+def test_catch_species_come_first_and_groups_last():
+    cells = {
+        ("north", "spring"): (Counter({"오분자기": 4, "예쁜해면": 4, "해면류": 4}), 10),
+        ("north", "summer"): (Counter({"바퀴고둥": 10}), 10),
+    }
+    got = pick_signature(cells, "benthos", picks=3)
+    assert got[("north", "spring")] == ["오분자기", "예쁜해면", "해면류"]
+    assert is_catch("seaweed", "큰열매모자반") and not is_catch("seaweed", "무절산호조류")

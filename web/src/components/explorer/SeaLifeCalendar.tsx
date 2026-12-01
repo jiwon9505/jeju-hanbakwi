@@ -104,6 +104,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
 
         <div className="mt-6 flex flex-col gap-1 text-[13px] text-kid-ink/70">
           <span>{t.seaMethod}</span>
+          <span>{t.seaCatchNote}</span>
           {t.seaKoNames && <span>{t.seaKoNames}</span>}
           <a href="https://www.data.go.kr/data/15110776/fileData.do" target="_blank" rel="noreferrer" className="underline">
             {t.seaSource}

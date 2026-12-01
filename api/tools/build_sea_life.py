@@ -19,7 +19,7 @@ from sea_life import summarize  # noqa: E402
 
 RAW = API / "data" / "raw"
 OUT = API.parent / "supabase"
-COLUMNS = ["taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species", "years"]
+COLUMNS = ["taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species", "catch_species", "years"]
 
 
 def read(name: str) -> list[dict]:

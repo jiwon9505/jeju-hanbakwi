@@ -86,7 +86,8 @@ def test_sea_life_all_and_shape(client):
     body = client.get("/sea-life").json()
     assert body["total"] == 4
     assert set(body["items"][0]) == {
-        "taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species", "years",
+        "taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species",
+        "catch_species", "years",
     }
 
 

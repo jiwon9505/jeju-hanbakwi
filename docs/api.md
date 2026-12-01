@@ -50,10 +50,10 @@
   "lng": 126.512,
   "overview": "용이 머리를 든 모양의 바위입니다.",
   "kid_tip": "바위 위로 올라가지 말고 난간 안에서 봐요.",
-  "image_url": "https://upload.wikimedia.org/...",
-  "image_credit": "Abasaa",
-  "image_license": "퍼블릭 도메인",
-  "image_source_url": "https://commons.wikimedia.org/wiki/File:Yongduam_01.JPG"
+  "image_url": "/coast/C002.svg",
+  "image_credit": "직접 그린 그림",
+  "image_license": "CC0",
+  "image_source_url": "/coast/C002.svg"
 }
 ```
 
@@ -61,7 +61,7 @@
 - `kind`: `beach`(해변) · `sight`(명소) · `port`(포구·항) · `island`(섬)
 - `region`: `east` · `west` · `south` · `north` (화면 탭 순서도 동 → 서 → 남 → 북)
 - 사진 네 칸(`image_url`, `image_credit`, `image_license`, `image_source_url`)은 모두 `null` 일 수 있습니다. 화면은 **네 칸이 다 있을 때만** 사진을 보여 주고, 출처를 사진 아래에 함께 적습니다.
-- 사진은 두 가지입니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
+- 지금 20곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
 
 ### Itinerary (일정)
 
@@ -199,7 +199,8 @@
       "species_count": 215,
       "density": 64.4,
       "biomass": 606.9,
-      "top_species": ["바퀴고둥", "소라", "보라성게"],
+      "top_species": ["보라성게", "분홍멍게", "마대오분자기", "왜곱슬거미불가사리"],
+      "catch_species": ["보라성게", "마대오분자기"],
       "years": [2015, 2018, 2019, 2020, 2021]
     }
   ],
@@ -211,7 +212,8 @@
 - `species_count`: 그 칸의 모든 조사에서 한 번이라도 나온 종의 수입니다(누적).
 - `density`: 조사 한 번의 평균 개체수(마리/㎡)입니다. **해조류는 원본에 개체수가 없어 `null` 입니다.**
 - `biomass`: 조사 한 번의 평균 생물량(g/㎡)입니다. 해조류 원본 단위는 gWWt/㎡입니다. 저서동물 원본에는 단위가 적혀 있지 않습니다.
-- `top_species`: 가장 많은 조사에서 나온 종, 최대 3개입니다.
+- `top_species`: 그 권역·계절의 **대표 생물**, 최대 4개입니다. 그 칸에서 자주 나오면서 다른 곳보다 유난히 많이 나온 종을 고르고, **한 권역 안에서는 계절끼리 같은 종을 쓰지 않습니다.** 수산 생물은 먼저, '해면류'처럼 무리 이름은 나중에 고릅니다. 계산은 `api/sea_life.py` 의 `pick_signature`.
+- `catch_species`: `top_species` 중 잡거나 따는 수산 생물(어종)입니다. 원본 조사에 물고기(어류)는 없어서 소라·전복·오분자기·성게·해삼·미역·감태·모자반 등이 해당합니다. 목록은 `sea_life.py` 의 `CATCH_BENTHOS` · `CATCH_SEAWEED`.
 - 정점 '용운'은 어느 마을인지 확인하지 못해 요약에서 뺐습니다. 일자와 차수가 모두 없는 해조류 2020년 자료도 계절을 알 수 없어 뺐습니다.
 
 ### GET /weather

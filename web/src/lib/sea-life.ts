@@ -21,7 +21,10 @@ export interface SeaLifeStat {
   density: number | null;
   /** 조사 한 번 평균 생물량(g/㎡) */
   biomass: number | null;
+  /** 이 권역·계절의 대표 생물(권역 안에서 계절끼리 겹치지 않음, 최대 4개) */
   top_species: string[];
+  /** 그중 잡거나 따는 수산 생물(어종) */
+  catch_species: string[];
   years: number[];
 }
 

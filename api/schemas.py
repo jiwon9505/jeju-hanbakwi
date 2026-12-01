@@ -60,7 +60,8 @@ class SeaLifeStat(BaseModel):
     species_count: int                    # 출현종 수 (누적)
     density: float | None = None          # 조사 한 번 평균 개체수 (마리/㎡). 해조류는 null
     biomass: float | None = None          # 조사 한 번 평균 생물량 (g/㎡)
-    top_species: list[str] = []           # 가장 자주 나온 종 3개
+    top_species: list[str] = []           # 계절 대표 생물 (권역 안에서 계절끼리 겹치지 않음, 최대 4개)
+    catch_species: list[str] = []         # 그중 수산 생물(어종)
     years: list[int] = []
 
 
