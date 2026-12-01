@@ -1,5 +1,6 @@
 // 한눈에 보기 — 권역(줄) × 계절(칸) 동그라미 판. 동그라미 넓이 = ㎡당 생물량, 안의 숫자 = 출현종 수.
 // 줄을 누르면 그 권역이 아래 계절 카드에 펼쳐집니다.
+// 넓은 화면에서는 옆의 계절 카드 높이만큼 늘어나 빈 여백이 생기지 않게, 내용 크기로 세로 가운데(lg:self-center)에 둡니다.
 import { REGION_ORDER } from "@/lib/explorer-data";
 import { REGION_TEXT, SEASON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
@@ -13,10 +14,10 @@ export function SeaGlance({ items, taxon, region, onPick, lang, t }: {
   const max = maxOf(items, taxon, "biomass");
 
   return (
-    <div className="rounded-card border-[2.5px] border-kid-ink bg-white p-4">
+    <div className="rounded-card border-[2.5px] border-kid-ink bg-white p-3.5 lg:self-center">
       <div className="font-display text-xl">{t.seaGlance}</div>
       <p className="mt-1 text-[15px] text-kid-ink/70">{t.seaGlanceNote}</p>
-      <div className="mt-3 grid grid-cols-[56px_repeat(4,minmax(0,1fr))] items-center gap-y-1 text-center">
+      <div className="mt-2.5 grid grid-cols-[56px_repeat(4,minmax(0,1fr))] items-center gap-y-1 text-center">
         <span />
         {SEASONS.map((s) => (
           <span key={s} className="text-[15px]">
