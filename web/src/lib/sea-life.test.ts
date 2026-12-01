@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchSeaLife } from "./api";
 import { UI_TEXT } from "./explorer-i18n";
-import { bubbleSize, cellFor, levelOf, maxOf, roundNumber, yearRange, type SeaLifeStat } from "./sea-life";
+import { bubbleSize, cellFor, fishMeta, levelOf, maxOf, roundNumber, yearRange, type SeaLifeStat } from "./sea-life";
 
 function cell(over: Partial<SeaLifeStat>): SeaLifeStat {
   return {
     taxon: "benthos", region: "east", season: "spring", samples: 100, species_count: 200,
-    density: 60, biomass: 600, top_species: ["소라"], catch_species: ["소라"], years: [2015, 2021], ...over,
+    density: 60, biomass: 600, top_species: ["소라"], catch_species: ["소라"], years: [2015, 2021],
+    fish_species: ["옥돔"], fish_count: 40, fish_days: 80, ...over,
   };
 }
 
@@ -74,6 +75,9 @@ describe("글자 만들기", () => {
       expect(t.seaNoData).toBeTruthy();
       expect(t.seaCatch).toBeTruthy();
       expect(t.seaCatchNote).toContain("🧺");
+      expect(t.seaFish).toBeTruthy();
+      expect(t.seaFishMeta).toContain("{days}");
+      expect(t.seaFishMeta).toContain("{count}");
     }
   });
 });
@@ -86,5 +90,15 @@ describe("fetchSeaLife", () => {
     vi.stubGlobal("fetch", fetchMock);
     expect(await fetchSeaLife()).toHaveLength(4);
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/sea-life$/);
+  });
+});
+
+describe("fishMeta", () => {
+  it("틀에 위판한 날 수와 종 수를 넣어요", () => {
+    expect(fishMeta("수협 위판 {days}일 · {count}종", 80, 47)).toBe("수협 위판 80일 · 47종");
+  });
+
+  it("값이 없으면(해조류 줄 등) 빈 글자", () => {
+    expect(fishMeta("{days} · {count}", null, null)).toBe("");
   });
 });

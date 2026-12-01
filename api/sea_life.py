@@ -14,6 +14,8 @@
 - 계절 대표 생물(top_species)은 "그 권역·계절에서 자주 보이면서, 다른 곳보다 유난히 많이 보이는 종"을 고릅니다.
   늘 어디서나 나오는 종(감태·소라)만 네 계절 내내 반복되지 않도록, 한 권역 안에서는 계절끼리 같은 종을 쓰지 않습니다.
   잡아서 먹거나 파는 수산 생물(어종·해조류, CATCH_* 표)은 점수를 두 배로 쳐서 먼저 고릅니다.
+- 물고기(fish_species)는 마을어장 조사에 없어서, 수협 위판 기록(공공데이터 15059417)으로 만듭니다.
+  "그 바다의 수협에 그 계절 며칠이나 올라왔나"를 조사 횟수처럼 써서 같은 방식(pick_signature)으로 고릅니다.
 """
 
 from collections import Counter, defaultdict
@@ -48,6 +50,8 @@ STATION_REGION = {
 # (원본 조사에는 물고기(어류)가 없어서, 해녀가 잡는 패류·극피동물·연체동물과 먹는 해조류가 '어종'입니다)
 CATCH_BENTHOS = ("소라", "전복", "오분자기", "해삼", "보라성게", "말똥성게", "문어", "홍합", "군소")
 CATCH_SEAWEED = ("감태", "미역", "톳", "우뭇가사리", "모자반", "청각", "꼬시래기", "도박", "파래", "가시리", "진두발")
+# 제주를 대표하는 물고기 — 물고기를 고를 때 같은 배수로 먼저 고릅니다 (모슬포 겨울 방어, 여름 자리돔 등)
+JEJU_FISH = ("옥돔", "갈치", "자리돔", "방어", "고등어", "다금바리", "벵에돔", "참돔")
 PICKS = 4          # 계절마다 대표 생물 수
 CATCH_BONUS = 2.0  # 수산 생물 점수 배수
 MAX_LIFT = 5.0     # 드물게 한두 번 나온 종이 '유난히 많다'로 튀지 않게 상한
@@ -55,7 +59,7 @@ GROUP_PENALTY = 0.4  # '해면류'·'멍게과'처럼 종이 아니라 무리 �
 
 
 def is_catch(taxon: str, species: str) -> bool:
-    words = CATCH_BENTHOS if taxon == "benthos" else CATCH_SEAWEED
+    words = {"benthos": CATCH_BENTHOS, "seaweed": CATCH_SEAWEED, "fish": JEJU_FISH}[taxon]
     return any(w in species for w in words)
 
 
@@ -191,3 +195,34 @@ def _mean(values: list[float | None]) -> float | None:
     """값이 있는 조사만으로 평균. 하나도 없으면 None(화면에 '자료 없음')."""
     got = [v for v in values if v is not None]
     return round(sum(got) / len(got), 1) if got else None
+
+
+# 수협 → 권역. tools/fetch_fish.py 의 COOPS 와 같습니다. (양식 수협 516 은 기른 물고기라 받지 않음)
+COOP_REGION = {"370": "north", "371": "north", "369": "east", "368": "south", "372": "west", "373": "west"}
+FISH_CODE_PREFIXES = ("61", "71")  # 수산물 표준코드에서 어류. 62 패류 · 63 갑각류 · 64 두족류 등은 뺌
+
+
+def fish_name(name: str) -> str:
+    """'갈치류' → '갈치'. 위판 이름의 '류'는 종이 아니라 묶음이라 화면에는 떼고 보여 줍니다."""
+    name = name.strip()
+    return name[:-1] if name.endswith("류") and len(name) > 2 else name
+
+
+def summarize_fish(rows: list[dict], picks: int = PICKS) -> dict[tuple[str, str], dict]:
+    """위판 줄들 → (권역, 계절) 마다 {위판한 날 수, 물고기 종 수, 대표 물고기}. 계절끼리 대표 물고기는 겹치지 않음."""
+    days: dict[tuple[str, str], set] = defaultdict(set)
+    seen: dict[tuple[str, str], dict[str, set]] = defaultdict(lambda: defaultdict(set))
+    for r in rows:
+        region = COOP_REGION.get(r["mxtrCode"])
+        season = month_season(f"{r['csmtDe'][:4]}-{r['csmtDe'][4:6]}-01")
+        if not region or not season:
+            continue
+        key = (region, season)
+        days[key].add(r["csmtDe"])  # 그 바다 수협에 무엇이든 위판한 날
+        name = fish_name(r["mprcStdCodeNm"])
+        if r["mprcStdCode"].startswith(FISH_CODE_PREFIXES) and not name.startswith("기타"):
+            seen[key][name].add(r["csmtDe"])
+
+    cells = {key: (Counter({sp: len(d) for sp, d in seen[key].items()}), len(days[key])) for key in days}
+    chosen = pick_signature(cells, "fish", picks)
+    return {key: {"fish_days": n, "fish_count": len(c), "fish_species": chosen[key]} for key, (c, n) in cells.items()}

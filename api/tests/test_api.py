@@ -88,6 +88,7 @@ def test_sea_life_all_and_shape(client):
     assert set(body["items"][0]) == {
         "taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species",
         "catch_species", "years",
+        "fish_species", "fish_count", "fish_days",
     }
 
 

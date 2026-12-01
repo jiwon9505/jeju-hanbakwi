@@ -26,6 +26,12 @@ export interface SeaLifeStat {
   /** 그중 잡거나 따는 수산 생물(어종) */
   catch_species: string[];
   years: number[];
+  /** 그 바다에서 잡히는 대표 물고기(수협 위판 기록, 저서동물 줄에만) */
+  fish_species: string[];
+  /** 위판된 물고기 종 수 */
+  fish_count: number | null;
+  /** 위판한 날 수 */
+  fish_days: number | null;
 }
 
 /** 조사가 이보다 적으면 숫자가 들쭉날쭉하니 "조사가 적어요" 표시를 붙입니다. */
@@ -66,4 +72,10 @@ export function yearRange(years: number[]): string {
 /** 1234.5 → "1,235" (소수점 없이, 언어별 자리 구분) */
 export function roundNumber(value: number, locale: string): string {
   return Math.round(value).toLocaleString(locale);
+}
+
+/** "수협 위판 {days}일 · {count}종" 같은 틀에 숫자를 넣어요. 값이 없으면 빈 글자. */
+export function fishMeta(template: string, days: number | null, count: number | null): string {
+  if (days == null || count == null) return "";
+  return template.replace("{days}", String(days)).replace("{count}", String(count));
 }

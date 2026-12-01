@@ -57,7 +57,7 @@ class SupabaseRepo:
         return result.data, result.count or 0
 
     # ---------- 마을어장 생물 조사 요약 ----------
-    SEA_LIFE_COLUMNS = "taxon,region,season,samples,species_count,density,biomass,top_species,catch_species,years"
+    SEA_LIFE_COLUMNS = "taxon,region,season,samples,species_count,density,biomass,top_species,catch_species,years,fish_species,fish_count,fish_days"
 
     def list_sea_life(self, taxon=None, region=None, season=None):
         """권역 × 계절 요약 칸들. 32칸뿐이라 쪽을 나누지 않습니다. 순서는 화면이 정합니다. → (목록, 전체 개수)"""

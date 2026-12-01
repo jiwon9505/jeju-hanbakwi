@@ -63,6 +63,9 @@ class SeaLifeStat(BaseModel):
     top_species: list[str] = []           # 계절 대표 생물 (권역 안에서 계절끼리 겹치지 않음, 최대 4개)
     catch_species: list[str] = []         # 그중 수산 생물(어종)
     years: list[int] = []
+    fish_species: list[str] = []          # 그 바다에서 잡히는 대표 물고기 (수협 위판 기록, 저서동물 줄에만)
+    fish_count: int | None = None         # 위판된 물고기 종 수
+    fish_days: int | None = None          # 위판한 날 수
 
 
 class SeaLifeList(BaseModel):

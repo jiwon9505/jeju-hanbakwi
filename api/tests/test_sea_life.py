@@ -6,7 +6,11 @@ from pathlib import Path
 from constants import REGIONS, SEASONS, TAXA
 from collections import Counter
 
-from sea_life import STATION_REGION, is_catch, month_season, pick_signature, round_seasons, summarize
+from datetime import date
+
+from sea_life import (COOP_REGION, STATION_REGION, fish_name, is_catch, month_season, pick_signature,
+                      round_seasons, summarize, summarize_fish)
+from tools.fetch_fish import COOPS, last_twelve_months
 
 
 def row(station="평대", date="2019-04-10", rnd="1", line="1", depth="5", species="소라", density="", biomass=""):
@@ -70,13 +74,18 @@ def test_built_summary_matches_choices():
         assert it["taxon"] in TAXA and it["region"] in REGIONS and it["season"] in SEASONS
         assert it["samples"] > 0 and len(it["top_species"]) <= 4
         assert set(it["catch_species"]) <= set(it["top_species"])
+        if it["taxon"] == "seaweed":
+            assert it["density"] is None
     # 한 권역 안에서는 계절끼리 대표 생물이 겹치지 않음
     for taxon in TAXA:
         for region in REGIONS:
             picks = [sp for it in items if it["taxon"] == taxon and it["region"] == region for sp in it["top_species"]]
             assert len(picks) == len(set(picks)), (taxon, region)
-        if it["taxon"] == "seaweed":
-            assert it["density"] is None
+    # 물고기도 권역 안에서 계절끼리 겹치지 않고, 해조류 줄은 비어 있음
+    for region in REGIONS:
+        fish = [sp for it in items if it["taxon"] == "benthos" and it["region"] == region for sp in it["fish_species"]]
+        assert len(fish) == len(set(fish)), region
+    assert all(not it["fish_species"] for it in items if it["taxon"] == "seaweed")
 
 
 def test_signature_never_repeats_across_seasons_in_a_region():
@@ -103,3 +112,29 @@ def test_catch_species_come_first_and_groups_last():
     got = pick_signature(cells, "benthos", picks=3)
     assert got[("north", "spring")] == ["오분자기", "예쁜해면", "해면류"]
     assert is_catch("seaweed", "큰열매모자반") and not is_catch("seaweed", "무절산호조류")
+
+
+def fish_row(day="20260715", coop="372", code="610101", name="갈치류"):
+    return {"csmtDe": day, "mxtrCode": coop, "mprcStdCode": code, "mprcStdCodeNm": name}
+
+
+def test_fish_summary_counts_days_and_keeps_only_fish():
+    rows = [
+        fish_row(), fish_row(name="자리돔"), fish_row(day="20260716"),     # 한림(서) 여름 이틀
+        fish_row(code="640100", name="문어"),                            # 두족류는 물고기가 아님
+        fish_row(name="기타돔류"),                                       # '기타'는 이름이 아니라 뺌
+        fish_row(coop="516", name="넙치"),                               # 양식 수협은 받지 않음
+        fish_row(day="20260110", coop="368", name="옥돔"),               # 서귀포(남) 겨울
+    ]
+    got = summarize_fish(rows)
+    assert got[("west", "summer")] == {"fish_days": 2, "fish_count": 2, "fish_species": ["갈치", "자리돔"]}
+    assert got[("south", "winter")]["fish_species"] == ["옥돔"]
+    assert ("west", "winter") not in got
+
+
+def test_fish_helpers():
+    assert fish_name("갈치류") == "갈치" and fish_name("방어") == "방어" and fish_name("류") == "류"
+    assert is_catch("fish", "방어") and not is_catch("fish", "보구치")
+    assert COOPS == COOP_REGION  # 받는 수협과 요약하는 수협이 같아야 함
+    assert last_twelve_months(date(2026, 12, 1)) == ("20251201", "20261130")
+    assert last_twelve_months(date(2026, 1, 15)) == ("20250101", "20251231")

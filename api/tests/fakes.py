@@ -74,6 +74,8 @@ def make_sea(taxon: str, region: str, season: str, samples: int, biomass: float 
         "species_count": samples * 2, "density": 50.0 if taxon == "benthos" else None, "biomass": biomass,
         "top_species": ["소라", "보라성게"] if taxon == "benthos" else ["감태"],
         "catch_species": ["소라", "보라성게"] if taxon == "benthos" else ["감태"], "years": [2020],
+        "fish_species": ["옥돔", "갈치"] if taxon == "benthos" else [], "fish_count": 40 if taxon == "benthos" else None,
+        "fish_days": 80 if taxon == "benthos" else None,
     }
 
 

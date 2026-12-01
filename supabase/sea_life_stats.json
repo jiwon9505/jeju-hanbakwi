@@ -23,7 +23,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "황돔",
+   "옥돔",
+   "갈치",
+   "참돔"
+  ],
+  "fish_count": 43,
+  "fish_days": 83
  },
  {
   "taxon": "benthos",
@@ -45,7 +53,15 @@
    2018,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "자리돔",
+   "멸치",
+   "고등어",
+   "벤자리"
+  ],
+  "fish_count": 42,
+  "fish_days": 87
  },
  {
   "taxon": "benthos",
@@ -70,7 +86,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "은밀복",
+   "벵에돔",
+   "자바리",
+   "삼치"
+  ],
+  "fish_count": 40,
+  "fish_days": 72
  },
  {
   "taxon": "benthos",
@@ -91,7 +115,15 @@
   ],
   "years": [
    2020
-  ]
+  ],
+  "fish_species": [
+   "까치복",
+   "참복",
+   "방어",
+   "부시리"
+  ],
+  "fish_count": 42,
+  "fish_days": 74
  },
  {
   "taxon": "benthos",
@@ -116,7 +148,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "부세",
+   "서대",
+   "백조기",
+   "농어"
+  ],
+  "fish_count": 59,
+  "fish_days": 84
  },
  {
   "taxon": "benthos",
@@ -139,7 +179,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "촉수",
+   "멸치",
+   "참돔",
+   "벤자리"
+  ],
+  "fish_count": 61,
+  "fish_days": 87
  },
  {
   "taxon": "benthos",
@@ -162,7 +210,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "다금바리",
+   "도다리",
+   "참조기",
+   "옥돔"
+  ],
+  "fish_count": 58,
+  "fish_days": 79
  },
  {
   "taxon": "benthos",
@@ -183,7 +239,15 @@
   ],
   "years": [
    2020
-  ]
+  ],
+  "fish_species": [
+   "참복",
+   "방어",
+   "병어",
+   "보리멸"
+  ],
+  "fish_count": 47,
+  "fish_days": 80
  },
  {
   "taxon": "benthos",
@@ -209,7 +273,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "옥돔",
+   "보구치",
+   "민어",
+   "수조기"
+  ],
+  "fish_count": 20,
+  "fish_days": 84
  },
  {
   "taxon": "benthos",
@@ -234,7 +306,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "은대구",
+   "붕장어",
+   "먹장어",
+   "가오리"
+  ],
+  "fish_count": 18,
+  "fish_days": 78
  },
  {
   "taxon": "benthos",
@@ -257,7 +337,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "갈치",
+   "고등어",
+   "옥두어",
+   "전갱이"
+  ],
+  "fish_count": 20,
+  "fish_days": 73
  },
  {
   "taxon": "benthos",
@@ -276,7 +364,15 @@
   "catch_species": [],
   "years": [
    2020
-  ]
+  ],
+  "fish_species": [
+   "참돔",
+   "삼치",
+   "조피볼락",
+   "달고기"
+  ],
+  "fish_count": 19,
+  "fish_days": 75
  },
  {
   "taxon": "benthos",
@@ -302,7 +398,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "붉은메기",
+   "흑돔",
+   "옥돔",
+   "불볼락"
+  ],
+  "fish_count": 48,
+  "fish_days": 84
  },
  {
   "taxon": "benthos",
@@ -325,7 +429,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "고등어",
+   "갈치",
+   "전갱이",
+   "황돔"
+  ],
+  "fish_count": 40,
+  "fish_days": 85
  },
  {
   "taxon": "benthos",
@@ -350,7 +462,15 @@
    2019,
    2020,
    2021
-  ]
+  ],
+  "fish_species": [
+   "망치고등어",
+   "샛돔",
+   "참조기",
+   "삼치"
+  ],
+  "fish_count": 48,
+  "fish_days": 81
  },
  {
   "taxon": "benthos",
@@ -371,7 +491,15 @@
   ],
   "years": [
    2020
-  ]
+  ],
+  "fish_species": [
+   "꼬치고기",
+   "은밀복",
+   "방어",
+   "수조기"
+  ],
+  "fish_count": 49,
+  "fish_days": 79
  },
  {
   "taxon": "seaweed",
@@ -397,7 +525,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -423,7 +554,10 @@
    2017,
    2018,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -448,7 +582,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -470,7 +607,10 @@
   "years": [
    2015,
    2016
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -496,7 +636,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -522,7 +665,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -549,7 +695,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -570,7 +719,10 @@
   ],
   "years": [
    2016
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -596,7 +748,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -623,7 +778,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -650,7 +808,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -671,7 +832,10 @@
   ],
   "years": [
    2016
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -698,7 +862,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -726,7 +893,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -752,7 +922,10 @@
    2018,
    2019,
    2021
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  },
  {
   "taxon": "seaweed",
@@ -774,6 +947,9 @@
   ],
   "years": [
    2016
-  ]
+  ],
+  "fish_species": [],
+  "fish_count": null,
+  "fish_days": null
  }
 ]
