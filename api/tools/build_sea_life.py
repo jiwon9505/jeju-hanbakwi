@@ -27,12 +27,15 @@ def read(name: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def sql_value(value) -> str:
+TEXT_ARRAYS = {"top_species", "catch_species"}  # 빈 목록이어도 글자 목록(text[])으로 적어야 해서 칸 이름으로 정함
+
+
+def sql_value(value, column: str = "") -> str:
     if value is None:
         return "null"
     if isinstance(value, list):
         inner = ",".join(f'"{v}"' if isinstance(v, str) else str(v) for v in value)
-        kind = "text[]" if value and isinstance(value[0], str) else "int[]"
+        kind = "text[]" if column in TEXT_ARRAYS else "int[]"
         return f"'{{{inner}}}'::{kind}"
     if isinstance(value, (int, float)):
         return repr(value)
@@ -47,7 +50,7 @@ def main():
     print("빠진 줄 - 저서동물:", dict(skip_b), "/ 해조류:", dict(skip_s))
 
     (OUT / "sea_life_stats.json").write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    rows = ",\n".join("  (" + ", ".join(sql_value(it[c]) for c in COLUMNS) + ")" for it in items)
+    rows = ",\n".join("  (" + ", ".join(sql_value(it[c], c) for c in COLUMNS) + ")" for it in items)
     update = ",\n  ".join(f"{c} = excluded.{c}" for c in COLUMNS[3:])
     (OUT / "seed_sea_life.sql").write_text(
         "-- seed_sea_life.sql — 마을어장 생물 조사 요약 (권역 × 계절)\n"
