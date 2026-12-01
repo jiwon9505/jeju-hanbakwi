@@ -1,11 +1,12 @@
 // 낱말 카드 아래 한 곳에 모은 해녀 삼춘 이야기. 낱말 단추로 이야기를 고르고, 그 자리에서 그림 영상을 봅니다.
 // 카드마다 이야기를 넣으면 카드가 길어져서, 이야기는 여기 한 군데에만 둡니다.
+// 바탕은 고른 낱말 카드 색의 옅은(파스텔) 색이라, 어느 카드의 이야기인지 색으로도 짝이 보입니다.
 "use client";
 
 import { useState } from "react";
 import { Clapperboard } from "lucide-react";
 import { StoryPlayer } from "./haenyeo/StoryPlayer";
-import { WORD_TONE } from "./wordTone";
+import { WORD_TONE, WORD_TONE_LIGHT } from "./wordTone";
 import { WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
@@ -28,7 +29,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
   }
 
   return (
-    <div className="mt-8 rounded-[22px] border-[2.5px] border-kid-ink bg-kid-ink p-5 text-white shadow-pop-lg sm:p-6">
+    <div className={`mt-8 rounded-[22px] border-[2.5px] border-kid-ink p-5 text-kid-ink shadow-pop-lg sm:p-6 ${WORD_TONE_LIGHT[w.tone]}`}>
       <h3 className="font-display text-[clamp(24px,3vw,32px)] leading-tight">{t.storyLabel}</h3>
       <div role="group" aria-label={t.storyLabel} className="mt-4 flex flex-wrap gap-2">
         {WORDS.map((x, i) => (
@@ -38,7 +39,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
             lang="ko"
             aria-pressed={i === picked}
             onClick={() => pick(i)}
-            className={`min-h-11 rounded-pill border-2 px-4 text-lg ${i === picked ? `border-white text-kid-ink ${WORD_TONE[x.tone]}` : "border-white/60 bg-transparent text-white"}`}
+            className={`min-h-11 rounded-pill border-2 px-4 text-lg border-kid-ink ${i === picked ? `${WORD_TONE[x.tone]} shadow-pop` : "bg-white"}`}
           >
             {x.word}
           </button>
@@ -61,7 +62,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
           </button>
         </div>
         {open && (
-          <div className="text-kid-ink">
+          <div>
             <StoryPlayer key={w.video} id={w.video} word={w.word} lang={lang} t={t} onClose={close} />
           </div>
         )}
