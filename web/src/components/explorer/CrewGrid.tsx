@@ -18,11 +18,14 @@ const CARD_STYLE: Record<CrewId, string> = {
 
 export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
   const [speaking, setSpeaking] = useState<CrewId | null>(null);
+  // 누를 때마다 캐릭터가 '퐁' 하고 펌핑. 같은 카드를 또 눌러도 다시 움직이게 번호를 올려 그림을 새로 그립니다.
+  const [pump, setPump] = useState<{ id: CrewId; n: number } | null>(null);
 
   // 화면을 떠나면 말하던 것을 멈춥니다.
   useEffect(() => stopSpeaking, []);
 
   function greet(id: CrewId) {
+    setPump((p) => ({ id, n: (p?.n ?? 0) + 1 }));
     const voice = CREW_SPEECH[id];
     const started = speakKorean(voice.text, voice, () => setSpeaking(null));
     setSpeaking(started ? id : null);
@@ -49,7 +52,12 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
                 on ? "ring-4 ring-white outline-[3px] outline-kid-ink outline" : "shadow-pop"
               }`}
             >
-              <CrewCharacter id={id} size={80} />
+              <span
+                key={pump?.id === id ? pump.n : 0}
+                className={`inline-flex shrink-0 ${pump?.id === id ? "crew-pump" : ""}`}
+              >
+                <CrewCharacter id={id} size={80} />
+              </span>
               <span className="min-w-0">
                 <span className="block font-display text-[26px] leading-tight">
                   {name}{" "}

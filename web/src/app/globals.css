@@ -165,7 +165,20 @@ body {
 @keyframes intro-jump { 40% { transform: translateY(24px) scale(1.1, 0.9); } to { transform: translateY(-120vh); } }
 @keyframes intro-leave { 60% { opacity: 1; } to { opacity: 0; transform: translateY(-40px); } }
 
+/* 크루 카드를 누르면 캐릭터가 꾹 눌렸다가 통 튀어 오르는 '펌핑' (CrewGrid) */
+.crew-pump {
+  transform-origin: 50% 100%;
+  animation: crew-pump 0.6s ease-out;
+}
+@keyframes crew-pump {
+  20% { transform: scale(1.18, 0.8); }
+  45% { transform: translateY(-10px) scale(0.9, 1.15); }
+  65% { transform: translateY(0) scale(1.06, 0.95); }
+  85% { transform: scale(0.98, 1.02); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .crew-pump { animation: none !important; }
   .intro-screen *,
   .intro-screen,
   .intro-bob,
