@@ -3,7 +3,6 @@
 // 핵심 구성 1 — 4대 권역 해안. 권역 탭과 명소를 누르면 같은 자리에서 내용이 바뀝니다.
 import { useState } from "react";
 import { JejuMap } from "./JejuMap";
-import { LookOnlyIcon } from "./LookOnlyIcon";
 import { NearbyKids } from "./NearbyKids";
 import { SpotPhoto } from "./SpotPhoto";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
@@ -138,14 +137,6 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 </button>
               );
             })}
-            <a
-              href="#manners"
-              className="flex min-h-12 flex-wrap items-center gap-2.5 rounded-3xl border-2 border-kid-ink bg-kid-yellow px-4 py-2 no-underline"
-            >
-              <LookOnlyIcon />
-              <span className="font-display text-lg">{t.badge}</span>
-              <span className="ml-auto text-sm">{t.badgeSide}</span>
-            </a>
           </div>
         </div>
       </div>
