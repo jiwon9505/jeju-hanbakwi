@@ -50,6 +50,25 @@ class CoastSpotList(BaseModel):
     total: int
 
 
+class SeaLifeStat(BaseModel):
+    """마을어장 생물 조사 요약 한 칸 (분류 × 권역 × 계절)"""
+
+    taxon: str                            # benthos(저서동물) · seaweed(해조류)
+    region: str                           # east · west · south · north
+    season: str                           # spring · summer · autumn · winter
+    samples: int                          # 조사 횟수
+    species_count: int                    # 출현종 수 (누적)
+    density: float | None = None          # 조사 한 번 평균 개체수 (마리/㎡). 해조류는 null
+    biomass: float | None = None          # 조사 한 번 평균 생물량 (g/㎡)
+    top_species: list[str] = []           # 가장 자주 나온 종 3개
+    years: list[int] = []
+
+
+class SeaLifeList(BaseModel):
+    items: list[SeaLifeStat]
+    total: int
+
+
 class Meta(BaseModel):
     themes: list[str]
     areas: list[str]

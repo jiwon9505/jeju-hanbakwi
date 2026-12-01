@@ -1,0 +1,129 @@
+"""마을어장 생물 조사(공공데이터) → 권역(동서남북) × 계절 요약. 화면에 보여 줄 숫자를 여기서 만듭니다.
+
+원본: 공공데이터포털 '제주특별자치도_마을어장 생태환경 해조류 데이터' (15110779),
+      '제주특별자치도_마을어장 생태환경 저서동물 데이터' (15110776). 제주특별자치도 해양수산연구원 조사.
+이 파일은 순수 함수만 둡니다(파일·DB 를 만지지 않음). 읽고 쓰는 일은 tools/build_sea_life.py 가 합니다.
+
+요약 방법 (왜 이렇게 하는지)
+- "조사 한 번" = 같은 해·차수·날짜·정점·라인·수심. 정점마다 조사 횟수가 달라서, 개체수·생물량은
+  조사 한 번에 나온 값을 모두 더한 뒤 조사 횟수로 나눈 '평균'으로 비교합니다.
+- 출현종 수는 그 권역·계절의 모든 조사에서 한 번이라도 나온 종의 수(누적)입니다. 조사가 많을수록 커지므로
+  화면에 조사 횟수를 함께 적습니다.
+- 계절은 측정 일자의 달로 정합니다(3~5 봄, 6~8 여름, 9~11 가을, 12~2 겨울).
+  일자가 빈 줄은 같은 차수의 일자가 있는 줄에서 가장 많은 계절을 따릅니다(차수는 계절별 조사 순서).
+"""
+
+from collections import Counter, defaultdict
+
+from constants import REGIONS, SEASONS, TAXA  # noqa: E402  (선택지는 constants.py 한 곳에서)
+
+# 정점(마을) → 권역. 웹 지도의 해안 명소와 같은 기준입니다.
+#   북: 제주시 동 지역·조천·추자  /  동: 구좌·우도·성산·표선  /  남: 서귀포 동 지역·남원·안덕(사계)  /  서: 애월·한림·한경·대정
+# 자료에 좌표가 대부분 비어 있어서(일부는 틀림) 마을 이름으로 정합니다. 틀린 곳은 여기 한 줄만 고칩니다.
+STATION_REGION = {
+    # 북
+    "도두": "north", "산지": "north", "탑동": "north", "조천": "north",
+    "추자": "north", "추자(횡간)": "north", "추자(청도)": "north", "추자(망도)": "north",
+    "추자(쇠미역섬)": "north", "추자(수령여)": "north", "묵리": "north",  # 묵리: 추자면 묵리
+    # 동
+    "동복": "east", "평대": "east", "한동": "east", "행원": "east",
+    "우도": "east", "우도(비양)": "east", "우도(서광)": "east", "조일": "east",  # 조일: 우도면 조일리
+    "신양": "east", "온평": "east", "신풍": "east", "표선": "east", "토산": "east",
+    # 남
+    "토평": "south", "남원": "south", "태흥": "south", "법환": "south", "강정": "south",
+    "문섬": "south", "범섬": "south", "섶섬": "south", "외돌개": "south",
+    "사계": "south", "사계(형제)": "south",
+    # 서
+    "곽지": "west", "귀덕": "west", "수원": "west", "옹포": "west", "협재": "west",
+    "비양": "west",  # '우도(비양)'이 따로 있어 한림 비양도로 봅니다(추정)
+    "판포": "west", "두모": "west", "용당": "west", "차귀": "west", "일과": "west", "상모": "west",
+    # '용운'은 어느 마을인지 확인하지 못해 넣지 않았습니다 → 요약에서 빠집니다.
+}
+
+
+def month_season(date: str) -> str | None:
+    """'2019-04-12' → 'spring'. 일자가 비었거나 이상하면 None."""
+    try:
+        month = int(date[5:7])
+    except (ValueError, TypeError):
+        return None
+    if not 1 <= month <= 12:
+        return None
+    return {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
+            6: "summer", 7: "summer", 8: "summer"}.get(month, "autumn")
+
+
+def round_seasons(rows: list[dict]) -> dict[str, str]:
+    """차수('1'~'4') → 일자가 있는 줄에서 가장 많이 나온 계절."""
+    count: dict[str, Counter] = defaultdict(Counter)
+    for r in rows:
+        season = month_season(r["측정 일자"])
+        if season and r["측정 차수"]:
+            count[r["측정 차수"]][season] += 1
+    return {rnd: c.most_common(1)[0][0] for rnd, c in count.items()}
+
+
+def _num(value: str) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def summarize(rows: list[dict], taxon: str, density_col: str | None, biomass_col: str) -> tuple[list[dict], Counter]:
+    """CSV 한 종류의 줄들 → 권역×계절 요약 목록, 그리고 빠진 줄의 이유별 개수."""
+    by_round = round_seasons(rows)
+    skipped: Counter = Counter()
+    cells: dict[tuple[str, str], dict] = {}
+
+    for r in rows:
+        species = (r.get("종(국명)") or r.get("종(영명)") or "").strip()
+        region = STATION_REGION.get(r["정점명"].strip())
+        season = month_season(r["측정 일자"]) or by_round.get(r["측정 차수"])
+        if not species:
+            skipped["종 이름 없음"] += 1
+            continue
+        if not region:
+            skipped[f"권역 모름({r['정점명']})"] += 1
+            continue
+        if not season:
+            skipped["계절 모름(일자·차수 없음)"] += 1
+            continue
+
+        cell = cells.setdefault((region, season), {
+            "samples": defaultdict(lambda: {"density": None, "biomass": None, "species": set()}),
+            "years": set(),
+        })
+        key = (r["측정 연도"], r["측정 차수"], r["측정 일자"], r["정점명"], r["측정 라인"], r["수심"])
+        sample = cell["samples"][key]
+        sample["species"].add(species)
+        cell["years"].add(int(r["측정 연도"]))
+        for field, col in (("density", density_col), ("biomass", biomass_col)):
+            value = _num(r[col]) if col else None
+            if value is not None:
+                sample[field] = (sample[field] or 0) + value
+
+    items = []
+    for (region, season), cell in cells.items():
+        samples = list(cell["samples"].values())
+        seen_in = Counter(sp for s in samples for sp in s["species"])
+        items.append({
+            "taxon": taxon,
+            "region": region,
+            "season": season,
+            "samples": len(samples),
+            "species_count": len(seen_in),
+            "density": _mean([s["density"] for s in samples]) if density_col else None,
+            "biomass": _mean([s["biomass"] for s in samples]),
+            # 가장 많은 조사에서 나온 종 3개 (같으면 이름 순)
+            "top_species": [sp for sp, _ in sorted(seen_in.items(), key=lambda x: (-x[1], x[0]))[:3]],
+            "years": sorted(cell["years"]),
+        })
+    items.sort(key=lambda x: (TAXA.index(taxon), REGIONS.index(x["region"]), SEASONS.index(x["season"])))
+    return items, skipped
+
+
+def _mean(values: list[float | None]) -> float | None:
+    """값이 있는 조사만으로 평균. 하나도 없으면 None(화면에 '자료 없음')."""
+    got = [v for v in values if v is not None]
+    return round(sum(got) / len(got), 1) if got else None

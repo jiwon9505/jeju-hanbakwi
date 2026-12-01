@@ -8,6 +8,7 @@
   get_spot(spot_id) → 한 곳 또는 None
   list_coast_spots(region, kind) → (해안 명소 목록, 전체 개수)
   get_coast_spot(spot_id) → 해안 명소 한 곳 또는 None
+  list_sea_life(taxon, region, season) → (마을어장 생물 요약 목록, 전체 개수)
 """
 
 from functools import lru_cache
@@ -53,6 +54,18 @@ class SupabaseRepo:
         if kind:
             query = query.eq("kind", kind)
         result = query.order("id").execute()
+        return result.data, result.count or 0
+
+    # ---------- 마을어장 생물 조사 요약 ----------
+    SEA_LIFE_COLUMNS = "taxon,region,season,samples,species_count,density,biomass,top_species,years"
+
+    def list_sea_life(self, taxon=None, region=None, season=None):
+        """권역 × 계절 요약 칸들. 32칸뿐이라 쪽을 나누지 않습니다. 순서는 화면이 정합니다. → (목록, 전체 개수)"""
+        query = self.db.table("sea_life_stats").select(self.SEA_LIFE_COLUMNS, count="exact")
+        for column, value in (("taxon", taxon), ("region", region), ("season", season)):
+            if value:
+                query = query.eq(column, value)
+        result = query.execute()
         return result.data, result.count or 0
 
     def get_coast_spot(self, spot_id: str):

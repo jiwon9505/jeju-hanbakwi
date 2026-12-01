@@ -67,10 +67,29 @@ COAST_SPOTS = [
 ]
 
 
+def make_sea(taxon: str, region: str, season: str, samples: int, biomass: float | None) -> dict:
+    """필드는 schemas.SeaLifeStat 과 같습니다."""
+    return {
+        "taxon": taxon, "region": region, "season": season, "samples": samples,
+        "species_count": samples * 2, "density": 50.0 if taxon == "benthos" else None, "biomass": biomass,
+        "top_species": ["소라", "보라성게"] if taxon == "benthos" else ["감태"], "years": [2020],
+    }
+
+
+# 테스트 안에 직접 적은 마을어장 요약 4칸
+SEA_LIFE = [
+    make_sea("benthos", "east", "spring", 110, 606.9),
+    make_sea("benthos", "east", "winter", 9, 223.1),
+    make_sea("seaweed", "east", "spring", 124, 1475.4),
+    make_sea("seaweed", "north", "summer", 56, None),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.coast_spots = [dict(spot) for spot in COAST_SPOTS]
+        self.sea_life = [dict(cell) for cell in SEA_LIFE]
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -85,3 +104,8 @@ class FakeRepo:
 
     def get_coast_spot(self, spot_id):
         return next((s for s in self.coast_spots if s["id"] == spot_id), None)
+
+    def list_sea_life(self, taxon=None, region=None, season=None):
+        want = {"taxon": taxon, "region": region, "season": season}
+        items = [c for c in self.sea_life if all(not v or c[k] == v for k, v in want.items())]
+        return items, len(items)

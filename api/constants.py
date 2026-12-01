@@ -14,3 +14,9 @@ CATEGORIES = ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음
 REGIONS = ["east", "west", "south", "north"]
 
 KINDS = ["beach", "sight", "port", "island"]
+
+# ---------- 마을어장 생물 조사 요약(/sea-life) ----------
+# 저서동물(전복·소라·성게 같은 수산 생물) · 해조류. DB 의 check 조건(004_sea_life.sql)과 같아야 합니다.
+TAXA = ["benthos", "seaweed"]
+
+SEASONS = ["spring", "summer", "autumn", "winter"]

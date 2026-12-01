@@ -78,3 +78,27 @@ def test_coast_spot_detail_and_404(client):
     missing = client.get("/coast-spots/C999")
     assert missing.status_code == 404
     assert "detail" in missing.json()
+
+
+# ---------------------------------------------------------------- 마을어장 생물 조사 요약
+
+def test_sea_life_all_and_shape(client):
+    body = client.get("/sea-life").json()
+    assert body["total"] == 4
+    assert set(body["items"][0]) == {
+        "taxon", "region", "season", "samples", "species_count", "density", "biomass", "top_species", "years",
+    }
+
+
+def test_sea_life_filters(client):
+    benthos = client.get("/sea-life", params={"taxon": "benthos"}).json()
+    assert {c["season"] for c in benthos["items"]} == {"spring", "winter"}
+    one = client.get("/sea-life", params={"taxon": "seaweed", "region": "east", "season": "spring"}).json()
+    assert one["total"] == 1 and one["items"][0]["density"] is None  # 해조류는 개체수 자료가 없음
+    assert client.get("/sea-life", params={"region": "west"}).json() == {"items": [], "total": 0}
+
+
+def test_sea_life_bad_query_is_rejected(client):
+    assert client.get("/sea-life", params={"taxon": "plankton"}).status_code == 422
+    assert client.get("/sea-life", params={"season": "봄"}).status_code == 422
+    assert client.get("/sea-life", params={"region": "center"}).status_code == 422

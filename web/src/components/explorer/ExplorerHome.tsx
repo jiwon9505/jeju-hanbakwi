@@ -6,6 +6,7 @@ import { Globe, Info } from "lucide-react";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { Manners } from "./Manners";
+import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { htmlLang } from "@/lib/explorer";
 import { LANG_OPTIONS, UI_TEXT } from "@/lib/explorer-i18n";
@@ -36,6 +37,7 @@ export function ExplorerHome() {
             <nav aria-label={t.navLabel} className="flex flex-wrap gap-1.5">
               <a href="#coast" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navCoast}</a>
               <a href="#words" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navWords}</a>
+              <a href="#sealife" className="rounded-pill border-2 border-kid-ink px-3.5 py-2.5 text-[17px] no-underline">{t.navSea}</a>
               <a href="#manners" className="rounded-pill border-2 border-kid-ink bg-kid-ink px-3.5 py-2.5 text-[17px] text-white no-underline">{t.navManners}</a>
             </nav>
             <div role="group" aria-label={t.langLabel} className="flex items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky p-1">
@@ -87,6 +89,7 @@ export function ExplorerHome() {
 
         <CoastExplorer lang={lang} t={t} />
         <WordCards lang={lang} t={t} />
+        <SeaLifeCalendar lang={lang} t={t} />
         <Manners t={t} />
       </main>
 

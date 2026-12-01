@@ -1,0 +1,59 @@
+// 한눈에 보기 — 권역(줄) × 계절(칸) 동그라미 판. 동그라미 넓이 = ㎡당 생물량, 안의 숫자 = 출현종 수.
+// 줄을 누르면 그 권역이 아래 계절 카드에 펼쳐집니다.
+import { REGION_ORDER } from "@/lib/explorer-data";
+import { REGION_TEXT, SEASON_TEXT, type UiText } from "@/lib/explorer-i18n";
+import type { Lang, RegionKey } from "@/lib/explorer-types";
+import { bubbleSize, cellFor, FEW_SAMPLES, maxOf, SEASONS, type SeaLifeStat, type Taxon } from "@/lib/sea-life";
+
+const DOT: Record<RegionKey, string> = { north: "bg-kid-mint", east: "bg-kid-yellow", south: "bg-kid-coral", west: "bg-kid-lime" };
+
+export function SeaGlance({ items, taxon, region, onPick, lang, t }: {
+  items: SeaLifeStat[]; taxon: Taxon; region: RegionKey; onPick: (r: RegionKey) => void; lang: Lang; t: UiText;
+}) {
+  const max = maxOf(items, taxon, "biomass");
+
+  return (
+    <div className="rounded-card border-[2.5px] border-kid-ink bg-white p-4">
+      <div className="font-display text-xl">{t.seaGlance}</div>
+      <p className="mt-1 text-[15px] text-kid-ink/70">{t.seaGlanceNote}</p>
+      <div className="mt-3 grid grid-cols-[56px_repeat(4,minmax(0,1fr))] items-center gap-y-1 text-center">
+        <span />
+        {SEASONS.map((s) => (
+          <span key={s} className="text-[15px]">
+            <span aria-hidden="true">{SEASON_TEXT[s].icon}</span> {SEASON_TEXT[s].name[lang]}
+          </span>
+        ))}
+        {REGION_ORDER.map((r) => (
+          <button
+            key={r}
+            type="button"
+            onClick={() => onPick(r)}
+            aria-pressed={r === region}
+            className={`col-span-5 grid grid-cols-subgrid items-center rounded-xl py-1 ${r === region ? "bg-kid-sky outline-[2.5px] outline-kid-ink outline" : ""}`}
+          >
+            <span className="text-left text-lg pl-1">{REGION_TEXT[r][lang][0]}</span>
+            {SEASONS.map((s) => {
+              const cell = cellFor(items, taxon, r, s);
+              const size = bubbleSize(cell?.biomass ?? null, max);
+              return (
+                <span key={s} className="flex h-[52px] items-center justify-center">
+                  {cell && size > 0 ? (
+                    <span
+                      className={`flex items-center justify-center rounded-full border-2 border-kid-ink text-[13px] ${DOT[r]} ${cell.samples < FEW_SAMPLES ? "border-dashed opacity-70" : ""}`}
+                      style={{ width: size, height: size }}
+                      title={`${t.seaSpecies} ${cell.species_count}`}
+                    >
+                      {size >= 26 ? cell.species_count : ""}
+                    </span>
+                  ) : (
+                    <span className="text-kid-ink/40">·</span>
+                  )}
+                </span>
+              );
+            })}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

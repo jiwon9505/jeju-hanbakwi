@@ -1,0 +1,652 @@
+[
+ {
+  "taxon": "benthos",
+  "region": "east",
+  "season": "spring",
+  "samples": 110,
+  "species_count": 215,
+  "density": 64.4,
+  "biomass": 606.9,
+  "top_species": [
+   "바퀴고둥",
+   "소라",
+   "보라성게"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "east",
+  "season": "summer",
+  "samples": 152,
+  "species_count": 227,
+  "density": 137.9,
+  "biomass": 384.1,
+  "top_species": [
+   "바퀴고둥",
+   "소라",
+   "보라성게"
+  ],
+  "years": [
+   2015,
+   2018,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "east",
+  "season": "autumn",
+  "samples": 93,
+  "species_count": 226,
+  "density": 53.7,
+  "biomass": 636.4,
+  "top_species": [
+   "소라",
+   "바퀴고둥",
+   "보라성게"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "east",
+  "season": "winter",
+  "samples": 9,
+  "species_count": 55,
+  "density": 111.6,
+  "biomass": 223.1,
+  "top_species": [
+   "바퀴고둥",
+   "보라성게",
+   "소라"
+  ],
+  "years": [
+   2020
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "west",
+  "season": "spring",
+  "samples": 72,
+  "species_count": 184,
+  "density": 85.7,
+  "biomass": 1416.1,
+  "top_species": [
+   "소라",
+   "바퀴고둥",
+   "보라성게"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "west",
+  "season": "summer",
+  "samples": 96,
+  "species_count": 208,
+  "density": 114.4,
+  "biomass": 1803.9,
+  "top_species": [
+   "소라",
+   "바퀴고둥",
+   "보라성게"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "west",
+  "season": "autumn",
+  "samples": 44,
+  "species_count": 148,
+  "density": 72.2,
+  "biomass": 1058.7,
+  "top_species": [
+   "바퀴고둥",
+   "소라",
+   "거품돌산호"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "west",
+  "season": "winter",
+  "samples": 6,
+  "species_count": 50,
+  "density": 106.0,
+  "biomass": 212.0,
+  "top_species": [
+   "보라성게",
+   "주황해변해면",
+   "소라"
+  ],
+  "years": [
+   2020
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "south",
+  "season": "spring",
+  "samples": 60,
+  "species_count": 166,
+  "density": 49.9,
+  "biomass": 296.9,
+  "top_species": [
+   "소라",
+   "보라성게",
+   "바퀴고둥"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "south",
+  "season": "summer",
+  "samples": 93,
+  "species_count": 175,
+  "density": 81.8,
+  "biomass": 393.3,
+  "top_species": [
+   "소라",
+   "보라성게",
+   "빛단풍돌산호"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "south",
+  "season": "autumn",
+  "samples": 78,
+  "species_count": 196,
+  "density": 59.8,
+  "biomass": 435.0,
+  "top_species": [
+   "보라성게",
+   "소라",
+   "빛단풍돌산호"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "south",
+  "season": "winter",
+  "samples": 27,
+  "species_count": 94,
+  "density": 40.0,
+  "biomass": 141.9,
+  "top_species": [
+   "소라",
+   "가시수지맨드라미",
+   "보라해면류"
+  ],
+  "years": [
+   2020
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "north",
+  "season": "spring",
+  "samples": 66,
+  "species_count": 177,
+  "density": 69.2,
+  "biomass": 586.3,
+  "top_species": [
+   "소라",
+   "보라성게",
+   "주황해변해면"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "north",
+  "season": "summer",
+  "samples": 118,
+  "species_count": 242,
+  "density": 92.4,
+  "biomass": 827.3,
+  "top_species": [
+   "소라",
+   "바퀴고둥",
+   "주황해변해면"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "north",
+  "season": "autumn",
+  "samples": 45,
+  "species_count": 193,
+  "density": 100.1,
+  "biomass": 1115.3,
+  "top_species": [
+   "소라",
+   "보라성게",
+   "바퀴고둥"
+  ],
+  "years": [
+   2015,
+   2018,
+   2019,
+   2020,
+   2021
+  ]
+ },
+ {
+  "taxon": "benthos",
+  "region": "north",
+  "season": "winter",
+  "samples": 3,
+  "species_count": 31,
+  "density": 105.3,
+  "biomass": 210.7,
+  "top_species": [
+   "바퀴고둥",
+   "소라",
+   "주황해변해면"
+  ],
+  "years": [
+   2020
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "east",
+  "season": "spring",
+  "samples": 124,
+  "species_count": 115,
+  "density": null,
+  "biomass": 1475.4,
+  "top_species": [
+   "붉은뼈까막살",
+   "감태",
+   "둘레혹산호말"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "east",
+  "season": "summer",
+  "samples": 120,
+  "species_count": 102,
+  "density": null,
+  "biomass": 1271.9,
+  "top_species": [
+   "붉은뼈까막살",
+   "감태",
+   "유절산호조류"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "east",
+  "season": "autumn",
+  "samples": 75,
+  "species_count": 68,
+  "density": null,
+  "biomass": 1009.8,
+  "top_species": [
+   "붉은뼈까막살",
+   "둘레혹산호말",
+   "방황혹산호말"
+  ],
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "east",
+  "season": "winter",
+  "samples": 15,
+  "species_count": 18,
+  "density": null,
+  "biomass": 4964.6,
+  "top_species": [
+   "무절산호조류",
+   "유절산호조류",
+   "감태"
+  ],
+  "years": [
+   2015,
+   2016
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "west",
+  "season": "spring",
+  "samples": 102,
+  "species_count": 89,
+  "density": null,
+  "biomass": 1036.9,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "무절산호조류"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "west",
+  "season": "summer",
+  "samples": 108,
+  "species_count": 65,
+  "density": null,
+  "biomass": 1085.6,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "붉은뼈까막살"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "west",
+  "season": "autumn",
+  "samples": 64,
+  "species_count": 44,
+  "density": null,
+  "biomass": 1105.8,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "무절산호조류"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "west",
+  "season": "winter",
+  "samples": 6,
+  "species_count": 8,
+  "density": null,
+  "biomass": 595.0,
+  "top_species": [
+   "무절산호조류",
+   "유절산호조류",
+   "감태"
+  ],
+  "years": [
+   2016
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "south",
+  "season": "spring",
+  "samples": 63,
+  "species_count": 81,
+  "density": null,
+  "biomass": 1265.4,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "붉은뼈까막살"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "south",
+  "season": "summer",
+  "samples": 87,
+  "species_count": 68,
+  "density": null,
+  "biomass": 1326.5,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "갈색대마디말"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "south",
+  "season": "autumn",
+  "samples": 72,
+  "species_count": 50,
+  "density": null,
+  "biomass": 1525.3,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "무절산호조류"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "south",
+  "season": "winter",
+  "samples": 3,
+  "species_count": 5,
+  "density": null,
+  "biomass": 687.3,
+  "top_species": [
+   "감태",
+   "무절산호조류",
+   "유절산호조류"
+  ],
+  "years": [
+   2016
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "north",
+  "season": "spring",
+  "samples": 45,
+  "species_count": 72,
+  "density": null,
+  "biomass": 1238.3,
+  "top_species": [
+   "감태",
+   "방황혹산호말",
+   "둘레혹산호말"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "north",
+  "season": "summer",
+  "samples": 56,
+  "species_count": 99,
+  "density": null,
+  "biomass": 1796.8,
+  "top_species": [
+   "감태",
+   "둘레혹산호말",
+   "방황혹산호말"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "north",
+  "season": "autumn",
+  "samples": 56,
+  "species_count": 59,
+  "density": null,
+  "biomass": 1588.4,
+  "top_species": [
+   "감태",
+   "유절산호조류",
+   "무절산호조류"
+  ],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2021
+  ]
+ },
+ {
+  "taxon": "seaweed",
+  "region": "north",
+  "season": "winter",
+  "samples": 2,
+  "species_count": 9,
+  "density": null,
+  "biomass": 2426.5,
+  "top_species": [
+   "감태",
+   "무절산호조류",
+   "방석청각"
+  ],
+  "years": [
+   2016
+  ]
+ }
+]

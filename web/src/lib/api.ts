@@ -1,6 +1,7 @@
 // 서버(api)를 부르는 곳. 화면과 hooks 는 fetch 를 직접 쓰지 않고 이 파일의 함수만 부릅니다.
 // 주소와 응답 모양은 docs/api.md 를 따릅니다.
 import type { CoastSpot } from "./coast-spots";
+import type { SeaLifeStat } from "./sea-life";
 
 /** 서버 주소. .env.local 의 NEXT_PUBLIC_API_URL (비밀 값이 아니라 공개 주소입니다) */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
@@ -9,6 +10,12 @@ async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(`${API_URL}${path}`);
   if (!res.ok) throw new Error(`서버 응답 ${res.status}: ${path}`);
   return (await res.json()) as T;
+}
+
+/** 마을어장 생물 조사 요약 32칸 (분류 × 권역 × 계절, 한 번에 받습니다) */
+export async function fetchSeaLife(): Promise<SeaLifeStat[]> {
+  const body = await getJson<{ items: SeaLifeStat[]; total: number }>("/sea-life");
+  return body.items;
 }
 
 /** 꼬마 탐험대 해안 명소 전체 (20곳 남짓이라 한 번에 받습니다) */

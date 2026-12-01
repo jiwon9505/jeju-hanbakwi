@@ -38,6 +38,17 @@ const KO = {
   nearbyNote: "해안마다 겹치지 않게 가장 가까운 한 곳을 골랐어요. 거리는 지도 위 직선거리이고, 가는 길 · 운영 시간 · 요금은 공식 안내에서 확인해요.",
   photoBy: "사진", noPhoto: "아직 저작권 없는 사진을 찾지 못했어요",
   photoLoading: "사진을 불러오는 중이에요", photoError: "서버에 연결하지 못해 사진을 못 불러왔어요",
+  navSea: "바닷속 친구",
+  sec4Label: "핵심 구성 4", sec4Title: "바닷속 친구 달력",
+  sec4Desc: "마을어장 바닷속에는 동 · 서 · 남 · 북, 봄 · 여름 · 가을 · 겨울마다 어떤 친구가 얼마나 살까요? 진짜 조사 자료로 살펴봐요.",
+  seaGlance: "한눈에 보기", seaGlanceNote: "동그라미가 클수록 ㎡당 생물량이 많아요. 안의 숫자는 출현종 수예요. 줄을 누르면 그 바다를 자세히 봐요.",
+  seaSpecies: "출현종", seaSpeciesUnit: "종", seaDensity: "㎡당 개체수", seaDensityUnit: "마리",
+  seaBiomass: "㎡당 생물량", seaNoDensity: "해조류는 개체수 자료가 없어요", seaTop: "자주 만난 친구",
+  seaSamples: "조사", seaTimes: "번", seaFew: "조사가 적어요", seaNoData: "이 계절엔 조사 자료가 없어요",
+  seaLoading: "바닷속 친구들을 불러오는 중이에요", seaError: "서버에 연결하지 못해 조사 자료를 못 불러왔어요",
+  seaSource: "자료: 제주특별자치도 해양수산연구원 마을어장 생태환경 조사 (공공데이터포털)",
+  seaMethod: "생물량 · 개체수는 조사 한 번의 평균이에요. 출현종 수는 조사가 많을수록 커져요. 위치를 알 수 없는 '용운' 정점은 뺐어요.",
+  seaKoNames: "",
 };
 
 export type UiText = Record<keyof typeof KO, string>;
@@ -73,6 +84,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     nearbyNote: "Each coast gets its own nearest place, with no repeats. Distances are straight-line on the map; check routes, opening hours and fees on official sites.",
     photoBy: "Photo", noPhoto: "No copyright-free photo yet",
     photoLoading: "Loading photo…", photoError: "Could not reach the server, so no photo",
+    navSea: "Sea friends",
+    sec4Label: "Part 4", sec4Title: "Sea friends calendar",
+    sec4Desc: "Who lives in Jeju's village fishing grounds, and how many — east, west, south and north, in every season? Let's look at real survey data.",
+    seaGlance: "At a glance", seaGlanceNote: "Bigger circle = more living weight per ㎡. The number inside is how many species were found. Tap a row to look closer.",
+    seaSpecies: "Species", seaSpeciesUnit: "", seaDensity: "Animals per ㎡", seaDensityUnit: "",
+    seaBiomass: "Weight per ㎡", seaNoDensity: "No head count for seaweed", seaTop: "Friends we met most",
+    seaSamples: "Surveys", seaTimes: "", seaFew: "Few surveys", seaNoData: "No survey this season",
+    seaLoading: "Calling our sea friends…", seaError: "Could not reach the server, so no survey data",
+    seaSource: "Data: Jeju Marine and Fisheries Research Institute, village fishing ground survey (data.go.kr)",
+    seaMethod: "Weight and head count are averages per survey. Species counts grow with more surveys. One station ('Yongun') was left out because its location is unknown.",
+    seaKoNames: "Living things are named in Korean only.",
   },
   ja: {
     brand: "ちびっこ探検隊",
@@ -103,6 +125,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     nearbyNote: "海岸ごとに重ならないよう、いちばん近い1か所を選びました。距離は地図上の直線距離です。行き方・営業時間・料金は公式案内で確認してね。",
     photoBy: "写真", noPhoto: "著作権フリーの写真はまだありません",
     photoLoading: "写真を読み込み中です", photoError: "サーバーにつながらず、写真を読み込めませんでした",
+    navSea: "海の中の友だち",
+    sec4Label: "主な内容 4", sec4Title: "海の中の友だちカレンダー",
+    sec4Desc: "村の漁場の海の中には、東・西・南・北、春・夏・秋・冬ごとに、どんな友だちがどれくらいいるのかな？本当の調査データで見てみよう。",
+    seaGlance: "ひと目で見る", seaGlanceNote: "丸が大きいほど㎡あたりの重さが多いよ。中の数字は見つかった種の数。行を押すとくわしく見られるよ。",
+    seaSpecies: "出現種", seaSpeciesUnit: "種", seaDensity: "㎡あたりの数", seaDensityUnit: "匹",
+    seaBiomass: "㎡あたりの重さ", seaNoDensity: "海藻は数のデータがありません", seaTop: "よく会った友だち",
+    seaSamples: "調査", seaTimes: "回", seaFew: "調査が少ないよ", seaNoData: "この季節は調査データがありません",
+    seaLoading: "海の友だちを呼んでいます", seaError: "サーバーにつながらず、調査データを読み込めませんでした",
+    seaSource: "資料：済州特別自治道 海洋水産研究院 村の漁場 生態環境調査（公共データポータル）",
+    seaMethod: "重さと数は1回の調査の平均です。種の数は調査が多いほど大きくなります。場所がわからない「ヨンウン」地点は除きました。",
+    seaKoNames: "生き物の名前は韓国語だけで書いています。",
   },
   zh: {
     brand: "小小探險隊",
@@ -133,6 +166,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     nearbyNote: "每段海岸各選一個最近、且不重複的地點。距離為地圖上的直線距離；路線、營業時間和費用請查看官方資訊。",
     photoBy: "照片", noPhoto: "尚未找到無版權照片",
     photoLoading: "照片載入中", photoError: "無法連線到伺服器，照片載入失敗",
+    navSea: "海裡的朋友",
+    sec4Label: "核心內容 4", sec4Title: "海裡的朋友月曆",
+    sec4Desc: "村落漁場的海裡，東、西、南、北，春、夏、秋、冬各有哪些朋友、有多少呢？用真正的調查資料來看看吧。",
+    seaGlance: "一眼看懂", seaGlanceNote: "圓圈越大，每平方公尺的生物量越多。裡面的數字是出現的物種數。點一列可以看詳細。",
+    seaSpecies: "出現物種", seaSpeciesUnit: "種", seaDensity: "每㎡個體數", seaDensityUnit: "隻",
+    seaBiomass: "每㎡生物量", seaNoDensity: "海藻沒有個體數資料", seaTop: "最常遇到的朋友",
+    seaSamples: "調查", seaTimes: "次", seaFew: "調查較少", seaNoData: "這個季節沒有調查資料",
+    seaLoading: "正在呼叫海裡的朋友", seaError: "無法連線到伺服器，調查資料載入失敗",
+    seaSource: "資料：濟州特別自治道海洋水產研究院 村落漁場生態環境調查（公共資料入口網）",
+    seaMethod: "生物量和個體數是每次調查的平均。物種數會隨調查次數增加。位置不明的「Yongun」測點已排除。",
+    seaKoNames: "生物名稱只以韓文標示。",
   },
 };
 
@@ -187,4 +231,25 @@ export const CREW_TEXT: Record<Lang, Record<CrewId, CrewLine>> = {
     sungsungi: { name: "松松伊", sub: "숭숭이", role: "地圖員・北海岸", quote: "「路我最熟！」" },
     sumbi: { name: "孫比", sub: "숨비", role: "信號員・南海岸", quote: "「咻——集合囉！」" },
   },
+};
+
+// ---------- 핵심 구성 4: 바닷속 친구 달력 ----------
+export const TAXON_TEXT: Record<"benthos" | "seaweed", { icon: string; name: Localized; hint: Localized }> = {
+  benthos: {
+    icon: "🐚",
+    name: { ko: "수산 생물", en: "Sea creatures", ja: "海の生き物", zh: "海洋生物" },
+    hint: { ko: "소라 · 성게 · 고둥처럼 바닥에 사는 친구 (저서동물)", en: "Bottom dwellers like turban shells and sea urchins", ja: "サザエ・ウニ・巻き貝など海の底にすむ仲間", zh: "像海螺、海膽這樣住在海底的朋友" },
+  },
+  seaweed: {
+    icon: "🌿",
+    name: { ko: "해조류", en: "Seaweed", ja: "海藻", zh: "海藻" },
+    hint: { ko: "감태 · 모자반처럼 바닷속 숲을 만드는 친구", en: "Kelp and other seaweeds that make underwater forests", ja: "カジメ・ホンダワラなど海の森をつくる仲間", zh: "像昆布、馬尾藻這樣組成海中森林的朋友" },
+  },
+};
+
+export const SEASON_TEXT: Record<"spring" | "summer" | "autumn" | "winter", { icon: string; name: Localized }> = {
+  spring: { icon: "🌸", name: { ko: "봄", en: "Spring", ja: "春", zh: "春" } },
+  summer: { icon: "☀️", name: { ko: "여름", en: "Summer", ja: "夏", zh: "夏" } },
+  autumn: { icon: "🍁", name: { ko: "가을", en: "Autumn", ja: "秋", zh: "秋" } },
+  winter: { icon: "❄️", name: { ko: "겨울", en: "Winter", ja: "冬", zh: "冬" } },
 };

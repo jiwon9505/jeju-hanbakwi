@@ -1,0 +1,66 @@
+// 마을어장 생물 조사 요약(/sea-life)의 모양과, 화면에 그릴 값을 만드는 순수 함수.
+// 숫자는 서버(DB)에 있고, 여기에는 "몇 칸을 채울지 · 동그라미를 얼마나 크게" 같은 계산만 둡니다.
+import type { RegionKey } from "./explorer-types";
+
+export type Taxon = "benthos" | "seaweed";
+export type Season = "spring" | "summer" | "autumn" | "winter";
+
+export const TAXA: Taxon[] = ["benthos", "seaweed"];
+export const SEASONS: Season[] = ["spring", "summer", "autumn", "winter"];
+
+/** docs/api.md 의 /sea-life 한 칸 */
+export interface SeaLifeStat {
+  taxon: Taxon;
+  region: RegionKey;
+  season: Season;
+  /** 조사 횟수 */
+  samples: number;
+  /** 출현종 수(누적) */
+  species_count: number;
+  /** 조사 한 번 평균 개체수(마리/㎡). 해조류는 null */
+  density: number | null;
+  /** 조사 한 번 평균 생물량(g/㎡) */
+  biomass: number | null;
+  top_species: string[];
+  years: number[];
+}
+
+/** 조사가 이보다 적으면 숫자가 들쭉날쭉하니 "조사가 적어요" 표시를 붙입니다. */
+export const FEW_SAMPLES = 10;
+
+export function cellFor(items: SeaLifeStat[], taxon: Taxon, region: RegionKey, season: Season): SeaLifeStat | null {
+  return items.find((c) => c.taxon === taxon && c.region === region && c.season === season) ?? null;
+}
+
+/** 한 분류 안에서 가장 큰 값 — 칸끼리 견줄 기준. 값이 하나도 없으면 0 */
+export function maxOf(items: SeaLifeStat[], taxon: Taxon, field: "biomass" | "species_count" | "density"): number {
+  return items.filter((c) => c.taxon === taxon).reduce((m, c) => Math.max(m, c[field] ?? 0), 0);
+}
+
+/** 0~max 사이 값을 1~5 칸으로. 값이 없으면 0칸(화면은 '자료 없음') */
+export function levelOf(value: number | null, max: number): number {
+  if (value == null || max <= 0) return 0;
+  return Math.min(5, Math.max(1, Math.ceil((value / max) * 5)));
+}
+
+/**
+ * 한눈에 보기 동그라미 지름(px). 넓이가 값에 비례하도록 제곱근을 씁니다
+ * (지름을 값에 비례시키면 큰 값이 실제보다 훨씬 커 보여서).
+ */
+export function bubbleSize(value: number | null, max: number, min = 14, maxPx = 46): number {
+  if (value == null || max <= 0) return 0;
+  return Math.round(min + (maxPx - min) * Math.sqrt(Math.min(value, max) / max));
+}
+
+/** [2015, 2018, 2021] → "2015–2021", [2020] → "2020" */
+export function yearRange(years: number[]): string {
+  if (years.length === 0) return "";
+  const lo = Math.min(...years);
+  const hi = Math.max(...years);
+  return lo === hi ? String(lo) : `${lo}–${hi}`;
+}
+
+/** 1234.5 → "1,235" (소수점 없이, 언어별 자리 구분) */
+export function roundNumber(value: number, locale: string): string {
+  return Math.round(value).toLocaleString(locale);
+}
