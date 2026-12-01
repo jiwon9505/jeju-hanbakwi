@@ -1,5 +1,7 @@
-// 고른 해안 명소의 사진. 저작권 없는 사진만 쓰고, 사진 아래에 찍은 사람과 라이선스를 늘 적습니다.
+// 고른 해안 명소의 사진. 저작권 없는 사진이나 직접 그린 그림만 쓰고, 아래에 만든 사람과 라이선스를 늘 적습니다.
 // 사진 정보는 서버(/coast-spots)에서 오고, 불러오는 중 · 오류 · 사진 없음을 따로 보여 줍니다.
+// 직접 그린 그림은 /coast/C001.svg 같은 상대 경로라 웹이 web/public 에서 바로 내줍니다.
+// next/image 는 SVG 를 최적화하지 않고 그대로 보여 주므로(dangerouslyAllowSVG 를 켜지 않아도 됨) 따로 설정할 것이 없습니다.
 import Image from "next/image";
 import type { LoadStatus } from "@/hooks/useCoastSpots";
 import type { SpotPhotoInfo } from "@/lib/coast-spots";

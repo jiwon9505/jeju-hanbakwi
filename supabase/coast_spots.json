@@ -9,10 +9,10 @@
     "lng": 126.453,
     "overview": "빨간색과 흰색 말 모양 등대로 알려진 해변입니다. 해 질 무렵 노을 사진을 찍으러 많이 찾습니다.",
     "kid_tip": "말 등대까지 방파제를 걸을 땐 어른 손을 꼭 잡아요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C001.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C001.svg"
   },
   {
     "id": "C002",
@@ -54,10 +54,10 @@
     "lng": 126.7956,
     "overview": "밝은 물빛과 해변 카페 거리로 알려진 곳입니다. 바다를 보며 쉬고 해안도로를 따라 달려 보기 좋습니다.",
     "kid_tip": "해안도로 옆이라 차를 조심해요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C004.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C004.svg"
   },
   {
     "id": "C005",
@@ -99,10 +99,10 @@
     "lng": 126.9306,
     "overview": "바다로 길게 뻗은 해안 언덕을 따라 걷는 산책로입니다. 등대와 성산일출봉이 한눈에 들어와 사진 찍기 좋습니다.",
     "kid_tip": "바람이 세니 겉옷을 챙겨요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C007.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C007.svg"
   },
   {
     "id": "C008",
@@ -114,10 +114,10 @@
     "lng": 126.841,
     "overview": "썰물 때 둥글고 넓은 모래밭이 드러나는 해변입니다. 물이 얕고 잔잔해 아이와 물놀이하기 좋습니다.",
     "kid_tip": "밀물이 들어오는 시간을 미리 확인해요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C008.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C008.svg"
   },
   {
     "id": "C009",
@@ -144,10 +144,10 @@
     "lng": 126.4115,
     "overview": "여러 색 모래와 높은 파도로 서핑하는 사람이 많은 해변입니다. 중문 관광단지와 가까워 함께 둘러보기 좋습니다.",
     "kid_tip": "파도가 높은 날은 물에 들어가지 않아요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C010.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C010.svg"
   },
   {
     "id": "C011",
@@ -174,10 +174,10 @@
     "lng": 126.545,
     "overview": "바다 한가운데 홀로 선 바위기둥입니다. 올레길 해안 산책로를 따라 걸으며 절벽과 바다 풍경을 봅니다.",
     "kid_tip": "절벽 길은 안쪽으로 걸어요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C012.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C012.svg"
   },
   {
     "id": "C013",
@@ -204,10 +204,10 @@
     "lng": 126.6235,
     "overview": "민물과 바닷물이 만나는 깊은 물웅덩이 계곡입니다. 전통 배 테우나 카약 체험으로 계곡을 가까이에서 볼 수 있습니다.",
     "kid_tip": "물가 바위에서 뛰지 않아요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C014.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C014.svg"
   },
   {
     "id": "C015",
@@ -219,10 +219,10 @@
     "lng": 126.311,
     "overview": "애월 바다를 바로 옆에 두고 걷는 해안 산책로입니다. 주변 카페에서 바다를 보며 쉬어 가기 좋습니다.",
     "kid_tip": "좁은 길이라 한 줄로 걸어요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C015.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C015.svg"
   },
   {
     "id": "C016",
@@ -249,10 +249,10 @@
     "lng": 126.2396,
     "overview": "에메랄드빛 얕은 바다와 흰 모래, 건너편 비양도 풍경으로 사랑받는 해변입니다. 물이 얕아 아이와 놀기에도 좋습니다.",
     "kid_tip": "해파리가 보이면 만지지 말고 어른께 알려요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C017.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C017.svg"
   },
   {
     "id": "C018",
@@ -264,10 +264,10 @@
     "lng": 126.251,
     "overview": "겨울 방어로 유명한 항구입니다. 송악산과 마라도 여객선 터미널이 가까워 함께 들르기 좋습니다.",
     "kid_tip": "배가 드나드는 부두 끝에는 가지 않아요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C018.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C018.svg"
   },
   {
     "id": "C019",
@@ -279,10 +279,10 @@
     "lng": 126.29,
     "overview": "바다 절벽을 따라 한 바퀴 도는 둘레길입니다. 가파르지 않고 마라도와 산방산이 보이는 풍경이 이어집니다.",
     "kid_tip": "정해진 길로만 걸어요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C019.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C019.svg"
   },
   {
     "id": "C020",
@@ -294,9 +294,9 @@
     "lng": 126.268,
     "overview": "우리나라 가장 남쪽의 작은 섬입니다. 배로 들어가 한 시간쯤이면 섬 둘레를 한 바퀴 걸을 수 있습니다.",
     "kid_tip": "돌아오는 배 시간을 꼭 기억해요.",
-    "image_url": null,
-    "image_credit": null,
-    "image_license": null,
-    "image_source_url": null
+    "image_url": "/coast/C020.svg",
+    "image_credit": "직접 그린 그림",
+    "image_license": "CC0",
+    "image_source_url": "/coast/C020.svg"
   }
 ]

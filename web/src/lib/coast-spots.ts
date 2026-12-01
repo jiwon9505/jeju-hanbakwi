@@ -14,7 +14,7 @@ export interface CoastSpot {
   overview: string;
   /** 아이와 갈 때 지킬 것 한 줄 */
   kid_tip: string;
-  /** 저작권 없는 사진이 없으면 null — 화면은 대체 그림을 보여 줍니다 */
+  /** 위키미디어 사진(https://…) 또는 직접 그린 그림(/coast/C001.svg, web/public 에 있음). 없으면 null — 화면은 대체 그림을 보여 줍니다 */
   image_url: string | null;
   image_credit: string | null;
   image_license: string | null;

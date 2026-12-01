@@ -29,6 +29,16 @@ describe("photoFor", () => {
     expect(photoFor("용두암", [])).toBeNull();
   });
 
+  it("직접 그린 그림(웹의 상대 경로)도 그대로 돌려줘요", () => {
+    const drawn = spot({
+      image_url: "/coast/C001.svg", image_credit: "직접 그린 그림",
+      image_license: "CC0", image_source_url: "/coast/C001.svg",
+    });
+    expect(photoFor("용두암", [drawn])).toEqual({
+      url: "/coast/C001.svg", credit: "직접 그린 그림", license: "CC0", sourceUrl: "/coast/C001.svg",
+    });
+  });
+
   it("출처가 빠진 사진은 보여 주지 않아요", () => {
     expect(photoFor("용두암", [{ ...withPhoto, image_credit: null }])).toBeNull();
   });

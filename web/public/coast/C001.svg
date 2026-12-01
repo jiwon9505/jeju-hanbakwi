@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="이호테우해수욕장의 빨강·하양 말 등대 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#ffe4d8"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="320" cy="205" r="58" fill="#ff8a00"/>
+<path d="M-10 205 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M270 240 q25 -12 50 0 t50 0 M60 300 q20 -10 40 0 t40 0 M480 320 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+<path d="M-10 285 L220 262 L232 284 L-10 320 Z" fill="#e6e6e6"/>
+<path d="M650 285 L420 262 L408 284 L650 320 Z" fill="#e6e6e6"/>
+<rect x="172" y="150" width="56" height="116" fill="#e5262b"/><rect x="190" y="200" width="20" height="26" rx="10" fill="#f4fbff"/><path d="M182 152 L186 104 L178 76 L198 92 L226 104 L242 120 L234 134 L214 128 L220 152 Z" fill="#e5262b"/><path d="M186 104 Q170 120 176 150" fill="none"/><circle cx="208" cy="108" r="4" fill="#141414" stroke="none"/>
+<g transform="translate(640 0) scale(-1 1)"><rect x="172" y="150" width="56" height="116" fill="#ffffff"/><rect x="190" y="200" width="20" height="26" rx="10" fill="#f4fbff"/><path d="M182 152 L186 104 L178 76 L198 92 L226 104 L242 120 L234 134 L214 128 L220 152 Z" fill="#ffffff"/><path d="M186 104 Q170 120 176 150" fill="none"/><circle cx="208" cy="108" r="4" fill="#141414" stroke="none"/></g>
+<path d="M80 70 q12 -10 24 0 q12 -10 24 0 M380 80 q10 -8 20 0 q10 -8 20 0" fill="none" stroke-width="4"/>
+</g>
+</svg>
