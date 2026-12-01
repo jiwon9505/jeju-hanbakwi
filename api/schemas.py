@@ -73,6 +73,29 @@ class SeaLifeList(BaseModel):
     total: int
 
 
+class ClosedSeason(BaseModel):
+    """금어기 한 줄 (수산자원관리법 시행령 별표 1)"""
+
+    id: str
+    name: str                             # 법령의 이름 (소라 · 전복 …)
+    local_name: str | None                # 제주어 이름 (구쟁기)
+    group: str                            # benthos(수산 생물) · fish(물고기) · seaweed(해조류)
+    start: str                            # "MM-DD"
+    end: str                              # "MM-DD" — start 보다 앞이면 다음 해까지
+    scope: str                            # jeju(제주 기준 · 제주에만) · all(전국)
+    exception_where: str | None           # 기간이 다른 곳 (추자도)
+    exception_start: str | None
+    exception_end: str | None
+    may_change: bool                      # 시·도지사 고시로 기간이 달라질 수 있음
+
+
+class ClosedSeasonList(BaseModel):
+    items: list[ClosedSeason]
+    total: int
+    law: str                              # 법령 이름과 개정일
+    source_url: str
+
+
 class Meta(BaseModel):
     themes: list[str]
     areas: list[str]
