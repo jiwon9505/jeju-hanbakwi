@@ -1,7 +1,8 @@
 // 계절 카드 하나 — 출현종 수, ㎡당 개체수, ㎡당 생물량(아이콘 다섯 칸), 이 계절 대표 친구(수산물은 바구니 표시).
+// 물고기는 따로 고르는 보기라 FishSeasonCard.tsx 에서 그립니다.
 import { SEASON_TEXT, TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
-import { FEW_SAMPLES, fishMeta, levelOf, roundNumber, yearRange, type Season, type SeaLifeStat, type Taxon } from "@/lib/sea-life";
+import { FEW_SAMPLES, levelOf, roundNumber, yearRange, type Season, type SeaLifeStat, type Taxon } from "@/lib/sea-life";
 
 const LOCALE: Record<Lang, string> = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-TW" };
 
@@ -85,22 +86,6 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
           })}
         </ul>
       </div>
-
-      {/* 그 바다에서 잡히는 물고기 — 수협 위판 기록 (저서동물 줄에만 있음) */}
-      {cell.fish_species.length > 0 && (
-        <div>
-          <div className="text-[15px]">
-            <span aria-hidden="true">🐟 </span>
-            {t.seaFish}
-          </div>
-          <ul className="mt-1 flex flex-wrap gap-1.5" lang="ko">
-            {cell.fish_species.map((name) => (
-              <li key={name} className="rounded-pill border-2 border-kid-ink bg-kid-sky px-2.5 py-0.5 text-[15px]">{name}</li>
-            ))}
-          </ul>
-          <div className="mt-1 text-[13px] text-kid-ink/70">{fishMeta(t.seaFishMeta, cell.fish_days, cell.fish_count)}</div>
-        </div>
-      )}
 
       <div className="mt-auto text-[13px] text-kid-ink/70">
         {t.seaSamples} {cell.samples}{t.seaTimes} · {yearRange(cell.years)}

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchSeaLife } from "./api";
 import { UI_TEXT } from "./explorer-i18n";
-import { bubbleSize, cellFor, fishMeta, levelOf, maxOf, roundNumber, yearRange, type SeaLifeStat } from "./sea-life";
+import { bubbleSize, cellFor, fishMeta, glanceMax, glanceValue, hasViewData, levelOf, maxOf, roundNumber, viewTaxon, VIEWS, yearRange, type SeaLifeStat } from "./sea-life";
 
 function cell(over: Partial<SeaLifeStat>): SeaLifeStat {
   return {
@@ -100,5 +100,33 @@ describe("fishMeta", () => {
 
   it("값이 없으면(해조류 줄 등) 빈 글자", () => {
     expect(fishMeta("{days} · {count}", null, null)).toBe("");
+  });
+});
+
+describe("보기 셋: 수산 생물 · 물고기 · 해조류", () => {
+  it("단추 순서와, 물고기는 저서동물 자료를 읽음", () => {
+    expect(VIEWS).toEqual(["benthos", "fish", "seaweed"]);
+    expect(viewTaxon("fish")).toBe("benthos");
+    expect(viewTaxon("seaweed")).toBe("seaweed");
+  });
+
+  it("물고기는 위판 기록이 있어야 자료가 있는 칸", () => {
+    expect(hasViewData(cell({}), "fish")).toBe(true);
+    expect(hasViewData(cell({ fish_count: null, fish_species: [] }), "fish")).toBe(false);
+    expect(hasViewData(cell({ fish_count: null, fish_species: [] }), "benthos")).toBe(true);
+    expect(hasViewData(null, "benthos")).toBe(false);
+  });
+
+  it("동그라미 값: 물고기는 종 수, 나머지는 생물량 크기 + 출현종 숫자", () => {
+    expect(glanceValue(cell({}), "fish")).toEqual({ size: 40, label: 40 });
+    expect(glanceValue(cell({}), "benthos")).toEqual({ size: 600, label: 200 });
+    expect(glanceValue(cell({ fish_count: null, fish_species: [] }), "fish")).toEqual({ size: null, label: null });
+  });
+
+  it("동그라미 기준은 보기마다 따로 (물고기는 저서동물 줄의 종 수 최댓값)", () => {
+    const rows = [cell({}), cell({ region: "west", fish_count: 55 }), cell({ taxon: "seaweed", fish_count: null, fish_species: [] })];
+    expect(glanceMax(rows, "fish")).toBe(55);
+    expect(glanceMax(rows, "benthos")).toBe(600);
+    expect(glanceMax(rows, "seaweed")).toBe(600);
   });
 });

@@ -79,3 +79,38 @@ export function fishMeta(template: string, days: number | null, count: number | 
   if (days == null || count == null) return "";
   return template.replace("{days}", String(days)).replace("{count}", String(count));
 }
+
+// ---------- 화면에서 고르는 보기: 수산 생물 · 물고기 · 해조류 ----------
+// 서버 자료의 분류(Taxon)는 둘뿐이고, 물고기는 저서동물(benthos) 줄에 붙어 옵니다.
+// 화면에서는 물고기를 따로 골라 볼 수 있게 '보기(SeaView)'를 셋으로 둡니다.
+
+export type SeaView = Taxon | "fish";
+export const VIEWS: SeaView[] = ["benthos", "fish", "seaweed"];
+
+/** 이 보기가 읽을 서버 자료의 분류. 물고기는 저서동물 줄에 있어요. */
+export function viewTaxon(view: SeaView): Taxon {
+  return view === "fish" ? "benthos" : view;
+}
+
+/** 이 보기에서 이 칸에 그릴 자료가 있는지. 물고기는 위판 기록이 있어야 해요. */
+export function hasViewData(cell: SeaLifeStat | null, view: SeaView): cell is SeaLifeStat {
+  if (!cell) return false;
+  return view === "fish" ? cell.fish_count != null && cell.fish_species.length > 0 : true;
+}
+
+/**
+ * 한눈에 보기 동그라미에 쓸 값.
+ * - 수산 생물 · 해조류: 크기 = ㎡당 생물량, 숫자 = 출현종 수
+ * - 물고기: 크기 · 숫자 모두 위판된 물고기 종 수
+ */
+export function glanceValue(cell: SeaLifeStat | null, view: SeaView): { size: number | null; label: number | null } {
+  if (!hasViewData(cell, view)) return { size: null, label: null };
+  if (view === "fish") return { size: cell.fish_count, label: cell.fish_count };
+  return { size: cell.biomass, label: cell.species_count };
+}
+
+/** 한 보기 안에서 동그라미 크기의 기준(가장 큰 값) */
+export function glanceMax(items: SeaLifeStat[], view: SeaView): number {
+  const taxon = viewTaxon(view);
+  return items.filter((c) => c.taxon === taxon).reduce((m, c) => Math.max(m, glanceValue(c, view).size ?? 0), 0);
+}

@@ -32,6 +32,7 @@
   --color-kid-lime: #c6ff1a; /* 서쪽 해안 */
   --color-kid-blue: #3d8bff; /* 숨비 몸 */
   --color-kid-sky: #f4fbff; /* 지도 구역 바탕 */
+  --color-kid-sea-light: #d8f0ff; /* 바닷속 친구 그림의 물빛 */
   --color-kid-yellow-light: #fff6cc;
   --color-kid-mint-light: #e3faf3;
   --color-kid-coral-light: #ffe4d8;
@@ -125,7 +126,8 @@ body {
 @keyframes st-glow { 50% { opacity: 0.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-stage .st { animation: none !important; }
+  .story-stage .st,
+  .sea-picture .st { animation: none !important; }
   .story-progress { transition: none !important; }
 }
 

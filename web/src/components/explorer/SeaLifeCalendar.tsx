@@ -1,15 +1,17 @@
 "use client";
 
 // 핵심 구성 4 — 바닷속 친구 달력. 마을어장 생물 조사(서버 /sea-life)를 권역 × 계절로 보여 줍니다.
-// 수산 생물(저서동물) · 해조류를 골라 한눈에 보기 판에서 권역을 누르면, 아래에 계절 카드 네 장이 펼쳐집니다.
+// 수산 생물(저서동물) · 물고기(수협 위판) · 해조류를 골라 한눈에 보기 판에서 권역을 누르면, 아래에 계절 카드 네 장이 펼쳐집니다.
 import { useState } from "react";
 import { SeaGlance } from "./SeaGlance";
+import { FishSeasonCard } from "./FishSeasonCard";
+import { SeaViewPicture } from "./SeaViewPicture";
 import { SeasonCard } from "./SeasonCard";
 import { useSeaLife } from "@/hooks/useSeaLife";
 import { REGION_ORDER } from "@/lib/explorer-data";
 import { REGION_TEXT, TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
-import { cellFor, maxOf, SEASONS, TAXA, type Taxon } from "@/lib/sea-life";
+import { cellFor, maxOf, SEASONS, VIEWS, viewTaxon, type SeaView } from "@/lib/sea-life";
 
 const CARD_LIGHT: Record<RegionKey, string> = {
   north: "bg-kid-mint-light",
@@ -20,7 +22,8 @@ const CARD_LIGHT: Record<RegionKey, string> = {
 
 export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
   const { status, items } = useSeaLife();
-  const [taxon, setTaxon] = useState<Taxon>("benthos");
+  const [view, setView] = useState<SeaView>("benthos");
+  const taxon = viewTaxon(view);
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]);
 
   return (
@@ -33,16 +36,16 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
         </h2>
         <p className="mt-2.5 max-w-[680px] text-lg text-kid-ink/80">{t.sec4Desc}</p>
 
-        {/* 무엇을 볼까: 수산 생물 / 해조류 */}
+        {/* 무엇을 볼까: 수산 생물 / 물고기 / 해조류 */}
         <div role="group" className="mt-6 flex flex-wrap gap-2.5">
-          {TAXA.map((x) => {
-            const on = x === taxon;
+          {VIEWS.map((x) => {
+            const on = x === view;
             return (
               <button
                 key={x}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setTaxon(x)}
+                onClick={() => setView(x)}
                 className={`flex min-h-[56px] items-center gap-2 rounded-[14px] border-[2.5px] border-kid-ink px-4 text-left ${
                   on ? "bg-kid-orange text-white shadow-[3px_3px_0_var(--color-kid-ink)]" : "bg-white"
                 }`}
@@ -56,6 +59,9 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
             );
           })}
         </div>
+
+        {/* 고른 친구들을 그린 그림 — 단추를 바꾸면 그림도 바뀌어요 */}
+        <SeaViewPicture view={view} lang={lang} />
 
         {status === "loading" && (
           <div className="mt-6 flex min-h-[200px] animate-pulse items-center justify-center rounded-card border-[2.5px] border-dashed border-kid-ink bg-white text-lg" aria-busy="true">
@@ -77,7 +83,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
 
         {status === "ok" && items.length > 0 && (
           <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-            <SeaGlance items={items} taxon={taxon} region={region} onPick={setRegion} lang={lang} t={t} />
+            <SeaGlance items={items} view={view} region={region} onPick={setRegion} lang={lang} t={t} />
 
             <div>
               <div className="flex items-baseline gap-2">
@@ -85,7 +91,10 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="text-[15px] text-kid-ink/70">{REGION_TEXT[region][lang][2]}</span>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {SEASONS.map((s) => (
+                {SEASONS.map((s) =>
+                  view === "fish" ? (
+                    <FishSeasonCard key={s} season={s} cell={cellFor(items, taxon, region, s)} tone={CARD_LIGHT[region]} lang={lang} t={t} />
+                  ) : (
                   <SeasonCard
                     key={s}
                     season={s}
@@ -96,7 +105,8 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
                     lang={lang}
                     t={t}
                   />
-                ))}
+                  ),
+                )}
               </div>
             </div>
           </div>
@@ -104,8 +114,8 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
 
         <div className="mt-6 flex flex-col gap-1 text-[13px] text-kid-ink/70">
           <span>{t.seaMethod}</span>
-          <span>{t.seaCatchNote}</span>
-          {taxon === "benthos" && <span>{t.seaFishNote}</span>}
+          {view === "benthos" && <span>{t.seaCatchNote}</span>}
+          {view === "fish" && <span>{t.seaFishNote}</span>}
           {t.seaKoNames && <span>{t.seaKoNames}</span>}
           <a href="https://www.data.go.kr/data/15110776/fileData.do" target="_blank" rel="noreferrer" className="underline">
             {t.seaSource}
