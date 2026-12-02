@@ -47,7 +47,7 @@ class _BeachGameViewState extends State<BeachGameView> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SectionHead(label: t['sec5Label'], title: t['gameTitle'], desc: t['gameDesc'], emoji: '🧹'),
+            SectionHead(label: t['sec4Label'], title: t['gameTitle'], desc: t['gameDesc'], emoji: '🧹'),
             const SizedBox(height: 14),
             Wrap(
               spacing: 12,

@@ -76,6 +76,8 @@ const content = {
   badangVoice: data.BADANG_VOICE,
   wordVoice: data.WORD_VOICE,
   officialLinks: data.OFFICIAL_LINKS,
+  ploggingLinks: data.PLOGGING_LINKS,
+  contacts: data.CONTACTS,
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,

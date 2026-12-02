@@ -14,6 +14,21 @@ import 'support.dart';
 void main() {
   final c = loadContent();
 
+  group('플로깅 · 마무리', () {
+    test('모래 해변만 권역 순서대로', () {
+      final b = beachSpots(c);
+      expect(b, isNotEmpty);
+      expect(b.every((x) => x.spot.kind == 'beach'), isTrue);
+      final order = b.map((x) => c.regionOrder.indexOf(x.region)).toList();
+      expect(order, [...order]..sort());
+    });
+    test('여행 정리는 화면 순서대로 여섯 단계, 게임과 약속은 같은 마지막 탭', () {
+      final steps = closingSteps(c.ui(Lang.ko));
+      expect(steps.map((s) => s.tab), [0, 1, 2, 3, 4, 4]);
+      expect(steps[1].title, '해안 지도');
+    });
+  });
+
   group('해안 지도 계산', () {
     test('고른 번호는 목록 안으로, 빈 목록이면 0', () {
       expect(clampIndex(9, 4), 3);

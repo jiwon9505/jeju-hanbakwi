@@ -78,3 +78,29 @@ SpotPhoto? photoFor(String nameKo, List<CoastSpot> list) {
   if (url.startsWith('/')) return (isAsset: true, path: 'assets${url.split('?').first}');
   return (isAsset: false, path: url);
 }
+
+/// 플로깅 안내의 '가족이 걷기 좋은 모래 해변' — 해안 명소 중 해변만, 권역 순서대로(웹 PloggingGuide 와 같음).
+List<({Region region, CoastPlace spot})> beachSpots(ExplorerContent c) => [
+      for (final r in c.regionOrder)
+        for (final s in c.spots[r] ?? const <CoastPlace>[])
+          if (s.kind == 'beach') (region: r, spot: s),
+    ];
+
+/// 탭 번호(앱 아래 막대 순서). 웹은 한 쪽을 내려 읽지만 앱은 탭으로 나눠 '그 자리로 가기'를 탭 바꾸기로 합니다.
+abstract final class ExplorerTab {
+  static const home = 0;
+  static const coast = 1;
+  static const words = 2;
+  static const sea = 3;
+  static const manners = 4; // 쓰레기 줍기 게임 · 플로깅 · 지킬 것 · 마무리
+}
+
+/// 마무리의 '여행 정리' — 화면에 나오는 순서 그대로(웹 ClosingSection). 게임과 약속은 앱에서 같은 탭에 있어요.
+List<({int tab, String icon, String title, String desc})> closingSteps(UiText t) => [
+      (tab: ExplorerTab.home, icon: '⛵', title: t['byeStart'], desc: t['byeStartD']),
+      (tab: ExplorerTab.coast, icon: '🗺️', title: t['navCoast'], desc: t['byeCoastD']),
+      (tab: ExplorerTab.words, icon: '📖', title: t['navWords'], desc: t['byeWordsD']),
+      (tab: ExplorerTab.sea, icon: '🐠', title: t['navSea'], desc: t['byeSeaD']),
+      (tab: ExplorerTab.manners, icon: '🧹', title: t['gameTitle'], desc: t['byeGameD']),
+      (tab: ExplorerTab.manners, icon: '🤝', title: t['navManners'], desc: t['byeMannersD']),
+    ];

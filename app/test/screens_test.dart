@@ -119,19 +119,38 @@ void main() {
     expect(find.textContaining('추자도'), findsOneWidget);
   });
 
-  testWidgets('약속 · 안내: 공식 링크 네 개와 쓰레기 줍기 게임', (tester) async {
-    await open(tester);
+  testWidgets('약속 · 안내: 웹 순서대로 게임 → 플로깅 → 지킬 것 · 공식 링크 → 마무리', (tester) async {
+    final speaker = await open(tester);
     await goTab(tester, '약속 · 안내');
-    expect(find.text('바다에서 지킬 것'), findsOneWidget);
-    await scrollTo(tester, find.text('기상청 날씨누리'));
-    await scrollTo(tester, find.textContaining('주운 쓰레기'));
-    // 바다 친구(꽃게 · 구쟁기 · 불가사리) 그림 하나
+    // 맨 위는 쓰레기 줍기 게임(핵심 구성 4)
+    expect(find.text('핵심 구성 4'), findsOneWidget);
     final friend = find.byWidgetPredicate(
         (w) => w is Semantics && (w.properties.label?.endsWith('바다 친구(건드리지 않아요)') ?? false));
     await scrollTo(tester, friend.first);
     await tester.tap(friend.first);
     await tester.pumpAndSettle();
     expect(find.text('앗, 바다 친구예요! 그대로 두어요'), findsOneWidget);
+
+    // 게임 아래 플로깅 안내: 모래 해변 · 함께하는 곳 세 곳 · 안전 약속
+    await scrollTo(tester, find.textContaining('어린이 플로깅'));
+    await scrollTo(tester, find.text('세이브제주바다'));
+    await scrollTo(tester, find.textContaining('주운 쓰레기는 나눠서'));
+
+    // 그다음 지킬 것(핵심 구성 5)과 공식 링크
+    await scrollTo(tester, find.text('바다에서 지킬 것'));
+    expect(find.text('핵심 구성 5'), findsOneWidget);
+    await scrollTo(tester, find.text('기상청 날씨누리'));
+
+    // 맨 끝 마무리: 연락처, 바당이 말 듣기, 여행 정리를 누르면 그 탭으로
+    await scrollTo(tester, find.text('119'));
+    expect(find.text('112'), findsOneWidget);
+    await scrollTo(tester, find.byTooltip('바당이 말 듣기'));
+    await tester.tap(find.byTooltip('바당이 말 듣기'));
+    expect(speaker.spoken.last, contains('또 만나'));
+    await scrollTo(tester, find.text('🗺️ 해안 지도'));
+    await tester.tap(find.text('🗺️ 해안 지도'));
+    await tester.pumpAndSettle();
+    expect(find.text('핵심 구성 1'), findsOneWidget);
   });
 
   testWidgets('서버가 꺼져 있어도 화면이 죽지 않고 안내를 보여요', (tester) async {

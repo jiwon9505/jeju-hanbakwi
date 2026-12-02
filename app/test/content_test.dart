@@ -32,6 +32,24 @@ void main() {
     }
   });
 
+  test('플로깅 함께하는 곳 세 곳, 도움 연락처 네 개 — 문구가 네 언어 모두 있어요', () {
+    expect(c.ploggingLinks.map((l) => l.id), ['1365', 'jeju-plogging', 'savejejubada']);
+    expect(c.ploggingLinks.every((l) => l.href.startsWith('https://')), isTrue);
+    expect(c.contacts.map((x) => x.number), ['120', '1330', '119', '112']);
+    expect(c.contacts.where((x) => x.urgent).map((x) => x.number), ['119', '112']);
+    expect(c.contacts.first.tel, '064120'); // 제주 밖에서도 걸리는 번호
+    for (final l in Lang.values) {
+      final t = c.ui(l);
+      for (final key in [
+        ...c.ploggingLinks.expand((x) => [x.title, x.desc]),
+        ...c.contacts.expand((x) => [x.name, x.desc]),
+        'plogTitle', 'plogRule5', 'byeTitle', 'byeHello', 'contactNote',
+      ]) {
+        expect(t[key], isNot(key), reason: '$l 의 $key 문구');
+      }
+    }
+  });
+
   test('명소마다 가까운 어린이 갈 곳이 있고, 그 장소 자료도 있어요', () {
     for (final list in c.spots.values) {
       for (final s in list) {

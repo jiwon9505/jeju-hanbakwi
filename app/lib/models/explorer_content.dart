@@ -146,6 +146,26 @@ class OfficialLink {
   final String? href; // null 이면 아직 주소를 정하지 못한 칸(지어내지 않음)
 }
 
+/// 어린이 플로깅을 여럿이 함께하는 곳(웹 PLOGGING_LINKS). 운영처와 누리집이 열리는지 확인한 곳만 둡니다.
+class PloggingLink {
+  const PloggingLink({required this.id, required this.href, required this.title, required this.desc});
+  final String id;
+  final String href;
+  final String title; // ui 문구 키
+  final String desc; // ui 문구 키
+}
+
+/// 도움이 필요할 때 연락처(웹 CONTACTS). 번호는 공식 누리집에서 확인한 것만 둡니다.
+class Contact {
+  const Contact({required this.id, required this.number, required this.tel, required this.urgent, required this.name, required this.desc});
+  final String id;
+  final String number; // 화면에 적는 번호
+  final String tel; // 어디서 걸어도 되는 번호(120 은 제주 밖에서 064-120)
+  final bool urgent; // 119 · 112 처럼 급할 때 거는 번호는 다른 색으로
+  final String name; // ui 문구 키
+  final String desc; // ui 문구 키
+}
+
 class ExplorerContent {
   ExplorerContent._(Map<String, dynamic> j)
       : langLabels = {
@@ -203,6 +223,21 @@ class ExplorerContent {
           for (final o in (j['officialLinks'] as List).cast<Map<String, dynamic>>())
             OfficialLink(o['id'] as String, o['href'] as String?),
         ],
+        ploggingLinks = [
+          for (final o in (j['ploggingLinks'] as List).cast<Map<String, dynamic>>())
+            PloggingLink(id: o['id'] as String, href: o['href'] as String, title: o['title'] as String, desc: o['desc'] as String),
+        ],
+        contacts = [
+          for (final o in (j['contacts'] as List).cast<Map<String, dynamic>>())
+            Contact(
+              id: o['id'] as String,
+              number: o['number'] as String,
+              tel: o['tel'] as String,
+              urgent: o['urgent'] == true,
+              name: o['name'] as String,
+              desc: o['desc'] as String,
+            ),
+        ],
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
             e.key: KidPlace(
@@ -250,6 +285,8 @@ class ExplorerContent {
   final Voice badangVoice;
   final Voice wordVoice;
   final List<OfficialLink> officialLinks;
+  final List<PloggingLink> ploggingLinks;
+  final List<Contact> contacts;
   final Map<String, KidPlace> kidPlaces;
   final Map<String, Nearby> nearby;
   final Map<String, Localized> kidKindText;

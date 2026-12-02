@@ -1,5 +1,5 @@
-// 약속 · 안내 탭 — 웹 '바다에서 지킬 것 · 공식 안내'와 '핵심 구성 5 쓰레기 줍기 게임'.
-// 배편 · 개방 시간은 지어내지 않고 공식 링크로만 안내합니다.
+// 약속 · 안내 탭 — 웹 순서 그대로: 핵심 구성 4 쓰레기 줍기 게임 · 플로깅 안내 → 핵심 구성 5 지킬 것 · 공식 안내 → 마무리.
+// 배편 · 개방 시간 · 플로깅 일정은 지어내지 않고 공식 링크로만 안내합니다.
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -7,7 +7,9 @@ import '../../app_scope.dart';
 import '../../models/lang.dart';
 import '../../theme.dart';
 import '../../widgets/beach_game_view.dart';
+import '../../widgets/closing_section.dart';
 import '../../widgets/kid_ui.dart';
+import '../../widgets/plogging_guide.dart';
 
 class MannersTab extends StatelessWidget {
   const MannersTab({super.key, required this.lang});
@@ -25,7 +27,14 @@ class MannersTab extends StatelessWidget {
     return TabPage(
       color: KidColors.yellowLight,
       children: [
-        SectionHead(label: t['sec4Label'], title: t['sec3Title']),
+        BeachGameView(lang: lang),
+        const SizedBox(height: 24),
+        // 게임 다음엔 진짜 바닷가에서 — 어린이 플로깅 안내
+        PloggingGuide(lang: lang),
+        const SizedBox(height: 28),
+        const Divider(thickness: kidBorder, color: KidColors.ink),
+        const SizedBox(height: 20),
+        SectionHead(label: t['sec5Label'], title: t['sec3Title']),
         const SizedBox(height: 12),
         // 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요
         Semantics(
@@ -87,10 +96,11 @@ class MannersTab extends StatelessWidget {
         ],
         // 꽃게 한 마리(꾸밈)
         const Align(alignment: Alignment.centerLeft, child: _WalkingCrab()),
-        const SizedBox(height: 28),
+        const SizedBox(height: 20),
         const Divider(thickness: kidBorder, color: KidColors.ink),
         const SizedBox(height: 20),
-        BeachGameView(lang: lang),
+        // 맨 끝: 여행 정리 · 바당이 마무리 인사 · 도움이 필요할 때 연락처
+        ClosingSection(lang: lang),
       ],
     );
   }
