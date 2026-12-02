@@ -5,6 +5,7 @@
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
 import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
+import { BeachCleanupGame } from "./BeachCleanupGame";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
@@ -113,6 +114,7 @@ export function ExplorerHome() {
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
           <Manners t={t} />
+          <BeachCleanupGame lang={lang} t={t} />
         </main>
 
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">

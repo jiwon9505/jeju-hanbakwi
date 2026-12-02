@@ -6,6 +6,7 @@ describe("시작 화면 — 주소 해시", () => {
     expect(sectionFromHash("#coast")).toBe("coast");
     expect(sectionFromHash("#sealife")).toBe("sealife");
     expect(sectionFromHash("manners")).toBe("manners");
+    expect(sectionFromHash("#game")).toBe("game");
   });
 
   it("빈 해시 · 모르는 구역은 null", () => {
