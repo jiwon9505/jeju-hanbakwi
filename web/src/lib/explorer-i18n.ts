@@ -1,5 +1,6 @@
 // 첫 화면 문구 — 한국어 · 영어 · 일본어 · 중국어(번체). (번역 검수 전)
 // 번역할 수 없는 고유 이름·제주어는 explorer-data.ts 에서 소리 나는 대로 적습니다.
+import type { FoodKind } from "./explorer-data";
 import type { CrewId, Lang, Localized, RegionKey, SpotKind, StoryId } from "./explorer-types";
 
 export const LANG_OPTIONS: { code: Lang; label: string }[] = [
@@ -59,12 +60,17 @@ const KO = {
   toolsLabel: "해녀 삼춘의 물질 도구",
   introListen: "바당이 말 듣기", introGo: "좋아, 날 따라와! 제주 바다로 출발!",
   sec5Label: "핵심 구성 5",
-  foodTitle: "Tip · 아이와 함께 맛보는 제주 바다 음식",
-  foodLead: "메뉴를 누르면 그 음식을 아이와 먹기 좋은 식당이 나와요.",
+  foodHoney: "바당이의 허니팁",
+  foodTitle: "아이와 함께 맛보는 제주 바다 & 향토 음식",
+  foodLead: "죽 · 구이 · 국·탕 · 면 · 회·초밥 중에 고르면 그 음식을 아이와 먹기 좋은 식당이 나와요.",
   foodSeven: "7대 향토음식",
   foodPlaces: "아이와 가기 좋은 식당",
   foodNaver: "네이버 지도",
-  foodNote: "아기 의자 · 유아 식기는 육아 정보 사이트와 방문 후기로 확인했어요(2026년 12월). 놀이방이 있는 해산물 식당은 찾지 못했어요. 영업시간과 아이 편의는 바뀔 수 있으니 가기 전에 전화로 꼭 확인해요.",
+  foodBenefit: "어린이 혜택",
+  foodBenefitLead: "어린이 무료 메뉴 · 놀이방 · 뷔페 할인처럼 아이에게 혜택이 있는 곳이에요. 혜택과 요금은 바뀔 수 있으니 가기 전에 꼭 확인해요.",
+  foodNote: "식당의 아기 의자 · 유아 식기 · 혜택은 육아 정보 사이트와 방문 후기, 호텔 뷔페는 기사와 숙박 정보로 확인했어요(2026년 12월). 영업시간과 혜택은 바뀔 수 있으니 가기 전에 전화로 꼭 확인해요.",
+  foodGroupRestaurant: "식당",
+  foodGroupBuffet: "호텔 · 리조트 뷔페",
   foodSpicy: "자리물회 · 한치물회도 제주 7대 향토음식이지만 차갑고 매운 양념이 많아요. 어린아이는 익힌 음식부터 맛봐요.",
   spotPrev: "이전 명소", spotNext: "다음 명소", spotChips: "명소 고르기",
   photoOwn: "직접 그린 그림",
@@ -182,12 +188,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     toolsLabel: "Haenyeo diving tools",
     introListen: "Hear Badang", introGo: "Okay, follow me! Off to Jeju's sea!",
     sec5Label: "Feature 5",
-    foodTitle: "Tip · Jeju seafood to try with kids",
-    foodLead: "Tap a dish to see kid-friendly restaurants that serve it.",
+    foodHoney: "Badang's Honey Tips",
+    foodTitle: "Jeju seafood & local food to try with kids",
+    foodLead: "Pick porridge, grilled, soups, noodles or sushi to see kid-friendly restaurants that serve them.",
     foodSeven: "Jeju's 7 local dishes",
     foodPlaces: "Kid-friendly restaurants",
     foodNaver: "Naver Map",
-    foodNote: "High chairs and kids' tableware were checked on parenting sites and visitor reviews (Dec 2026). We found no seafood restaurant with a playroom. Hours and kid amenities can change, so please call ahead.",
+    foodBenefit: "Kids' perks",
+    foodBenefitLead: "Places with perks for kids: free kids' meals, playrooms and buffet discounts. Perks and prices can change, so always check before you go.",
+    foodNote: "Restaurant high chairs, tableware and perks were checked on parenting sites and visitor reviews; hotel buffets on news and lodging sites (Dec 2026). Hours and perks can change, so please call ahead.",
+    foodGroupRestaurant: "Restaurants",
+    foodGroupBuffet: "Hotel & resort buffets",
     foodSpicy: "Cold raw-fish soups (jari-mulhoe, hanchi-mulhoe) are also among the 7 local dishes, but they're usually spicy. Little ones can start with cooked dishes.",
     spotPrev: "Previous", spotNext: "Next spot", spotChips: "Choose a spot",
     photoOwn: "our own drawing",
@@ -300,12 +311,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     toolsLabel: "海女さんのムルチル道具",
     introListen: "パダンの声をきく", introGo: "よし、ついてきて！済州の海へ出発！",
     sec5Label: "機能 5",
-    foodTitle: "Tip・子どもといっしょに味わう済州の海の料理",
-    foodLead: "メニューを押すと、その料理を子どもと食べやすいお店が出てくるよ。",
+    foodHoney: "バダンのハニーティップ",
+    foodTitle: "子どもといっしょに味わう済州の海＆郷土料理",
+    foodLead: "おかゆ・焼き物・スープ・麺・刺身寿司から選ぶと、子どもと食べやすいお店が出てくるよ。",
     foodSeven: "7大郷土料理",
     foodPlaces: "子どもと行きやすいお店",
     foodNaver: "NAVER地図",
-    foodNote: "ベビーチェア・子ども用食器は育児情報サイトと来店レビューで確認しました（2026年12月）。キッズルームのある海鮮のお店は見つかりませんでした。営業時間や設備は変わることがあるので、行く前に電話で確かめてね。",
+    foodBenefit: "子ども特典",
+    foodBenefitLead: "キッズメニュー無料・キッズルーム・ビュッフェ割引など、子どもに特典があるところだよ。特典や料金は変わることがあるので、行く前に必ず確かめてね。",
+    foodNote: "お店のベビーチェア・子ども用食器・特典は育児情報サイトと来店レビュー、ホテルビュッフェは記事と宿泊情報で確認しました（2026年12月）。営業時間や特典は変わることがあるので、行く前に電話で確かめてね。",
+    foodGroupRestaurant: "お店",
+    foodGroupBuffet: "ホテル・リゾートのビュッフェ",
     foodSpicy: "チャリムルフェ・ハンチムルフェも7大郷土料理だけど、冷たくて辛い味つけが多いよ。小さい子は火を通した料理から。",
     spotPrev: "前の名所", spotNext: "次の名所", spotChips: "名所をえらぶ",
     photoOwn: "オリジナルのイラスト",
@@ -418,12 +434,17 @@ export const UI_TEXT: Record<Lang, UiText> = {
     toolsLabel: "海女的潛水工具",
     introListen: "聽 Badang 說話", introGo: "好，跟我來！出發去濟州的海！",
     sec5Label: "功能 5",
-    foodTitle: "Tip・和孩子一起品嚐的濟州海味",
-    foodLead: "點選菜單，就會出現適合帶孩子去吃這道菜的餐廳。",
+    foodHoney: "Badang 的甜蜜小撇步",
+    foodTitle: "和孩子一起品嚐的濟州海味＆鄉土料理",
+    foodLead: "從粥、烤物、湯、麵、生魚片壽司中選一個，就會出現適合帶孩子去吃的餐廳。",
     foodSeven: "七大鄉土料理",
     foodPlaces: "適合帶孩子去的餐廳",
     foodNaver: "Naver 地圖",
-    foodNote: "兒童椅、兒童餐具是透過育兒資訊網站和用餐評論確認的（2026年12月）。沒有找到設有遊戲室的海鮮餐廳。營業時間和兒童設施可能變動，出發前請先打電話確認。",
+    foodBenefit: "兒童優惠",
+    foodBenefitLead: "兒童餐免費、遊戲室、自助餐優惠等對孩子有優惠的地方。優惠和價格可能變動，出發前一定要確認。",
+    foodNote: "餐廳的兒童椅、兒童餐具和優惠是透過育兒資訊網站和用餐評論確認的；飯店自助餐則透過新聞和住宿資訊確認（2026年12月）。營業時間和優惠可能變動，出發前請先打電話確認。",
+    foodGroupRestaurant: "餐廳",
+    foodGroupBuffet: "飯店・度假村自助餐",
     foodSpicy: "雀鯛冷湯、透抽冷湯也是七大鄉土料理，但通常是冰的、偏辣。小小孩先從煮熟的料理開始吃吧。",
     spotPrev: "上一個", spotNext: "下一個景點", spotChips: "選擇景點",
     photoOwn: "原創插畫",
@@ -544,6 +565,15 @@ export const CREW_TEXT: Record<Lang, Record<CrewId, CrewLine>> = {
 
 // ---------- 핵심 구성 4: 바닷속 친구 달력 ----------
 /** 바닷속 친구 달력의 고르기 단추 셋(수산 생물 · 물고기 · 해조류) */
+/** 음식 갈래 이름 · 그림 */
+export const FOOD_KIND_TEXT: Record<FoodKind, { icon: string; name: Localized }> = {
+  porridge: { icon: "🥣", name: { ko: "죽", en: "Porridge", ja: "おかゆ", zh: "粥" } },
+  grill: { icon: "🔥", name: { ko: "구이", en: "Grilled", ja: "焼き物", zh: "烤物" } },
+  soup: { icon: "🍲", name: { ko: "국 · 탕", en: "Soups", ja: "スープ", zh: "湯" } },
+  noodle: { icon: "🍜", name: { ko: "면", en: "Noodles", ja: "麺", zh: "麵" } },
+  raw: { icon: "🍣", name: { ko: "회 · 초밥", en: "Sashimi & sushi", ja: "刺身・寿司", zh: "生魚片・壽司" } },
+};
+
 export const TAXON_TEXT: Record<"benthos" | "fish" | "seaweed", { icon: string; name: Localized; hint: Localized }> = {
   benthos: {
     icon: "🐚",

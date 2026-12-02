@@ -369,28 +369,40 @@ export type KidPerk = "chair" | "dishes" | "noMinimum";
 export type KidFoodPlace = { dish: string; name: string; query: string; perks: KidPerk[]; area: Localized };
 
 /** 메뉴 옆 해물 그림(SeafoodPic.tsx) */
-export type SeafoodPicKey = "abalone" | "tilefish" | "hairtail" | "urchin" | "snail";
+export type SeafoodPicKey = "abalone" | "tilefish" | "hairtail" | "urchin" | "snail" | "sushi" | "meatNoodle";
 
-export const SEA_FOODS: { name: string; pic: SeafoodPicKey; seven: boolean; note: Localized }[] = [
+/** 음식 갈래 — 메뉴를 죽 · 구이 · 국·탕 · 면 · 회·초밥으로 묶어 골라요 */
+export type FoodKind = "porridge" | "grill" | "soup" | "noodle" | "raw";
+export const FOOD_KINDS: FoodKind[] = ["porridge", "grill", "soup", "noodle", "raw"];
+
+export const SEA_FOODS: { name: string; pic: SeafoodPicKey; kind: FoodKind; seven: boolean; note: Localized }[] = [
   {
-    name: "전복죽", pic: "abalone", seven: false,
+    name: "전복죽", kind: "porridge", pic: "abalone", seven: false,
     note: { ko: "부드럽고 순해서 아이 첫 제주 음식으로 좋아요. 바닷가 '해녀의 집'에서 많이 팔아요.", en: "Soft and mild — a great first Jeju dish for kids. Often served at seaside 'haenyeo houses'.", ja: "やわらかくてやさしい味。子どもの最初の済州料理におすすめ。海辺の「海女の家」でよく出しています。", zh: "柔軟清淡，很適合當孩子的第一道濟州料理。海邊的「海女之家」常有賣。" },
   },
   {
-    name: "옥돔구이", pic: "tilefish", seven: true,
+    name: "옥돔구이", kind: "grill", pic: "tilefish", seven: true,
     note: { ko: "제주 7대 향토음식. 짭조름하게 구운 옥돔이에요. 가시는 어른이 발라 주세요.", en: "One of Jeju's 7 local dishes: lightly salted grilled tilefish. Grown-ups, please remove the bones.", ja: "済州7大郷土料理。塩をきかせて焼いたアマダイ。骨は大人が取ってあげてね。", zh: "濟州七大鄉土料理。微鹹烤馬頭魚，魚刺請大人幫忙挑掉。" },
   },
   {
-    name: "갈치국", pic: "hairtail", seven: true,
+    name: "갈치국", kind: "soup", pic: "hairtail", seven: true,
     note: { ko: "제주 7대 향토음식. 갈치와 호박을 넣은 맑은 국이에요. 가시를 조심해요.", en: "One of Jeju's 7 local dishes: clear soup with hairtail fish and squash. Watch out for bones.", ja: "済州7大郷土料理。タチウオとカボチャの澄んだスープ。骨に気をつけてね。", zh: "濟州七大鄉土料理。放白帶魚和南瓜的清湯，小心魚刺。" },
   },
   {
-    name: "성게국", pic: "urchin", seven: true,
+    name: "성게국", kind: "soup", pic: "urchin", seven: true,
     note: { ko: "제주 7대 향토음식. 성게와 미역을 넣은 국이라 미역국처럼 부드러워요.", en: "One of Jeju's 7 local dishes: sea urchin and seaweed soup, gentle like Korean seaweed soup.", ja: "済州7大郷土料理。ウニとわかめのスープで、わかめスープのようにやさしい味。", zh: "濟州七大鄉土料理。海膽加海帶的湯，像海帶湯一樣溫和。" },
   },
   {
-    name: "보말칼국수", pic: "snail", seven: false,
+    name: "보말칼국수", kind: "noodle", pic: "snail", seven: false,
     note: { ko: "바닷가 바위에 사는 작은 고둥(보말)으로 국물을 낸 칼국수예요.", en: "Noodle soup made with bomal, small sea snails from the seaside rocks.", ja: "海辺の岩にすむ小さな巻き貝（ボマル）でだしをとったうどん。", zh: "用海邊岩石上的小海螺（bomal）熬湯的刀削麵。" },
+  },
+  {
+    name: "고기국수", kind: "noodle", pic: "meatNoodle", seven: false,
+    note: { ko: "돼지 뼈 국물에 도톰한 면과 돼지고기 수육을 올린 제주 향토 국수예요. 맵지 않아 아이와 나눠 먹기 좋아요.", en: "A Jeju local noodle soup: thick noodles in pork-bone broth topped with sliced pork. Not spicy, easy to share with kids.", ja: "豚骨スープに太めの麺とゆで豚をのせた済州の郷土麺。辛くないので子どもと分けやすいよ。", zh: "濟州鄉土麵：豬骨湯加粗麵和白切豬肉。不辣，適合和孩子分著吃。" },
+  },
+  {
+    name: "초밥", kind: "raw", pic: "sushi", seven: false,
+    note: { ko: "제주 바다 생선을 얹은 초밥이에요. 날생선은 어린아이 배가 놀랄 수 있어 달걀 · 익힌 새우 초밥부터 맛봐요.", en: "Sushi topped with Jeju fish. Raw fish can upset little tummies, so start with egg or cooked-shrimp sushi.", ja: "済州の海の魚をのせたお寿司。生の魚は小さい子のおなかがびっくりすることもあるので、玉子や火を通したエビから。", zh: "放上濟州海魚的壽司。生魚可能讓小小孩肚子不舒服，先從玉子燒、熟蝦壽司開始吧。" },
   },
 ];
 
@@ -414,8 +426,84 @@ export const KID_FOOD_PLACES: KidFoodPlace[] = [
     area: { ko: "서귀포 대정읍 · 모슬포", en: "Moseulpo, Daejeong", ja: "大静邑・モスルポ", zh: "大靜邑 摹瑟浦" } },
   { dish: "보말칼국수", name: "중문 수두리 보말칼국수", query: "중문 수두리 보말칼국수", perks: ["chair"],
     area: { ko: "서귀포 중문", en: "Jungmun, Seogwipo", ja: "西帰浦・中文", zh: "西歸浦 中文" } },
+  { dish: "고기국수", name: "제주 도도리고기국수", query: "도도리고기국수 제주", perks: ["chair"],
+    area: { ko: "제주시 · 공항 근처", en: "Jeju City, near the airport", ja: "済州市・空港の近く", zh: "濟州市 近機場" } },
+  { dish: "초밥", name: "쉐프의 스시 이야기", query: "쉐프의 스시 이야기 제주", perks: ["chair"],
+    area: { ko: "제주시 연동 · 회전초밥", en: "Yeon-dong, Jeju City (conveyor-belt sushi)", ja: "済州市・蓮洞（回転寿司）", zh: "濟州市 蓮洞（迴轉壽司）" } },
   { dish: "보말칼국수", name: "제주에가면", query: "제주에가면 탑동", perks: ["chair"],
     area: { ko: "제주시 탑동 · 공항 근처", en: "Tapdong, Jeju City (near the airport)", ja: "済州市・塔洞（空港の近く）", zh: "濟州市 塔洞（近機場）" } },
+];
+
+/**
+ * 어린이 혜택이 확인된 식당 · 호텔 뷔페(메뉴 고르기 맨 끝 '🎁 어린이 혜택' 칸). 그 가게 소개 본문에 적힌 혜택만 넣어요
+ * (같은 쪽 옆칸에 나오는 다른 가게 혜택은 넣지 않음). 2026-12-02 확인: 식당은 육아 정보 사이트(맘맘),
+ * 금호제주리조트는 2026-02 여행 기사, 제주신라호텔은 공식 쪽을 못 열어 숙박 · 정보 사이트 두 곳이 같은 내용인 것만.
+ */
+/** 어린이 혜택 칸의 묶음: 식당 · 호텔·리조트 뷔페 */
+export type BenefitGroup = "restaurant" | "buffet";
+export const BENEFIT_GROUPS: BenefitGroup[] = ["restaurant", "buffet"];
+
+export const KID_BENEFIT_PLACES: { group: BenefitGroup; name: string; query: string; area: Localized; benefit: Localized }[] = [
+  {
+    group: "restaurant", name: "고집돌우럭 제주함덕점", query: "고집돌우럭 제주함덕점",
+    area: { ko: "제주시 조천읍 · 함덕", en: "Hamdeok, Jocheon (Jeju City)", ja: "済州市・咸徳", zh: "濟州市 咸德" },
+    benefit: {
+      ko: "3~5세 키즈 메뉴 무료, 아기 의자 · 유아 식기(예약 때 요청). 기본 반찬에 미역국 · 생선구이",
+      en: "Free kids' menu for ages 3–5; high chair and kids' tableware (ask when booking). Side dishes include seaweed soup and grilled fish",
+      ja: "3〜5歳のキッズメニュー無料、ベビーチェア・子ども用食器（予約時にお願い）。おかずにわかめスープ・焼き魚",
+      zh: "3～5歲兒童餐免費，兒童椅、兒童餐具（訂位時告知）。小菜有海帶湯、烤魚",
+    },
+  },
+  {
+    group: "restaurant", name: "중문고등어쌈밥", query: "중문고등어쌈밥",
+    area: { ko: "서귀포 중문", en: "Jungmun, Seogwipo", ja: "西帰浦・中文", zh: "西歸浦 中文" },
+    benefit: {
+      ko: "미취학 아이는 1인 1메뉴를 안 시켜도 돼요. 네이버 쿠폰을 받아 오전에 가면 전복죽 무료. 아기 의자 · 유아 식기",
+      en: "Preschoolers needn't order their own dish. Free abalone porridge in the morning with the Naver coupon. High chair and kids' tableware",
+      ja: "未就学児は1人1品の注文不要。NAVERクーポンで午前に行くとアワビがゆ無料。ベビーチェア・子ども用食器",
+      zh: "學齡前兒童不必各點一份。領 Naver 優惠券上午去，鮑魚粥免費。兒童椅、兒童餐具",
+    },
+  },
+  {
+    group: "restaurant", name: "제주 도도리고기국수", query: "도도리고기국수 제주",
+    area: { ko: "제주시 · 공항 근처", en: "Jeju City, near the airport", ja: "済州市・空港の近く", zh: "濟州市 近機場" },
+    benefit: {
+      ko: "어른 국수를 시키면 미취학 아이에게 아기국수 무료. 아기 의자",
+      en: "Order an adult noodle bowl and preschoolers get a free baby noodle bowl. High chair",
+      ja: "大人の麺を頼むと未就学児にベビー麺が無料。ベビーチェア",
+      zh: "點大人的麵，學齡前兒童可免費得到兒童麵。兒童椅",
+    },
+  },
+  {
+    group: "restaurant", name: "한마음정육식당 제주이도점", query: "한마음정육식당 제주이도점",
+    area: { ko: "제주시 이도동 · 고깃집", en: "Ido-dong, Jeju City (meat restaurant)", ja: "済州市・二徒洞（焼肉店）", zh: "濟州市 二徒洞（烤肉店）" },
+    benefit: {
+      ko: "어린이 놀이방(정글짐 · 트램펄린, 4~9세)",
+      en: "Kids' playroom with a jungle gym and trampoline (ages 4–9)",
+      ja: "キッズルーム（ジャングルジム・トランポリン、4〜9歳）",
+      zh: "兒童遊戲室（攀爬架、彈跳床，4～9歲）",
+    },
+  },
+  {
+    group: "buffet", name: "금호제주리조트", query: "금호제주리조트",
+    area: { ko: "서귀포 남원 · 리조트 조식 뷔페", en: "Namwon, Seogwipo (resort breakfast buffet)", ja: "西帰浦・南元（リゾートの朝食ビュッフェ）", zh: "西歸浦 南元（度假村早餐自助餐）" },
+    benefit: {
+      ko: "2026년 2월부터 만 7세 이하 미취학 아이 조식 뷔페 무료. 주민등록등본처럼 나이를 알 수 있는 서류를 꼭 챙겨요",
+      en: "From Feb 2026, breakfast buffet is free for preschoolers aged 7 and under. Bring an official document showing the child's birth year",
+      ja: "2026年2月から7歳以下の未就学児は朝食ビュッフェ無料。生年がわかる公的書類を持って行こう",
+      zh: "2026年2月起，7歲以下學齡前兒童早餐自助餐免費。請帶可證明出生年份的正式文件",
+    },
+  },
+  {
+    group: "buffet", name: "제주신라호텔 더 파크뷰", query: "제주신라호텔 더파크뷰",
+    area: { ko: "서귀포 중문 · 호텔 뷔페", en: "Jungmun, Seogwipo (hotel buffet)", ja: "西帰浦・中文（ホテルビュッフェ）", zh: "西歸浦 中文（飯店自助餐）" },
+    benefit: {
+      ko: "36개월 이하 무료, 37개월~만 12세는 어른보다 싼 어린이 요금(요금은 자주 바뀌니 호텔에 확인)",
+      en: "Free up to 36 months; ages 37 months–12 pay a lower child rate (prices change often, check with the hotel)",
+      ja: "36か月以下は無料、37か月〜12歳は大人より安い子ども料金（料金はよく変わるのでホテルに確認）",
+      zh: "36個月以下免費，37個月～12歲適用比成人便宜的兒童價（價格常變動，請向飯店確認）",
+    },
+  },
 ];
 
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */

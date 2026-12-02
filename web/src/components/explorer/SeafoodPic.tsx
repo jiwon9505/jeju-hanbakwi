@@ -1,4 +1,4 @@
-// 메뉴에 들어가는 해물 그림 — 이름만으로는 어떤 해물인지 모르는 아이도 그림으로 알아보게 해요. 꾸밈 그림이라 읽어 주지 않아요.
+// 메뉴에 들어가는 음식 그림 — 이름만으로는 어떤 음식인지 모르는 아이도 그림으로 알아보게 해요. 꾸밈 그림이라 읽어 주지 않아요.
 import type { SeafoodPicKey } from "@/lib/explorer-data";
 
 const INK = "var(--color-kid-ink)";
@@ -46,6 +46,23 @@ export function SeafoodPic({ pic, className }: { pic: SeafoodPicKey; className?:
           })}
           <circle cx="20" cy="21" r="10" fill={INK} />
           <path d="M14 21 Q20 15 26 21 Q20 26 14 21 Z" fill="var(--color-kid-yellow)" />
+        </g>
+      )}
+      {pic === "sushi" && (
+        // 초밥: 하얀 밥 위에 줄무늬 생선 한 점
+        <g stroke={INK} strokeWidth="2">
+          <rect x="7" y="20" width="26" height="12" rx="6" fill="#fff" />
+          <path d="M5 21 Q6 13 20 13 Q34 13 35 21 Q20 25 5 21 Z" fill="var(--color-kid-coral)" />
+          <path d="M14 15 L12 21 M21 14 L20 22 M28 15 L28 21" fill="none" stroke="#fff" strokeWidth="1.6" />
+        </g>
+      )}
+      {pic === "meatNoodle" && (
+        // 고기국수: 그릇에 뽀얀 국물 · 면 · 돼지고기 두 점
+        <g stroke={INK} strokeWidth="2">
+          <path d="M4 18 H36 Q35 33 20 34 Q5 33 4 18 Z" fill="var(--color-kid-sky)" />
+          <path d="M8 18 Q12 14 16 18 Q20 14 24 18 Q28 14 32 18" fill="#fff" />
+          <rect x="11" y="10" width="9" height="6" rx="2" fill="var(--color-kid-coral-light)" transform="rotate(-12 15 13)" />
+          <rect x="20" y="9" width="9" height="6" rx="2" fill="var(--color-kid-coral-light)" transform="rotate(10 24 12)" />
         </g>
       )}
       {pic === "snail" && (

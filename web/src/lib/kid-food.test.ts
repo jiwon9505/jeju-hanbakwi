@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { KID_FOOD_PLACES, SEA_FOODS } from "./explorer-data";
-import { naverMapUrl, placesFor } from "./kid-food";
+import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS } from "./explorer-data";
+import { foodsOfKind, naverMapUrl, placesFor } from "./kid-food";
 
 const HANGUL = /[가-힣]/;
 
@@ -28,5 +28,39 @@ describe("메뉴별 아이 동반 식당", () => {
   it("고른 메뉴의 식당만 골라요", () => {
     expect(placesFor("보말칼국수", KID_FOOD_PLACES).every((p) => p.dish === "보말칼국수")).toBe(true);
     expect(placesFor("없는 메뉴", KID_FOOD_PLACES)).toEqual([]);
+  });
+});
+
+describe("어린이 혜택 식당", () => {
+  it("한 곳 이상, 혜택 · 동네는 네 언어 모두 있고 다른 언어에 한글이 없어요", () => {
+    expect(KID_BENEFIT_PLACES.length).toBeGreaterThan(0);
+    for (const p of KID_BENEFIT_PLACES) {
+      for (const l of ["ko", "en", "ja", "zh"] as const) expect(p.benefit[l].length, `${p.name} ${l}`).toBeGreaterThan(0);
+      for (const l of ["en", "ja", "zh"] as const) {
+        expect(HANGUL.test(p.benefit[l]), `${p.name} 혜택 ${l}`).toBe(false);
+        expect(HANGUL.test(p.area[l]), `${p.name} 동네 ${l}`).toBe(false);
+      }
+    }
+  });
+  it("갈래 이름에 '어린이 혜택' 칸 표시(benefit)와 겹치는 것이 없어요", () => {
+    expect((FOOD_KINDS as string[]).includes("benefit")).toBe(false);
+  });
+});
+
+describe("음식 갈래(죽 · 구이 · 국·탕 · 면)", () => {
+  it("갈래마다 음식이 하나 이상 있고, 모든 음식은 어느 한 갈래에 들어가요", () => {
+    for (const k of FOOD_KINDS) expect(foodsOfKind(k, SEA_FOODS).length, k).toBeGreaterThan(0);
+    const total = FOOD_KINDS.reduce((n, k) => n + foodsOfKind(k, SEA_FOODS).length, 0);
+    expect(total).toBe(SEA_FOODS.length);
+  });
+  it("국·탕에는 갈치국 · 성게국이 순서대로 들어가요", () => {
+    expect(foodsOfKind("soup", SEA_FOODS).map((f) => f.name)).toEqual(["갈치국", "성게국"]);
+  });
+});
+
+describe("어린이 혜택 묶음(식당 · 호텔·리조트 뷔페)", () => {
+  it("묶음마다 한 곳 이상, 모든 곳은 어느 한 묶음에 들어가요", () => {
+    for (const g of BENEFIT_GROUPS) expect(KID_BENEFIT_PLACES.filter((p) => p.group === g).length, g).toBeGreaterThan(0);
+    expect(KID_BENEFIT_PLACES.every((p) => BENEFIT_GROUPS.includes(p.group))).toBe(true);
   });
 });

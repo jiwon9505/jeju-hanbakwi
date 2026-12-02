@@ -267,3 +267,18 @@ body {
   background-size: 320px 320px;
   background-repeat: repeat;
 }
+
+/* 바당이의 허니팁 꿀단지 스티커 — 살짝 비뚤게 붙고, 가끔 달랑 흔들려요 */
+.honey-sticker {
+  transform: rotate(-10deg);
+  filter: drop-shadow(2px 2px 0 var(--color-kid-ink));
+  animation: honey-wiggle 3.2s ease-in-out infinite;
+}
+@keyframes honey-wiggle {
+  0%, 80%, 100% { transform: rotate(-10deg); }
+  86% { transform: rotate(4deg); }
+  92% { transform: rotate(-14deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .honey-sticker { animation: none; }
+}
