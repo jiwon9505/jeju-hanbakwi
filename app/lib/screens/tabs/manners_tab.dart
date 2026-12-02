@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
+import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
 import '../../theme.dart';
 import '../../widgets/beach_game_view.dart';
@@ -38,33 +39,51 @@ class MannersTab extends StatelessWidget {
         SectionHead(label: t['sec5Label'], title: t['sec3Title']),
         const SizedBox(height: 12),
         // 해녀 이모가 테왁 옆에서 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요).
-        // 제주어 말은 번역하지 않고 어느 언어 화면에서나 그대로 둡니다(웹과 같음).
-        Semantics(
-          label: t['badge'],
-          excludeSemantics: true,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const KidArt('haenyeo_imo', width: 96),
-              const SizedBox(width: 30),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 40),
-                  child: CloudBubble(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(c.haenyeoImoLine, style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
-                        const SizedBox(height: 2),
-                        Text(t['badge'], style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
-                      ],
-                    ),
+        // 제주어 말은 번역하지 않고 어느 언어 화면에서나 그대로 두고, 🔊 를 누르면 해녀 할머니 목소리로 한국어 그대로 읽어요.
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const ExcludeSemantics(child: KidArt('haenyeo_imo', width: 96)),
+            const SizedBox(width: 30),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 40),
+                child: CloudBubble(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          label: '${c.haenyeoImoLine} ${t['badge']}',
+                          excludeSemantics: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(c.haenyeoImoLine, style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
+                              const SizedBox(height: 2),
+                              Text(t['badge'], style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
+                            ],
+                          ),
+                        ),
+                      ),
+                      IconButton.filled(
+                        tooltip: t['listen'],
+                        style: IconButton.styleFrom(
+                          backgroundColor: KidColors.yellow,
+                          foregroundColor: KidColors.ink,
+                          side: const BorderSide(color: KidColors.ink, width: 2),
+                        ),
+                        onPressed: () => AppScope.of(context)
+                            .speaker
+                            .speak(c.haenyeoImoLine, lang: Lang.ko, voice: Voice.haenyeoGrandma),
+                        icon: const Icon(Icons.volume_up, size: 20),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 16),
         for (final r in rules) ...[

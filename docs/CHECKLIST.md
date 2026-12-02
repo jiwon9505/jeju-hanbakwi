@@ -135,7 +135,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 위 표는 main 에서 가져온 샘플 앱(제주 한 바퀴)의 기록입니다. my-jeju 서버에는 `/weather` · `/agent/plan` · `/me/*` 가 없어서
 샘플 화면(탐색 · AI 플래너 · 내 여행 · 구글 로그인)을 빼고, 웹의 꼬마 탐험대 화면을 앱으로 옮겼습니다.
 
-검사: `flutter analyze` warning · error 0건(info 23건은 Flutter 3.50 의 `material.dart` 폐기 예정 안내) · `flutter test` 52건 통과
+검사: `flutter analyze` warning · error 0건(info 23건은 Flutter 3.50 의 `material.dart` 폐기 예정 안내) · `flutter test` 57건 통과
 
 | 화면·기능 | 단위 · 위젯 테스트 | 크롬(웹 빌드, 390 폭) + 배포 서버 | 안드로이드 에뮬레이터 |
 |---|---|---|---|
@@ -151,7 +151,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 글꼴 — 웹과 같게 본문 Do Hyeon · 큰 제목 Black Han Sans · 대사 Jua, 일본어 · 중국어는 바탕 글꼴 굵게 | ✅ 3건(언어별 글꼴 · 파일 · pubspec) | — | ✅ 시작 화면 · 홈 · 약속 · 안내 · 일본어 |
 | 언어 바꾸기(한국어 · EN · 日本語 · 中文) | ✅ | ✅ 영어 화면 | ✅ 위 메뉴로 EN — 퀴즈 번호 유지, 사진 출처 "our own drawing" |
 | 서버가 꺼졌을 때 안내 + 다시 불러오기 | ✅ 1건 | — | ⏳ |
-| 소리(기기 음성 flutter_tts) | ✅ 가짜 음성으로 읽을 글만 확인 | ⏳ 헤드리스 크롬에는 음성이 없어 소리는 못 들음 | ⏳ |
+| 목소리 — 바당이 · 크루 인사 · 낱말 읽기는 남자 어린이(남자 음성 + 웹의 높이), 해녀 이모 말풍선 🔊 은 해녀 할머니(여자 음성 · 높이 0.7 · 느리게) | ✅ 고르기 규칙 5건 + 화면 3곳(크루 · 해녀 이모 · 바당이 목소리) | — | ✅ 로그로 확인: 바당이 · 테왁이 `ko-kr-x-kod-local`(남자), 해녀 이모 `ko-kr-x-ism-local`(여자) 끝까지 읽음 · ⏳ 귀로 듣는 확인은 사람이 |
 
 - 안드로이드: Flutter 3.50 이 Gradle 9.3.1 이상을 요구해서(8.12 는 빌드 거부) `app/android` 를 Flutter 3.50 템플릿과 같게 올림 — Gradle 9.5.0 · AGP 9.3.1 · Kotlin 2.4.20 · Java 17 대상. 앱 ID(`com.goldmagnet.jeju_hanbakwi`)는 그대로.
   이 PC 에서는 JDK 21 을 `flutter config --jdk-dir` 로 지정하고 NDK 28.2 를 설치한 뒤 `flutter run` 으로 Pixel 4(Android 37) 에뮬레이터 실행 확인(2026-12-02).

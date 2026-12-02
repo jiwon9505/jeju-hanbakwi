@@ -29,7 +29,7 @@ class _WordsTabState extends State<WordsTab> {
     });
     // 녹음 대신 기기 음성이라 제주 억양이 아닌 표준어 억양이에요. 음성이 없는 기기면 통 튀기만 해요.
     final started = await scope.speaker.speak(word,
-        lang: Lang.ko, voice: scope.content.wordVoice, onDone: () => mounted ? setState(() => _speaking = null) : null);
+        lang: Lang.ko, voice: scope.content.wordVoice.asBoy, onDone: () => mounted ? setState(() => _speaking = null) : null);
     if (!started && mounted) setState(() => _speaking = null);
   }
 

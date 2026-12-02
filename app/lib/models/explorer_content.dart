@@ -94,13 +94,28 @@ class SeaWord {
 }
 
 /// 목소리 높이 · 빠르기. 웹의 브라우저 음성 값(1.0 = 보통)을 그대로 둡니다.
+enum VoiceGender { male, female }
+
+/// 읽어 줄 목소리. pitch(높이) · rate(빠르기)는 웹 브라우저 음성 기준(1.0 이 보통), gender 는 고를 음성의 성별.
 class Voice {
-  const Voice({required this.pitch, required this.rate});
+  const Voice({required this.pitch, required this.rate, this.gender = VoiceGender.female});
   final double pitch;
   final double rate;
 
-  factory Voice.fromJson(Map<String, dynamic> j) =>
-      Voice(pitch: (j['pitch'] as num).toDouble(), rate: (j['rate'] as num).toDouble());
+  /// 기기 기본 음성이 보통 여자 목소리라 따로 적지 않으면 여자
+  final VoiceGender gender;
+
+  factory Voice.fromJson(Map<String, dynamic> j) => Voice(
+        pitch: (j['pitch'] as num).toDouble(),
+        rate: (j['rate'] as num).toDouble(),
+        gender: j['gender'] == 'male' ? VoiceGender.male : VoiceGender.female,
+      );
+
+  /// 꼬마 탐험대(바당이 · 크루 · 낱말 읽기)는 남자 어린이 목소리 — 남자 음성을 높게(높이 · 빠르기는 웹 값 그대로)
+  Voice get asBoy => Voice(pitch: pitch, rate: rate, gender: VoiceGender.male);
+
+  /// 해녀 할머니 목소리 — 여자 음성을 낮고 느리게
+  static const haenyeoGrandma = Voice(pitch: 0.7, rate: 0.75, gender: VoiceGender.female);
 }
 
 class CrewLine {
