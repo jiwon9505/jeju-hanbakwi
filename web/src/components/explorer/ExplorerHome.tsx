@@ -17,6 +17,7 @@ import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
 import { BADANG_VOICE } from "@/lib/explorer-data";
+import { NavIcon } from "./NavIcon";
 import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
 import { speakText, warmUpVoices } from "@/lib/speech";
 import { UI_TEXT } from "@/lib/explorer-i18n";
@@ -61,10 +62,10 @@ export function ExplorerHome() {
             {/* 휴대폰: 메뉴 네 칸이 한 줄(칸 안에서만 글이 줄바꿈), 그 아래 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <nav aria-label={t.navLabel} className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:gap-1.5">
-                <a href="#coast" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navCoast}</a>
-                <a href="#words" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navWords}</a>
-                <a href="#sealife" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navSea}</a>
-                <a href="#manners" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5 bg-kid-ink text-white">{t.navManners}</a>
+                <a href="#coast" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="map" />{t.navCoast}</a>
+                <a href="#words" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="words" />{t.navWords}</a>
+                <a href="#sealife" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="sea" />{t.navSea}</a>
+                <a href="#manners" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2 bg-kid-ink text-white"><NavIcon name="promise" />{t.navManners}</a>
               </nav>
               <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />
