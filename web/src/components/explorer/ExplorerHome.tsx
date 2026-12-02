@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
 import { BeachCleanupGame } from "./BeachCleanupGame";
 import { ClosingSection } from "./ClosingSection";
+import { HoneyTipFab } from "./HoneyTipFab";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
@@ -120,6 +121,9 @@ export function ExplorerHome() {
           {/* 맨 끝: 여행 정리 · 바당이 마무리 인사 · 도움이 필요할 때 연락처 */}
           <ClosingSection lang={lang} t={t} />
         </main>
+
+        {/* 끝까지 내리지 않아도 보이게: 화면 오른쪽 아래에 늘 떠 있는 '바당이의 허니-팁!' */}
+        <HoneyTipFab t={t} />
 
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">
           <span>{t.foot1}</span>

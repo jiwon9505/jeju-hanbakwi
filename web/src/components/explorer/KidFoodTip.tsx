@@ -10,6 +10,7 @@ import { FOOD_KIND_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, Localized } from "@/lib/explorer-types";
 import { foodsOfKind, naverMapUrl, oldShopLabel, placesFor } from "@/lib/kid-food";
 import { HoneyPot } from "./HoneyPot";
+import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { SeafoodPic } from "./SeafoodPic";
 
 type Pick = FoodKind | "benefit"; // 'benefit' = 어린이 혜택 칸
@@ -24,7 +25,8 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
   ];
 
   return (
-    <div className="mx-auto mt-6 max-w-[900px] rounded-card border-[2.5px] border-kid-ink bg-kid-yellow-light p-5 shadow-pop-lg sm:p-6">
+    // id: 화면 어디서나 떠 있는 '허니-팁' 단추(HoneyTipFab)가 이리로 데려와요
+    <div id={HONEY_TIP_ID} className="mx-auto mt-6 max-w-[900px] scroll-mt-4 rounded-card border-[2.5px] border-kid-ink bg-kid-yellow-light p-5 shadow-pop-lg sm:p-6">
       {/* 바당이의 허니팁 + 꿀단지 스티커 */}
       <h3 className="flex items-center gap-2 font-display text-[clamp(24px,3.4vw,34px)] leading-tight">
         <HoneyPot className="honey-sticker h-12 w-12 shrink-0" />

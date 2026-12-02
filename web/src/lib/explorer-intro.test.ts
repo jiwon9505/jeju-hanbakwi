@@ -7,6 +7,7 @@ describe("시작 화면 — 주소 해시", () => {
     expect(sectionFromHash("#sealife")).toBe("sealife");
     expect(sectionFromHash("manners")).toBe("manners");
     expect(sectionFromHash("#game")).toBe("game");
+    expect(sectionFromHash("#honey-tip")).toBe("honey-tip"); // 허니-팁 바로가기도 시작 화면을 건너뛰어요
   });
 
   it("빈 해시 · 모르는 구역은 null", () => {

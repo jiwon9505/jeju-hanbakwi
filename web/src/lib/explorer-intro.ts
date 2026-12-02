@@ -1,7 +1,9 @@
 // 꼬마 탐험대 시작 화면의 판단을 모은 순수 함수. 화면 없이 테스트할 수 있게 훅에서 빼 두었습니다.
 
 /** 첫 화면에서 주소의 #구역 으로 바로 갈 수 있는 구역 id */
-export const SECTION_IDS = ["coast", "words", "sealife", "manners", "game"] as const;
+/** 바당이의 허니-팁 자리. 떠 있는 단추 · 바로가기 주소(#honey-tip)가 씁니다 */
+export const HONEY_TIP_ID = "honey-tip";
+export const SECTION_IDS = ["coast", "words", "sealife", "manners", "game", HONEY_TIP_ID] as const;
 
 /** 시작 화면 → (나가는 움직임) → 전체 화면 */
 export type IntroPhase = "intro" | "leaving" | "done";
