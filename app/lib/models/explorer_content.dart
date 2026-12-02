@@ -278,7 +278,8 @@ class ExplorerContent {
               for (final l in (e.value as Map<String, dynamic>).entries) Lang.parse(l.key): List<String>.from(l.value as List),
             },
         },
-        beachItemText = _localizedMap(j['beachItemText']);
+        beachItemText = _localizedMap(j['beachItemText']),
+        seaNameText = _localizedMap(j['seaNameText'] ?? const <String, dynamic>{});
 
   /// JSON 글자에서 만듭니다(테스트는 파일을 직접 읽어 이걸 부릅니다).
   factory ExplorerContent.parse(String text) => ExplorerContent._(jsonDecode(text) as Map<String, dynamic>);
@@ -315,12 +316,24 @@ class ExplorerContent {
   final Map<String, Map<Lang, List<String>>> _storyCaptions;
   final Map<String, Localized> beachItemText;
 
+  /// 바닷속 친구 이름 번역(웹 lib/sea-names.ts). 서버는 한국어 이름만 줍니다.
+  final Map<String, Localized> seaNameText;
+
   UiText ui(Lang lang) => _ui[lang] ?? _ui[Lang.ko]!;
 
   /// 권역 글자 세 가지: 0 탭 글자("동쪽"), 1 권역 이름("동쪽 해안"), 2 설명
   String regionText(Region r, Lang lang, int index) => (_regionText[r]?[lang] ?? _regionText[r]![Lang.ko]!)[index];
 
   CrewLine crew(Lang lang, String id) => (_crewText[lang] ?? _crewText[Lang.ko]!)[id]!;
+
+  /// 바닷속 친구 이름 하나를 그 언어로. 표에 없으면 받은 한국어 이름 그대로(빈칸이 되지 않게).
+  String seaName(String name, Lang lang) => seaNameText[name]?.of(lang) ?? name;
+
+  /// 금어기 퀴즈 이름. 한국어는 '구쟁기(소라)', 다른 언어는 'Turban shell (gujaengi)' 처럼 뜻을 먼저(웹 closedSeasonName).
+  String closedSeasonName(String name, String? localName, Lang lang) {
+    if (localName == null) return seaName(name, lang);
+    return lang == Lang.ko ? '$localName($name)' : '${seaName(name, lang)} (${seaName(localName, lang)})';
+  }
 
   List<String> storyCaptions(String id, Lang lang) => _storyCaptions[id]?[lang] ?? _storyCaptions[id]![Lang.ko]!;
 

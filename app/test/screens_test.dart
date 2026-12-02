@@ -123,6 +123,22 @@ void main() {
     expect(find.textContaining('추자도'), findsOneWidget);
   });
 
+  testWidgets('바닷속 친구: 영어로 바꾸면 생물 · 금어기 이름도 영어로', (tester) async {
+    await open(tester, skipIntro: false);
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('Start exploring'));
+    await tester.tap(find.text('Start exploring'));
+    await tester.pumpAndSettle();
+    await goTab(tester, 'Sea friends');
+    // 서버(가짜)는 한국어 이름 '보라성게' · '소라' 를 줍니다
+    await scrollTo(tester, find.text('Purple sea urchin').first);
+    expect(find.text('🧺 Turban shell'), findsWidgets);
+    expect(find.text('보라성게'), findsNothing);
+    await scrollTo(tester, find.textContaining('Turban shell (gujaengi)').first);
+    expect(find.textContaining('Turban shell (gujaengi)'), findsWidgets);
+  });
+
   testWidgets('약속 · 안내: 웹 순서대로 게임 → 플로깅 → 지킬 것 · 공식 링크 → 마무리', (tester) async {
     final speaker = await open(tester);
     await goTab(tester, '약속 · 안내');

@@ -58,6 +58,7 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const data = await load("lib/explorer-data.mjs");
 const i18n = await load("lib/explorer-i18n.mjs");
 const nearby = await load("lib/explorer-nearby.mjs");
+const seaNames = await load("lib/sea-names.mjs");
 
 const content = {
   _note: "web/src/lib 에서 app/tool/export_web_content.mjs 로 만든 파일입니다. 직접 고치지 말고 웹을 고친 뒤 다시 만드세요.",
@@ -87,6 +88,8 @@ const content = {
   seasonText: i18n.SEASON_TEXT,
   storyCaptions: i18n.STORY_CAPTIONS,
   beachItemText: i18n.BEACH_ITEM_TEXT,
+  // 바닷속 친구 이름: 서버는 한국어 이름만 주므로 웹의 번역 표를 네 언어 글로 옮깁니다.
+  seaNameText: Object.fromEntries(Object.entries(seaNames.SEA_NAMES).map(([ko, [en, ja, zh]]) => [ko, { ko, en, ja, zh }])),
 };
 mkdirSync(join(OUT, "explorer", "art"), { recursive: true });
 writeFileSync(join(OUT, "explorer", "content.json"), JSON.stringify(content, null, 1) + "\n");
