@@ -93,6 +93,7 @@
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
 | GET | `/coast-spots` | - | 해안 명소 목록 (꼬마 탐험대) |
 | GET | `/coast-spots/{id}` | - | 해안 명소 한 곳 (없으면 404) |
+| POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
@@ -174,6 +175,47 @@
 ### GET /coast-spots/{id}
 
 `CoastSpot` 하나. 없으면 `404`.
+
+### POST /kid-trip/plan
+
+꼬마 탐험대 화면의 '바당이 플래너'가 부릅니다. 해안 명소(`/coast-spots`)만으로 아이와 다닐 일정을 짭니다.
+AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 나옵니다. DB 에 있는 명소만 넣습니다.
+
+요청:
+
+```json
+{ "message": "아기랑 해수욕장 가고 싶어요, 서쪽 숙소", "days": 2, "companions": "baby", "start_date": "2027-07-20" }
+```
+
+- `message` 선택(0~300자). 글에서 알아듣는 것: 명소 이름(먼저 넣음), 권역(동쪽 · 서쪽 · 남쪽 · 북쪽, 애월 · 성산 · 중문 · 공항 같은 동네), 해수욕장 · 물놀이(해변 먼저), 배 · 섬(섬 먼저), 걷기 싫음 · 유모차(계단 많은 곳 빼기).
+- `days` 1~3(기본 2). `companions` 선택: `baby`(아기) · `kid`(어린이) · `grandparents`(할머니 · 할아버지) · `friends`(친구 가족). `start_date` 선택(`YYYY-MM-DD`).
+
+응답:
+
+```json
+{
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-07-20",
+      "region": "west",
+      "items": [
+        { "slot": "morning", "spot_id": "C017", "name": "협재해수욕장", "kind": "beach", "region": "west", "kid_tip": "해파리가 보이면 …" },
+        { "slot": "afternoon", "spot_id": "C015", "name": "한담해안산책로", "kind": "sight", "region": "west", "kid_tip": "…" }
+      ]
+    }
+  ],
+  "notes": ["easy_walk"],
+  "mentioned": ["협재해수욕장"]
+}
+```
+
+- 하루는 한 권역만 돕니다(차 타는 시간을 줄이려고). 첫날은 글에서 말한 권역(없으면 북쪽 — 공항이 있는 곳), 다음 날부터는 섬을 시계 방향으로(북 → 동 → 남 → 서).
+- 하루 두 곳: `slot` 은 `morning`(오전) · `afternoon`(오후). 점심은 화면이 '허니팁' 식당으로 이어 줍니다.
+- 같은 명소는 두 번 넣지 않습니다. 하루 안에서는 해변과 다른 종류를 섞습니다.
+- `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음).
+- `mentioned` 는 글에서 알아들은 명소 이름입니다.
+- `date` 는 `start_date` 가 없으면 `null`. `start_date` 모양이 틀리면 `422`. DB 가 응답하지 않으면 `503`.
 
 ### GET /sea-life
 

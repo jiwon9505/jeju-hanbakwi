@@ -1,5 +1,8 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
+from datetime import date
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -102,3 +105,34 @@ class Meta(BaseModel):
     categories: list[str]
     regions: list[str]                    # 해안 명소 권역
     kinds: list[str]                      # 해안 명소 종류
+
+
+class KidTripRequest(BaseModel):
+    """꼬마 탐험대 일정 짜기 요청 (POST /kid-trip/plan)"""
+
+    message: str = Field(default="", max_length=300)
+    days: int = Field(default=2, ge=1, le=3)
+    companions: Literal["baby", "kid", "grandparents", "friends"] | None = None
+    start_date: date | None = None
+
+
+class KidTripItem(BaseModel):
+    slot: Literal["morning", "afternoon"]
+    spot_id: str
+    name: str
+    kind: str
+    region: str
+    kid_tip: str = ""
+
+
+class KidTripDay(BaseModel):
+    day: int
+    date: str | None = None
+    region: str
+    items: list[KidTripItem]
+
+
+class KidTripPlan(BaseModel):
+    days: list[KidTripDay]
+    notes: list[str]                      # easy_walk · boat · cold_sea · missing (화면이 그 언어로 바꿔 보여 줌)
+    mentioned: list[str]                  # 글에서 알아들은 명소 이름
