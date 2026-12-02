@@ -86,7 +86,7 @@ class _CrewGridState extends State<_CrewGrid> {
     final started = await scope.speaker.speak(
       introLine(voice.name, voice.text),
       lang: Lang.ko, // 제주어 인사는 어느 화면에서나 한국어 음성으로
-      voice: voice.voice.asBoy, // 크루도 꼬마 탐험대 — 남자 어린이 목소리
+      voice: voice.voice, // 크루도 꼬마 탐험대 — 남자 어린이 목소리(웹 자료 gender: male)
       onDone: () => mounted ? setState(() => _speaking = null) : null,
     );
     if (!started && mounted) setState(() => _speaking = null);

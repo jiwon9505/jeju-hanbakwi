@@ -68,7 +68,7 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
         final picked = cur.picked;
         final done = picked != null;
         final total = list.items.where((c) => c.group == widget.view).length;
-        final name = item.localName != null ? '${item.localName}(${item.name})' : item.name;
+        final name = scope.content.closedSeasonName(item.name, item.localName, widget.lang);
         final now = widget.today ?? DateTime.now();
         final closedNow = isClosedOn(item.start, item.end, now.month, now.day);
         final icon = scope.content.taxonText[widget.view]?.icon ?? '';
@@ -112,7 +112,7 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
                         if (item.scope == 'jeju') TextSpan(text: ' (${t['quizJeju']})'),
                       ])),
                       if (item.exceptionWhere != null && item.exceptionStart != null && item.exceptionEnd != null)
-                        Text('· ${item.exceptionWhere}: ${formatPeriod(item.exceptionStart!, item.exceptionEnd!, widget.lang)}'),
+                        Text('· ${scope.content.seaName(item.exceptionWhere!, widget.lang)}: ${formatPeriod(item.exceptionStart!, item.exceptionEnd!, widget.lang)}'),
                       if (item.mayChange) Text('· ${t['quizMayChange']}'),
                       const SizedBox(height: 4),
                       Text(t['quizWhy'], style: const TextStyle(height: 1.4)),

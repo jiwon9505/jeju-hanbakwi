@@ -11,6 +11,7 @@
 //   app/assets/explorer/content.json   네 언어 문구, 해안 명소, 바다 낱말, 크루, 가까운 갈 곳 …
 //   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 그림
 //   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
+//   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createRequire } from "node:module";
@@ -58,6 +59,7 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const data = await load("lib/explorer-data.mjs");
 const i18n = await load("lib/explorer-i18n.mjs");
 const nearby = await load("lib/explorer-nearby.mjs");
+const seaNames = await load("lib/sea-names.mjs");
 
 const content = {
   _note: "web/src/lib 에서 app/tool/export_web_content.mjs 로 만든 파일입니다. 직접 고치지 말고 웹을 고친 뒤 다시 만드세요.",
@@ -79,6 +81,7 @@ const content = {
   ploggingLinks: data.PLOGGING_LINKS,
   contacts: data.CONTACTS,
   haenyeoImoLine: data.HAENYEO_IMO_LINE,
+  haenyeoImoVoice: data.HAENYEO_IMO_VOICE,
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,
@@ -87,6 +90,8 @@ const content = {
   seasonText: i18n.SEASON_TEXT,
   storyCaptions: i18n.STORY_CAPTIONS,
   beachItemText: i18n.BEACH_ITEM_TEXT,
+  // 바닷속 친구 이름: 서버는 한국어 이름만 주므로 웹의 번역 표를 네 언어 글로 옮깁니다.
+  seaNameText: Object.fromEntries(Object.entries(seaNames.SEA_NAMES).map(([ko, [en, ja, zh]]) => [ko, { ko, en, ja, zh }])),
 };
 mkdirSync(join(OUT, "explorer", "art"), { recursive: true });
 writeFileSync(join(OUT, "explorer", "content.json"), JSON.stringify(content, null, 1) + "\n");
@@ -154,5 +159,10 @@ mkdirSync(join(OUT, "coast"), { recursive: true });
 const coast = readdirSync(join(WEB, "public", "coast")).filter((f) => f.endsWith(".svg"));
 for (const f of coast) copyFileSync(join(WEB, "public", "coast", f), join(OUT, "coast", f));
 
+// ---------- 5) 메뉴 그림 복사(웹 메뉴 · 앱 하단 탭이 같은 그림) ----------
+mkdirSync(join(OUT, "nav"), { recursive: true });
+const nav = readdirSync(join(WEB, "public", "nav")).filter((f) => f.endsWith(".svg"));
+for (const f of nav) copyFileSync(join(WEB, "public", "nav", f), join(OUT, "nav", f));
+
 rmSync(BUILD, { recursive: true, force: true });
-console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장을 app/assets 에 만들었습니다.`);
+console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장을 app/assets 에 만들었습니다.`);

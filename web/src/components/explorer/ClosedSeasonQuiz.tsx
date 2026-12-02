@@ -10,6 +10,7 @@ import { buildQuiz, formatPeriod, isClosedOn } from "@/lib/closed-season";
 import { TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 import type { SeaView } from "@/lib/sea-life";
+import { closedSeasonName, seaName } from "@/lib/sea-names";
 
 const MARK = ["A", "B", "C"];
 
@@ -52,7 +53,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
   const picked = cur.picked;
   const done = picked !== null;
   const total = data.items.filter((c) => c.group === view).length;
-  const name = item.local_name ? `${item.local_name}(${item.name})` : item.name;
+  const name = closedSeasonName(item.name, item.local_name, lang);
   const now = new Date(); // 데이터가 브라우저에서 온 뒤에만 그려지므로 서버 · 브라우저 날짜 차이가 없어요
   const closedNow = isClosedOn(item, now.getMonth() + 1, now.getDate());
 
@@ -64,7 +65,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
           {(cur.n % total) + 1} / {total}
         </span>
         <span aria-hidden="true">{TAXON_TEXT[view].icon} </span>
-        <b lang="ko">{name}</b>
+        <b>{name}</b>
         {t.quizAsk}
       </p>
 
@@ -100,14 +101,14 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
         <div aria-live="polite" className="mt-3 rounded-[14px] border-2 border-kid-ink bg-kid-yellow-light p-3 text-[16px] leading-relaxed">
           <p className="font-display text-xl">{picked === answer ? `🎉 ${t.quizRight}` : `🤔 ${t.quizWrong}`}</p>
           <p className="mt-1">
-            <b lang="ko">{name}</b>
+            <b>{name}</b>
             {t.quizPeriod}
             <b>{formatPeriod(item.start, item.end, lang)}</b>
             {item.scope === "jeju" ? ` (${t.quizJeju})` : ""}
           </p>
           {item.exception_where && item.exception_start && item.exception_end && (
             <p>
-              · <span lang="ko">{item.exception_where}</span>: {formatPeriod(item.exception_start, item.exception_end, lang)}
+              · {seaName(item.exception_where, lang)}: {formatPeriod(item.exception_start, item.exception_end, lang)}
             </p>
           )}
           {item.may_change && <p>· {t.quizMayChange}</p>}

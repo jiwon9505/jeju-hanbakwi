@@ -116,7 +116,7 @@
    "seaError": "서버에 연결하지 못해 조사 자료를 못 불러왔어요",
    "seaSource": "자료: 제주특별자치도 해양수산연구원 마을어장 생태환경 조사 (공공데이터포털)",
    "seaMethod": "생물량 · 개체수는 조사 한 번의 평균이에요. 출현종 수는 조사가 많을수록 커져요. 대표 친구는 그 바다 · 계절에 유난히 많이 보인 생물이고, 한 바다 안에서 계절끼리 겹치지 않게 골랐어요. 위치를 알 수 없는 '용운' 정점은 뺐어요.",
-   "seaKoNames": "",
+   "seaNameNote": "",
    "seaGlanceNoteFish": "동그라미가 클수록 수협에 올라온 물고기 종류가 많아요. 안의 숫자는 물고기 종 수예요. 줄을 누르면 그 바다를 자세히 봐요.",
    "seaFishKinds": "올라온 물고기",
    "seaFishTop": "이 계절 대표 물고기",
@@ -124,6 +124,9 @@
    "introListen": "바당이 말 듣기",
    "introGo": "좋아, 날 따라와! 제주 바다로 출발!",
    "sec5Label": "핵심 구성 5",
+   "spotPrev": "이전 명소",
+   "spotNext": "다음 명소",
+   "spotChips": "명소 고르기",
    "photoOwn": "직접 그린 그림",
    "byeHello": "오늘 함께해서 정말 즐거웠어! 즐거운 바다 여행 되고, 제주 바다에서 또 만나!",
    "contactTitle": "제주에서 궁금하거나 도움이 필요할 때",
@@ -286,7 +289,7 @@
    "seaError": "Could not reach the server, so no survey data",
    "seaSource": "Data: Jeju Marine and Fisheries Research Institute, village fishing ground survey (data.go.kr)",
    "seaMethod": "Weight and head count are averages per survey. Species counts grow with more surveys. Signature friends are the ones seen unusually often in that sea and season, with no repeats between seasons. One station ('Yongun') was left out because its location is unknown.",
-   "seaKoNames": "Living things are named in Korean only.",
+   "seaNameNote": "Small creatures with no common English name are named by what their Korean name means (color, shape).",
    "seaGlanceNoteFish": "The bigger the circle, the more kinds of fish were sold at the co-op. The number inside is the number of fish kinds. Tap a row to see that sea.",
    "seaFishKinds": "Fish kinds sold",
    "seaFishTop": "Signature fish this season",
@@ -294,6 +297,9 @@
    "introListen": "Hear Badang",
    "introGo": "Okay, follow me! Off to Jeju's sea!",
    "sec5Label": "Feature 5",
+   "spotPrev": "Previous",
+   "spotNext": "Next spot",
+   "spotChips": "Choose a spot",
    "photoOwn": "our own drawing",
    "byeHello": "I had so much fun with you today! Have a happy sea trip, and see you again by Jeju's sea!",
    "contactTitle": "If you have questions or need help in Jeju",
@@ -456,7 +462,7 @@
    "seaError": "サーバーにつながらず、調査データを読み込めませんでした",
    "seaSource": "資料：済州特別自治道 海洋水産研究院 村の漁場 生態環境調査（公共データポータル）",
    "seaMethod": "重さと数は1回の調査の平均です。種の数は調査が多いほど大きくなります。代表の友だちはその海・季節に特に多く見られた生き物で、季節どうしで重ならないように選びました。場所がわからない「ヨンウン」地点は除きました。",
-   "seaKoNames": "生き物の名前は韓国語だけで書いています。",
+   "seaNameNote": "よく知られた名前のない小さな生き物は、韓国語の名前の意味(色・形)で書いています。",
    "seaGlanceNoteFish": "丸が大きいほど水協にあがった魚の種類が多いよ。中の数字は魚の種類の数。行を押すとくわしく見られるよ。",
    "seaFishKinds": "あがった魚",
    "seaFishTop": "この季節の代表の魚",
@@ -464,6 +470,9 @@
    "introListen": "パダンの声をきく",
    "introGo": "よし、ついてきて！済州の海へ出発！",
    "sec5Label": "機能 5",
+   "spotPrev": "前の名所",
+   "spotNext": "次の名所",
+   "spotChips": "名所をえらぶ",
    "photoOwn": "オリジナルのイラスト",
    "byeHello": "今日はいっしょにすごせて本当に楽しかった！楽しい海の旅を、また済州の海で会おうね！",
    "contactTitle": "済州で困ったとき・知りたいとき",
@@ -626,7 +635,7 @@
    "seaError": "無法連線到伺服器，調查資料載入失敗",
    "seaSource": "資料：濟州特別自治道海洋水產研究院 村落漁場生態環境調查（公共資料入口網）",
    "seaMethod": "生物量和個體數是每次調查的平均。物種數會隨調查次數增加。代表朋友是在該海域與季節特別常見的生物，各季節之間不重複。位置不明的「Yongun」測點已排除。",
-   "seaKoNames": "生物名稱只以韓文標示。",
+   "seaNameNote": "沒有常用名稱的小生物，依韓文名稱的意思（顏色、形狀）來翻譯。",
    "seaGlanceNoteFish": "圓圈越大，水協拍賣的魚種越多。裡面的數字是魚的種類數。點一列就能看那片海的詳細內容。",
    "seaFishKinds": "拍賣魚種",
    "seaFishTop": "這個季節的代表魚",
@@ -634,6 +643,9 @@
    "introListen": "聽 Badang 說話",
    "introGo": "好，跟我來！出發去濟州的海！",
    "sec5Label": "功能 5",
+   "spotPrev": "上一個",
+   "spotNext": "下一個景點",
+   "spotChips": "選擇景點",
    "photoOwn": "原創插畫",
    "byeHello": "今天和你在一起真的好開心！祝你海洋之旅愉快，我們濟州海邊再見！",
    "contactTitle": "在濟州有疑問或需要幫忙時",
@@ -1539,25 +1551,29 @@
    "name": "테왁이",
    "text": "혼저 옵서예!",
    "pitch": 1.5,
-   "rate": 1
+   "rate": 1,
+   "gender": "male"
   },
   "gujaengi": {
    "name": "구쟁이",
    "text": "동그라미 세모는, 바당!",
    "pitch": 1.95,
-   "rate": 1.05
+   "rate": 1.05,
+   "gender": "male"
   },
   "sungsungi": {
    "name": "숭숭이",
    "text": "길은 내가 알아!",
    "pitch": 1.3,
-   "rate": 0.85
+   "rate": 0.85,
+   "gender": "male"
   },
   "sumbi": {
    "name": "숨비",
    "text": "휘이~ 모여라!",
    "pitch": 1.75,
-   "rate": 1.2
+   "rate": 1.2,
+   "gender": "male"
   }
  },
  "crewText": {
@@ -1673,7 +1689,8 @@
  },
  "wordVoice": {
   "pitch": 1.8,
-  "rate": 0.85
+  "rate": 0.85,
+  "gender": "male"
  },
  "officialLinks": [
   {
@@ -1748,6 +1765,11 @@
   }
  ],
  "haenyeoImoLine": "눈으로만 봅서예! 손은 대지 맙서~",
+ "haenyeoImoVoice": {
+  "pitch": 0.7,
+  "rate": 0.75,
+  "gender": "female"
+ },
  "kidPlaces": {
   "samseong": {
    "name": {
@@ -2569,6 +2591,890 @@
    "en": "starfish",
    "ja": "ヒトデ",
    "zh": "海星"
+  }
+ },
+ "seaNameText": {
+  "가오리": {
+   "ko": "가오리",
+   "en": "Stingray",
+   "ja": "エイ",
+   "zh": "魟魚"
+  },
+  "갈치": {
+   "ko": "갈치",
+   "en": "Hairtail",
+   "ja": "タチウオ",
+   "zh": "白帶魚"
+  },
+  "감성돔": {
+   "ko": "감성돔",
+   "en": "Black sea bream",
+   "ja": "クロダイ",
+   "zh": "黑鯛"
+  },
+  "고등어": {
+   "ko": "고등어",
+   "en": "Mackerel",
+   "ja": "サバ",
+   "zh": "鯖魚"
+  },
+  "까치복": {
+   "ko": "까치복",
+   "en": "Striped puffer",
+   "ja": "シマフグ",
+   "zh": "條紋河魨"
+  },
+  "꼬치고기": {
+   "ko": "꼬치고기",
+   "en": "Barracuda",
+   "ja": "カマス",
+   "zh": "金梭魚"
+  },
+  "농어": {
+   "ko": "농어",
+   "en": "Sea bass",
+   "ja": "スズキ",
+   "zh": "鱸魚"
+  },
+  "다금바리": {
+   "ko": "다금바리",
+   "en": "Saw-edged perch",
+   "ja": "アラ",
+   "zh": "東洋鱸"
+  },
+  "달고기": {
+   "ko": "달고기",
+   "en": "John dory",
+   "ja": "マトウダイ",
+   "zh": "海魴"
+  },
+  "도다리": {
+   "ko": "도다리",
+   "en": "Flounder",
+   "ja": "カレイ",
+   "zh": "鰈魚"
+  },
+  "망치고등어": {
+   "ko": "망치고등어",
+   "en": "Blue mackerel",
+   "ja": "ゴマサバ",
+   "zh": "花腹鯖"
+  },
+  "먹장어": {
+   "ko": "먹장어",
+   "en": "Hagfish",
+   "ja": "ヌタウナギ",
+   "zh": "盲鰻"
+  },
+  "멸치": {
+   "ko": "멸치",
+   "en": "Anchovy",
+   "ja": "カタクチイワシ",
+   "zh": "鯷魚"
+  },
+  "민어": {
+   "ko": "민어",
+   "en": "Brown croaker",
+   "ja": "ホンニベ",
+   "zh": "鮸魚"
+  },
+  "방어": {
+   "ko": "방어",
+   "en": "Yellowtail",
+   "ja": "ブリ",
+   "zh": "青甘鰺"
+  },
+  "백조기": {
+   "ko": "백조기",
+   "en": "White croaker",
+   "ja": "シログチ",
+   "zh": "白姑魚"
+  },
+  "벤자리": {
+   "ko": "벤자리",
+   "en": "Chicken grunt",
+   "ja": "イサキ",
+   "zh": "雞魚"
+  },
+  "벵에돔": {
+   "ko": "벵에돔",
+   "en": "Largescale blackfish",
+   "ja": "メジナ",
+   "zh": "黑毛"
+  },
+  "병어": {
+   "ko": "병어",
+   "en": "Silver pomfret",
+   "ja": "マナガツオ",
+   "zh": "白鯧"
+  },
+  "보구치": {
+   "ko": "보구치",
+   "en": "Silver croaker",
+   "ja": "シログチ",
+   "zh": "白姑魚"
+  },
+  "보리멸": {
+   "ko": "보리멸",
+   "en": "Sand whiting",
+   "ja": "シロギス",
+   "zh": "沙鮻"
+  },
+  "부세": {
+   "ko": "부세",
+   "en": "Large yellow croaker",
+   "ja": "フウセイ",
+   "zh": "大黃魚"
+  },
+  "부시리": {
+   "ko": "부시리",
+   "en": "Yellowtail amberjack",
+   "ja": "ヒラマサ",
+   "zh": "黃尾鰤"
+  },
+  "불볼락": {
+   "ko": "불볼락",
+   "en": "Goldeye rockfish",
+   "ja": "ウスメバル",
+   "zh": "湯氏平鮋"
+  },
+  "붉은메기": {
+   "ko": "붉은메기",
+   "en": "Red tilefish (kind)",
+   "ja": "アマダイのなかま",
+   "zh": "方頭魚類"
+  },
+  "붕장어": {
+   "ko": "붕장어",
+   "en": "Conger eel",
+   "ja": "マアナゴ",
+   "zh": "星康吉鰻"
+  },
+  "삼치": {
+   "ko": "삼치",
+   "en": "Spanish mackerel",
+   "ja": "サワラ",
+   "zh": "土魠魚"
+  },
+  "샛돔": {
+   "ko": "샛돔",
+   "en": "Butterfish",
+   "ja": "イボダイ",
+   "zh": "刺鯧"
+  },
+  "서대": {
+   "ko": "서대",
+   "en": "Tongue sole",
+   "ja": "シタビラメ",
+   "zh": "舌鰨"
+  },
+  "수조기": {
+   "ko": "수조기",
+   "en": "Yellow drum",
+   "ja": "コイチ",
+   "zh": "黃姑魚"
+  },
+  "옥돔": {
+   "ko": "옥돔",
+   "en": "Red tilefish",
+   "ja": "アカアマダイ",
+   "zh": "紅方頭魚"
+  },
+  "옥두어": {
+   "ko": "옥두어",
+   "en": "White tilefish",
+   "ja": "シロアマダイ",
+   "zh": "白方頭魚"
+  },
+  "은대구": {
+   "ko": "은대구",
+   "en": "Sablefish",
+   "ja": "ギンダラ",
+   "zh": "銀鱈"
+  },
+  "은밀복": {
+   "ko": "은밀복",
+   "en": "Silver puffer",
+   "ja": "シロサバフグ",
+   "zh": "銀河魨"
+  },
+  "자리돔": {
+   "ko": "자리돔",
+   "en": "Damselfish",
+   "ja": "スズメダイ",
+   "zh": "雀鯛"
+  },
+  "자바리": {
+   "ko": "자바리",
+   "en": "Kelp grouper",
+   "ja": "クエ",
+   "zh": "雲紋石斑魚"
+  },
+  "전갱이": {
+   "ko": "전갱이",
+   "en": "Horse mackerel",
+   "ja": "マアジ",
+   "zh": "竹莢魚"
+  },
+  "조피볼락": {
+   "ko": "조피볼락",
+   "en": "Korean rockfish",
+   "ja": "クロソイ",
+   "zh": "許氏平鮋"
+  },
+  "참돔": {
+   "ko": "참돔",
+   "en": "Red sea bream",
+   "ja": "マダイ",
+   "zh": "真鯛"
+  },
+  "참복": {
+   "ko": "참복",
+   "en": "Tiger puffer",
+   "ja": "トラフグ",
+   "zh": "虎河魨"
+  },
+  "참조기": {
+   "ko": "참조기",
+   "en": "Yellow croaker",
+   "ja": "キグチ",
+   "zh": "小黃魚"
+  },
+  "촉수": {
+   "ko": "촉수",
+   "en": "Goatfish",
+   "ja": "ヒメジ",
+   "zh": "鬚鯛"
+  },
+  "황돔": {
+   "ko": "황돔",
+   "en": "Yellowback sea bream",
+   "ja": "キダイ",
+   "zh": "黃鯛"
+  },
+  "흑돔": {
+   "ko": "흑돔",
+   "en": "Sheepshead wrasse",
+   "ja": "コブダイ",
+   "zh": "隆頭魚"
+  },
+  "소라": {
+   "ko": "소라",
+   "en": "Turban shell",
+   "ja": "サザエ",
+   "zh": "蠑螺"
+  },
+  "구쟁기": {
+   "ko": "구쟁기",
+   "en": "gujaengi",
+   "ja": "グジェンギ",
+   "zh": "gujaengi"
+  },
+  "전복": {
+   "ko": "전복",
+   "en": "Abalone",
+   "ja": "アワビ",
+   "zh": "鮑魚"
+  },
+  "오분자기": {
+   "ko": "오분자기",
+   "en": "Small abalone",
+   "ja": "トコブシ",
+   "zh": "九孔"
+  },
+  "마대오분자기": {
+   "ko": "마대오분자기",
+   "en": "Small abalone (kind)",
+   "ja": "トコブシのなかま",
+   "zh": "九孔類"
+  },
+  "해삼": {
+   "ko": "해삼",
+   "en": "Sea cucumber",
+   "ja": "ナマコ",
+   "zh": "海參"
+  },
+  "참문어": {
+   "ko": "참문어",
+   "en": "Octopus",
+   "ja": "マダコ",
+   "zh": "真蛸"
+  },
+  "말똥성게": {
+   "ko": "말똥성게",
+   "en": "Green sea urchin",
+   "ja": "バフンウニ",
+   "zh": "馬糞海膽"
+  },
+  "보라성게": {
+   "ko": "보라성게",
+   "en": "Purple sea urchin",
+   "ja": "ムラサキウニ",
+   "zh": "紫海膽"
+  },
+  "검은테군소": {
+   "ko": "검은테군소",
+   "en": "Black-rimmed sea hare",
+   "ja": "ふちの黒いアメフラシ",
+   "zh": "黑邊海兔"
+  },
+  "홍합류": {
+   "ko": "홍합류",
+   "en": "Mussels",
+   "ja": "イガイのなかま",
+   "zh": "貽貝類"
+  },
+  "격판담치": {
+   "ko": "격판담치",
+   "en": "Box mussel",
+   "ja": "ヒバリガイ",
+   "zh": "隔貽貝"
+  },
+  "벌집굴": {
+   "ko": "벌집굴",
+   "en": "Honeycomb oyster",
+   "ja": "ハチの巣のようなカキ",
+   "zh": "蜂巢牡蠣"
+  },
+  "토굴": {
+   "ko": "토굴",
+   "en": "Oyster",
+   "ja": "カキ",
+   "zh": "牡蠣"
+  },
+  "미역": {
+   "ko": "미역",
+   "en": "Sea mustard (wakame)",
+   "ja": "ワカメ",
+   "zh": "裙帶菜"
+  },
+  "넓미역": {
+   "ko": "넓미역",
+   "en": "Broad wakame",
+   "ja": "アオワカメ",
+   "zh": "寬葉裙帶菜"
+  },
+  "감태": {
+   "ko": "감태",
+   "en": "Kelp",
+   "ja": "カジメ",
+   "zh": "鵝掌菜"
+  },
+  "톳": {
+   "ko": "톳",
+   "en": "Hijiki",
+   "ja": "ヒジキ",
+   "zh": "羊栖菜"
+  },
+  "우뭇가사리": {
+   "ko": "우뭇가사리",
+   "en": "Agar seaweed",
+   "ja": "テングサ",
+   "zh": "石花菜"
+  },
+  "잎꼬시래기": {
+   "ko": "잎꼬시래기",
+   "en": "Leafy ogonori",
+   "ja": "オゴノリのなかま",
+   "zh": "江蘺"
+  },
+  "괭생이모자반": {
+   "ko": "괭생이모자반",
+   "en": "Sargassum (akamoku)",
+   "ja": "アカモク",
+   "zh": "銅藻"
+  },
+  "꽈배기모자반": {
+   "ko": "꽈배기모자반",
+   "en": "Twisted sargassum",
+   "ja": "ねじれたホンダワラ",
+   "zh": "扭轉馬尾藻"
+  },
+  "알쏭이모자반": {
+   "ko": "알쏭이모자반",
+   "en": "Sargassum (kind)",
+   "ja": "ホンダワラのなかま",
+   "zh": "馬尾藻類"
+  },
+  "외톨개모자반": {
+   "ko": "외톨개모자반",
+   "en": "Lone sargassum",
+   "ja": "ひとりぼっちのホンダワラ",
+   "zh": "孤生馬尾藻"
+  },
+  "큰열매모자반": {
+   "ko": "큰열매모자반",
+   "en": "Big-fruit sargassum",
+   "ja": "実の大きいホンダワラ",
+   "zh": "大果馬尾藻"
+  },
+  "큰잎모자반": {
+   "ko": "큰잎모자반",
+   "en": "Big-leaf sargassum",
+   "ja": "葉の大きいホンダワラ",
+   "zh": "大葉馬尾藻"
+  },
+  "톱니모자반": {
+   "ko": "톱니모자반",
+   "en": "Sawtooth sargassum",
+   "ja": "ギザギザのホンダワラ",
+   "zh": "鋸齒馬尾藻"
+  },
+  "구슬청각": {
+   "ko": "구슬청각",
+   "en": "Bead codium",
+   "ja": "玉のようなミル",
+   "zh": "珠刺松藻"
+  },
+  "누운청각": {
+   "ko": "누운청각",
+   "en": "Creeping codium",
+   "ja": "はうミル",
+   "zh": "匍匐刺松藻"
+  },
+  "말청각": {
+   "ko": "말청각",
+   "en": "Big codium",
+   "ja": "大きなミル",
+   "zh": "大刺松藻"
+  },
+  "몽우리청각": {
+   "ko": "몽우리청각",
+   "en": "Knobby codium",
+   "ja": "つぼみのようなミル",
+   "zh": "花苞刺松藻"
+  },
+  "방석청각": {
+   "ko": "방석청각",
+   "en": "Cushion codium",
+   "ja": "ざぶとんのようなミル",
+   "zh": "墊狀刺松藻"
+  },
+  "초록갈파래": {
+   "ko": "초록갈파래",
+   "en": "Green sea lettuce",
+   "ja": "アオサ",
+   "zh": "石蓴"
+  },
+  "나비초록갈파래": {
+   "ko": "나비초록갈파래",
+   "en": "Butterfly sea lettuce",
+   "ja": "チョウの形のアオサ",
+   "zh": "蝶形石蓴"
+  },
+  "부챗말": {
+   "ko": "부챗말",
+   "en": "Fan seaweed",
+   "ja": "ウミウチワ",
+   "zh": "團扇藻"
+  },
+  "불레기말": {
+   "ko": "불레기말",
+   "en": "Sac seaweed",
+   "ja": "フクロノリ",
+   "zh": "囊藻"
+  },
+  "반질불레기말": {
+   "ko": "반질불레기말",
+   "en": "Shiny sac seaweed",
+   "ja": "つやつやのフクロノリ",
+   "zh": "亮囊藻"
+  },
+  "참산호말": {
+   "ko": "참산호말",
+   "en": "Coralline seaweed",
+   "ja": "サンゴモ",
+   "zh": "珊瑚藻"
+  },
+  "참화살깃산호말": {
+   "ko": "참화살깃산호말",
+   "en": "Arrow-feather coralline seaweed",
+   "ja": "矢羽根のようなサンゴモ",
+   "zh": "箭羽珊瑚藻"
+  },
+  "둘레혹산호말": {
+   "ko": "둘레혹산호말",
+   "en": "Bumpy coralline seaweed",
+   "ja": "こぶのあるサンゴモ",
+   "zh": "瘤珊瑚藻"
+  },
+  "방황혹산호말": {
+   "ko": "방황혹산호말",
+   "en": "Drifting bumpy coralline seaweed",
+   "ja": "ころがるこぶサンゴモ",
+   "zh": "游走瘤珊瑚藻"
+  },
+  "유절산호조류": {
+   "ko": "유절산호조류",
+   "en": "Jointed coralline algae",
+   "ja": "有節サンゴモ",
+   "zh": "有節珊瑚藻"
+  },
+  "무절산호조류": {
+   "ko": "무절산호조류",
+   "en": "Crusty coralline algae",
+   "ja": "無節サンゴモ",
+   "zh": "無節珊瑚藻"
+  },
+  "갈래잎": {
+   "ko": "갈래잎",
+   "en": "Forked red seaweed",
+   "ja": "枝分かれした紅藻",
+   "zh": "分叉紅藻"
+  },
+  "갈색대마디말": {
+   "ko": "갈색대마디말",
+   "en": "Brown jointed seaweed",
+   "ja": "茶色の節のある海藻",
+   "zh": "褐色節藻"
+  },
+  "대마디붙이": {
+   "ko": "대마디붙이",
+   "en": "Jointed seaweed",
+   "ja": "節のある海藻",
+   "zh": "節藻"
+  },
+  "개그물바탕말": {
+   "ko": "개그물바탕말",
+   "en": "Net-pattern brown seaweed",
+   "ja": "あみ目もようの褐藻",
+   "zh": "網紋褐藻"
+  },
+  "주름뼈대그물말": {
+   "ko": "주름뼈대그물말",
+   "en": "Wrinkled net seaweed",
+   "ja": "しわのある網の海藻",
+   "zh": "皺紋網藻"
+  },
+  "긴잎새발": {
+   "ko": "긴잎새발",
+   "en": "Long-leaf bird-foot seaweed",
+   "ja": "葉の長い鳥の足の海藻",
+   "zh": "長葉鳥足藻"
+  },
+  "새발": {
+   "ko": "새발",
+   "en": "Bird-foot seaweed",
+   "ja": "鳥の足の形の海藻",
+   "zh": "鳥足藻"
+  },
+  "넓은게발": {
+   "ko": "넓은게발",
+   "en": "Wide crab-claw seaweed",
+   "ja": "幅の広いカニの足の海藻",
+   "zh": "寬蟹足藻"
+  },
+  "눈썹마디게발": {
+   "ko": "눈썹마디게발",
+   "en": "Eyebrow crab-claw seaweed",
+   "ja": "まゆ毛のようなカニの足の海藻",
+   "zh": "眉形蟹足藻"
+  },
+  "깃꼴서실": {
+   "ko": "깃꼴서실",
+   "en": "Feather red seaweed",
+   "ja": "羽の形の紅藻",
+   "zh": "羽狀紅藻"
+  },
+  "명주비단망사": {
+   "ko": "명주비단망사",
+   "en": "Silky red seaweed",
+   "ja": "絹のような紅藻",
+   "zh": "絲綢紅藻"
+  },
+  "붉은뼈까막살": {
+   "ko": "붉은뼈까막살",
+   "en": "Red-bone seaweed",
+   "ja": "赤い骨のような海藻",
+   "zh": "紅骨藻"
+  },
+  "여린가위손말": {
+   "ko": "여린가위손말",
+   "en": "Soft scissor-hand seaweed",
+   "ja": "やわらかいハサミの手の海藻",
+   "zh": "嫩剪手藻"
+  },
+  "여린두가닥바닷말": {
+   "ko": "여린두가닥바닷말",
+   "en": "Soft two-strand seaweed",
+   "ja": "やわらかい二またの海藻",
+   "zh": "嫩雙叉藻"
+  },
+  "왜잎송진내": {
+   "ko": "왜잎송진내",
+   "en": "Pine-scent seaweed",
+   "ja": "松やにの香りの海藻",
+   "zh": "松脂香藻"
+  },
+  "자루바다표고": {
+   "ko": "자루바다표고",
+   "en": "Stalked sea-mushroom seaweed",
+   "ja": "柄のあるキノコのような海藻",
+   "zh": "有柄海菇藻"
+  },
+  "참곱슬이": {
+   "ko": "참곱슬이",
+   "en": "Curly red seaweed",
+   "ja": "くるくるの紅藻",
+   "zh": "捲曲紅藻"
+  },
+  "혹돌잎": {
+   "ko": "혹돌잎",
+   "en": "Bumpy stone-leaf seaweed",
+   "ja": "こぶのある石の葉の海藻",
+   "zh": "瘤石葉藻"
+  },
+  "낭과쩍": {
+   "ko": "낭과쩍",
+   "en": "Seaweed (kind)",
+   "ja": "海藻のなかま",
+   "zh": "海藻類"
+  },
+  "두드럭고둥": {
+   "ko": "두드럭고둥",
+   "en": "Rock shell",
+   "ja": "イボニシ",
+   "zh": "疣荔枝螺"
+  },
+  "바퀴고둥": {
+   "ko": "바퀴고둥",
+   "en": "Top shell",
+   "ja": "ニシキウズのなかま",
+   "zh": "鐘螺"
+  },
+  "바퀴밤고둥": {
+   "ko": "바퀴밤고둥",
+   "en": "Chestnut top shell",
+   "ja": "クボガイのなかま",
+   "zh": "栗鐘螺"
+  },
+  "얼룩덜룩갈줄고둥": {
+   "ko": "얼룩덜룩갈줄고둥",
+   "en": "Spotted striped snail",
+   "ja": "まだらの巻き貝",
+   "zh": "斑紋螺"
+  },
+  "큰뱀고둥": {
+   "ko": "큰뱀고둥",
+   "en": "Big worm snail",
+   "ja": "オオヘビガイ",
+   "zh": "大蛇螺"
+  },
+  "탑뿔고둥": {
+   "ko": "탑뿔고둥",
+   "en": "Tower horn snail",
+   "ja": "とがった巻き貝",
+   "zh": "塔角螺"
+  },
+  "제주개오지": {
+   "ko": "제주개오지",
+   "en": "Jeju cowrie",
+   "ja": "チェジュのタカラガイ",
+   "zh": "濟州寶螺"
+  },
+  "줄군부": {
+   "ko": "줄군부",
+   "en": "Striped chiton",
+   "ja": "しまもようのヒザラガイ",
+   "zh": "條紋石鱉"
+  },
+  "꼬마부채게": {
+   "ko": "꼬마부채게",
+   "en": "Little fan crab",
+   "ja": "小さなオウギガニ",
+   "zh": "小扇蟹"
+  },
+  "꽃부채게": {
+   "ko": "꽃부채게",
+   "en": "Flower fan crab",
+   "ja": "花もようのオウギガニ",
+   "zh": "花扇蟹"
+  },
+  "볼록별불가사리": {
+   "ko": "볼록별불가사리",
+   "en": "Puffy sea star",
+   "ja": "ふっくらしたヒトデ",
+   "zh": "凸海星"
+  },
+  "뱀거미불가사리": {
+   "ko": "뱀거미불가사리",
+   "en": "Snake brittle star",
+   "ja": "ヘビのようなクモヒトデ",
+   "zh": "蛇形蛇尾"
+  },
+  "빨간등거미불가사리": {
+   "ko": "빨간등거미불가사리",
+   "en": "Red-back brittle star",
+   "ja": "背中の赤いクモヒトデ",
+   "zh": "紅背蛇尾"
+  },
+  "왜곱슬거미불가사리": {
+   "ko": "왜곱슬거미불가사리",
+   "en": "Curly brittle star",
+   "ja": "くるくるのクモヒトデ",
+   "zh": "捲曲蛇尾"
+  },
+  "상어껍질별벌레": {
+   "ko": "상어껍질별벌레",
+   "en": "Sharkskin peanut worm",
+   "ja": "サメはだのホシムシ",
+   "zh": "鯊皮星蟲"
+  },
+  "노란솜털갯지렁이": {
+   "ko": "노란솜털갯지렁이",
+   "en": "Yellow fuzzy sea worm",
+   "ja": "黄色いふわふわのゴカイ",
+   "zh": "黃絨毛沙蠶"
+  },
+  "리테르개멍게": {
+   "ko": "리테르개멍게",
+   "en": "Sea squirt",
+   "ja": "ホヤ",
+   "zh": "海鞘"
+  },
+  "분홍멍게": {
+   "ko": "분홍멍게",
+   "en": "Pink sea squirt",
+   "ja": "ピンクのホヤ",
+   "zh": "粉紅海鞘"
+  },
+  "띠녹색열말미잘": {
+   "ko": "띠녹색열말미잘",
+   "en": "Green-band sea anemone",
+   "ja": "緑のおびのイソギンチャク",
+   "zh": "綠帶海葵"
+  },
+  "가시수지맨드라미": {
+   "ko": "가시수지맨드라미",
+   "en": "Spiny soft coral",
+   "ja": "トゲトゲのソフトコーラル",
+   "zh": "刺軟珊瑚"
+  },
+  "검붉은수지맨드라미": {
+   "ko": "검붉은수지맨드라미",
+   "en": "Dark red soft coral",
+   "ja": "赤黒いソフトコーラル",
+   "zh": "暗紅軟珊瑚"
+  },
+  "자색수지맨드라미": {
+   "ko": "자색수지맨드라미",
+   "en": "Purple soft coral",
+   "ja": "むらさきのソフトコーラル",
+   "zh": "紫軟珊瑚"
+  },
+  "분홍바다맨드라미": {
+   "ko": "분홍바다맨드라미",
+   "en": "Pink soft coral",
+   "ja": "ピンクのソフトコーラル",
+   "zh": "粉紅軟珊瑚"
+  },
+  "거품돌산호": {
+   "ko": "거품돌산호",
+   "en": "Bubble stony coral",
+   "ja": "アワサンゴ",
+   "zh": "泡石珊瑚"
+  },
+  "빛단풍돌산호": {
+   "ko": "빛단풍돌산호",
+   "en": "Maple-leaf stony coral",
+   "ja": "カエデの葉のような石サンゴ",
+   "zh": "楓葉石珊瑚"
+  },
+  "부채뿔산호": {
+   "ko": "부채뿔산호",
+   "en": "Sea fan coral",
+   "ja": "うちわの形のヤギ",
+   "zh": "扇柳珊瑚"
+  },
+  "양색바늘산호": {
+   "ko": "양색바늘산호",
+   "en": "Two-color needle coral",
+   "ja": "二色のハリサンゴ",
+   "zh": "雙色針珊瑚"
+  },
+  "혹가시산호": {
+   "ko": "혹가시산호",
+   "en": "Bumpy spiny coral",
+   "ja": "こぶのあるトゲサンゴ",
+   "zh": "瘤刺珊瑚"
+  },
+  "검정깃히드라": {
+   "ko": "검정깃히드라",
+   "en": "Black feather hydroid",
+   "ja": "黒いハネガヤ",
+   "zh": "黑羽螅"
+  },
+  "흰깃히드라": {
+   "ko": "흰깃히드라",
+   "en": "White feather hydroid",
+   "ja": "白いハネガヤ",
+   "zh": "白羽螅"
+  },
+  "주발깃히드라": {
+   "ko": "주발깃히드라",
+   "en": "Bowl feather hydroid",
+   "ja": "おわん形のハネガヤ",
+   "zh": "碗形羽螅"
+  },
+  "난로이끼벌레": {
+   "ko": "난로이끼벌레",
+   "en": "Moss animal",
+   "ja": "コケムシ",
+   "zh": "苔蘚蟲"
+  },
+  "넓적부리이끼벌레": {
+   "ko": "넓적부리이끼벌레",
+   "en": "Flat-beak moss animal",
+   "ja": "くちばしの平たいコケムシ",
+   "zh": "扁喙苔蘚蟲"
+  },
+  "미끈이이끼벌레": {
+   "ko": "미끈이이끼벌레",
+   "en": "Smooth moss animal",
+   "ja": "つるつるのコケムシ",
+   "zh": "光滑苔蘚蟲"
+  },
+  "검정해변해면": {
+   "ko": "검정해변해면",
+   "en": "Black sea sponge",
+   "ja": "黒い海綿",
+   "zh": "黑海綿"
+  },
+  "주황해변해면": {
+   "ko": "주황해변해면",
+   "en": "Orange sea sponge",
+   "ja": "オレンジ色の海綿",
+   "zh": "橙色海綿"
+  },
+  "황록해변해면": {
+   "ko": "황록해변해면",
+   "en": "Yellow-green sea sponge",
+   "ja": "黄緑色の海綿",
+   "zh": "黃綠海綿"
+  },
+  "보라예쁜이해면": {
+   "ko": "보라예쁜이해면",
+   "en": "Pretty purple sponge",
+   "ja": "むらさきのきれいな海綿",
+   "zh": "紫色海綿"
+  },
+  "길쭉예쁜이해면": {
+   "ko": "길쭉예쁜이해면",
+   "en": "Long pretty sponge",
+   "ja": "細長いきれいな海綿",
+   "zh": "細長海綿"
+  },
+  "무늬무륵": {
+   "ko": "무늬무륵",
+   "en": "Patterned sea creature",
+   "ja": "もようのある生きもの",
+   "zh": "花紋生物"
+  },
+  "추자도": {
+   "ko": "추자도",
+   "en": "Chuja Island",
+   "ja": "チュジャ島",
+   "zh": "楸子島"
   }
  }
 }

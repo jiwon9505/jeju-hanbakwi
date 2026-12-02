@@ -46,7 +46,7 @@ class ClosingSection extends StatelessWidget {
                           foregroundColor: KidColors.ink,
                           side: const BorderSide(color: KidColors.ink, width: 2),
                         ),
-                        onPressed: () => scope.speaker.speak(t['byeHello'], lang: lang, voice: c.badangVoice.asBoy),
+                        onPressed: () => scope.speaker.speak(t['byeHello'], lang: lang, voice: c.badangVoice),
                         icon: const Icon(Icons.volume_up, size: 20),
                       ),
                     ],

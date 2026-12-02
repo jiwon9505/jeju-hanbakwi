@@ -306,7 +306,7 @@ class _SeasonCard extends StatelessWidget {
       pop: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: view == 'fish' ? _fish(context, head, cell!, t) : _creatures(context, head, cell!, t, c),
+        children: view == 'fish' ? _fish(context, head, cell!, t, c) : _creatures(context, head, cell!, t, c),
       ),
     );
   }
@@ -357,8 +357,8 @@ class _SeasonCard extends StatelessWidget {
         children: [
           for (final name in cell.topSpecies)
             cell.catchSpecies.contains(name)
-                ? KidPill('🧺 $name', color: KidColors.yellow, fontSize: 15)
-                : KidPill(name, fontSize: 15),
+                ? KidPill('🧺 ${c.seaName(name, lang)}', color: KidColors.yellow, fontSize: 15)
+                : KidPill(c.seaName(name, lang), fontSize: 15),
         ],
       ),
       const SizedBox(height: 10),
@@ -367,7 +367,7 @@ class _SeasonCard extends StatelessWidget {
     ];
   }
 
-  List<Widget> _fish(BuildContext context, Widget head, SeaLifeStat cell, UiText t) => [
+  List<Widget> _fish(BuildContext context, Widget head, SeaLifeStat cell, UiText t, ExplorerContent c) => [
         head,
         const SizedBox(height: 10),
         _bigNumber(context, t['seaFishKinds'], cell.fishCount ?? 0, t['seaSpeciesUnit']),
@@ -377,7 +377,7 @@ class _SeasonCard extends StatelessWidget {
         Wrap(
           spacing: 6,
           runSpacing: 6,
-          children: [for (final name in cell.fishSpecies) KidPill('🐟 $name', color: KidColors.mint, fontSize: 15)],
+          children: [for (final name in cell.fishSpecies) KidPill('🐟 ${c.seaName(name, lang)}', color: KidColors.mint, fontSize: 15)],
         ),
         const SizedBox(height: 10),
         Text(fishMeta(t['seaFishMeta'], cell.fishDays, cell.fishCount), style: TextStyle(fontSize: 13, color: KidColors.muted)),
@@ -403,7 +403,7 @@ class _Notes extends StatelessWidget {
         Text(t['seaMethod'], style: style),
         if (view == 'benthos') Text(t['seaCatchNote'], style: style),
         if (view == 'fish') Text(t['seaFishNote'], style: style),
-        if (t['seaKoNames'].isNotEmpty) Text(t['seaKoNames'], style: style),
+        if (t['seaNameNote'].isNotEmpty) Text(t['seaNameNote'], style: style),
         const SizedBox(height: 4),
         link(t['seaSource'], 'https://www.data.go.kr/data/15110776/fileData.do'),
         link(t['seaFishSource'], 'https://www.data.go.kr/data/15059417/openapi.do'),

@@ -95,4 +95,22 @@ void main() {
     final files = Directory('assets/coast').listSync().whereType<File>().where((f) => f.path.endsWith('.svg'));
     expect(files.length, greaterThanOrEqualTo(22));
   });
+
+  test('바닷속 친구 이름: 웹의 번역 표가 들어와 있고, 금어기 이름은 뜻 먼저', () {
+    // 147개 = 웹 sea-names.test.ts 가 확인한 배포 서버 이름 수(물고기 · 바닥 생물 · 해조류 · 금어기)
+    expect(c.seaNameText.length, greaterThanOrEqualTo(147));
+    expect(c.seaName('옥돔', Lang.en), 'Red tilefish');
+    expect(c.seaName('미역', Lang.ko), '미역');
+    expect(c.seaName('처음보는생물', Lang.ja), '처음보는생물'); // 표에 없으면 한국어 그대로
+    expect(c.closedSeasonName('소라', '구쟁기', Lang.ko), '구쟁기(소라)');
+    expect(c.closedSeasonName('소라', '구쟁기', Lang.en), 'Turban shell (gujaengi)');
+    expect(c.closedSeasonName('전복', null, Lang.zh), '鮑魚');
+  });
+
+  test('하단 탭 그림 다섯 장이 있고, pubspec.yaml 에 assets/nav/ 가 적혀 있어요', () {
+    for (final name in ['home', 'map', 'words', 'sea', 'promise']) {
+      expect(File('assets/nav/$name.svg').existsSync(), isTrue, reason: name);
+    }
+    expect(File('pubspec.yaml').readAsStringSync(), contains('- assets/nav/'));
+  });
 }

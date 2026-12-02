@@ -110,12 +110,6 @@ class Voice {
         rate: (j['rate'] as num).toDouble(),
         gender: j['gender'] == 'male' ? VoiceGender.male : VoiceGender.female,
       );
-
-  /// 꼬마 탐험대(바당이 · 크루 · 낱말 읽기)는 남자 어린이 목소리 — 남자 음성을 높게(높이 · 빠르기는 웹 값 그대로)
-  Voice get asBoy => Voice(pitch: pitch, rate: rate, gender: VoiceGender.male);
-
-  /// 해녀 할머니 목소리 — 여자 음성을 낮고 느리게
-  static const haenyeoGrandma = Voice(pitch: 0.7, rate: 0.75, gender: VoiceGender.female);
 }
 
 class CrewLine {
@@ -254,6 +248,7 @@ class ExplorerContent {
             ),
         ],
         haenyeoImoLine = j['haenyeoImoLine'] as String,
+        haenyeoImoVoice = Voice.fromJson(j['haenyeoImoVoice'] as Map<String, dynamic>),
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
             e.key: KidPlace(
@@ -278,7 +273,8 @@ class ExplorerContent {
               for (final l in (e.value as Map<String, dynamic>).entries) Lang.parse(l.key): List<String>.from(l.value as List),
             },
         },
-        beachItemText = _localizedMap(j['beachItemText']);
+        beachItemText = _localizedMap(j['beachItemText']),
+        seaNameText = _localizedMap(j['seaNameText'] ?? const <String, dynamic>{});
 
   /// JSON 글자에서 만듭니다(테스트는 파일을 직접 읽어 이걸 부릅니다).
   factory ExplorerContent.parse(String text) => ExplorerContent._(jsonDecode(text) as Map<String, dynamic>);
@@ -306,6 +302,9 @@ class ExplorerContent {
 
   /// 해녀 이모의 제주어 말풍선(번역하지 않고 그대로, 뜻은 ui 의 badge)
   final String haenyeoImoLine;
+
+  /// 해녀 이모 말풍선 🔊 — 해녀 할머니 목소리(웹 HAENYEO_IMO_VOICE: 여자 음성 · 낮고 느리게)
+  final Voice haenyeoImoVoice;
   final Map<String, KidPlace> kidPlaces;
   final Map<String, Nearby> nearby;
   final Map<String, Localized> kidKindText;
@@ -315,12 +314,24 @@ class ExplorerContent {
   final Map<String, Map<Lang, List<String>>> _storyCaptions;
   final Map<String, Localized> beachItemText;
 
+  /// 바닷속 친구 이름 번역(웹 lib/sea-names.ts). 서버는 한국어 이름만 줍니다.
+  final Map<String, Localized> seaNameText;
+
   UiText ui(Lang lang) => _ui[lang] ?? _ui[Lang.ko]!;
 
   /// 권역 글자 세 가지: 0 탭 글자("동쪽"), 1 권역 이름("동쪽 해안"), 2 설명
   String regionText(Region r, Lang lang, int index) => (_regionText[r]?[lang] ?? _regionText[r]![Lang.ko]!)[index];
 
   CrewLine crew(Lang lang, String id) => (_crewText[lang] ?? _crewText[Lang.ko]!)[id]!;
+
+  /// 바닷속 친구 이름 하나를 그 언어로. 표에 없으면 받은 한국어 이름 그대로(빈칸이 되지 않게).
+  String seaName(String name, Lang lang) => seaNameText[name]?.of(lang) ?? name;
+
+  /// 금어기 퀴즈 이름. 한국어는 '구쟁기(소라)', 다른 언어는 'Turban shell (gujaengi)' 처럼 뜻을 먼저(웹 closedSeasonName).
+  String closedSeasonName(String name, String? localName, Lang lang) {
+    if (localName == null) return seaName(name, lang);
+    return lang == Lang.ko ? '$localName($name)' : '${seaName(name, lang)} (${seaName(localName, lang)})';
+  }
 
   List<String> storyCaptions(String id, Lang lang) => _storyCaptions[id]?[lang] ?? _storyCaptions[id]![Lang.ko]!;
 

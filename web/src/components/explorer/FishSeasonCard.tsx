@@ -2,6 +2,8 @@
 // 대표 물고기는 수산 생물 카드의 칩(흰색 · 수산물 노랑)과 구분되게 민트색 + 🐟 표시로 그립니다.
 import { SEASON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
+import { htmlLang } from "@/lib/explorer";
+import { seaName } from "@/lib/sea-names";
 import { fishMeta, hasViewData, type Season, type SeaLifeStat } from "@/lib/sea-life";
 
 export function FishSeasonCard({ season, cell, tone, lang, t }: {
@@ -36,11 +38,11 @@ export function FishSeasonCard({ season, cell, tone, lang, t }: {
       {/* 이 계절 대표 물고기 — 다른 칩과 구분되는 민트색 */}
       <div>
         <div className="text-[15px]">{t.seaFishTop}</div>
-        <ul className="mt-1 flex flex-wrap gap-1.5" lang="ko">
+        <ul className="mt-1 flex flex-wrap gap-1.5" lang={htmlLang(lang)}>
           {cell.fish_species.map((name) => (
             <li key={name} className="rounded-pill border-2 border-kid-ink bg-kid-mint px-2.5 py-0.5 text-[15px]">
               <span aria-hidden="true">🐟 </span>
-              {name}
+              {seaName(name, lang)}
             </li>
           ))}
         </ul>

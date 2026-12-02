@@ -39,4 +39,18 @@ describe("남자아이 목소리(바당이)", () => {
     expect(pickVoice(ko, "ko-KR")?.name).toContain("SunHi"); // 고르지 않으면 원래 순서(먼저 나온 자연스러운 음성)
     expect(pickVoice([ko[0], ko[2]], "ko-KR", "male")?.name).toContain("SunHi");
   });
+
+  it("female 이면 여자 음성을 먼저(해녀 할머니 목소리), 남자 음성만 있으면 그거라도", () => {
+    const male = ko.filter((x) => isMaleVoice(x.name));
+    expect(isMaleVoice(pickVoice(ko, "ko-KR", "female")!.name)).toBe(false);
+    expect(pickVoice(male, "ko-KR", "female")?.name).toBe(pickVoice(male, "ko-KR")?.name);
+  });
+
+  it("안드로이드 Google 음성 이름(ko-kr-x-kod-local)도 남자 · 여자를 알아봐요", () => {
+    expect(isMaleVoice("ko-kr-x-kod-local")).toBe(true);
+    expect(isMaleVoice("ko-kr-x-ism-local")).toBe(false);
+    const android = [v("ko-kr-x-ism-local", "ko-KR"), v("ko-kr-x-kod-local", "ko-KR")];
+    expect(pickVoice(android, "ko-KR", "male")?.name).toBe("ko-kr-x-kod-local");
+    expect(pickVoice(android, "ko-KR", "female")?.name).toBe("ko-kr-x-ism-local");
+  });
 });

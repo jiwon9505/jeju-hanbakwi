@@ -56,14 +56,15 @@ void main() {
     expect(voiceFromMap({'name': 3}), isNull);
   });
 
-  test('목소리: 바당이는 웹에서 남자, 꼬마 탐험대는 asBoy 로 남자, 해녀 할머니는 낮고 느린 여자', () {
+  test('목소리(웹 자료 그대로): 바당이 · 크루 · 낱말은 남자 어린이, 해녀 할머니는 낮고 느린 여자', () {
     final c = loadContent();
     expect(c.badangVoice.gender, VoiceGender.male);
-    expect(c.wordVoice.gender, VoiceGender.female); // 웹 값에는 성별이 없어서
-    expect(c.wordVoice.asBoy.gender, VoiceGender.male);
-    expect(c.wordVoice.asBoy.pitch, c.wordVoice.pitch);
-    expect(Voice.haenyeoGrandma.gender, VoiceGender.female);
-    expect(Voice.haenyeoGrandma.pitch, lessThan(1));
-    expect(Voice.haenyeoGrandma.rate, lessThan(1));
+    expect(c.wordVoice.gender, VoiceGender.male);
+    for (final s in c.crewSpeech.values) {
+      expect(s.voice.gender, VoiceGender.male);
+    }
+    expect(c.haenyeoImoVoice.gender, VoiceGender.female);
+    expect(c.haenyeoImoVoice.pitch, lessThan(1));
+    expect(c.haenyeoImoVoice.rate, lessThan(1));
   });
 }

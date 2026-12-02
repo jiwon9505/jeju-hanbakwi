@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, introLine, stepIndex, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { CREW_ORDER, CREW_SPEECH, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
+import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
@@ -185,5 +185,15 @@ describe("크루 인사 — 나는 ○○야!", () => {
       expect(CREW_SPEECH[id].pitch).toBeGreaterThanOrEqual(1.2);
       expect(CREW_SPEECH[id].pitch).toBeLessThanOrEqual(2); // 브라우저 음성 높이는 0~2
     }
+  });
+
+  it("꼬마 탐험대(바당이 · 크루 · 낱말 읽기)는 남자 어린이, 해녀 이모는 낮고 느린 할머니 목소리", () => {
+    for (const voice of [BADANG_VOICE, WORD_VOICE, ...CREW_ORDER.map((id) => CREW_SPEECH[id])]) {
+      expect(voice.gender).toBe("male");
+      expect(voice.pitch).toBeGreaterThan(1); // 어른 남자보다 높게 → 어린이
+    }
+    expect(HAENYEO_IMO_VOICE.gender).toBe("female");
+    expect(HAENYEO_IMO_VOICE.pitch).toBeLessThan(1);
+    expect(HAENYEO_IMO_VOICE.rate).toBeLessThan(1);
   });
 });

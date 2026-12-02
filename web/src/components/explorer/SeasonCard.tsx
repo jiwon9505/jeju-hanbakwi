@@ -2,6 +2,8 @@
 // 물고기는 따로 고르는 보기라 FishSeasonCard.tsx 에서 그립니다.
 import { SEASON_TEXT, TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
+import { htmlLang } from "@/lib/explorer";
+import { seaName } from "@/lib/sea-names";
 import { FEW_SAMPLES, levelOf, roundNumber, yearRange, type Season, type SeaLifeStat, type Taxon } from "@/lib/sea-life";
 
 const LOCALE: Record<Lang, string> = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-TW" };
@@ -71,7 +73,7 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
       {/* 이 계절 대표 친구 — 수산물(어종)은 바구니 표시 */}
       <div>
         <div className="text-[15px]">{t.seaTop}</div>
-        <ul className="mt-1 flex flex-wrap gap-1.5" lang="ko">
+        <ul className="mt-1 flex flex-wrap gap-1.5" lang={htmlLang(lang)}>
           {cell.top_species.map((name) => {
             const isCatch = cell.catch_species.includes(name);
             return (
@@ -80,7 +82,7 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
                 className={`rounded-pill border-2 border-kid-ink px-2.5 py-0.5 text-[15px] ${isCatch ? "bg-kid-yellow" : "bg-white"}`}
               >
                 {isCatch && <span role="img" aria-label={t.seaCatch}>🧺 </span>}
-                {name}
+                {seaName(name, lang)}
               </li>
             );
           })}
