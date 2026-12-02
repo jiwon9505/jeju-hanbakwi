@@ -14,6 +14,12 @@ export function clampIndex(index: number, length: number): number {
   return Math.min(Math.max(index, 0), length - 1);
 }
 
+/** 이전 · 다음 명소로: 끝에서 다음을 누르면 처음으로, 처음에서 이전을 누르면 끝으로 돌아가요 */
+export function stepIndex(index: number, delta: number, length: number): number {
+  if (length <= 0) return 0;
+  return (((index + delta) % length) + length) % length;
+}
+
 /** "서쪽 해안 명소 7곳" 같은 목록 제목 */
 export function spotListTitle(region: RegionKey, count: number, lang: Lang): string {
   const name = REGION_TEXT[region][lang][1];

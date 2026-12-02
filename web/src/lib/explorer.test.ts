@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampIndex, htmlLang, introLine, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
+import { clampIndex, htmlLang, introLine, stepIndex, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
 import { CREW_ORDER, CREW_SPEECH, MISSION_NAME, REGION_ORDER, SPOTS, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
@@ -11,6 +11,16 @@ const OTHER_LANGS = ["en", "ja", "zh"] as const;
 describe("mapPercent", () => {
   it("지도 가운데는 50%", () => {
     expect(mapPercent(165, 85)).toEqual({ left: 50, top: 50 });
+  });
+});
+
+describe("stepIndex — 이전 · 다음 명소", () => {
+  it("다음 · 이전으로 한 칸씩, 끝과 처음은 이어져요", () => {
+    expect(stepIndex(0, 1, 5)).toBe(1);
+    expect(stepIndex(4, 1, 5)).toBe(0); // 마지막 다음은 처음
+    expect(stepIndex(0, -1, 5)).toBe(4); // 처음 이전은 마지막
+    expect(stepIndex(2, -1, 5)).toBe(1);
+    expect(stepIndex(0, 1, 0)).toBe(0); // 명소가 없으면 0
   });
 });
 

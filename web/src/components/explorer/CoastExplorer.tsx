@@ -1,13 +1,16 @@
 "use client";
 
 // 핵심 구성 1 — 4대 권역 해안. 권역 탭과 명소를 누르면 같은 자리에서 내용이 바뀝니다.
-import { useState } from "react";
+// 휴대폰에서는 자세히 보기가 길어 목록이 한참 아래에 있으므로, 지도 바로 아래에 번호 단추 줄을 두고
+// 자세히 보기 끝에 '이전 · 다음' 단추를 둬서 위아래로 오가지 않고 명소를 넘겨 볼 수 있게 했어요.
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
 import { SpotPhoto } from "./SpotPhoto";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
 import { photoFor } from "@/lib/coast-spots";
-import { clampIndex, missionLabel, spotListTitle, wordReading } from "@/lib/explorer";
+import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
 import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
@@ -33,6 +36,25 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
   const sel = spots[selected];
+  const detailRef = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+
+  // 번호 단추 줄에서 고른 단추가 보이도록 옆으로만 밀어 줘요(페이지는 위아래로 움직이지 않게)
+  useEffect(() => {
+    const row = chipsRef.current;
+    const chip = row?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
+  }, [selected, region]);
+
+  /** 명소 바꾸기. 자세히 보기의 위쪽이 화면 밖이면(휴대폰에서 아래 목록 · 다음 단추를 눌렀을 때) 그 자리로 올려 줘요 */
+  function pickSpot(i: number) {
+    setSpotIndex(i);
+    const top = detailRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0 || top > window.innerHeight * 0.6) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detailRef.current?.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+    }
+  }
 
   function pickRegion(key: RegionKey) {
     setRegion(key);
@@ -81,7 +103,28 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
               <span>{t.mapNote}</span>
             </div>
 
-            <div aria-live="polite" className="mt-4 flex flex-col gap-2.5 border-t-[2.5px] border-dashed border-kid-ink pt-4">
+            {/* 휴대폰: 지도 바로 아래 번호 단추 줄 — 눌러도 화면이 위아래로 움직이지 않고 아래 내용만 바뀌어요 */}
+            <div ref={chipsRef} role="group" aria-label={t.spotChips} className="no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 sm:hidden">
+              {spots.map((s, i) => {
+                const on = i === selected;
+                return (
+                  <button
+                    key={s.name.ko}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setSpotIndex(i)}
+                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 border-kid-ink px-3 py-1.5 text-[15px] ${
+                      on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
+                    }`}
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-kid-ink text-[13px] text-white">{i + 1}</span>
+                    {s.name[lang]}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div ref={detailRef} aria-live="polite" className="mt-4 flex scroll-mt-4 flex-col gap-2.5 border-t-[2.5px] border-dashed border-kid-ink pt-4">
               {/* 번호 + 이름은 한 줄로 붙이고, 종류 · 지역은 그 옆(좁으면 아래 줄)에 */}
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <span className="flex min-w-0 items-center gap-2.5">
@@ -110,6 +153,31 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 </div>
               )}
               <NearbyKids spotKo={sel.name.ko} lang={lang} t={t} />
+
+              {/* 다 읽었으면 바로 이전 · 다음 명소로 (끝에서는 처음으로 이어져요) */}
+              {spots.length > 1 && (
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => pickSpot(stepIndex(selected, -1, spots.length))}
+                    className="flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-3.5 text-[15px] shadow-pop"
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                    {t.spotPrev}
+                  </button>
+                  <span className="text-[15px] text-kid-ink/70">
+                    {selected + 1} / {spots.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => pickSpot(stepIndex(selected, 1, spots.length))}
+                    className={`flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink px-3.5 text-[15px] shadow-pop ${TAB_ON[region]}`}
+                  >
+                    {t.spotNext}
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -126,7 +194,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   key={s.name.ko}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setSpotIndex(i)}
+                  onClick={() => pickSpot(i)}
                   className={`flex w-full items-center gap-3.5 rounded-2xl border-2 border-kid-ink px-4 py-3 text-left ${
                     on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
                   }`}
