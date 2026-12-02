@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
 import { BeachCleanupGame } from "./BeachCleanupGame";
+import { ClosingSection } from "./ClosingSection";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
@@ -115,6 +116,8 @@ export function ExplorerHome() {
           <SeaLifeCalendar lang={lang} t={t} />
           <Manners t={t} />
           <BeachCleanupGame lang={lang} t={t} />
+          {/* 맨 끝: 여행 정리 · 바당이 마무리 인사 · 도움이 필요할 때 연락처 */}
+          <ClosingSection lang={lang} t={t} />
         </main>
 
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">

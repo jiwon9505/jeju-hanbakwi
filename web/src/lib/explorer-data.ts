@@ -341,6 +341,19 @@ export const PLOGGING_LINKS: { id: string; href: string; title: "plog1365" | "pl
   { id: "savejejubada", href: "https://savejejubada.imweb.me/", title: "plogSave", desc: "plogSaveD" },
 ];
 
+/**
+ * 마무리 — 제주에서 궁금하거나 도움이 필요할 때 연락처. 2026-12-02 공식 누리집에서 확인한 번호만 둡니다.
+ * 120만덕콜센터: jeju.go.kr/online/minwon/call.htm (국번없이 120, 타 지역 064-120, 365일 07~22시, 영 · 중 · 일 09~18시)
+ * 1330: visitkorea.or.kr (국내 1330, 해외 +82-2-1330, 여러 언어). 119 · 112: 긴급 신고(바다 사고도 119 로 통합).
+ * tel 은 어디서 걸어도 되는 번호로 적어요(120 은 제주 밖에서 064-120).
+ */
+export const CONTACTS: { id: string; number: string; tel: string; urgent: boolean; name: "contact120" | "contact1330" | "contact119" | "contact112"; desc: "contact120D" | "contact1330D" | "contact119D" | "contact112D" }[] = [
+  { id: "120", number: "120", tel: "064120", urgent: false, name: "contact120", desc: "contact120D" },
+  { id: "1330", number: "1330", tel: "1330", urgent: false, name: "contact1330", desc: "contact1330D" },
+  { id: "119", number: "119", tel: "119", urgent: true, name: "contact119", desc: "contact119D" },
+  { id: "112", number: "112", tel: "112", urgent: true, name: "contact112", desc: "contact112D" },
+];
+
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
   { id: "visitjeju", href: "https://www.visitjeju.net" },
