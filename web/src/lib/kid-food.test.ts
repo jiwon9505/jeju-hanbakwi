@@ -31,6 +31,16 @@ describe("메뉴별 아이 동반 식당", () => {
   it("다른 언어 동네 이름에 한글이 섞이지 않아요", () => {
     for (const p of KID_FOOD_PLACES) for (const l of ["en", "ja", "zh"] as const) expect(HANGUL.test(p.area[l]), `${p.name} ${l}`).toBe(false);
   });
+  it("같은 식당이 두 메뉴에 겹쳐 나오지 않아요", () => {
+    const names = KID_FOOD_PLACES.map((p) => p.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+  it("회 · 초밥에는 시장 가게와 회전초밥집을 넣지 않아요(숙소 포장 말고는 아이와 앉아 먹기 불편)", () => {
+    for (const p of KID_FOOD_PLACES.filter((x) => x.dish === "회" || x.dish === "초밥")) {
+      expect(p.area.ko + p.name, p.name).not.toContain("시장");
+      expect(p.note?.ko ?? "", p.name).not.toMatch(/회전초밥(?! 아님)/);
+    }
+  });
   it("고른 메뉴의 식당만 골라요", () => {
     expect(placesFor("보말칼국수", KID_FOOD_PLACES).every((p) => p.dish === "보말칼국수")).toBe(true);
     expect(placesFor("없는 메뉴", KID_FOOD_PLACES)).toEqual([]);

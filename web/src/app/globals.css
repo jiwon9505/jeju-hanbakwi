@@ -282,3 +282,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .honey-sticker { animation: none; }
 }
+
+/* 허니팁 제목 옆 윙크하는 바당이 — 살짝 기울고, 반짝 별이 깜빡여요 */
+.badang-wink { transform: rotate(8deg); }
+.badang-wink .wink-spark { transform-origin: 178px 126px; animation: wink-spark 2.4s ease-in-out infinite; }
+@keyframes wink-spark {
+  0%, 60%, 100% { transform: scale(1); opacity: 1; }
+  75% { transform: scale(0.4); opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badang-wink .wink-spark { animation: none; }
+}
