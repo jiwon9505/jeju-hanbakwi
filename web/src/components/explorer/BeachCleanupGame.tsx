@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { BeachItemArt } from "./BeachItems";
+import { PloggingGuide } from "./PloggingGuide";
 import { isCleared, isTrash, makeRound, starsFor, tap, trashCount } from "@/lib/beach-game";
 import { playBoing, playChime } from "@/lib/chime";
 import { BEACH_ITEM_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -132,6 +133,9 @@ export function BeachCleanupGame({ lang, t }: { lang: Lang; t: UiText }) {
           )}
         </div>
         <p className="mx-auto mt-3 max-w-[900px] text-[15px] text-kid-ink/70">{t.gameTip}</p>
+
+        {/* 게임 다음엔 진짜 바닷가에서 — 어린이 플로깅 안내 */}
+        <PloggingGuide lang={lang} t={t} />
       </div>
     </section>
   );

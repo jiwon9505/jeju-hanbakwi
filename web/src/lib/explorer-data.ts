@@ -330,6 +330,17 @@ export const CREW_SPEECH: Record<CrewId, { name: string; text: string; pitch: nu
 /** 크루도 맡은 해안의 동 → 서 → 남 → 북 순서로 */
 export const CREW_ORDER: CrewId[] = ["tewagi", "gujaengi", "sumbi", "sungsungi"];
 
+/**
+ * 어린이 플로깅 — 함께하는 방법. 2026-12-02 에 누리집이 열리는지 · 누가 운영하는지 확인한 곳만 둡니다.
+ * 1365: 행정안전부 자원봉사포털(플로깅 · 해변 정화 봉사 찾기), 제주 플로깅 지원사업: 제주관광공사(10명 이상 단체,
+ * 2026년 모집은 끝남 — 해마다 공고), 세이브제주바다: 제주 해변 정화 · 환경교육 단체.
+ */
+export const PLOGGING_LINKS: { id: string; href: string; title: "plog1365" | "plogJeju" | "plogSave"; desc: "plog1365D" | "plogJejuD" | "plogSaveD" }[] = [
+  { id: "1365", href: "https://www.1365.go.kr/", title: "plog1365", desc: "plog1365D" },
+  { id: "jeju-plogging", href: "https://www.visitjeju.net/kr/festival/view?contentsid=CNTS_300000000014363", title: "plogJeju", desc: "plogJejuD" },
+  { id: "savejejubada", href: "https://savejejubada.imweb.me/", title: "plogSave", desc: "plogSaveD" },
+];
+
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
   { id: "visitjeju", href: "https://www.visitjeju.net" },
