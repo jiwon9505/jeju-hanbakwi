@@ -20,7 +20,7 @@ class IntroScreen extends StatelessWidget {
         final t = scope.content.ui(lang);
         void start() {
           // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 합니다
-          scope.speaker.speak(t['introGo'], lang: lang, voice: scope.content.badangVoice.asBoy);
+          scope.speaker.speak(t['introGo'], lang: lang, voice: scope.content.badangVoice);
           shell.startExploring();
         }
 
@@ -63,7 +63,7 @@ class IntroScreen extends StatelessWidget {
                                 tooltip: t['introListen'],
                                 style: IconButton.styleFrom(backgroundColor: KidColors.yellow, foregroundColor: KidColors.ink),
                                 onPressed: () =>
-                                    scope.speaker.speak(t['introHello'], lang: lang, voice: scope.content.badangVoice.asBoy),
+                                    scope.speaker.speak(t['introHello'], lang: lang, voice: scope.content.badangVoice),
                                 icon: const Icon(Icons.volume_up),
                               ),
                             ],

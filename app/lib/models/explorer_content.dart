@@ -110,12 +110,6 @@ class Voice {
         rate: (j['rate'] as num).toDouble(),
         gender: j['gender'] == 'male' ? VoiceGender.male : VoiceGender.female,
       );
-
-  /// 꼬마 탐험대(바당이 · 크루 · 낱말 읽기)는 남자 어린이 목소리 — 남자 음성을 높게(높이 · 빠르기는 웹 값 그대로)
-  Voice get asBoy => Voice(pitch: pitch, rate: rate, gender: VoiceGender.male);
-
-  /// 해녀 할머니 목소리 — 여자 음성을 낮고 느리게
-  static const haenyeoGrandma = Voice(pitch: 0.7, rate: 0.75, gender: VoiceGender.female);
 }
 
 class CrewLine {
@@ -254,6 +248,7 @@ class ExplorerContent {
             ),
         ],
         haenyeoImoLine = j['haenyeoImoLine'] as String,
+        haenyeoImoVoice = Voice.fromJson(j['haenyeoImoVoice'] as Map<String, dynamic>),
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
             e.key: KidPlace(
@@ -307,6 +302,9 @@ class ExplorerContent {
 
   /// 해녀 이모의 제주어 말풍선(번역하지 않고 그대로, 뜻은 ui 의 badge)
   final String haenyeoImoLine;
+
+  /// 해녀 이모 말풍선 🔊 — 해녀 할머니 목소리(웹 HAENYEO_IMO_VOICE: 여자 음성 · 낮고 느리게)
+  final Voice haenyeoImoVoice;
   final Map<String, KidPlace> kidPlaces;
   final Map<String, Nearby> nearby;
   final Map<String, Localized> kidKindText;

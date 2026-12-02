@@ -80,6 +80,7 @@ const content = {
   ploggingLinks: data.PLOGGING_LINKS,
   contacts: data.CONTACTS,
   haenyeoImoLine: data.HAENYEO_IMO_LINE,
+  haenyeoImoVoice: data.HAENYEO_IMO_VOICE,
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,

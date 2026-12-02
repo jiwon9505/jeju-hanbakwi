@@ -75,7 +75,7 @@ class MannersTab extends StatelessWidget {
                         ),
                         onPressed: () => AppScope.of(context)
                             .speaker
-                            .speak(c.haenyeoImoLine, lang: Lang.ko, voice: Voice.haenyeoGrandma),
+                            .speak(c.haenyeoImoLine, lang: Lang.ko, voice: c.haenyeoImoVoice),
                         icon: const Icon(Icons.volume_up, size: 20),
                       ),
                     ],
