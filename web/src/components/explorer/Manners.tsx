@@ -24,6 +24,22 @@ function StarSticker({ color, className = "" }: { color: string; className?: str
   );
 }
 
+/** 구름 모양 말풍선 바탕: 뭉게뭉게 흰 구름 + 굵은 검은 테두리 + 그림자. 글 상자 크기에 맞춰 늘어나요 */
+function CloudShape() {
+  return (
+    <svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full drop-shadow-[3px_3px_0_var(--color-kid-ink)]">
+      <path
+        d="M30 100 Q8 100 12 80 Q0 62 18 50 Q12 28 38 26 Q48 6 72 14 Q88 0 108 12 Q128 0 146 16 Q170 12 174 36 Q194 44 188 64 Q200 86 178 96 Q174 114 150 108 Q132 120 110 110 Q92 120 72 110 Q52 118 40 106 Q28 110 30 100 Z"
+        fill="#fff"
+        stroke="var(--color-kid-ink)"
+        strokeWidth="3"
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** 해녀 이모: 검은 고무 해녀복 · 이마에 올린 물안경 · 손 흔들기 + 옆에 테왁 · 망사리 */
 function HaenyeoImo() {
   return (
@@ -50,18 +66,21 @@ export function Manners({ t }: { t: UiText }) {
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             {/* 해녀 이모가 테왁을 들고 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요) */}
-            <div role="img" aria-label={t.badge} className="flex items-end gap-1">
+            <div role="img" aria-label={t.badge} className="flex items-end gap-6 sm:gap-8">
               <HaenyeoImo />
-              <p className="relative mb-16 flex min-w-0 max-w-[280px] flex-1 items-center gap-2 break-keep rounded-[18px] border-[2.5px] border-kid-ink bg-white px-4 py-3 font-round text-lg leading-snug shadow-pop">
+              {/* 구름 모양 말풍선: 뭉게뭉게 테두리는 SVG(늘어나도 선 두께는 그대로), 꼬리는 이모 쪽으로 작은 구름 방울 둘 */}
+              <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 items-center gap-2 break-keep px-9 py-8 font-round text-lg leading-snug">
+                <CloudShape />
                 {/* 휴대폰에서는 말풍선이 좁아 제주어 글이 들어갈 자리를 위해 작은 그림을 숨겨요 */}
-                <span className="hidden sm:inline-flex">
+                <span className="relative hidden sm:inline-flex">
                   <LookOnlyIcon width={56} />
                 </span>
-                <span className="flex flex-col">
+                <span className="relative flex flex-col">
                   <span lang="ko">{HAENYEO_IMO_LINE}</span>
                   <span className="mt-0.5 font-kid text-[13px] text-kid-ink/70">{t.badge}</span>
                 </span>
-                <span aria-hidden="true" className="absolute -left-[11px] bottom-4 h-5 w-5 rotate-45 border-b-[2.5px] border-l-[2.5px] border-kid-ink bg-white" />
+                <span aria-hidden="true" className="absolute -left-4 bottom-2 h-4 w-4 rounded-full border-[2.5px] border-kid-ink bg-white" />
+                <span aria-hidden="true" className="absolute -left-7 -bottom-2 h-2.5 w-2.5 rounded-full border-2 border-kid-ink bg-white" />
               </p>
             </div>
           </div>

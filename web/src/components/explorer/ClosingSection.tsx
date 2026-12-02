@@ -15,7 +15,7 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         {/* ① 바당이 마무리 인사 */}
         <div className="flex flex-wrap items-end justify-center gap-2">
-          <IntroKid className="h-auto w-[120px] shrink-0" />
+          <IntroKid pose="heart" className="h-auto w-[120px] shrink-0" />
           <p className="relative mb-14 max-w-[460px] break-keep rounded-[28px] border-[3px] border-kid-ink bg-white px-6 py-4 text-center font-round text-xl leading-snug shadow-pop-lg">
             {t.byeHello}
             <button

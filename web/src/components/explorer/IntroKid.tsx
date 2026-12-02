@@ -4,13 +4,36 @@
 const INK = "var(--color-kid-ink)";
 const SKIN = "#ffd9b8";
 
-/** 서 있는 바당이 (지킬 것 구역의 말풍선 옆) */
-export function IntroKid({ className = "" }: { className?: string }) {
+/** 바당이 자세: wave = 테왁 들고 손 흔들기, heart = 빈손으로 가슴 앞에서 손하트 */
+export type KidPose = "wave" | "heart";
+
+/** 서 있는 바당이. 마무리 인사에서는 pose="heart" */
+export function IntroKid({ className = "", pose = "wave" }: { className?: string; pose?: KidPose }) {
   return (
     <svg viewBox="0 0 240 300" className={className} aria-hidden="true">
       <ellipse cx="120" cy="290" rx="64" ry="8" fill={INK} opacity="0.15" />
-      <IntroKidBody bob />
+      <IntroKidBody bob pose={pose} />
     </svg>
+  );
+}
+
+/** 손하트: 두 팔을 가슴 앞으로 모아 빨간 하트를 감싸고, 작은 하트 둘이 퐁퐁 떠올라요 */
+function HeartArms() {
+  return (
+    <>
+      <path d="M86 178 Q70 206 104 210 M154 178 Q170 206 136 210" stroke={INK} strokeWidth="20" strokeLinecap="round" fill="none" />
+      <path d="M86 178 Q70 206 104 210 M154 178 Q170 206 136 210" stroke={SKIN} strokeWidth="9" strokeLinecap="round" fill="none" />
+      <path d="M120 222 C92 204 98 178 120 190 C142 178 148 204 120 222 Z" fill="var(--color-kid-red)" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      <path d="M108 190 Q112 184 118 188" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <circle cx="104" cy="210" r="11" fill={SKIN} stroke={INK} strokeWidth="5" />
+      <circle cx="136" cy="210" r="11" fill={SKIN} stroke={INK} strokeWidth="5" />
+      <g className="kid-heart-float">
+        <path d="M184 120 C174 112 176 102 184 107 C192 102 194 112 184 120 Z" fill="var(--color-kid-coral)" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      </g>
+      <g className="kid-heart-float kid-heart-float-late">
+        <path d="M58 140 C50 134 52 126 58 130 C64 126 66 134 58 140 Z" fill="var(--color-kid-red)" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      </g>
+    </>
   );
 }
 
@@ -18,7 +41,7 @@ export function IntroKid({ className = "" }: { className?: string }) {
  * 바당이 몸 그림(좌표 0~240 × 0~300). 배에 태울 때(IntroBoat)도 이 그림을 그대로 씁니다.
  * bob: 통통 튀는 등장 움직임을 붙일지 — 배 위에서는 배가 흔들리므로 끕니다.
  */
-export function IntroKidBody({ bob = false }: { bob?: boolean }) {
+export function IntroKidBody({ bob = false, pose = "wave" }: { bob?: boolean; pose?: KidPose }) {
   return (
       <g className={bob ? "intro-bob" : undefined}>
         {/* 다리 + 노란 샌들 */}
@@ -31,6 +54,10 @@ export function IntroKidBody({ bob = false }: { bob?: boolean }) {
         <path d="M80 176 Q82 154 120 154 Q158 154 160 176 L166 248 Q120 262 74 248 Z" fill="var(--color-kid-blue)" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
         <path d="M77 212 Q120 226 163 212" stroke="var(--color-kid-lime)" strokeWidth="9" fill="none" />
 
+        {pose === "heart" ? (
+          <HeartArms />
+        ) : (
+          <>
         {/* 왼팔: 테왁(주황 공) + 망사리(그물 주머니)를 들고 있어요 */}
         <path d="M86 176 Q64 196 58 214" stroke={INK} strokeWidth="20" strokeLinecap="round" fill="none" />
         <path d="M86 176 Q64 196 58 214" stroke={SKIN} strokeWidth="9" strokeLinecap="round" fill="none" />
@@ -47,6 +74,8 @@ export function IntroKidBody({ bob = false }: { bob?: boolean }) {
           <path d="M154 176 Q182 156 192 120" stroke={SKIN} strokeWidth="9" strokeLinecap="round" fill="none" />
           <circle cx="194" cy="110" r="13" fill={SKIN} stroke={INK} strokeWidth="5" />
         </g>
+          </>
+        )}
 
         {/* 얼굴 */}
         <circle cx="120" cy="114" r="52" fill={SKIN} stroke={INK} strokeWidth="6" />
