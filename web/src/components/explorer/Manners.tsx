@@ -1,4 +1,4 @@
-// 핵심 구성 4 — 지킬 것과 공식 안내 링크.
+// 핵심 구성 5 — 지킬 것과 공식 안내 링크.
 // 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
 // 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
@@ -35,7 +35,7 @@ export function Manners({ t }: { t: UiText }) {
     <section id="manners" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light text-kid-ink">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
         <div className="min-w-0 flex-[1_1_420px]">
-          <div className="text-base text-kid-ink/70">{t.sec4Label}</div>
+          <div className="text-base text-kid-ink/70">{t.sec5Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             {/* 시작 화면의 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요 */}

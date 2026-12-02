@@ -1,6 +1,6 @@
 "use client";
 
-// 핵심 구성 5 — 바닷가 쓰레기 줍기 게임. 쓰레기만 눌러 줍고, 바다 친구(꽃게 · 구쟁기 · 불가사리)는 그대로 두어요.
+// 핵심 구성 4 — 바닷가 쓰레기 줍기 게임. 쓰레기만 눌러 줍고, 바다 친구(꽃게 · 구쟁기 · 불가사리)는 그대로 두어요.
 // 규칙은 lib/beach-game.ts 순수 함수, 그림은 BeachItems.tsx, 소리는 lib/chime.ts (퐁 · 띠용 · 딩동댕).
 // 처음 판은 씨앗 1 로 늘 같아서 서버 그림과 브라우저 그림이 같고, '다시 하기'부터 새 배치예요. 시간 제한은 없어요.
 import { useState } from "react";
@@ -46,7 +46,7 @@ export function BeachCleanupGame({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <section id="game" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-mint-light">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
-        <div className="text-base text-kid-ink/70">{t.sec5Label}</div>
+        <div className="text-base text-kid-ink/70">{t.sec4Label}</div>
         <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">
           <span aria-hidden="true">🧹 </span>
           {t.gameTitle}

@@ -114,8 +114,8 @@ export function ExplorerHome() {
           <CoastExplorer lang={lang} t={t} />
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
-          <Manners t={t} />
           <BeachCleanupGame lang={lang} t={t} />
+          <Manners t={t} />
           {/* 맨 끝: 여행 정리 · 바당이 마무리 인사 · 도움이 필요할 때 연락처 */}
           <ClosingSection lang={lang} t={t} />
         </main>

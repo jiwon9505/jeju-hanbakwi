@@ -11,18 +11,18 @@ import type { Lang } from "@/lib/explorer-types";
 import { speakText } from "@/lib/speech";
 
 export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
-  // 화면에 나오는 순서 그대로 (시작 화면 → 크루 → 핵심 구성 1~5)
+  // 화면에 나오는 순서 그대로 (시작 화면 → 크루 → 핵심 구성 1~5: 해안 · 낱말 · 바닷속 친구 · 쓰레기 줍기 · 약속 안내)
   const steps: { href: string; icon: string; title: string; desc: string }[] = [
     { href: "#top", icon: "⛵", title: t.byeStart, desc: t.byeStartD },
     { href: "#coast", icon: "🗺️", title: t.navCoast, desc: t.byeCoastD },
     { href: "#words", icon: "📖", title: t.navWords, desc: t.byeWordsD },
     { href: "#sealife", icon: "🐠", title: t.navSea, desc: t.byeSeaD },
-    { href: "#manners", icon: "🤝", title: t.navManners, desc: t.byeMannersD },
     { href: "#game", icon: "🧹", title: t.gameTitle, desc: t.byeGameD },
+    { href: "#manners", icon: "🤝", title: t.navManners, desc: t.byeMannersD },
   ];
 
   return (
-    <section id="bye" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light">
+    <section id="bye" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-sky">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         {/* ① 여행 정리 */}
         <h2 className="font-display text-[clamp(30px,4vw,46px)] leading-tight">

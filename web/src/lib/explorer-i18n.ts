@@ -10,7 +10,7 @@ export const LANG_OPTIONS: { code: Lang; label: string }[] = [
 ];
 
 const KO = {
-  // sec1~5Label 의 숫자는 화면에 나오는 순서: 1 해안 → 2 낱말 → 3 바닷속 친구 → 4 지킬 것 · 안내 → 5 쓰레기 줍기 게임
+  // sec1~5Label 의 숫자는 화면에 나오는 순서: 1 해안 → 2 낱말 → 3 바닷속 친구 → 4 쓰레기 줍기 게임 → 5 지킬 것 · 안내
   brand: "꼬마 탐험대",
   navLabel: "주 메뉴", navCoast: "해안 지도", navWords: "바다 낱말", navManners: "약속 · 안내", langLabel: "언어 선택",
   heroPre: "꼬마 탐험대의", heroTitle1: "제주 바다", heroTitle2: "암호해독",
