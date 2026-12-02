@@ -62,13 +62,22 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # 한글 글꼴을 앱에 함께 넣습니다. (이유는 assets/fonts/README.md)
+  # 한글 글꼴을 앱에 함께 넣습니다. (이유 · 출처는 assets/fonts/README.md, 이름은 theme.dart 의 KidFonts)
   fonts:
     - family: Pretendard
       fonts:
         - asset: assets/fonts/Pretendard-Regular.otf
         - asset: assets/fonts/Pretendard-Bold.otf
           weight: 700
+    - family: DoHyeon
+      fonts:
+        - asset: assets/fonts/DoHyeon-Regular.ttf
+    - family: BlackHanSans
+      fonts:
+        - asset: assets/fonts/BlackHanSans-Regular.ttf
+    - family: Jua
+      fonts:
+        - asset: assets/fonts/Jua-Regular.ttf
 
   # 웹에서 옮겨 온 문구 · 그림 (app/tool/export_web_content.mjs 가 만듭니다)
   assets:

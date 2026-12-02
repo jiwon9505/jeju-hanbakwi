@@ -96,7 +96,7 @@ class _SeaLifeTabState extends State<SeaLifeTab> {
                   spacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.end,
                   children: [
-                    Text(c.regionText(region, lang, 1), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                    Text(c.regionText(region, lang, 1), style: KidType.of(context).display.copyWith(fontSize: 22)),
                     Text(c.regionText(region, lang, 2), style: TextStyle(fontSize: 14, color: KidColors.muted)),
                   ],
                 ),
@@ -184,7 +184,7 @@ class _SeaGlance extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(t['seaGlance'], style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+          Text(t['seaGlance'], style: KidType.of(context).display.copyWith(fontSize: 20)),
           const SizedBox(height: 4),
           Text(view == 'fish' ? t['seaGlanceNoteFish'] : t['seaGlanceNote'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
           const SizedBox(height: 10),
@@ -286,7 +286,7 @@ class _SeasonCard extends StatelessWidget {
       children: [
         Expanded(
           child: Text('${c.seasonText[season]?.icon ?? ''} ${c.seasonText[season]?.name.of(lang) ?? season}',
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+              style: KidType.of(context).display.copyWith(fontSize: 22)),
         ),
         if (cell != null && view != 'fish' && cell.samples < fewSamples) KidPill(t['seaFew'], fontSize: 13),
       ],
@@ -306,30 +306,30 @@ class _SeasonCard extends StatelessWidget {
       pop: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: view == 'fish' ? _fish(head, cell!, t) : _creatures(head, cell!, t, c),
+        children: view == 'fish' ? _fish(context, head, cell!, t) : _creatures(context, head, cell!, t, c),
       ),
     );
   }
 
-  Widget _bigNumber(String label, int value, String unit) => Row(
+  Widget _bigNumber(BuildContext context, String label, int value, String unit) => Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
           Text(label, style: const TextStyle(fontSize: 15)),
           const SizedBox(width: 6),
-          Text('$value', style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w700, height: 1)),
+          Text('$value', style: KidType.of(context).display.copyWith(fontSize: 38, height: 1)),
           const SizedBox(width: 4),
           Text(unit, style: const TextStyle(fontSize: 17)),
         ],
       );
 
-  List<Widget> _creatures(Widget head, SeaLifeStat cell, UiText t, ExplorerContent c) {
+  List<Widget> _creatures(BuildContext context, Widget head, SeaLifeStat cell, UiText t, ExplorerContent c) {
     final level = levelOf(cell.biomass, maxBiomass);
     final icon = c.taxonText[cell.taxon]?.icon ?? '';
     return [
       head,
       const SizedBox(height: 10),
-      _bigNumber(t['seaSpecies'], cell.speciesCount, t['seaSpeciesUnit']),
+      _bigNumber(context, t['seaSpecies'], cell.speciesCount, t['seaSpeciesUnit']),
       const SizedBox(height: 10),
       Text(t['seaBiomass'], style: const TextStyle(fontSize: 15)),
       Row(
@@ -367,10 +367,10 @@ class _SeasonCard extends StatelessWidget {
     ];
   }
 
-  List<Widget> _fish(Widget head, SeaLifeStat cell, UiText t) => [
+  List<Widget> _fish(BuildContext context, Widget head, SeaLifeStat cell, UiText t) => [
         head,
         const SizedBox(height: 10),
-        _bigNumber(t['seaFishKinds'], cell.fishCount ?? 0, t['seaSpeciesUnit']),
+        _bigNumber(context, t['seaFishKinds'], cell.fishCount ?? 0, t['seaSpeciesUnit']),
         const SizedBox(height: 10),
         Text(t['seaFishTop'], style: const TextStyle(fontSize: 15)),
         const SizedBox(height: 4),

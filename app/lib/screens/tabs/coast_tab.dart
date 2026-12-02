@@ -102,7 +102,7 @@ class _CoastTabState extends State<CoastTab> {
           children: [
             Expanded(
               child: Text(spotListTitle(c, region, spots.length, lang),
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  style: KidType.of(context).display.copyWith(fontSize: 22)),
             ),
             Text(t['tapHint'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
           ],
@@ -150,7 +150,7 @@ class _SpotDetail extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text.rich(TextSpan(children: [
-                TextSpan(text: spot.name.of(lang), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+                TextSpan(text: spot.name.of(lang), style: KidType.of(context).display.copyWith(fontSize: 26)),
                 // 다른 언어에서는 소리 나는 대로 적은 이름 옆에 원래 한국어 이름을 작게
                 if (lang != Lang.ko) TextSpan(text: '  ${spot.name.ko}', style: TextStyle(fontSize: 15, color: KidColors.muted)),
               ])),
@@ -189,7 +189,7 @@ class _SpotDetail extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(t['wordHere'], style: const TextStyle(color: Colors.white, fontSize: 15)),
-                Text(spot.word!, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
+                Text(spot.word!, style: KidType.of(context).display.copyWith(color: Colors.white, fontSize: 22)),
                 if (lang != Lang.ko)
                   Text(wordReading(c, spot.word!, lang), style: const TextStyle(color: Colors.white, fontSize: 15)),
                 GestureDetector(

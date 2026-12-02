@@ -20,7 +20,7 @@ class PloggingGuide extends StatelessWidget {
     final c = scope.content;
     final t = c.ui(lang);
     final rules = [t['plogRule1'], t['plogRule2'], t['plogRule3'], t['plogRule4'], t['plogRule5']];
-    const h4 = TextStyle(fontSize: 20, fontWeight: FontWeight.w700);
+    final h4 = KidType.of(context).display.copyWith(fontSize: 20);
 
     return KidBox(
       pop: true,
@@ -28,7 +28,7 @@ class PloggingGuide extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('👟🧤 ${t['plogTitle']}', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700, height: 1.25)),
+          Text('👟🧤 ${t['plogTitle']}', style: KidType.of(context).display.copyWith(fontSize: 23, height: 1.25)),
           const SizedBox(height: 6),
           Text(t['plogLead'], style: TextStyle(fontSize: 16, height: 1.5, color: KidColors.ink.withValues(alpha: 0.8))),
 

@@ -4,6 +4,7 @@ import 'api/api_client.dart';
 import 'app_scope.dart';
 import 'brand.dart';
 import 'models/explorer_content.dart';
+import 'models/lang.dart';
 import 'screens/explorer_shell.dart';
 import 'screens/intro_screen.dart';
 import 'speech.dart';
@@ -28,6 +29,9 @@ class _JejuAppState extends State<JejuApp> {
   late final ShellController _shell = ShellController(introDone: widget.skipIntro);
   late final ExplorerData _data = ExplorerData(widget.api)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
 
+  // 언어마다 글꼴이 달라 테마도 언어마다 하나씩. 탭을 바꿀 때마다 새로 만들지 않게 모아 둡니다.
+  final Map<Lang, ThemeData> _themes = {};
+
   @override
   void dispose() {
     _data.dispose();
@@ -43,14 +47,14 @@ class _JejuAppState extends State<JejuApp> {
       data: _data,
       speaker: widget.speaker,
       shell: _shell,
-      child: MaterialApp(
-        title: '${Brand.name} - ${Brand.tagline}',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(),
-        home: ListenableBuilder(
-          listenable: _shell,
+      child: ListenableBuilder(
+        listenable: _shell,
+        builder: (context, _) => MaterialApp(
+          title: '${Brand.name} - ${Brand.tagline}',
+          debugShowCheckedModeBanner: false,
+          theme: _themes.putIfAbsent(_shell.lang, () => buildTheme(_shell.lang)),
           // 시작 화면이 걷히면 탭 화면. 살짝 겹쳐 사라지게(웹의 intro-leave 움직임 대신)
-          builder: (context, _) => AnimatedSwitcher(
+          home: AnimatedSwitcher(
             duration: const Duration(milliseconds: 450),
             child: _shell.introDone ? const ExplorerShell() : const IntroScreen(),
           ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'models/lang.dart';
+
 /// 디자인 토큰. 웹 globals.css 의 --color-kid-* 와 같은 값입니다(docs/design.md 의 '꼬마 탐험대' 표).
 /// 색은 이 한 곳에서만 정의하고, 화면에서는 KidColors.xxx 로만 씁니다.
 class KidColors {
@@ -37,7 +39,62 @@ const double kidBorder = 2.5;
 /// 웹의 shadow-pop(4px 4px 0 검정) — 오려 붙인 스티커처럼 보이게 하는 그림자
 const List<BoxShadow> kidPop = [BoxShadow(color: KidColors.ink, offset: Offset(4, 4))];
 
-ThemeData buildTheme() {
+/// 글꼴 이름. pubspec.yaml 의 fonts 와 같은 이름이어야 합니다(웹 globals.css 의 --font-* 와 같은 역할).
+abstract final class KidFonts {
+  static const base = 'Pretendard'; // 바탕 글꼴: 아래 글꼴에 없는 기호, 일본어 · 중국어 화면
+  static const body = 'DoHyeon'; // 본문 (웹 font-kid)
+  static const display = 'BlackHanSans'; // 큰 제목 (웹 font-display)
+  static const round = 'Jua'; // 캐릭터 대사 (웹 font-round)
+
+  /// 앱을 켤 때 미리 불러 둘 글꼴 파일(웹으로 실행할 때 늦게 내려와 글자 폭이 틀어지지 않게)
+  static const files = {
+    base: ['assets/fonts/Pretendard-Regular.otf', 'assets/fonts/Pretendard-Bold.otf'],
+    body: ['assets/fonts/DoHyeon-Regular.ttf'],
+    display: ['assets/fonts/BlackHanSans-Regular.ttf'],
+    round: ['assets/fonts/Jua-Regular.ttf'],
+  };
+
+  /// 한글 글꼴로 쓰는 언어. 일본어 · 중국어는 한글 전용 글꼴에 글자가 없어서 바탕 글꼴을 굵게 씁니다(웹 .lang-cjk 와 같음).
+  static bool korean(Lang lang) => lang == Lang.ko || lang == Lang.en;
+}
+
+/// 제목 · 대사 글자 모양. 언어마다 글꼴이 달라서 테마에 넣어 두고 KidType.of(context) 로 꺼내 씁니다.
+@immutable
+class KidType extends ThemeExtension<KidType> {
+  const KidType({required this.display, required this.round});
+
+  /// 큰 제목 — 한국어 · 영어는 Black Han Sans, 일본어 · 중국어는 바탕 글꼴 굵게
+  final TextStyle display;
+
+  /// 캐릭터 대사(말풍선) — 한국어 · 영어는 Jua
+  final TextStyle round;
+
+  factory KidType.forLang(Lang lang) {
+    const fallback = [KidFonts.base];
+    if (!KidFonts.korean(lang)) {
+      const bold = TextStyle(fontFamily: KidFonts.base, fontWeight: FontWeight.w800, fontFamilyFallback: fallback);
+      return const KidType(display: bold, round: bold);
+    }
+    // 두 글꼴은 굵기가 하나뿐이라 FontWeight.normal 로 둡니다(굵게 하면 기계가 억지로 두껍게 그려 번져요).
+    return const KidType(
+      display: TextStyle(fontFamily: KidFonts.display, fontWeight: FontWeight.normal, fontFamilyFallback: fallback),
+      round: TextStyle(fontFamily: KidFonts.round, fontWeight: FontWeight.normal, fontFamilyFallback: fallback),
+    );
+  }
+
+  static KidType of(BuildContext context) => Theme.of(context).extension<KidType>() ?? KidType.forLang(Lang.ko);
+
+  @override
+  KidType copyWith({TextStyle? display, TextStyle? round}) =>
+      KidType(display: display ?? this.display, round: round ?? this.round);
+
+  // 글꼴은 섞어 그릴 수 없어 반을 넘으면 새 것으로 바꿉니다.
+  @override
+  KidType lerp(KidType? other, double t) => t < 0.5 || other == null ? this : other;
+}
+
+ThemeData buildTheme([Lang lang = Lang.ko]) {
+  final bodyFont = KidFonts.korean(lang) ? KidFonts.body : KidFonts.base;
   final scheme = ColorScheme.fromSeed(seedColor: KidColors.orange, brightness: Brightness.light).copyWith(
     primary: KidColors.orange,
     onPrimary: Colors.white,
@@ -50,9 +107,10 @@ ThemeData buildTheme() {
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: Colors.white,
-    // 글꼴은 앱에 함께 넣은 Pretendard 를 씁니다. (pubspec.yaml 의 fonts)
-    // 일본어 · 중국어 글자는 Pretendard 에 없어 기기의 글꼴로 자연스럽게 바뀝니다.
-    fontFamily: 'Pretendard',
+    // 본문은 웹처럼 Do Hyeon. 없는 글자(기호 등)는 Pretendard, 일본어 · 중국어 글자는 그다음 기기 글꼴로 그려요.
+    fontFamily: bodyFont,
+    fontFamilyFallback: const [KidFonts.base],
+    extensions: [KidType.forLang(lang)],
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.white,
       foregroundColor: KidColors.ink,
@@ -64,7 +122,7 @@ ThemeData buildTheme() {
       backgroundColor: Colors.white,
       indicatorColor: KidColors.yellow,
       labelTextStyle: const WidgetStatePropertyAll(
-        TextStyle(fontFamily: 'Pretendard', fontSize: 12, fontWeight: FontWeight.w700, color: KidColors.ink),
+        TextStyle(fontFamily: KidFonts.base, fontSize: 12, fontWeight: FontWeight.w700, color: KidColors.ink),
       ),
     ),
   );

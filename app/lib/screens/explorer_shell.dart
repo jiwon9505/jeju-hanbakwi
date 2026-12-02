@@ -40,7 +40,7 @@ class ExplorerShell extends StatelessWidget {
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(t['brand'],
-                      overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                      overflow: TextOverflow.ellipsis, style: KidType.of(context).display.copyWith(fontSize: 22)),
                 ),
               ],
             ),

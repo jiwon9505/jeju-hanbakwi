@@ -38,7 +38,7 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
       spacing: 8,
       crossAxisAlignment: WrapCrossAlignment.end,
       children: [
-        Text('❓ ${t['quizTitle']}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+        Text('❓ ${t['quizTitle']}', style: KidType.of(context).display.copyWith(fontSize: 22)),
         Text(t['quizSub'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
       ],
     );
@@ -103,7 +103,7 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(picked == quiz.answer ? '🎉 ${t['quizRight']}' : '🤔 ${t['quizWrong']}',
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                          style: KidType.of(context).display.copyWith(fontSize: 20)),
                       const SizedBox(height: 4),
                       Text.rich(TextSpan(style: const TextStyle(fontSize: 16, height: 1.5), children: [
                         TextSpan(text: name, style: const TextStyle(fontWeight: FontWeight.w700)),
