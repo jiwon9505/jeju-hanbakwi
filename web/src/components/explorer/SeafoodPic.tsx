@@ -65,6 +65,46 @@ export function SeafoodPic({ pic, className }: { pic: SeafoodPicKey; className?:
           <rect x="20" y="9" width="9" height="6" rx="2" fill="var(--color-kid-coral-light)" transform="rotate(10 24 12)" />
         </g>
       )}
+      {pic === "mackerel" && (
+        // 고등어 · 전갱이: 등에 파란 물결무늬가 있는 날씬한 물고기
+        <g stroke={INK} strokeWidth="2">
+          <path d="M5 21 Q10 12 22 13 Q30 14 33 19 L38 14 L38 28 L33 23 Q29 29 20 29 Q10 29 5 21 Z" fill="#fff" />
+          <path d="M8 18 Q12 13 22 13 Q30 14 33 19 Q24 17 16 19 Q11 20 8 18 Z" fill="var(--color-kid-blue)" />
+          <path d="M14 15 Q16 17 18 15 M20 14.5 Q22 16.5 24 14.5" fill="none" strokeWidth="1.4" />
+          <circle cx="10.5" cy="21" r="1.6" fill={INK} stroke="none" />
+        </g>
+      )}
+      {pic === "buckwheat" && (
+        // 순메밀 냉면: 그릇에 잿빛 메밀면 · 삶은 달걀 반쪽 · 얼음
+        <g stroke={INK} strokeWidth="2">
+          <path d="M4 19 H36 Q35 33 20 34 Q5 33 4 19 Z" fill="var(--color-kid-sky)" />
+          <path d="M8 19 Q11 15 14 19 Q17 15 20 19 Q23 15 26 19 Q29 15 32 19" fill="#c9bfae" />
+          <path d="M14 13 Q19 6 24 13 Z" fill="#fff" />
+          <circle cx="19" cy="11.5" r="2" fill="var(--color-kid-yellow)" strokeWidth="1.4" />
+          <rect x="27" y="10" width="6" height="6" rx="1.5" fill="#fff" transform="rotate(15 30 13)" strokeWidth="1.6" />
+        </g>
+      )}
+      {pic === "beefSoup" && (
+        // 맑은 해장국: 뚝배기에 맑은 국물 · 콩나물 · 파
+        <g stroke={INK} strokeWidth="2">
+          <path d="M5 18 H35 L33 32 Q20 36 7 32 Z" fill="var(--color-kid-ink)" />
+          <ellipse cx="20" cy="18" rx="15" ry="4" fill="var(--color-kid-yellow-light)" />
+          <path d="M12 17 q2 -4 4 -1 M20 16 q2 -4 4 -1" fill="none" strokeWidth="1.6" />
+          <circle cx="16" cy="19" r="1.2" fill="var(--color-kid-lime)" strokeWidth="1" />
+          <circle cx="26" cy="18.5" r="1.2" fill="var(--color-kid-lime)" strokeWidth="1" />
+          <path d="M14 10 q-2 -3 0 -5 M20 10 q-2 -3 0 -5 M26 10 q-2 -3 0 -5" fill="none" strokeWidth="1.6" />
+        </g>
+      )}
+      {pic === "sashimi" && (
+        // 회: 접시 위에 생선회 세 점
+        <g stroke={INK} strokeWidth="2">
+          <ellipse cx="20" cy="25" rx="17" ry="9" fill="#fff" />
+          <path d="M8 24 Q12 16 17 22 Q13 28 8 24 Z" fill="var(--color-kid-coral)" />
+          <path d="M15 25 Q20 15 25 23 Q20 30 15 25 Z" fill="#fff" />
+          <path d="M23 23 Q28 15 33 23 Q28 29 23 23 Z" fill="var(--color-kid-coral-light)" />
+          <path d="M18 20 L22 26 M26 19 L30 24" fill="none" strokeWidth="1.2" />
+        </g>
+      )}
       {pic === "snail" && (
         // 보말: 뾰족한 작은 고둥
         <g stroke={INK} strokeWidth="2">

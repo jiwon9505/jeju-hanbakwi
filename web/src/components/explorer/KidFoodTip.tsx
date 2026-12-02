@@ -8,7 +8,7 @@ import { ExternalLink, MapPin } from "lucide-react";
 import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS, type FoodKind } from "@/lib/explorer-data";
 import { FOOD_KIND_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, Localized } from "@/lib/explorer-types";
-import { foodsOfKind, naverMapUrl, placesFor } from "@/lib/kid-food";
+import { foodsOfKind, naverMapUrl, oldShopLabel, placesFor } from "@/lib/kid-food";
 import { HoneyPot } from "./HoneyPot";
 import { SeafoodPic } from "./SeafoodPic";
 
@@ -82,7 +82,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
   );
 }
 
-type Place = { name: string; query: string; area: Localized; benefit?: Localized };
+type Place = { name: string; query: string; area: Localized; benefit?: Localized; note?: Localized; since?: number };
 
 /** 식당 한 줄 = 네이버 지도 바로가기 하나. 이름 · 동네(혜택 칸에서는 혜택 한 줄)만 짧게 */
 function PlaceList({ title, places, lang, t }: { title: string; places: Place[]; lang: Lang; t: UiText }) {
@@ -101,9 +101,17 @@ function PlaceList({ title, places, lang, t }: { title: string; places: Place[];
               <MapPin size={18} aria-hidden="true" className="shrink-0" />
               <span className="min-w-0 grow">
                 <span lang="ko" className="keep-ko text-lg">{p.name}</span>
+                {/* 노포(오래된 동네 맛집) 표시 */}
+                {p.since !== undefined && (
+                  <span className="ml-1.5 inline-block whitespace-nowrap rounded-pill border border-kid-ink bg-kid-coral-light px-2 py-0.5 align-middle text-[12px]">
+                    🏮 {oldShopLabel(p.since, lang)}
+                  </span>
+                )}
                 {/* 휴대폰에선 이름 아래 줄에, 넓은 화면에선 이름 옆에 */}
                 <span className="block text-[14px] text-kid-ink/70 sm:ml-2 sm:inline">{p.area[lang]}</span>
                 {p.benefit && <span className="mt-0.5 block text-[14px] leading-snug">🎁 {p.benefit[lang]}</span>}
+                {/* 근거 한 줄 — 평점 · 후기, 확인 못 한 것은 그렇다고 */}
+                {p.note && <span className="mt-0.5 block text-[13px] leading-snug text-kid-ink/75">ℹ️ {p.note[lang]}</span>}
               </span>
               <span className="flex shrink-0 items-center gap-1 rounded-pill bg-kid-mint px-2 py-1 text-[13px]">
                 {/* 휴대폰에선 아이콘만 보여 동네 이름이 접히지 않게(읽어 주기는 그대로) */}

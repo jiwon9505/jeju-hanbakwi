@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS } from "./explorer-data";
-import { foodsOfKind, naverMapUrl, placesFor } from "./kid-food";
+import { foodsOfKind, naverMapUrl, oldShopLabel, placesFor } from "./kid-food";
 
 const HANGUL = /[가-힣]/;
 
@@ -15,12 +15,18 @@ describe("메뉴별 아이 동반 식당", () => {
   it("메뉴마다 식당이 하나 이상 있어요", () => {
     for (const f of SEA_FOODS) expect(placesFor(f.name, KID_FOOD_PLACES).length, f.name).toBeGreaterThan(0);
   });
-  it("모든 식당은 목록에 있는 메뉴이고, 확인된 아이 편의가 하나 이상 있어요", () => {
+  it("모든 식당은 목록에 있는 메뉴이고, 확인된 아이 편의가 있거나 근거 한 줄(note)이 있어요", () => {
     const dishes = new Set(SEA_FOODS.map((f) => f.name));
     for (const p of KID_FOOD_PLACES) {
       expect(dishes.has(p.dish), p.name).toBe(true);
-      expect(p.perks.length, p.name).toBeGreaterThan(0);
+      expect(p.perks.length > 0 || p.note !== undefined, p.name).toBe(true);
     }
+  });
+  it("아이 편의가 확인 안 된 곳은 근거 한 줄에 '확인 못 했어요'를 적어요", () => {
+    for (const p of KID_FOOD_PLACES.filter((x) => x.perks.length === 0)) expect(p.note?.ko, p.name).toContain("확인 못 했어요");
+  });
+  it("근거 한 줄의 다른 언어에 한글이 섞이지 않아요", () => {
+    for (const p of KID_FOOD_PLACES) for (const l of ["en", "ja", "zh"] as const) if (p.note) expect(HANGUL.test(p.note[l]), `${p.name} ${l}`).toBe(false);
   });
   it("다른 언어 동네 이름에 한글이 섞이지 않아요", () => {
     for (const p of KID_FOOD_PLACES) for (const l of ["en", "ja", "zh"] as const) expect(HANGUL.test(p.area[l]), `${p.name} ${l}`).toBe(false);
@@ -53,8 +59,8 @@ describe("음식 갈래(죽 · 구이 · 국·탕 · 면)", () => {
     const total = FOOD_KINDS.reduce((n, k) => n + foodsOfKind(k, SEA_FOODS).length, 0);
     expect(total).toBe(SEA_FOODS.length);
   });
-  it("국·탕에는 갈치국 · 성게국이 순서대로 들어가요", () => {
-    expect(foodsOfKind("soup", SEA_FOODS).map((f) => f.name)).toEqual(["갈치국", "성게국"]);
+  it("국·탕에는 갈치국 · 성게국 · 각재기국 · 맑은 해장국이 순서대로 들어가요", () => {
+    expect(foodsOfKind("soup", SEA_FOODS).map((f) => f.name)).toEqual(["갈치국", "성게국", "각재기국", "맑은 해장국"]);
   });
 });
 
@@ -62,5 +68,16 @@ describe("어린이 혜택 묶음(식당 · 호텔·리조트 뷔페)", () => {
   it("묶음마다 한 곳 이상, 모든 곳은 어느 한 묶음에 들어가요", () => {
     for (const g of BENEFIT_GROUPS) expect(KID_BENEFIT_PLACES.filter((p) => p.group === g).length, g).toBeGreaterThan(0);
     expect(KID_BENEFIT_PLACES.every((p) => BENEFIT_GROUPS.includes(p.group))).toBe(true);
+  });
+});
+
+describe("노포 표시", () => {
+  it("문을 연 해가 있으면 해까지, 없으면 노포만", () => {
+    expect(oldShopLabel(1954, "ko")).toBe("노포 · 1954년부터");
+    expect(oldShopLabel(1954, "en")).toBe("Old local favorite · since 1954");
+    expect(oldShopLabel(0, "ja")).toBe("老舗");
+  });
+  it("노포로 넣은 곳은 출처를 근거 한 줄에 적어요", () => {
+    for (const p of KID_FOOD_PLACES.filter((x) => x.since !== undefined)) expect(p.note, p.name).toBeDefined();
   });
 });
