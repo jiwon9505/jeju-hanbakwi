@@ -3,7 +3,7 @@
 // 첫 화면 조립. 고른 언어를 여기서 들고 있다가 각 구역에 넘깁니다.
 // 처음에는 시작 화면(ExplorerIntro)이 위를 덮고, 걷히면 아래의 전체 화면을 씁니다.
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
@@ -16,7 +16,7 @@ import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
 import { BADANG_VOICE } from "@/lib/explorer-data";
 import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
-import { speakText } from "@/lib/speech";
+import { speakText, warmUpVoices } from "@/lib/speech";
 import { UI_TEXT } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -31,6 +31,8 @@ export function ExplorerHome() {
   const [lang, setLang] = useState<Lang>("ko");
   const t = UI_TEXT[lang];
   const intro = useExplorerIntro();
+  // 음성 목록을 미리 불러 둬서, 처음 누를 때부터 바당이 · 크루가 고른 목소리로 말하게 합니다.
+  useEffect(() => warmUpVoices(), []);
   const music = useExplorerMusic();
 
   function startExploring() {

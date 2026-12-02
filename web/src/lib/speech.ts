@@ -52,6 +52,38 @@ export function speakKorean(
 }
 
 /** 언어를 골라 읽습니다(영상 자막 읽어 주기). langTag 예: "en-US", "ja-JP" */
+/** 음성 목록이 늦게 오면 이만큼만 기다렸다가 기본 음성으로라도 말해요 */
+export const VOICE_WAIT_MS = 500;
+
+/**
+ * 페이지가 열릴 때 음성 목록을 미리 불러 둡니다. 브라우저(특히 Chrome · Edge)는 목록을 나중에 채워서,
+ * 미리 부르지 않으면 첫 번째 말은 고른 음성(남자아이 · Natural) 대신 기본 음성으로 나와요.
+ */
+export function warmUpVoices(): void {
+  if (!canSpeak()) return;
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", () => window.speechSynthesis.getVoices(), { once: true });
+  } catch {
+    // 음성을 못 쓰는 브라우저: 그냥 넘어가요
+  }
+}
+
+/** 음성 목록이 준비되면 run. 이미 있으면 바로, 없으면 voiceschanged 를 기다리되 VOICE_WAIT_MS 가 지나면 그냥 실행 */
+function whenVoicesReady(run: () => void): void {
+  const synth = window.speechSynthesis;
+  if (synth.getVoices().length > 0) return run();
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    synth.removeEventListener("voiceschanged", go);
+    run();
+  };
+  synth.addEventListener("voiceschanged", go);
+  window.setTimeout(go, VOICE_WAIT_MS);
+}
+
 export function speakText(
   text: string,
   langTag: string,
@@ -62,15 +94,22 @@ export function speakText(
   try {
     const synth = window.speechSynthesis;
     synth.cancel(); // 앞에서 말하던 것을 멈추고 새로 시작
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = langTag;
-    u.pitch = voice.pitch;
-    u.rate = voice.rate;
-    const match = pickVoice(synth.getVoices(), langTag, voice.gender);
-    if (match) u.voice = match;
-    u.onend = onDone;
-    u.onerror = onDone;
-    synth.speak(u);
+    // 음성 목록이 아직 없으면 잠깐 기다려 고른 음성으로 말해요(처음 누를 때 기본 음성으로 나오지 않게)
+    whenVoicesReady(() => {
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = langTag;
+        u.pitch = voice.pitch;
+        u.rate = voice.rate;
+        const match = pickVoice(synth.getVoices(), langTag, voice.gender);
+        if (match) u.voice = match;
+        u.onend = onDone;
+        u.onerror = onDone;
+        synth.speak(u);
+      } catch {
+        onDone();
+      }
+    });
     return true;
   } catch {
     onDone();
