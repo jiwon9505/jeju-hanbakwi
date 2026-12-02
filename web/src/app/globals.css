@@ -127,7 +127,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .story-stage .st,
-  .sea-picture .st { animation: none !important; }
+  .sea-picture .st,
+  .haenyeo-imo .st { animation: none !important; }
   .story-progress { transition: none !important; }
 }
 

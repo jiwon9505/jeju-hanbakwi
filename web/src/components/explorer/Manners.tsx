@@ -2,10 +2,10 @@
 // 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
 // 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
-import { IntroKid } from "./IntroKid";
+import { Samchun, Tewak } from "./haenyeo/Samchun";
 import { WalkingCrab } from "./WalkingCrab";
 import { LookOnlyIcon } from "./LookOnlyIcon";
-import { OFFICIAL_LINKS } from "@/lib/explorer-data";
+import { HAENYEO_IMO_LINE, OFFICIAL_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 
 /** 별 모양 스티커: 굵은 테두리 + 흰 반짝이 점 */
@@ -24,6 +24,17 @@ function StarSticker({ color, className = "" }: { color: string; className?: str
   );
 }
 
+/** 해녀 이모: 검은 고무 해녀복 · 이마에 올린 물안경 · 손 흔들기 + 옆에 테왁 · 망사리 */
+function HaenyeoImo() {
+  return (
+    <svg viewBox="-62 -54 104 106" aria-hidden="true" className="haenyeo-imo h-auto w-[96px] shrink-0 sm:w-[132px]">
+      <ellipse cx="-8" cy="46" rx="44" ry="5" fill="var(--color-kid-ink)" opacity="0.12" />
+      <Tewak x={-38} y={8} s={0.8} />
+      <Samchun x={10} y={44} wave />
+    </svg>
+  );
+}
+
 export function Manners({ t }: { t: UiText }) {
   // 세 가지 약속마다 앞에 별 스티커를 붙여 눈에 띄게 합니다(색·기울기를 조금씩 다르게).
   const rules = [
@@ -38,12 +49,18 @@ export function Manners({ t }: { t: UiText }) {
           <div className="text-base text-kid-ink/70">{t.sec5Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
-            {/* 시작 화면의 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요 */}
+            {/* 해녀 이모가 테왁을 들고 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요) */}
             <div role="img" aria-label={t.badge} className="flex items-end gap-1">
-              <IntroKid className="h-auto w-[112px] shrink-0" />
-              <p className="relative mb-16 flex max-w-[260px] items-center gap-2 break-keep rounded-[18px] border-[2.5px] border-kid-ink bg-white px-4 py-3 font-round text-lg leading-snug shadow-pop">
-                <LookOnlyIcon width={56} />
-                <span>{t.badge}</span>
+              <HaenyeoImo />
+              <p className="relative mb-16 flex min-w-0 max-w-[280px] flex-1 items-center gap-2 break-keep rounded-[18px] border-[2.5px] border-kid-ink bg-white px-4 py-3 font-round text-lg leading-snug shadow-pop">
+                {/* 휴대폰에서는 말풍선이 좁아 제주어 글이 들어갈 자리를 위해 작은 그림을 숨겨요 */}
+                <span className="hidden sm:inline-flex">
+                  <LookOnlyIcon width={56} />
+                </span>
+                <span className="flex flex-col">
+                  <span lang="ko">{HAENYEO_IMO_LINE}</span>
+                  <span className="mt-0.5 font-kid text-[13px] text-kid-ink/70">{t.badge}</span>
+                </span>
                 <span aria-hidden="true" className="absolute -left-[11px] bottom-4 h-5 w-5 rotate-45 border-b-[2.5px] border-l-[2.5px] border-kid-ink bg-white" />
               </p>
             </div>
