@@ -93,6 +93,9 @@ class KidType extends ThemeExtension<KidType> {
   KidType lerp(KidType? other, double t) => t < 0.5 || other == null ? this : other;
 }
 
+/// 하단 탭 글자 크기: 한국어 · 영어 12, 한자 · 가나는 한 글자가 넓어 11
+double navLabelSize(Lang lang) => KidFonts.korean(lang) ? 12 : 11;
+
 ThemeData buildTheme([Lang lang = Lang.ko]) {
   final bodyFont = KidFonts.korean(lang) ? KidFonts.body : KidFonts.base;
   final scheme = ColorScheme.fromSeed(seedColor: KidColors.orange, brightness: Brightness.light).copyWith(
@@ -121,8 +124,9 @@ ThemeData buildTheme([Lang lang = Lang.ko]) {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: Colors.white,
       indicatorColor: KidColors.yellow,
-      labelTextStyle: const WidgetStatePropertyAll(
-        TextStyle(fontFamily: KidFonts.base, fontSize: 12, fontWeight: FontWeight.w700, color: KidColors.ink),
+      // 일본어 · 중국어 탭 글자(海の中の友だち 일곱 글자)는 12 면 한 칸(휴대폰 폭의 1/5)에 넘쳐 두 줄로 꺾이고 그림을 밀어 올려서 11 로
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(fontFamily: KidFonts.base, fontSize: navLabelSize(lang), fontWeight: FontWeight.w700, color: KidColors.ink),
       ),
     ),
   );
