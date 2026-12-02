@@ -29,7 +29,7 @@ class _WordsTabState extends State<WordsTab> {
     });
     // 녹음 대신 기기 음성이라 제주 억양이 아닌 표준어 억양이에요. 음성이 없는 기기면 통 튀기만 해요.
     final started = await scope.speaker.speak(word,
-        lang: Lang.ko, voice: scope.content.wordVoice, onDone: () => mounted ? setState(() => _speaking = null) : null);
+        lang: Lang.ko, voice: scope.content.wordVoice.asBoy, onDone: () => mounted ? setState(() => _speaking = null) : null);
     if (!started && mounted) setState(() => _speaking = null);
   }
 
@@ -82,7 +82,7 @@ class _WordsTabState extends State<WordsTab> {
             duration: const Duration(milliseconds: 420),
             curve: Curves.elasticOut,
             builder: (context, s, child) => Transform.scale(scale: s, alignment: Alignment.centerLeft, child: child),
-            child: Text(w.word, style: const TextStyle(fontSize: 60, fontWeight: FontWeight.w700, height: 1)),
+            child: Text(w.word, style: KidType.of(context).display.copyWith(fontSize: 60, height: 1)),
           ),
           const SizedBox(height: 8),
           Row(
@@ -199,7 +199,7 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(right: 70),
-                child: Text(t['storyLabel'], style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+                child: Text(t['storyLabel'], style: KidType.of(context).display.copyWith(fontSize: 26)),
               ),
               const SizedBox(height: 14),
               Row(
@@ -234,7 +234,7 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
                 ],
               ),
               const SizedBox(height: 16),
-              Text(w.word, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w700)),
+              Text(w.word, style: KidType.of(context).display.copyWith(fontSize: 34)),
               const SizedBox(height: 6),
               Text(w.story.of(lang), style: const TextStyle(fontSize: 17, height: 1.5)),
               const SizedBox(height: 14),

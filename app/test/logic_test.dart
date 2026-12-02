@@ -14,7 +14,7 @@ import 'support.dart';
 void main() {
   final c = loadContent();
 
-  group('플로깅 · 마무리', () {
+  group('플로깅 · 사진 출처', () {
     test('모래 해변만 권역 순서대로', () {
       final b = beachSpots(c);
       expect(b, isNotEmpty);
@@ -22,10 +22,12 @@ void main() {
       final order = b.map((x) => c.regionOrder.indexOf(x.region)).toList();
       expect(order, [...order]..sort());
     });
-    test('여행 정리는 화면 순서대로 여섯 단계, 게임과 약속은 같은 마지막 탭', () {
-      final steps = closingSteps(c.ui(Lang.ko));
-      expect(steps.map((s) => s.tab), [0, 1, 2, 3, 4, 4]);
-      expect(steps[1].title, '해안 지도');
+    test('직접 그린 그림은 고른 언어로, 다른 사진은 저작자 이름 그대로', () {
+      const own = (url: '/coast/C010.svg', credit: '꼬마 탐험대', license: 'CC0', sourceUrl: '/coast/C010.svg');
+      const other = (url: 'https://x/a.jpg', credit: 'Kim', license: 'CC BY-SA 4.0', sourceUrl: 'https://x');
+      expect(photoCredit(own, c.ui(Lang.ko)), '사진: 직접 그린 그림 · CC0');
+      expect(photoCredit(own, c.ui(Lang.en)), contains('our own drawing'));
+      expect(photoCredit(other, c.ui(Lang.en)), contains('Kim · CC BY-SA 4.0'));
     });
   });
 

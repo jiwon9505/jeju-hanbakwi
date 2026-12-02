@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/speech.dart';
 
@@ -62,6 +63,9 @@ void main() {
     await tester.tap(find.text('테왁이'));
     await tester.pumpAndSettle();
     expect(speaker.spoken.last, '나는 테왁이야! 혼저 옵서예!');
+    // 크루도 꼬마 탐험대 — 남자 어린이 목소리(높이는 웹의 캐릭터 값 그대로)
+    expect(speaker.voices.last.gender, VoiceGender.male);
+    expect(speaker.voices.last.pitch, content.crewSpeech['tewagi']!.voice.pitch);
   });
 
   testWidgets('해안 지도: 명소를 고르면 서버 그림과 출처가, 그림이 없으면 안내가 보여요', (tester) async {
@@ -136,19 +140,31 @@ void main() {
     await scrollTo(tester, find.text('세이브제주바다'));
     await scrollTo(tester, find.textContaining('주운 쓰레기는 나눠서'));
 
-    // 그다음 지킬 것(핵심 구성 5)과 공식 링크
+    // 그다음 지킬 것(핵심 구성 5): 해녀 이모의 제주어 구름 말풍선과 공식 링크
     await scrollTo(tester, find.text('바다에서 지킬 것'));
     expect(find.text('핵심 구성 5'), findsOneWidget);
+    await scrollTo(tester, find.text(content.haenyeoImoLine));
+    // 해녀 이모 말풍선 🔊 → 해녀 할머니 목소리(여자 음성 · 낮고 느리게)로 제주어 그대로
+    await tester.tap(find.byTooltip('소리 내어 듣기'));
+    expect(speaker.spoken.last, content.haenyeoImoLine);
+    expect(speaker.voices.last.gender, VoiceGender.female);
+    expect(speaker.voices.last.pitch, lessThan(1));
     await scrollTo(tester, find.text('기상청 날씨누리'));
 
-    // 맨 끝 마무리: 연락처, 바당이 말 듣기, 여행 정리를 누르면 그 탭으로
-    await scrollTo(tester, find.text('119'));
-    expect(find.text('112'), findsOneWidget);
+    // 맨 끝 마무리: 바당이 손하트 인사 듣기, 연락처(여행 정리는 웹에서 빠짐)
+    expect(find.textContaining('여행 정리'), findsNothing);
     await scrollTo(tester, find.byTooltip('바당이 말 듣기'));
     await tester.tap(find.byTooltip('바당이 말 듣기'));
     expect(speaker.spoken.last, contains('또 만나'));
-    await scrollTo(tester, find.text('🗺️ 해안 지도'));
-    await tester.tap(find.text('🗺️ 해안 지도'));
+    expect(speaker.voices.last.gender, VoiceGender.male); // 바당이는 남자 어린이 목소리
+    await scrollTo(tester, find.text('119'));
+    expect(find.text('112'), findsOneWidget);
+
+    // 위로 올라가 플로깅의 '해안 지도에서 위치 보기'를 누르면 해안 지도 탭으로
+    final mapLink = find.text('해안 지도에서 위치 보기 ›');
+    await tester.scrollUntilVisible(mapLink, -300, scrollable: find.byType(Scrollable).hitTestable().first);
+    await tester.pumpAndSettle();
+    await tester.tap(mapLink);
     await tester.pumpAndSettle();
     expect(find.text('핵심 구성 1'), findsOneWidget);
   });

@@ -20,7 +20,7 @@ class IntroScreen extends StatelessWidget {
         final t = scope.content.ui(lang);
         void start() {
           // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 합니다
-          scope.speaker.speak(t['introGo'], lang: lang, voice: scope.content.badangVoice);
+          scope.speaker.speak(t['introGo'], lang: lang, voice: scope.content.badangVoice.asBoy);
           shell.startExploring();
         }
 
@@ -41,7 +41,7 @@ class IntroScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(t['brand'],
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 46, fontWeight: FontWeight.w700, height: 1)),
+                        style: KidType.of(context).display.copyWith(fontSize: 46, height: 1)),
                     const SizedBox(height: 8),
                     Text('${t['heroTitle1']} ${t['heroTitle2']}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
                     const SizedBox(height: 22),
@@ -57,13 +57,13 @@ class IntroScreen extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(t['introHello'],
-                                    textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, height: 1.4)),
+                                    textAlign: TextAlign.center, style: KidType.of(context).round.copyWith(fontSize: 19, height: 1.4)),
                               ),
                               IconButton.filled(
                                 tooltip: t['introListen'],
                                 style: IconButton.styleFrom(backgroundColor: KidColors.yellow, foregroundColor: KidColors.ink),
                                 onPressed: () =>
-                                    scope.speaker.speak(t['introHello'], lang: lang, voice: scope.content.badangVoice),
+                                    scope.speaker.speak(t['introHello'], lang: lang, voice: scope.content.badangVoice.asBoy),
                                 icon: const Icon(Icons.volume_up),
                               ),
                             ],

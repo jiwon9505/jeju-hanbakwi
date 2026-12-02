@@ -12,6 +12,21 @@ flutter run --dart-define-from-file=env.json                 # 안드로이드 �
 flutter run -d chrome --dart-define-from-file=env.json       # 크롬
 ```
 
+### 안드로이드 에뮬레이터로 실행 (처음 한 번 준비)
+
+Flutter 3.50 은 Gradle 9.3.1 이상이 필요해서 `android/` 는 Gradle 9.5.0 · AGP 9.3.1 을 씁니다.
+
+```bash
+flutter doctor                      # Android toolchain 이 [√] 인지 확인
+flutter config --jdk-dir="<JDK 17 또는 21 폴더>"   # Android Studio 의 JDK 가 맞지 않을 때만
+flutter emulators                   # 만든 에뮬레이터 목록 (예: Pixel_4)
+flutter emulators --launch Pixel_4  # 에뮬레이터 켜기
+flutter devices                     # emulator-5554 가 보이면 준비 끝
+flutter run -d emulator-5554 --dart-define-from-file=env.json
+```
+
+첫 빌드는 Gradle · NDK 를 내려받느라 몇 분 걸립니다. 실행 중 `r` 은 다시 그리기(핫 리로드), `R` 은 처음부터, `q` 는 끝내기.
+
 ## 설정 값 (`env.json`)
 
 - `API_URL`: 서버(FastAPI) 주소. 에뮬레이터는 `http://10.0.2.2:8000`, 크롬은 `http://localhost:8000`(10.0.2.2 를 적어도 크롬에서는 자동으로 바꿈), 배포 서버는 그 주소.

@@ -6,6 +6,7 @@ import 'app.dart';
 import 'brand.dart';
 import 'models/explorer_content.dart';
 import 'speech.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,8 +28,11 @@ Future<void> main() async {
 }
 
 Future<void> _loadFonts() async {
-  final loader = FontLoader('Pretendard')
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Regular.otf'))
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Bold.otf'));
-  await loader.load();
+  for (final entry in KidFonts.files.entries) {
+    final loader = FontLoader(entry.key);
+    for (final path in entry.value) {
+      loader.addFont(rootBundle.load(path));
+    }
+    await loader.load();
+  }
 }

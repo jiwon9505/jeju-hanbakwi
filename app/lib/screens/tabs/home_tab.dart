@@ -20,7 +20,7 @@ class HomeTab extends StatelessWidget {
         Text(t['heroPre'], style: const TextStyle(fontSize: 22)),
         const SizedBox(height: 4),
         Text('${t['heroTitle1']}\n${t['heroTitle2']}',
-            style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w700, height: 1.05)),
+            style: KidType.of(context).display.copyWith(fontSize: 48, height: 1.05)),
         const SizedBox(height: 14),
         Text(t['heroLead'], style: const TextStyle(fontSize: 18, height: 1.5)),
         const SizedBox(height: 18),
@@ -86,7 +86,7 @@ class _CrewGridState extends State<_CrewGrid> {
     final started = await scope.speaker.speak(
       introLine(voice.name, voice.text),
       lang: Lang.ko, // 제주어 인사는 어느 화면에서나 한국어 음성으로
-      voice: voice.voice,
+      voice: voice.voice.asBoy, // 크루도 꼬마 탐험대 — 남자 어린이 목소리
       onDone: () => mounted ? setState(() => _speaking = null) : null,
     );
     if (!started && mounted) setState(() => _speaking = null);
@@ -99,7 +99,7 @@ class _CrewGridState extends State<_CrewGrid> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(t['crewTitle'], style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+        Text(t['crewTitle'], style: KidType.of(context).display.copyWith(fontSize: 22)),
         Text(t['crewSub'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
         const SizedBox(height: 14),
         for (final id in scope.content.crewOrder) ...[
@@ -143,12 +143,12 @@ class _CrewGridState extends State<_CrewGrid> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text.rich(TextSpan(children: [
-                        TextSpan(text: line.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                        TextSpan(text: line.name, style: KidType.of(context).display.copyWith(fontSize: 24)),
                         if (line.sub.isNotEmpty) TextSpan(text: '  ${line.sub}', style: const TextStyle(fontSize: 13)),
                       ])),
                       Text(line.role, style: const TextStyle(fontSize: 13)),
                       const SizedBox(height: 4),
-                      Text(line.quote, style: const TextStyle(fontSize: 15)),
+                      Text(line.quote, style: KidType.of(context).round.copyWith(fontSize: 16)),
                     ],
                   ),
                 ),

@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
+import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
 import '../../theme.dart';
 import '../../widgets/beach_game_view.dart';
 import '../../widgets/closing_section.dart';
+import '../../widgets/cloud_bubble.dart';
 import '../../widgets/kid_ui.dart';
 import '../../widgets/plogging_guide.dart';
 
@@ -36,31 +38,52 @@ class MannersTab extends StatelessWidget {
         const SizedBox(height: 20),
         SectionHead(label: t['sec5Label'], title: t['sec3Title']),
         const SizedBox(height: 12),
-        // 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요
-        Semantics(
-          label: t['badge'],
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const KidArt('intro_kid', width: 96),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 48),
-                  child: KidBox(
-                    radius: 18,
-                    pop: true,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                    child: Row(children: [
-                      const KidArt('look_only', width: 52),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(t['badge'], style: const TextStyle(fontSize: 17, height: 1.3))),
-                    ]),
+        // 해녀 이모가 테왁 옆에서 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요).
+        // 제주어 말은 번역하지 않고 어느 언어 화면에서나 그대로 두고, 🔊 를 누르면 해녀 할머니 목소리로 한국어 그대로 읽어요.
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const ExcludeSemantics(child: KidArt('haenyeo_imo', width: 96)),
+            const SizedBox(width: 30),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 40),
+                child: CloudBubble(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          label: '${c.haenyeoImoLine} ${t['badge']}',
+                          excludeSemantics: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(c.haenyeoImoLine, style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
+                              const SizedBox(height: 2),
+                              Text(t['badge'], style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
+                            ],
+                          ),
+                        ),
+                      ),
+                      IconButton.filled(
+                        tooltip: t['listen'],
+                        style: IconButton.styleFrom(
+                          backgroundColor: KidColors.yellow,
+                          foregroundColor: KidColors.ink,
+                          side: const BorderSide(color: KidColors.ink, width: 2),
+                        ),
+                        onPressed: () => AppScope.of(context)
+                            .speaker
+                            .speak(c.haenyeoImoLine, lang: Lang.ko, voice: Voice.haenyeoGrandma),
+                        icon: const Icon(Icons.volume_up, size: 20),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 16),
         for (final r in rules) ...[
@@ -86,7 +109,7 @@ class MannersTab extends StatelessWidget {
         ],
         Text(t['wave'], style: TextStyle(fontSize: 15, color: KidColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 28),
-        Text(t['officialTitle'], style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+        Text(t['officialTitle'], style: KidType.of(context).display.copyWith(fontSize: 26)),
         const SizedBox(height: 8),
         Text(t['officialNote'], style: TextStyle(fontSize: 15, height: 1.5, color: KidColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 14),

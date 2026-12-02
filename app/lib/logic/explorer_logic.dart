@@ -59,6 +59,9 @@ String distanceLabel(double km, Lang lang) {
 /// 해안 명소 사진 정보 — 네 칸이 다 있을 때만(출처 없이 사진을 보여 주지 않으려고).
 typedef SpotPhoto = ({String url, String credit, String license, String sourceUrl});
 
+/// 사진 아래 출처 글. 우리가 직접 그린 그림(/coast/… 상대 경로)은 고른 언어로, 다른 사진은 저작자 이름 그대로(웹 SpotPhoto).
+String photoCredit(SpotPhoto p, UiText t) => '${t['photoBy']}: ${p.url.startsWith('/') ? t['photoOwn'] : p.credit} · ${p.license}';
+
 /// 한국어 이름으로 사진을 찾습니다.
 SpotPhoto? photoFor(String nameKo, List<CoastSpot> list) {
   for (final s in list) {
@@ -95,12 +98,3 @@ abstract final class ExplorerTab {
   static const manners = 4; // 쓰레기 줍기 게임 · 플로깅 · 지킬 것 · 마무리
 }
 
-/// 마무리의 '여행 정리' — 화면에 나오는 순서 그대로(웹 ClosingSection). 게임과 약속은 앱에서 같은 탭에 있어요.
-List<({int tab, String icon, String title, String desc})> closingSteps(UiText t) => [
-      (tab: ExplorerTab.home, icon: '⛵', title: t['byeStart'], desc: t['byeStartD']),
-      (tab: ExplorerTab.coast, icon: '🗺️', title: t['navCoast'], desc: t['byeCoastD']),
-      (tab: ExplorerTab.words, icon: '📖', title: t['navWords'], desc: t['byeWordsD']),
-      (tab: ExplorerTab.sea, icon: '🐠', title: t['navSea'], desc: t['byeSeaD']),
-      (tab: ExplorerTab.manners, icon: '🧹', title: t['gameTitle'], desc: t['byeGameD']),
-      (tab: ExplorerTab.manners, icon: '🤝', title: t['navManners'], desc: t['byeMannersD']),
-    ];

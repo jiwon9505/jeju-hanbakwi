@@ -75,4 +75,14 @@ my-jeju 의 웹 · 앱은 아래 kid 색을 씁니다. 웹은 `web/src/app/globa
 | sky / sea-light | `#F4FBFF` / `#D8F0FF` | 지도 · 바닷속 친구 바탕 / 시작 화면 · 물빛 |
 | 카드 모서리 | 22px (상자 14px, 단추 · 꼬리표 알약) | |
 
+글꼴(웹 `--font-*`, 앱 `theme.dart` 의 `KidFonts` · `KidType`):
+
+| 쓰임 | 한국어 · 영어 | 일본어 · 중국어 |
+|---|---|---|
+| 본문 | Do Hyeon | 웹 Noto Sans JP · TC / 앱 기기 글꼴(Pretendard 다음) |
+| 큰 제목 | Black Han Sans | 위 글꼴 굵게(800) |
+| 캐릭터 대사(말풍선) | Jua | 위 글꼴 굵게(800) |
+| 작은 머리말(시작 화면 부제) | 웹 Gowun Batang / 앱 본문 글꼴 Do Hyeon(Gowun Batang 은 8 MB 라 앱에 넣지 않음) | 위 글꼴 |
+| 없는 글자 · 아래 탭 글자 | Pretendard | Pretendard |
+
 앱 화면은 하단 탭 다섯 개: **홈 · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내** (쓰레기 줍기 게임은 약속 · 안내 아래).

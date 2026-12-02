@@ -38,12 +38,13 @@ void main() {
     expect(c.contacts.map((x) => x.number), ['120', '1330', '119', '112']);
     expect(c.contacts.where((x) => x.urgent).map((x) => x.number), ['119', '112']);
     expect(c.contacts.first.tel, '064120'); // 제주 밖에서도 걸리는 번호
+    expect(c.haenyeoImoLine, startsWith('눈으로만 봅서예'));
     for (final l in Lang.values) {
       final t = c.ui(l);
       for (final key in [
         ...c.ploggingLinks.expand((x) => [x.title, x.desc]),
         ...c.contacts.expand((x) => [x.name, x.desc]),
-        'plogTitle', 'plogRule5', 'byeTitle', 'byeHello', 'contactNote',
+        'plogTitle', 'plogRule5', 'byeHello', 'contactNote', 'photoOwn',
       ]) {
         expect(t[key], isNot(key), reason: '$l 의 $key 문구');
       }
