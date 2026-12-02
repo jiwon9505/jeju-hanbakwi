@@ -1,0 +1,12 @@
+// 마무리 Tip — 메뉴를 고르면 그 메뉴로 아이와 가기 좋은 식당을 보여 줘요. 화면 없이 테스트하려고 계산만 따로 뺐어요.
+import type { KidFoodPlace } from "./explorer-data";
+
+/** 네이버 지도 검색 바로가기. 가게마다 바뀌는 고유번호 대신 검색어를 써서, 주소가 바뀌어도 링크가 죽지 않아요 */
+export function naverMapUrl(query: string): string {
+  return `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
+}
+
+/** 고른 메뉴를 파는 식당만 */
+export function placesFor(dish: string, places: KidFoodPlace[]): KidFoodPlace[] {
+  return places.filter((p) => p.dish === dish);
+}

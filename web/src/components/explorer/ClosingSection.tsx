@@ -1,8 +1,9 @@
 "use client";
 
-// 맨 끝 마무리 — ① 바당이의 마무리 인사(🔊 듣기) ② 제주에서 궁금하거나 도움이 필요할 때 연락처. 번호는 2026-12-02 공식 누리집에서 확인한 것만(explorer-data.ts 의 CONTACTS).
+// 맨 끝 마무리 — ① 바당이의 마무리 인사(🔊 듣기) ② 제주에서 궁금하거나 도움이 필요할 때 연락처 ③ Tip: 메뉴별 아이와 가기 좋은 식당. 번호는 2026-12-02 공식 누리집에서 확인한 것만(explorer-data.ts 의 CONTACTS).
 import { Phone, Volume2 } from "lucide-react";
 import { IntroKid } from "./IntroKid";
+import { KidFoodTip } from "./KidFoodTip";
 import { BADANG_VOICE, CONTACTS } from "@/lib/explorer-data";
 import { SPEECH_LANG } from "@/lib/explorer";
 import type { UiText } from "@/lib/explorer-i18n";
@@ -51,6 +52,9 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
           </ul>
           <p className="mt-3 text-[13px] text-kid-ink/60">{t.contactNote}</p>
         </div>
+
+        {/* ③ Tip — 메뉴를 고르면 아이와 가기 좋은 식당 + 네이버 지도 */}
+        <KidFoodTip lang={lang} t={t} />
       </div>
     </section>
   );

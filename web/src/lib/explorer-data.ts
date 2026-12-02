@@ -360,6 +360,64 @@ export const CONTACTS: { id: string; number: string; tel: string; urgent: boolea
   { id: "112", number: "112", tel: "112", urgent: true, name: "contact112", desc: "contact112D" },
 ];
 
+/**
+ * 마무리 Tip — 아이와 맛보기 좋은 제주 바다 음식. 특정 식당 이름은 넣지 않아요(영업 · 아이 동반 여부가 자주 바뀌어서).
+ * seven: 제주특별자치도가 고른 '제주 7대 향토음식'(2014)에 드는 음식. 보말칼국수 · 전복죽은 7대에는 없지만 바닷가에서 흔한 음식.
+ */
+/** 아이 편의: 아기 의자 · 유아 식기 · 미취학 아이는 1인 1메뉴를 안 시켜도 돼요. 화면엔 안 보이지만, 목록에 넣은 근거로 적어 둬요 */
+export type KidPerk = "chair" | "dishes" | "noMinimum";
+export type KidFoodPlace = { dish: string; name: string; query: string; perks: KidPerk[]; area: Localized };
+
+/** 메뉴 옆 해물 그림(SeafoodPic.tsx) */
+export type SeafoodPicKey = "abalone" | "tilefish" | "hairtail" | "urchin" | "snail";
+
+export const SEA_FOODS: { name: string; pic: SeafoodPicKey; seven: boolean; note: Localized }[] = [
+  {
+    name: "전복죽", pic: "abalone", seven: false,
+    note: { ko: "부드럽고 순해서 아이 첫 제주 음식으로 좋아요. 바닷가 '해녀의 집'에서 많이 팔아요.", en: "Soft and mild — a great first Jeju dish for kids. Often served at seaside 'haenyeo houses'.", ja: "やわらかくてやさしい味。子どもの最初の済州料理におすすめ。海辺の「海女の家」でよく出しています。", zh: "柔軟清淡，很適合當孩子的第一道濟州料理。海邊的「海女之家」常有賣。" },
+  },
+  {
+    name: "옥돔구이", pic: "tilefish", seven: true,
+    note: { ko: "제주 7대 향토음식. 짭조름하게 구운 옥돔이에요. 가시는 어른이 발라 주세요.", en: "One of Jeju's 7 local dishes: lightly salted grilled tilefish. Grown-ups, please remove the bones.", ja: "済州7大郷土料理。塩をきかせて焼いたアマダイ。骨は大人が取ってあげてね。", zh: "濟州七大鄉土料理。微鹹烤馬頭魚，魚刺請大人幫忙挑掉。" },
+  },
+  {
+    name: "갈치국", pic: "hairtail", seven: true,
+    note: { ko: "제주 7대 향토음식. 갈치와 호박을 넣은 맑은 국이에요. 가시를 조심해요.", en: "One of Jeju's 7 local dishes: clear soup with hairtail fish and squash. Watch out for bones.", ja: "済州7大郷土料理。タチウオとカボチャの澄んだスープ。骨に気をつけてね。", zh: "濟州七大鄉土料理。放白帶魚和南瓜的清湯，小心魚刺。" },
+  },
+  {
+    name: "성게국", pic: "urchin", seven: true,
+    note: { ko: "제주 7대 향토음식. 성게와 미역을 넣은 국이라 미역국처럼 부드러워요.", en: "One of Jeju's 7 local dishes: sea urchin and seaweed soup, gentle like Korean seaweed soup.", ja: "済州7大郷土料理。ウニとわかめのスープで、わかめスープのようにやさしい味。", zh: "濟州七大鄉土料理。海膽加海帶的湯，像海帶湯一樣溫和。" },
+  },
+  {
+    name: "보말칼국수", pic: "snail", seven: false,
+    note: { ko: "바닷가 바위에 사는 작은 고둥(보말)으로 국물을 낸 칼국수예요.", en: "Noodle soup made with bomal, small sea snails from the seaside rocks.", ja: "海辺の岩にすむ小さな巻き貝（ボマル）でだしをとったうどん。", zh: "用海邊岩石上的小海螺（bomal）熬湯的刀削麵。" },
+  },
+];
+
+/**
+ * 메뉴별로 아이와 가기 좋은 식당. 정확한 정보가 먼저라서, 그 메뉴를 실제로 팔고
+ * 아기 의자 · 유아 식기 같은 아이 편의가 육아 정보 사이트나 방문 후기에서 확인된 곳만 넣었어요(2026-12-02 확인).
+ * 놀이방이 있는 해산물 식당은 찾지 못해 넣지 않았어요. query 는 네이버 지도에서 찾을 검색어(이름 + 동네).
+ */
+export const KID_FOOD_PLACES: KidFoodPlace[] = [
+  { dish: "전복죽", name: "섭지해녀의집", query: "섭지해녀의집 성산", perks: ["chair"],
+    area: { ko: "서귀포 성산읍 · 섭지코지", en: "Seongsan, Seogwipo (Seopjikoji)", ja: "西帰浦・城山邑（ソプチコジ）", zh: "西歸浦 城山邑（涉地可支）" } },
+  { dish: "옥돔구이", name: "어부촌", query: "어부촌 서귀포", perks: ["chair", "dishes"],
+    area: { ko: "서귀포 시내", en: "Seogwipo city", ja: "西帰浦市内", zh: "西歸浦市區" } },
+  { dish: "옥돔구이", name: "중문고등어쌈밥", query: "중문고등어쌈밥", perks: ["chair", "dishes", "noMinimum"],
+    area: { ko: "서귀포 중문", en: "Jungmun, Seogwipo", ja: "西帰浦・中文", zh: "西歸浦 中文" } },
+  { dish: "갈치국", name: "한라식당", query: "한라식당 제주시 갈치국", perks: ["chair"],
+    area: { ko: "제주시", en: "Jeju City", ja: "済州市", zh: "濟州市" } },
+  { dish: "성게국", name: "제주해물밥", query: "제주해물밥", perks: ["chair", "dishes"],
+    area: { ko: "제주시 · 공항 근처 바닷가", en: "Jeju City, seaside near the airport", ja: "済州市・空港近くの海辺", zh: "濟州市 機場附近海邊" } },
+  { dish: "보말칼국수", name: "옥돔식당", query: "옥돔식당 모슬포", perks: ["chair", "dishes"],
+    area: { ko: "서귀포 대정읍 · 모슬포", en: "Moseulpo, Daejeong", ja: "大静邑・モスルポ", zh: "大靜邑 摹瑟浦" } },
+  { dish: "보말칼국수", name: "중문 수두리 보말칼국수", query: "중문 수두리 보말칼국수", perks: ["chair"],
+    area: { ko: "서귀포 중문", en: "Jungmun, Seogwipo", ja: "西帰浦・中文", zh: "西歸浦 中文" } },
+  { dish: "보말칼국수", name: "제주에가면", query: "제주에가면 탑동", perks: ["chair"],
+    area: { ko: "제주시 탑동 · 공항 근처", en: "Tapdong, Jeju City (near the airport)", ja: "済州市・塔洞（空港の近く）", zh: "濟州市 塔洞（近機場）" } },
+];
+
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
   { id: "visitjeju", href: "https://www.visitjeju.net" },
