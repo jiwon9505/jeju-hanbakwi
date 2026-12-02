@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="애월 바다 옆 검은 바위를 따라 굽이도는 한담해안산책로 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M-10 150 H650 V370 H-10 Z" fill="#6fe6c8"/>
+<path d="M-10 150 H650 V185 H-10 Z" fill="#3d8bff"/>
+<path d="M440 230 q20 -10 40 0 t40 0 M500 290 q20 -10 40 0 t40 0" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M-10 170 Q120 160 200 200 Q280 240 300 300 Q310 340 360 370 H-10 Z" fill="#c6ff1a"/>
+<path d="M-10 230 Q100 200 170 230 Q230 260 230 320 Q232 350 270 370" fill="none" stroke-width="40"/>
+<path d="M-10 230 Q100 200 170 230 Q230 260 230 320 Q232 350 270 370" fill="none" stroke="#fff6cc" stroke-width="28"/>
+<g fill="#141414"><ellipse cx="230" cy="215" rx="22" ry="12"/><ellipse cx="275" cy="250" rx="18" ry="10"/><ellipse cx="300" cy="290" rx="22" ry="12"/><ellipse cx="325" cy="330" rx="18" ry="10"/><ellipse cx="190" cy="196" rx="16" ry="9"/></g>
+<rect x="30" y="110" width="90" height="70" fill="#ffffff"/>
+<path d="M22 112 L75 80 L128 112 Z" fill="#ff7a45"/>
+<rect x="48" y="130" width="28" height="24" fill="#6fe6c8"/>
+<circle cx="150" cy="268" r="11" fill="#ff8a00"/>
+<path d="M150 279 V306 M150 290 L136 300 M150 290 L164 300 M150 306 L142 324 M150 306 L158 324" fill="none" stroke-width="5"/>
+</g>
+</svg>

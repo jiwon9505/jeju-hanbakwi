@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="섭지코지 언덕의 등대와 멀리 보이는 성산일출봉 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#e3faf3"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M420 205 L462 122 Q530 104 598 122 L640 205 Z" fill="#c6ff1a"/>
+<path d="M470 140 Q530 128 590 140 M482 172 L490 142 M530 176 V134 M580 172 L572 142" fill="none" stroke-width="4"/>
+<path d="M-10 205 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M440 260 q20 -10 40 0 t40 0 M500 310 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+<path d="M-10 236 Q110 150 250 186 Q330 210 390 262 Q300 300 -10 330 Z" fill="#c6ff1a"/>
+<path d="M330 248 L362 238 L392 262 L360 278 Z M300 282 L330 270 L350 290 L310 300 Z" fill="#e6e6e6"/>
+<path d="M30 300 Q120 240 190 200" fill="none" stroke="#fff6cc" stroke-width="10" stroke-dasharray="2 18"/>
+<path d="M214 188 L222 120 H246 L254 188 Z" fill="#ffffff"/>
+<rect x="218" y="100" width="32" height="20" fill="#ffd21a"/>
+<path d="M214 100 L234 78 L254 100 Z" fill="#ff4d12"/>
+<path d="M90 70 q12 -10 24 0 q12 -10 24 0 M330 100 q10 -8 20 0 q10 -8 20 0" fill="none" stroke-width="4"/>
+</g>
+</svg>

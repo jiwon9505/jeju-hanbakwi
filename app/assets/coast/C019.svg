@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="송악산 둘레길과 멀리 보이는 산방산·마라도 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M410 190 Q430 110 475 104 Q520 110 540 190 Z" fill="#f1ffc4"/>
+<path d="M-10 188 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M584 202 Q608 190 632 202 Z" fill="#c6ff1a"/>
+<path d="M-10 370 V250 Q100 160 250 168 Q340 174 370 228 L400 370 Z" fill="#e6e6e6"/>
+<path d="M240 262 Q320 252 386 272 M250 312 Q330 300 393 322" fill="none" stroke-width="4"/>
+<path d="M-10 250 Q100 160 250 168 Q340 174 370 228 Q200 200 -10 280 Z" fill="#c6ff1a"/>
+<path d="M10 252 Q150 192 340 214" fill="none" stroke="#fff6cc" stroke-width="10" stroke-dasharray="2 18"/>
+<path d="M70 216 V194 M140 196 V174 M210 186 V164 M280 186 V164 M64 200 Q170 160 286 170" fill="none" stroke="#ff8a00" stroke-width="5"/>
+<path d="M440 280 q20 -10 40 0 t40 0 M480 330 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+<path d="M240 70 q12 -10 24 0 q12 -10 24 0" fill="none" stroke-width="4"/>
+</g>
+</svg>

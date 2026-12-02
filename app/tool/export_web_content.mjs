@@ -1,0 +1,147 @@
+// 웹(web/src)의 문구 · 자료 · 그림을 앱(app/assets)으로 옮기는 도구.
+//
+// 왜 필요한가: 꼬마 탐험대의 네 언어 문구와 직접 그린 그림은 웹에 먼저 만들어졌습니다.
+// 앱에서 다시 손으로 옮겨 적으면 둘이 금방 달라지므로, 웹을 '원본'으로 두고 이 도구로 복사합니다.
+// 웹의 문구나 그림을 고쳤다면 이 도구를 다시 돌리고, 바뀐 app/assets 를 함께 커밋하세요.
+//
+// 실행 (저장소 맨 위 폴더에서, web 에 npm ci 를 한 뒤):
+//   node app/tool/export_web_content.mjs
+//
+// 만드는 것
+//   app/assets/explorer/content.json   네 언어 문구, 해안 명소, 바다 낱말, 크루, 가까운 갈 곳 …
+//   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 그림
+//   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const WEB = join(ROOT, "web");
+const SRC = join(WEB, "src");
+const OUT = join(ROOT, "app", "assets");
+// 옮겨 적은 JS 는 web/node_modules 아래에 두어야 react 를 찾을 수 있습니다.
+const BUILD = join(WEB, "node_modules", ".cache", "app-export");
+
+const require = createRequire(join(WEB, "package.json"));
+const ts = require("typescript");
+
+// ---------- 1) web/src 의 .ts · .tsx 를 그대로 실행할 수 있는 .mjs 로 옮겨 적기 ----------
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : /\.tsx?$/.test(e.name) && !/\.test\./.test(e.name) ? [join(dir, e.name)] : [],
+  );
+}
+
+rmSync(BUILD, { recursive: true, force: true });
+for (const file of [...walk(join(SRC, "lib")), ...walk(join(SRC, "components", "explorer"))]) {
+  const out = join(BUILD, relative(SRC, file)).replace(/\.tsx?$/, ".mjs");
+  const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+  });
+  // "@/lib/x" · "./X" 처럼 확장자 없는 주소를 옮겨 적은 파일 주소로 바꿉니다.
+  const fixed = outputText.replace(/from "(@\/|\.{1,2}\/)([^"]+)"/g, (_, head, rest) => {
+    const target = head === "@/" ? join(BUILD, rest) : join(dirname(out), head + rest);
+    let rel = relative(dirname(out), target).replaceAll("\\", "/");
+    if (!rel.startsWith(".")) rel = "./" + rel;
+    return `from "${rel}.mjs"`;
+  });
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, fixed);
+}
+
+const load = (p) => import(pathToFileURL(join(BUILD, p)).href);
+const React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server");
+
+// ---------- 2) 문구 · 자료 → content.json ----------
+const data = await load("lib/explorer-data.mjs");
+const i18n = await load("lib/explorer-i18n.mjs");
+const nearby = await load("lib/explorer-nearby.mjs");
+
+const content = {
+  _note: "web/src/lib 에서 app/tool/export_web_content.mjs 로 만든 파일입니다. 직접 고치지 말고 웹을 고친 뒤 다시 만드세요.",
+  langOptions: i18n.LANG_OPTIONS,
+  ui: i18n.UI_TEXT,
+  regionOrder: data.REGION_ORDER,
+  regionText: i18n.REGION_TEXT,
+  kindText: i18n.KIND_TEXT,
+  spots: data.SPOTS,
+  words: data.WORDS,
+  missionName: data.MISSION_NAME,
+  haenyeoTools: data.HAENYEO_TOOLS,
+  crewOrder: data.CREW_ORDER,
+  crewSpeech: data.CREW_SPEECH,
+  crewText: i18n.CREW_TEXT,
+  badangVoice: data.BADANG_VOICE,
+  wordVoice: data.WORD_VOICE,
+  officialLinks: data.OFFICIAL_LINKS,
+  ploggingLinks: data.PLOGGING_LINKS,
+  contacts: data.CONTACTS,
+  kidPlaces: nearby.KID_PLACES,
+  nearby: nearby.NEARBY,
+  kidKindText: nearby.KID_KIND_TEXT,
+  animalText: nearby.ANIMAL_TEXT,
+  taxonText: i18n.TAXON_TEXT,
+  seasonText: i18n.SEASON_TEXT,
+  storyCaptions: i18n.STORY_CAPTIONS,
+  beachItemText: i18n.BEACH_ITEM_TEXT,
+};
+mkdirSync(join(OUT, "explorer", "art"), { recursive: true });
+writeFileSync(join(OUT, "explorer", "content.json"), JSON.stringify(content, null, 1) + "\n");
+
+// ---------- 3) 그림 → art/*.svg ----------
+// 웹 그림은 색을 CSS 변수(var(--color-kid-orange))로 씁니다. 앱의 SVG 그리기는 CSS 를 모르므로 실제 색으로 바꿉니다.
+const css = readFileSync(join(SRC, "app", "globals.css"), "utf8");
+const COLORS = Object.fromEntries([...css.matchAll(/--(color-kid-[\w-]+):\s*(#[0-9a-fA-F]{3,8})/g)].map((m) => [m[1], m[2]]));
+
+function toSvg(element) {
+  let html = renderToStaticMarkup(element);
+  const start = html.indexOf("<svg");
+  const end = html.lastIndexOf("</svg>");
+  html = html.slice(start, end + 6);
+  html = html.replace(/var\(--(color-kid-[\w-]+)\)/g, (m, name) => COLORS[name] ?? m);
+  html = html.replace(/var\(--font-[\w-]+\)/g, "sans-serif");
+  // 움직임(class) · 꾸밈 속성은 앱에서 쓰지 않으므로 지웁니다.
+  html = html.replace(/ (class|style|aria-hidden|role|aria-label|lang)="[^"]*"/g, "");
+  if (!html.includes("xmlns=")) html = html.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+  return html + "\n";
+}
+
+const art = {};
+const h = React.createElement;
+const { CrewCharacter } = await load("components/explorer/Characters.mjs");
+for (const id of data.CREW_ORDER) art[`crew_${id}`] = h(CrewCharacter, { id });
+const { IntroBoat } = await load("components/explorer/IntroBoat.mjs");
+const { IntroKid } = await load("components/explorer/IntroKid.mjs");
+art.intro_boat = h(IntroBoat);
+art.intro_kid = h(IntroKid);
+const { BeachItemArt } = await load("components/explorer/BeachItems.mjs");
+for (const kind of Object.keys(i18n.BEACH_ITEM_TEXT)) art[`beach_${kind}`] = h(BeachItemArt, { kind });
+const { ToolSticker } = await load("components/explorer/HaenyeoToolStickers.mjs");
+for (const id of Object.keys(data.HAENYEO_TOOLS)) art[`tool_${id}`] = h(ToolSticker, { id, lang: "ko" });
+const { LookOnlyIcon } = await load("components/explorer/LookOnlyIcon.mjs");
+art.look_only = h(LookOnlyIcon);
+const { WalkingCrab } = await load("components/explorer/WalkingCrab.mjs");
+art.crab = h(WalkingCrab);
+const { SeaViewPicture } = await load("components/explorer/SeaViewPicture.mjs");
+for (const view of ["benthos", "fish", "seaweed"]) art[`sea_${view}`] = h(SeaViewPicture, { view, lang: "ko" });
+
+// 해녀 삼춘 그림 영상: 컷마다 한 장씩 (컷 수 = 자막 줄 수)
+const SCENE_FILES = { bulteok: "BulteokScene", tewak: "TewakScene", gujaengi: "GujaengiScene", muljil: "MuljilScene" };
+for (const [id, file] of Object.entries(SCENE_FILES)) {
+  const Scene = (await load(`components/explorer/haenyeo/${file}.mjs`))[file];
+  i18n.STORY_CAPTIONS[id].ko.forEach((_, shot) => {
+    art[`story_${id}_${shot}`] = h("svg", { viewBox: "0 0 320 180", xmlns: "http://www.w3.org/2000/svg" }, h(Scene, { shot }));
+  });
+}
+
+for (const [name, element] of Object.entries(art)) writeFileSync(join(OUT, "explorer", "art", `${name}.svg`), toSvg(element));
+
+// ---------- 4) 해안 명소 그림 복사 ----------
+mkdirSync(join(OUT, "coast"), { recursive: true });
+const coast = readdirSync(join(WEB, "public", "coast")).filter((f) => f.endsWith(".svg"));
+for (const f of coast) copyFileSync(join(WEB, "public", "coast", f), join(OUT, "coast", f));
+
+rmSync(BUILD, { recursive: true, force: true });
+console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장을 app/assets 에 만들었습니다.`);

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="화산재 지층 절벽 수월봉과 차귀도로 지는 노을 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#fff6cc"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="500" cy="168" r="44" fill="#ff8a00"/><circle cx="488" cy="160" r="3" fill="#141414" stroke="none"/><circle cx="512" cy="160" r="3" fill="#141414" stroke="none"/><path d="M488 176 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M-10 200 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M420 214 Q460 180 520 196 Q560 206 590 214 Z" fill="#c6ff1a"/>
+<path d="M-10 370 V120 Q80 96 170 110 Q230 120 260 150 L300 370 Z" fill="#ffe4d8"/>
+<path d="M-10 150 Q100 134 266 170 M-10 186 Q110 172 274 208 M-10 222 Q120 210 281 246 M-10 258 Q130 248 288 284 M-10 294 Q140 286 294 320" fill="none" stroke="#ff8a00" stroke-width="5"/>
+<path d="M-10 120 Q80 96 170 110 Q230 120 260 150 Q130 120 -10 140 Z" fill="#c6ff1a"/>
+<path d="M150 104 V78 M150 78 L176 86 L150 94" fill="#ff4d12" stroke-width="5"/>
+<path d="M340 250 q20 -10 40 0 t40 0 M380 300 q20 -10 40 0 t40 0 M500 270 q20 -10 40 0 t40 0" fill="none" stroke="#fff6cc" stroke-width="5"/>
+<path d="M350 230 H600" fill="none" stroke="#ffd21a" stroke-width="6" stroke-dasharray="20 14"/>
+</g>
+</svg>

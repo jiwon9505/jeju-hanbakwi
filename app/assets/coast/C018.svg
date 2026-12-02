@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="모슬포항의 고깃배와 빨간 등대, 겨울 방어 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M260 180 Q340 110 420 180 Z" fill="#c6ff1a"/>
+<path d="M-10 178 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M650 230 L440 230 L440 252 L650 252 Z" fill="#e6e6e6"/>
+<path d="M470 230 L476 160 H500 L506 230 Z" fill="#e5262b"/>
+<rect x="472" y="142" width="32" height="18" fill="#ffd21a"/>
+<path d="M468 142 L488 124 L508 142 Z" fill="#141414"/>
+<path d="M40 260 H230 L210 300 H60 Z" fill="#ffffff"/>
+<rect x="90" y="220" width="60" height="40" fill="#ff8a00"/>
+<rect x="104" y="230" width="20" height="16" fill="#6fe6c8"/>
+<path d="M180 260 V196 L214 208 L180 220" fill="#ff4d12"/>
+<path d="M280 300 H400 L386 326 H294 Z" fill="#ffffff"/>
+<rect x="310" y="276" width="40" height="24" fill="#ff7a45"/>
+<path d="M60 330 q20 -10 40 0 t40 0 M300 200 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+<path d="M520 292 L540 270 L556 296" fill="#3d8bff"/>
+<path d="M430 330 Q500 270 580 300 L612 276 L606 312 L620 344 L582 320 Q500 350 430 330 Z" fill="#3d8bff"/>
+<path d="M442 326 Q510 302 584 312" fill="none" stroke="#ffd21a" stroke-width="7"/>
+<circle cx="460" cy="316" r="5" fill="#141414" stroke="none"/>
+</g>
+</svg>

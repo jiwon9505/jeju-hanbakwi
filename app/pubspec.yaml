@@ -1,5 +1,5 @@
 name: jeju_hanbakwi
-description: "A new Flutter project."
+description: "꼬마 탐험대 — 제주 바다 암호해독 (어린이 제주 바닷가 길잡이 앱)"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -31,19 +31,14 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
-  supabase_flutter: ^2.18.3
-  flutter_map: ^8.3.2
-  # 내 AI 키를 기기 보안 저장소(안드로이드 Keystore · iOS Keychain)에 두는 데 씁니다.
-  flutter_secure_storage: ^9.2.4
-  latlong2: ^0.10.1
-  # 기업 주제 화면의 공식 안내 · 구글 지도 링크를 바깥 브라우저로 여는 데 씁니다.
+  # 웹에서 직접 그린 그림(크루 · 바당이 · 해녀 영상 장면 · 해안 그림)이 모두 SVG 라서 그대로 그리는 데 씁니다.
+  flutter_svg: ^2.2.1
+  # 바다 낱말 · 크루 인사를 기기 음성으로 읽어 줍니다(웹의 브라우저 음성과 같은 역할).
+  flutter_tts: ^4.2.3
+  # 공식 안내(비짓제주 · 여객선 · 바다누리 · 기상청) 링크를 바깥 브라우저로 여는 데 씁니다.
   url_launcher: ^6.3.2
-  webview_flutter: ^4.13.1
-  webview_flutter_web: ^0.2.3+4
 
 dev_dependencies:
   flutter_test:
@@ -75,10 +70,11 @@ flutter:
         - asset: assets/fonts/Pretendard-Bold.otf
           weight: 700
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  # 웹에서 옮겨 온 문구 · 그림 (app/tool/export_web_content.mjs 가 만듭니다)
+  assets:
+    - assets/explorer/content.json
+    - assets/explorer/art/
+    - assets/coast/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
