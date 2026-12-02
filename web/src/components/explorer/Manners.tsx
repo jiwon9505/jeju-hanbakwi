@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { Samchun, Tewak } from "./haenyeo/Samchun";
 import { WalkingCrab } from "./WalkingCrab";
 import { LookOnlyIcon } from "./LookOnlyIcon";
+import { HaenyeoImoListen } from "./HaenyeoImoListen";
 import { HAENYEO_IMO_LINE, OFFICIAL_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 
@@ -66,7 +67,8 @@ export function Manners({ t }: { t: UiText }) {
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             {/* 해녀 이모가 테왁을 들고 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요) */}
-            <div role="img" aria-label={t.badge} className="flex items-end gap-6 sm:gap-8">
+            {/* 🔊 단추가 들어 있어 role="img" 로 묶지 않아요. 화면 읽기는 말풍선 글과 뜻을 그대로 읽어요 */}
+            <div className="flex items-end gap-6 sm:gap-8">
               <HaenyeoImo />
               {/* 구름 모양 말풍선: 뭉게뭉게 테두리는 SVG(늘어나도 선 두께는 그대로), 꼬리는 이모 쪽으로 작은 구름 방울 둘 */}
               <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 items-center gap-2 keep-ko px-9 py-8 font-round text-lg leading-snug">
@@ -79,6 +81,8 @@ export function Manners({ t }: { t: UiText }) {
                   <span lang="ko">{HAENYEO_IMO_LINE}</span>
                   <span className="mt-0.5 font-kid text-[13px] text-kid-ink/70">{t.badge}</span>
                 </span>
+                {/* 해녀 할머니 목소리로 듣기 */}
+                <HaenyeoImoListen label={t.listen} />
                 <span aria-hidden="true" className="absolute -left-4 bottom-2 h-4 w-4 rounded-full border-[2.5px] border-kid-ink bg-white" />
                 <span aria-hidden="true" className="absolute -left-7 -bottom-2 h-2.5 w-2.5 rounded-full border-2 border-kid-ink bg-white" />
               </p>
