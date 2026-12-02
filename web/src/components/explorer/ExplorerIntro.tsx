@@ -54,7 +54,7 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
         {/* 말풍선 — 동글동글한 모양 + 꼬불 꼬리 + 반짝 별 · 하트 */}
         <p
           id="intro-hello"
-          className="intro-pop relative mt-7 max-w-[440px] break-keep rounded-[32px] border-[3px] border-kid-ink bg-white px-6 py-4 text-center font-round text-lg leading-snug shadow-pop-lg sm:text-xl"
+          className="intro-pop relative mt-7 max-w-[440px] keep-ko rounded-[32px] border-[3px] border-kid-ink bg-white px-6 py-4 text-center font-round text-lg leading-snug shadow-pop-lg sm:text-xl"
         >
           {t.introHello}
           {/* 🔊 바당이 말 듣기 — 브라우저는 누르기 전엔 말을 못 하게 해서, 단추로 들려줘요.

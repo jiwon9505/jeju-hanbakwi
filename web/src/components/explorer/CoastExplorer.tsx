@@ -88,7 +88,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-orange text-lg text-white">
                   {selected + 1}
                 </span>
-                <h3 className="min-w-0 break-keep font-display text-[clamp(24px,7vw,32px)] leading-tight">
+                <h3 className="min-w-0 keep-ko font-display text-[clamp(24px,7vw,32px)] leading-tight">
                   {sel.name[lang]}
                   {/* 다른 언어에서는 소리 나는 대로 적은 이름 옆에 원래 한국어 이름을 작게 */}
                   {lang !== "ko" && <span lang="ko" className="ml-2 font-kid text-base font-normal text-kid-ink/70">{sel.name.ko}</span>}

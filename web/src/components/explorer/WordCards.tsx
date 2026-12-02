@@ -45,7 +45,7 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
               <span className="rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{w.place[lang]}</span>
             </div>
             {/* 제주어 낱말은 번역하지 않고 한국어로 크게, 아래에 그 언어로 읽는 법 */}
-            <div lang="ko" className="font-display text-[64px] leading-[0.95] tracking-tight">
+            <div lang="ko" className="font-display text-[64px] leading-[0.95]">
               <span key={pump?.word === w.word ? pump.n : 0} className={`inline-block ${pump?.word === w.word ? "crew-pump" : ""}`}>
                 {w.word}
               </span>

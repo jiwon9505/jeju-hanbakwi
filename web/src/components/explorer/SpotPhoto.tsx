@@ -21,7 +21,8 @@ export function SpotPhoto({ status, photo, alt, t }: { status: LoadStatus; photo
         <Image src={photo.url} alt={alt} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover" />
       </div>
       <figcaption className="text-right text-[13px] text-kid-ink/70">
-        {t.photoBy}: {photo.credit} ·{" "}
+        {/* 우리가 직접 그린 그림(/coast/… 상대 경로)은 출처 글을 고른 언어로, 다른 사진은 저작자 이름 그대로 */}
+        {t.photoBy}: {photo.url.startsWith("/") ? t.photoOwn : photo.credit} ·{" "}
         <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline">
           {photo.license}
         </a>

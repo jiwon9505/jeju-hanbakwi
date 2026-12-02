@@ -69,7 +69,7 @@ export function Manners({ t }: { t: UiText }) {
             <div role="img" aria-label={t.badge} className="flex items-end gap-6 sm:gap-8">
               <HaenyeoImo />
               {/* 구름 모양 말풍선: 뭉게뭉게 테두리는 SVG(늘어나도 선 두께는 그대로), 꼬리는 이모 쪽으로 작은 구름 방울 둘 */}
-              <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 items-center gap-2 break-keep px-9 py-8 font-round text-lg leading-snug">
+              <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 items-center gap-2 keep-ko px-9 py-8 font-round text-lg leading-snug">
                 <CloudShape />
                 {/* 휴대폰에서는 말풍선이 좁아 제주어 글이 들어갈 자리를 위해 작은 그림을 숨겨요 */}
                 <span className="relative hidden sm:inline-flex">

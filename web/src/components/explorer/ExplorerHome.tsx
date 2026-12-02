@@ -61,10 +61,10 @@ export function ExplorerHome() {
             {/* 휴대폰: 메뉴 네 칸이 한 줄(칸 안에서만 글이 줄바꿈), 그 아래 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <nav aria-label={t.navLabel} className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:gap-1.5">
-                <a href="#coast" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navCoast}</a>
-                <a href="#words" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navWords}</a>
-                <a href="#sealife" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navSea}</a>
-                <a href="#manners" className="flex min-h-11 items-center justify-center break-keep rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5 bg-kid-ink text-white">{t.navManners}</a>
+                <a href="#coast" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navCoast}</a>
+                <a href="#words" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navWords}</a>
+                <a href="#sealife" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5">{t.navSea}</a>
+                <a href="#manners" className="flex min-h-11 items-center justify-center keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:px-3.5 sm:py-2.5 bg-kid-ink text-white">{t.navManners}</a>
               </nav>
               <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />

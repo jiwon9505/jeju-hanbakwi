@@ -126,7 +126,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
       <p className="mt-3 text-[13px] text-kid-ink/70">
         {t.quizRemind}{" "}
         <a href={data.source_url} target="_blank" rel="noreferrer" className="underline">
-          {t.quizSource}: {data.law}
+          {t.quizSource}: <span lang="ko">{data.law}</span>
         </a>
       </p>
     </div>
