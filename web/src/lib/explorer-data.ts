@@ -482,9 +482,12 @@ export const KID_FOOD_PLACES: KidFoodPlace[] = [
   { dish: "맑은 해장국", name: "함덕골목", query: "함덕골목 해장국", perks: [],
     area: { ko: "제주시 조천읍 · 함덕", en: "Hamdeok, Jocheon (Jeju City)", ja: "済州市・咸徳", zh: "濟州市 咸德" },
     note: { ko: "다대기를 빼 달라고 하면 맑은 국물로 줘요(후기). 아기 의자는 확인 못 했어요", en: "Ask for no dadaegi and you get clear broth (reviews). High chair not confirmed", ja: "タデギ抜きを頼むと澄んだスープに（レビュー）。ベビーチェアは未確認", zh: "說不要辣醬就會給清湯（評論）。兒童椅未確認" } },
-  { dish: "메밀 국수", name: "저지면옥 본점", query: "저지면옥", perks: ["chair"],
+  { dish: "메밀 국수", name: "저지면옥 본점", query: "저지면옥 본점 한경면", perks: ["chair"],
     area: { ko: "제주시 한경면 저지리", en: "Jeoji, Hangyeong (Jeju City)", ja: "済州市・翰京面楮旨里", zh: "濟州市 翰京面 楮旨里" },
     note: { ko: "어른 식사를 시키면 36개월 미만 아기에게 곰탕 무료", en: "Order an adult meal and babies under 36 months get free beef bone soup", ja: "大人の食事を頼むと36か月未満の赤ちゃんにコムタン無料", zh: "點大人餐點，36個月以下寶寶可免費獲得牛骨湯" } },
+  { dish: "메밀 국수", name: "저지면옥 구제주점", query: "저지면옥 구제주점", perks: ["chair"],
+    area: { ko: "제주시 구산로 · 구제주", en: "Old downtown Jeju City (Gusan-ro)", ja: "済州市・旧済州（クサン路）", zh: "濟州市 舊濟州（九山路）" },
+    note: { ko: "본점의 분점. 36개월 미만 아기 곰탕 무료, 36개월부터 어린이 메뉴(한우 양지 곰탕 + 간장 달걀밥) 7,900원. 저녁 8시까지, 화요일 쉬어요", en: "Branch of the main shop. Free beef bone soup for babies under 36 months; kids' menu (beef soup with soy-sauce egg rice) 7,900 won from 36 months. Open till 8 pm, closed Tuesdays", ja: "本店の支店。36か月未満の赤ちゃんはコムタン無料、36か月からお子さまメニュー（韓牛コムタン＋醤油卵ごはん）7,900ウォン。夜8時まで、火曜定休", zh: "總店的分店。36個月以下寶寶牛骨湯免費，36個月起兒童餐（韓牛牛骨湯＋醬油蛋拌飯）7,900韓元。營業到晚上8點，週二公休" } },
   { dish: "고기국수", name: "영해식당", query: "영해식당 서귀포", perks: [], since: 1954,
     area: { ko: "서귀포시", en: "Seogwipo", ja: "西帰浦市", zh: "西歸浦市" },
     note: { ko: "도민이 아끼는 노포(에스콰이어). 고기국수 · 몸국. 아기 의자는 확인 못 했어요", en: "A locals' favorite old shop (Esquire). Pork noodle soup and momguk. High chair not confirmed", ja: "地元で愛される老舗（エスクァイア）。コギグクス・モムクク。ベビーチェアは未確認", zh: "當地人喜愛的老店（Esquire）。豬肉麵、海藻湯。兒童椅未確認" } },
@@ -500,6 +503,12 @@ export const KID_FOOD_PLACES: KidFoodPlace[] = [
   { dish: "초밥", name: "애월연어", query: "애월연어 애월", perks: ["chair"],
     area: { ko: "제주시 애월읍 유수암리", en: "Yusuam, Aewol (Jeju City)", ja: "済州市・涯月邑", zh: "濟州市 涯月邑" },
     note: { ko: "다이닝코드 4.9점(15명) · 어린이 정식(연어 · 소고기 주먹밥), 프라이빗 룸 · 넓은 테이블 자리, 회전초밥 아님", en: "DiningCode 4.9 (15 ratings); kids' set meals (salmon or beef rice balls), private room and roomy tables, not conveyor-belt", ja: "DiningCode 4.9点（15人）・お子さま定食（サーモン・牛肉おにぎり）、個室・広いテーブル席、回転寿司ではない", zh: "DiningCode 4.9分（15人）・兒童套餐（鮭魚、牛肉飯糰），有包廂和寬敞桌位，不是迴轉壽司" } },
+  { dish: "초밥", name: "스시도모다찌 칠성점", query: "스시도모다찌 칠성점", perks: [],
+    area: { ko: "제주시 관덕로 · 원도심", en: "Gwandeok-ro, old downtown Jeju City", ja: "済州市・観徳路（旧市街）", zh: "濟州市 觀德路（舊城區）" },
+    note: { ko: "다이닝코드 4.9점(6명) · 가족 외식 후기 · 와사비 없는 어린이 세트(새우 · 유부 · 계란 · 꽃등심 초밥). 가게가 작고 주차장이 없어 캐치테이블 줄서기 추천. 아기 의자는 확인 못 했어요", en: "DiningCode 4.9 (6 ratings), family reviews; wasabi-free kids' set (shrimp, tofu pocket, egg and beef sushi). Small shop with no parking, so join the CatchTable queue. High chair not confirmed", ja: "DiningCode 4.9点（6人）・家族の外食レビュー・わさび抜きお子さまセット（エビ・いなり・卵・牛ロース寿司）。店が小さく駐車場なし、CatchTableで順番待ちがおすすめ。ベビーチェアは未確認", zh: "DiningCode 4.9分（6人）・家庭聚餐評論・不加芥末的兒童套餐（蝦、豆皮、蛋、牛肉壽司）。店小沒有停車場，建議用 CatchTable 排隊。兒童椅未確認" } },
+  { dish: "초밥", name: "황금손가락", query: "황금손가락 초밥 제주", perks: [],
+    area: { ko: "제주시 노형 · 1100도로", en: "Nohyeong, on the 1100 Road (Jeju City)", ja: "済州市・老衡（1100道路）", zh: "濟州市 老衡（1100道路）" },
+    note: { ko: "다이닝코드 4.0점(8명) · 가족 외식 4 후기 · 어린이 초밥 10개 10,000원, 무료 주차, 밥 먹고 위층 카페에서 차 무료. 아기 의자는 확인 못 했어요", en: "DiningCode 4.0 (8 ratings), 4 family-meal reviews; kids' sushi (10 pieces) 10,000 won, free parking, free tea in the upstairs cafe after eating. High chair not confirmed", ja: "DiningCode 4.0点（8人）・家族の外食4件・お子さま寿司10貫10,000ウォン、無料駐車、食後は上の階のカフェでお茶無料。ベビーチェアは未確認", zh: "DiningCode 4.0分（8人）・家庭聚餐4則評論・兒童壽司10貫10,000韓元，免費停車，飯後可在樓上咖啡廳免費喝茶。兒童椅未確認" } },
 ];
 
 /**
@@ -543,13 +552,23 @@ export const KID_BENEFIT_PLACES: { group: BenefitGroup; name: string; query: str
     },
   },
   {
-    group: "restaurant", name: "저지면옥 본점", query: "저지면옥",
+    group: "restaurant", name: "저지면옥 본점", query: "저지면옥 본점 한경면",
     area: { ko: "제주시 한경면 저지리 · 순메밀", en: "Jeoji, Hangyeong (pure buckwheat noodles)", ja: "済州市・楮旨里（十割そば）", zh: "濟州市 楮旨里（純蕎麥麵）" },
     benefit: {
       ko: "어른 식사를 시키면 36개월 미만 아기에게 곰탕 무료. 아기 의자",
       en: "Order an adult meal and babies under 36 months get free beef bone soup. High chair",
       ja: "大人の食事を頼むと36か月未満の赤ちゃんにコムタン無料。ベビーチェア",
       zh: "點大人餐點，36個月以下寶寶可免費獲得牛骨湯。兒童椅",
+    },
+  },
+  {
+    group: "restaurant", name: "저지면옥 구제주점", query: "저지면옥 구제주점",
+    area: { ko: "제주시 구산로 · 구제주", en: "Old downtown Jeju City (Gusan-ro)", ja: "済州市・旧済州（クサン路）", zh: "濟州市 舊濟州（九山路）" },
+    benefit: {
+      ko: "36개월 미만 아기 곰탕 무료, 36개월부터 어린이 메뉴 7,900원. 아기 의자",
+      en: "Free beef bone soup for babies under 36 months; kids' menu 7,900 won from 36 months. High chair",
+      ja: "36か月未満の赤ちゃんはコムタン無料、36か月からお子さまメニュー7,900ウォン。ベビーチェア",
+      zh: "36個月以下寶寶牛骨湯免費，36個月起兒童餐7,900韓元。兒童椅",
     },
   },
   {
