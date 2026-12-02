@@ -121,7 +121,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
           <span>{t.seaMethod}</span>
           {view === "benthos" && <span>{t.seaCatchNote}</span>}
           {view === "fish" && <span>{t.seaFishNote}</span>}
-          {t.seaKoNames && <span>{t.seaKoNames}</span>}
+          {t.seaNameNote && <span>{t.seaNameNote}</span>}
           <a href="https://www.data.go.kr/data/15110776/fileData.do" target="_blank" rel="noreferrer" className="underline">
             {t.seaSource}
           </a>
