@@ -106,4 +106,11 @@ void main() {
     expect(c.closedSeasonName('소라', '구쟁기', Lang.en), 'Turban shell (gujaengi)');
     expect(c.closedSeasonName('전복', null, Lang.zh), '鮑魚');
   });
+
+  test('하단 탭 그림 다섯 장이 있고, pubspec.yaml 에 assets/nav/ 가 적혀 있어요', () {
+    for (final name in ['home', 'map', 'words', 'sea', 'promise']) {
+      expect(File('assets/nav/$name.svg').existsSync(), isTrue, reason: name);
+    }
+    expect(File('pubspec.yaml').readAsStringSync(), contains('- assets/nav/'));
+  });
 }

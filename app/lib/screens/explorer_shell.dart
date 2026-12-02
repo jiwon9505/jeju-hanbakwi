@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_scope.dart';
 import '../brand.dart';
@@ -25,11 +26,12 @@ class ExplorerShell extends StatelessWidget {
         final lang = shell.lang;
         final t = scope.content.ui(lang);
         final tabs = [
-          (icon: Icons.home_outlined, on: Icons.home, label: Brand.homeTab[lang]!),
-          (icon: Icons.map_outlined, on: Icons.map, label: t['navCoast']),
-          (icon: Icons.style_outlined, on: Icons.style, label: t['navWords']),
-          (icon: Icons.set_meal_outlined, on: Icons.set_meal, label: t['navSea']),
-          (icon: Icons.verified_user_outlined, on: Icons.verified_user, label: t['navManners']),
+          // 그림은 assets/nav/*.svg — 웹 그림처럼 굵은 테두리에 웃는 얼굴(초가집 · 지도 · 말풍선 · 물고기 · 하트)
+          (icon: 'home', label: Brand.homeTab[lang]!),
+          (icon: 'map', label: t['navCoast']),
+          (icon: 'words', label: t['navWords']),
+          (icon: 'sea', label: t['navSea']),
+          (icon: 'promise', label: t['navManners']),
         ];
         return Scaffold(
           appBar: AppBar(
@@ -71,7 +73,11 @@ class ExplorerShell extends StatelessWidget {
               },
               destinations: [
                 for (final tab in tabs)
-                  NavigationDestination(icon: Icon(tab.icon), selectedIcon: Icon(tab.on), label: tab.label),
+                  NavigationDestination(
+                    icon: _NavIcon(tab.icon),
+                    selectedIcon: _NavIcon(tab.icon, selected: true),
+                    label: tab.label,
+                  ),
               ],
             ),
           ),
@@ -79,6 +85,25 @@ class ExplorerShell extends StatelessWidget {
       },
     );
   }
+}
+
+/// 하단 탭 그림. 고른 탭은 조금 크게 '퐁' 하고 커져요. 이름은 탭 글자가 읽어 주므로 그림은 읽지 않습니다.
+class _NavIcon extends StatelessWidget {
+  const _NavIcon(this.name, {this.selected = false});
+  final String name;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 32, end: selected ? 38 : 32),
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutBack,
+        // 자리는 늘 38 로 두어, 그림이 커져도 아래 탭 글자가 밀려 내려가지 않게 합니다.
+        builder: (context, size, _) => SizedBox.square(
+          dimension: 38,
+          child: Center(child: SvgPicture.asset('assets/nav/$name.svg', width: size, height: size, excludeFromSemantics: true)),
+        ),
+      );
 }
 
 /// 머리의 주황 별(웹 헤더의 별 모양 로고)
