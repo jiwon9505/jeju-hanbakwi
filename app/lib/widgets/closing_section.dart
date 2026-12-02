@@ -1,10 +1,9 @@
-// 맨 끝 마무리(웹 ClosingSection) — ① 꼬마 탐험대 여행 정리(누르면 그 탭으로) ② 바당이의 마무리 인사(🔊 듣기)
-// ③ 제주에서 궁금하거나 도움이 필요할 때 연락처. 번호는 공식 누리집에서 확인한 것만(content.json 의 contacts).
+// 맨 끝 마무리(웹 ClosingSection) — ① 바당이의 손하트 마무리 인사(🔊 듣기)
+// ② 제주에서 궁금하거나 도움이 필요할 때 연락처. 번호는 공식 누리집에서 확인한 것만(content.json 의 contacts).
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
-import '../logic/explorer_logic.dart';
 import '../models/lang.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
@@ -18,62 +17,15 @@ class ClosingSection extends StatelessWidget {
     final scope = AppScope.of(context);
     final c = scope.content;
     final t = c.ui(lang);
-    final steps = closingSteps(t);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ① 여행 정리 — 웹은 그 자리로 내려가고, 앱은 그 탭으로 바꿉니다.
-        Text('🧭 ${t['byeTitle']}', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, height: 1.2)),
-        const SizedBox(height: 8),
-        Text(t['byeLead'], style: TextStyle(fontSize: 17, height: 1.5, color: KidColors.ink.withValues(alpha: 0.8))),
-        const SizedBox(height: 14),
-        for (var i = 0; i < steps.length; i++) ...[
-          Semantics(
-            button: true,
-            child: GestureDetector(
-              onTap: () => scope.shell.goTab(steps[i].tab),
-              child: KidBox(
-                radius: 16,
-                pop: true,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(color: KidColors.ink, shape: BoxShape.circle),
-                      child: Text('${i + 1}', style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700)),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('${steps[i].icon} ${steps[i].title}',
-                              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, height: 1.25)),
-                          const SizedBox(height: 2),
-                          Text(steps[i].desc,
-                              style: TextStyle(fontSize: 15, height: 1.35, color: KidColors.ink.withValues(alpha: 0.75))),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
-
-        // ② 바당이 마무리 인사
-        const SizedBox(height: 18),
+        // ① 바당이 마무리 인사 — 손하트 자세
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const ExcludeSemantics(child: KidArt('intro_kid', width: 96)),
+            const ExcludeSemantics(child: KidArt('intro_kid_heart', width: 96)),
             const SizedBox(width: 6),
             Expanded(
               child: Padding(
@@ -105,7 +57,7 @@ class ClosingSection extends StatelessWidget {
           ],
         ),
 
-        // ③ 도움이 필요할 때
+        // ② 도움이 필요할 때
         const SizedBox(height: 8),
         KidBox(
           pop: true,

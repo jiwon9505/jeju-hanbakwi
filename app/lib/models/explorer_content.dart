@@ -238,6 +238,7 @@ class ExplorerContent {
               desc: o['desc'] as String,
             ),
         ],
+        haenyeoImoLine = j['haenyeoImoLine'] as String,
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
             e.key: KidPlace(
@@ -287,6 +288,9 @@ class ExplorerContent {
   final List<OfficialLink> officialLinks;
   final List<PloggingLink> ploggingLinks;
   final List<Contact> contacts;
+
+  /// 해녀 이모의 제주어 말풍선(번역하지 않고 그대로, 뜻은 ui 의 badge)
+  final String haenyeoImoLine;
   final Map<String, KidPlace> kidPlaces;
   final Map<String, Nearby> nearby;
   final Map<String, Localized> kidKindText;

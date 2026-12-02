@@ -8,6 +8,7 @@ import '../../models/lang.dart';
 import '../../theme.dart';
 import '../../widgets/beach_game_view.dart';
 import '../../widgets/closing_section.dart';
+import '../../widgets/cloud_bubble.dart';
 import '../../widgets/kid_ui.dart';
 import '../../widgets/plogging_guide.dart';
 
@@ -36,26 +37,29 @@ class MannersTab extends StatelessWidget {
         const SizedBox(height: 20),
         SectionHead(label: t['sec5Label'], title: t['sec3Title']),
         const SizedBox(height: 12),
-        // 바당이가 말풍선으로 "눈으로만 감상해 주세요"라고 말해요
+        // 해녀 이모가 테왁 옆에서 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요).
+        // 제주어 말은 번역하지 않고 어느 언어 화면에서나 그대로 둡니다(웹과 같음).
         Semantics(
           label: t['badge'],
+          excludeSemantics: true,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const KidArt('intro_kid', width: 96),
-              const SizedBox(width: 6),
+              const KidArt('haenyeo_imo', width: 96),
+              const SizedBox(width: 30),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 48),
-                  child: KidBox(
-                    radius: 18,
-                    pop: true,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                    child: Row(children: [
-                      const KidArt('look_only', width: 52),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(t['badge'], style: const TextStyle(fontSize: 17, height: 1.3))),
-                    ]),
+                  padding: const EdgeInsets.only(bottom: 40),
+                  child: CloudBubble(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(c.haenyeoImoLine, style: const TextStyle(fontSize: 17, height: 1.3, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 2),
+                        Text(t['badge'], style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -136,19 +136,25 @@ void main() {
     await scrollTo(tester, find.text('세이브제주바다'));
     await scrollTo(tester, find.textContaining('주운 쓰레기는 나눠서'));
 
-    // 그다음 지킬 것(핵심 구성 5)과 공식 링크
+    // 그다음 지킬 것(핵심 구성 5): 해녀 이모의 제주어 구름 말풍선과 공식 링크
     await scrollTo(tester, find.text('바다에서 지킬 것'));
     expect(find.text('핵심 구성 5'), findsOneWidget);
+    await scrollTo(tester, find.text(content.haenyeoImoLine));
     await scrollTo(tester, find.text('기상청 날씨누리'));
 
-    // 맨 끝 마무리: 연락처, 바당이 말 듣기, 여행 정리를 누르면 그 탭으로
-    await scrollTo(tester, find.text('119'));
-    expect(find.text('112'), findsOneWidget);
+    // 맨 끝 마무리: 바당이 손하트 인사 듣기, 연락처(여행 정리는 웹에서 빠짐)
+    expect(find.textContaining('여행 정리'), findsNothing);
     await scrollTo(tester, find.byTooltip('바당이 말 듣기'));
     await tester.tap(find.byTooltip('바당이 말 듣기'));
     expect(speaker.spoken.last, contains('또 만나'));
-    await scrollTo(tester, find.text('🗺️ 해안 지도'));
-    await tester.tap(find.text('🗺️ 해안 지도'));
+    await scrollTo(tester, find.text('119'));
+    expect(find.text('112'), findsOneWidget);
+
+    // 위로 올라가 플로깅의 '해안 지도에서 위치 보기'를 누르면 해안 지도 탭으로
+    final mapLink = find.text('해안 지도에서 위치 보기 ›');
+    await tester.scrollUntilVisible(mapLink, -300, scrollable: find.byType(Scrollable).hitTestable().first);
+    await tester.pumpAndSettle();
+    await tester.tap(mapLink);
     await tester.pumpAndSettle();
     expect(find.text('핵심 구성 1'), findsOneWidget);
   });

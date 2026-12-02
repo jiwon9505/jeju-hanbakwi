@@ -78,6 +78,7 @@ const content = {
   officialLinks: data.OFFICIAL_LINKS,
   ploggingLinks: data.PLOGGING_LINKS,
   contacts: data.CONTACTS,
+  haenyeoImoLine: data.HAENYEO_IMO_LINE,
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,
@@ -116,6 +117,16 @@ const { IntroBoat } = await load("components/explorer/IntroBoat.mjs");
 const { IntroKid } = await load("components/explorer/IntroKid.mjs");
 art.intro_boat = h(IntroBoat);
 art.intro_kid = h(IntroKid);
+art.intro_kid_heart = h(IntroKid, { pose: "heart" }); // 마무리 인사: 손하트
+// 해녀 이모(지킬 것 구역): 웹 Manners.tsx 의 HaenyeoImo 와 같은 그림 — 테왁 옆에서 손 흔드는 삼춘
+const { Samchun, Tewak } = await load("components/explorer/haenyeo/Samchun.mjs");
+art.haenyeo_imo = h(
+  "svg",
+  { viewBox: "-62 -54 104 106", xmlns: "http://www.w3.org/2000/svg" },
+  h("ellipse", { cx: -8, cy: 46, rx: 44, ry: 5, fill: "var(--color-kid-ink)", opacity: 0.12 }),
+  h(Tewak, { x: -38, y: 8, s: 0.8 }),
+  h(Samchun, { x: 10, y: 44, wave: true }),
+);
 const { BeachItemArt } = await load("components/explorer/BeachItems.mjs");
 for (const kind of Object.keys(i18n.BEACH_ITEM_TEXT)) art[`beach_${kind}`] = h(BeachItemArt, { kind });
 const { ToolSticker } = await load("components/explorer/HaenyeoToolStickers.mjs");

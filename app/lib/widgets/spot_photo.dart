@@ -54,7 +54,7 @@ class SpotPhotoView extends StatelessWidget {
         GestureDetector(
           onTap: link == null ? null : () => launchUrl(link, mode: LaunchMode.externalApplication),
           child: Text(
-            '${t['photoBy']}: ${p.credit} · ${p.license}',
+            photoCredit(p, t),
             style: TextStyle(
               fontSize: 13,
               color: KidColors.muted,
