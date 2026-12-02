@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="쇠소깍 바위 계곡의 초록 물과 전통 배 테우 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(-240 -14)"><circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/></g>
+<path d="M250 130 L390 130 L560 370 L80 370 Z" fill="#6fe6c8"/>
+<path d="M-10 70 L250 130 L80 370 H-10 Z" fill="#e6e6e6"/>
+<path d="M650 70 L390 130 L560 370 H650 Z" fill="#e6e6e6"/>
+<path d="M60 160 L150 190 M40 250 L110 270 M580 160 L490 190 M600 250 L530 270" fill="none" stroke-width="4"/>
+<circle cx="40" cy="70" r="28" fill="#c6ff1a"/><circle cx="100" cy="86" r="24" fill="#c6ff1a"/><circle cx="160" cy="104" r="20" fill="#c6ff1a"/>
+<circle cx="600" cy="70" r="28" fill="#c6ff1a"/><circle cx="540" cy="86" r="24" fill="#c6ff1a"/><circle cx="480" cy="104" r="20" fill="#c6ff1a"/>
+<path d="M270 200 q15 -8 30 0 t30 0 M300 330 q20 -10 40 0 t40 0" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M220 270 L400 270 L430 300 L190 300 Z" fill="#ff8a00"/>
+<path d="M250 270 L240 300 M290 270 L285 300 M330 270 L330 300 M370 270 L375 300" fill="none" stroke-width="4"/>
+<circle cx="310" cy="222" r="13" fill="#ffd21a"/>
+<path d="M310 235 V268 M310 248 L340 238 M352 214 L328 300" fill="none"/>
+</g>
+</svg>

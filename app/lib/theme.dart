@@ -1,107 +1,71 @@
 import 'package:flutter/material.dart';
 
-/// 디자인 토큰(docs/design.md). 이 값 몇 개만 바꾸면 브랜드 색이 통째로 바뀝니다.
-class AppColors {
-  static const primary = Color(0xFFF26B1D); // 감귤 오렌지: 주요 버튼, 선택된 칩
-  static const primaryDark = Color(0xFFD4560F); // 눌림
-  static const secondary = Color(0xFF0F766E); // 바다 틸: 태그, 링크
-  static const ink = Color(0xFF1F2430); // 본문 글자
-  static const muted = Color(0xFF6B7280); // 보조 글자
-  static const line = Color(0xFFE7E2DA); // 테두리
-  static const sand = Color(0xFFFAF7F2); // 페이지 바탕
-  static const surface = Color(0xFFFFFFFF); // 카드 바탕
+/// 디자인 토큰. 웹 globals.css 의 --color-kid-* 와 같은 값입니다(docs/design.md 의 '꼬마 탐험대' 표).
+/// 색은 이 한 곳에서만 정의하고, 화면에서는 KidColors.xxx 로만 씁니다.
+class KidColors {
+  static const ink = Color(0xFF141414); // 굵은 테두리 · 글자
+  static const orange = Color(0xFFFF4D12); // 주요 버튼 · 강조
+  static const tangerine = Color(0xFFFF8A00);
+  static const yellow = Color(0xFFFFD21A); // 동쪽 해안
+  static const mint = Color(0xFF6FE6C8); // 북쪽 해안
+  static const coral = Color(0xFFFF7A45); // 남쪽 해안
+  static const lime = Color(0xFFC6FF1A); // 서쪽 해안
+  static const blue = Color(0xFF3D8BFF);
+  static const sky = Color(0xFFF4FBFF); // 지도 구역 바탕
+  static const seaLight = Color(0xFFD8F0FF);
+  static const yellowLight = Color(0xFFFFF6CC);
+  static const mintLight = Color(0xFFE3FAF3);
+  static const coralLight = Color(0xFFFFE4D8);
+  static const limeLight = Color(0xFFF1FFC4);
+  static const gray = Color(0xFFE6E6E6); // 고르지 않은 권역
+  static const red = Color(0xFFE5262B); // 금지 표시
+  static const sand = Color(0xFFE9C98F); // 쓰레기 줍기 모래밭
+
+  /// 보조 글자(웹의 text-kid-ink/70)
+  static Color get muted => ink.withValues(alpha: 0.7);
 }
 
-class AppRadius {
-  static const double card = 16;
+class KidRadius {
+  static const double card = 22;
+  static const double box = 14;
   static const double pill = 999;
 }
 
+/// 굵은 테두리 두께(웹의 border-[2.5px])
+const double kidBorder = 2.5;
+
+/// 웹의 shadow-pop(4px 4px 0 검정) — 오려 붙인 스티커처럼 보이게 하는 그림자
+const List<BoxShadow> kidPop = [BoxShadow(color: KidColors.ink, offset: Offset(4, 4))];
+
 ThemeData buildTheme() {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    brightness: Brightness.light,
-  ).copyWith(
-    primary: AppColors.primary,
-    secondary: AppColors.secondary,
-    surface: AppColors.surface,
-    onSurface: AppColors.ink,
-    outline: AppColors.line,
+  final scheme = ColorScheme.fromSeed(seedColor: KidColors.orange, brightness: Brightness.light).copyWith(
+    primary: KidColors.orange,
+    onPrimary: Colors.white,
+    secondary: KidColors.blue,
+    surface: Colors.white,
+    onSurface: KidColors.ink,
+    outline: KidColors.ink,
   );
-  const pill = StadiumBorder();
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: AppColors.sand,
+    scaffoldBackgroundColor: Colors.white,
     // 글꼴은 앱에 함께 넣은 Pretendard 를 씁니다. (pubspec.yaml 의 fonts)
+    // 일본어 · 중국어 글자는 Pretendard 에 없어 기기의 글꼴로 자연스럽게 바뀝니다.
     fontFamily: 'Pretendard',
-    // textTheme 은 따로 주지 않습니다. (기본 글자색은 위 colorScheme 의 onSurface 에서 옵니다)
-    // Typography.xxx 를 넣으면 그 안의 Roboto 글꼴이 fontFamily 를 덮어써 한글 너비가 틀어집니다.
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.sand,
-      foregroundColor: AppColors.ink,
+      backgroundColor: Colors.white,
+      foregroundColor: KidColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
-    ),
-    cardTheme: CardThemeData(
-      color: AppColors.surface,
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        side: const BorderSide(color: AppColors.line),
-      ),
-    ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(pill),
-        backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.pressed) ? AppColors.primaryDark : AppColors.primary,
-        ),
-        foregroundColor: const WidgetStatePropertyAll(Colors.white),
-        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20, vertical: 14)),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ButtonStyle(
-        shape: const WidgetStatePropertyAll(pill),
-        side: const WidgetStatePropertyAll(BorderSide(color: AppColors.line)),
-        foregroundColor: const WidgetStatePropertyAll(AppColors.ink),
-        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20, vertical: 14)),
-      ),
-    ),
-    chipTheme: ChipThemeData(
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.line)),
-      backgroundColor: AppColors.surface,
-      selectedColor: AppColors.primary,
-      // 칩 글자 스타일에는 글꼴과 크기를 꼭 함께 적습니다.
-      // 색만 적으면 칩이 기본 글꼴로 너비를 재서, 웹 실행에서 한글이 잘려 보입니다.
-      labelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.ink),
-      secondaryLabelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: Colors.white),
-      checkmarkColor: Colors.white,
-      showCheckmark: false,
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: AppColors.surface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: const BorderSide(color: AppColors.line),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: const BorderSide(color: AppColors.line),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        borderSide: const BorderSide(color: AppColors.primary, width: 2),
-      ),
+      shape: Border(bottom: BorderSide(color: KidColors.ink, width: kidBorder)),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.surface,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.15),
+      backgroundColor: Colors.white,
+      indicatorColor: KidColors.yellow,
+      labelTextStyle: const WidgetStatePropertyAll(
+        TextStyle(fontFamily: 'Pretendard', fontSize: 12, fontWeight: FontWeight.w700, color: KidColors.ink),
+      ),
     ),
   );
 }

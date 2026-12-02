@@ -1,0 +1,80 @@
+// 꼬마 탐험대 화면의 계산(웹 lib/explorer.ts · explorer-nearby.ts · coast-spots.ts 와 같은 규칙).
+// 화면 없이 테스트할 수 있게 순수 함수로 모았습니다.
+import '../models/explorer_content.dart';
+import '../models/lang.dart';
+import '../models/server_data.dart';
+
+/// 고른 번호가 목록 길이를 넘지 않게 맞춥니다(권역을 바꿨을 때 대비).
+int clampIndex(int index, int length) {
+  if (length <= 0) return 0;
+  return index.clamp(0, length - 1);
+}
+
+/// "서쪽 해안 명소 7곳" 같은 목록 제목
+String spotListTitle(ExplorerContent c, Region region, int count, Lang lang) {
+  final name = c.regionText(region, lang, 1);
+  return switch (lang) {
+    Lang.ko => '$name 명소 $count곳',
+    Lang.en => '$name · $count spots',
+    Lang.ja => '$name・$countか所',
+    Lang.zh => '$name・$count處',
+  };
+}
+
+/// "바당 미션" / "Badang mission" — 미션 이름은 소리 나는 대로
+String missionLabel(ExplorerContent c, String mission, Lang lang) {
+  final name = c.missionName[mission]?.of(lang) ?? mission;
+  return '$name ${c.ui(lang)['missionWord']}';
+}
+
+/// 바다 낱말의 읽는 법. 한국어 화면에서는 따로 붙이지 않습니다.
+String wordReading(ExplorerContent c, String word, Lang lang) {
+  if (lang == Lang.ko) return '';
+  for (final w in c.words) {
+    if (w.word == word) return w.reading.of(lang);
+  }
+  return '';
+}
+
+/// 크루가 누르면 하는 말: "나는 테왁이야! 혼저 옵서예!"
+/// 이름 끝 글자에 받침이 있으면 '이야', 없으면 '야'. 한글이 아니면 '야'.
+String introLine(String name, String greeting) {
+  final last = name.codeUnitAt(name.length - 1);
+  final isHangul = last >= 0xac00 && last <= 0xd7a3;
+  final hasFinal = isHangul && (last - 0xac00) % 28 != 0;
+  return '나는 $name${hasFinal ? '이야' : '야'}! $greeting';
+}
+
+/// 가까운 어린이 갈 곳까지의 직선거리 글
+String distanceLabel(double km, Lang lang) {
+  final n = km.toStringAsFixed(1);
+  return switch (lang) {
+    Lang.ko => '직선 약 ${n}km',
+    Lang.en => 'about $n km (straight line)',
+    Lang.ja => '直線で約${n}km',
+    Lang.zh => '直線約 $n 公里',
+  };
+}
+
+/// 해안 명소 사진 정보 — 네 칸이 다 있을 때만(출처 없이 사진을 보여 주지 않으려고).
+typedef SpotPhoto = ({String url, String credit, String license, String sourceUrl});
+
+/// 한국어 이름으로 사진을 찾습니다.
+SpotPhoto? photoFor(String nameKo, List<CoastSpot> list) {
+  for (final s in list) {
+    if (s.name != nameKo) continue;
+    final url = s.imageUrl, credit = s.imageCredit, license = s.imageLicense, source = s.imageSourceUrl;
+    if (url == null || credit == null || license == null || source == null) return null;
+    if (url.isEmpty || credit.isEmpty || license.isEmpty || source.isEmpty) return null;
+    return (url: url, credit: credit, license: license, sourceUrl: source);
+  }
+  return null;
+}
+
+/// 서버가 알려 준 그림 주소를 앱에서 열 곳으로 바꿉니다.
+/// `/coast/C001.svg` 처럼 `/` 로 시작하는 웹 그림은 앱에 함께 넣은 assets/coast/ 에서 읽습니다
+/// (웹 서버를 켜지 않아도 그림이 나오게). `https://…` 는 그대로 인터넷에서 받습니다.
+({bool isAsset, String path}) imageSource(String url) {
+  if (url.startsWith('/')) return (isAsset: true, path: 'assets${url.split('?').first}');
+  return (isAsset: false, path: url);
+}

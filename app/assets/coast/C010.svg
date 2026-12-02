@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="중문색달해수욕장의 큰 파도와 서핑하는 아이, 여러 색 모래 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M470 150 L520 110 L600 120 L650 100 V300 L470 300 Z" fill="#e6e6e6"/>
+<path d="M500 160 V280 M540 150 V280 M580 140 V280 M620 130 V280" fill="none" stroke-width="4"/>
+<path d="M-10 180 Q120 90 250 110 Q340 125 350 190 Q310 160 280 185 Q265 215 300 240 L650 260 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M60 150 q15 -15 30 0 q15 -15 30 0 q15 -15 30 0 q15 -15 30 0 q15 -15 30 0" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M346 184 Q310 160 284 182" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M120 245 L250 205 Q275 200 262 222 L140 262 Q110 262 120 245 Z" fill="#ff4d12"/>
+<path d="M150 245 L240 218" fill="none" stroke="#ffd21a" stroke-width="5"/>
+<circle cx="200" cy="160" r="14" fill="#ff8a00"/>
+<path d="M200 174 V205 M200 186 L176 176 M200 186 L226 172 M200 205 L186 230 M200 205 L218 222" fill="none"/>
+<path d="M-10 300 Q160 275 330 300 T660 300 V370 H-10 Z" fill="#fff6cc"/>
+<g stroke="none"><circle cx="60" cy="330" r="7" fill="#ff7a45"/><circle cx="130" cy="345" r="7" fill="#141414"/><circle cx="220" cy="325" r="7" fill="#3d8bff"/><circle cx="300" cy="345" r="7" fill="#ff8a00"/><circle cx="390" cy="328" r="7" fill="#6fe6c8"/><circle cx="470" cy="346" r="7" fill="#ff7a45"/><circle cx="560" cy="330" r="7" fill="#141414"/></g>
+</g>
+</svg>

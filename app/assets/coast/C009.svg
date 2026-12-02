@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="파도가 깎은 층층의 용머리해안 절벽과 바닷가 길 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="560" cy="70" r="36" fill="#ffd21a"/><circle cx="548" cy="64" r="3" fill="#141414" stroke="none"/><circle cx="572" cy="64" r="3" fill="#141414" stroke="none"/><path d="M548 80 q12 10 24 0" fill="none" stroke-width="4"/>
+<path d="M-10 230 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M-10 280 L20 130 Q140 90 260 110 Q380 130 450 180 L480 290 Z" fill="#ffe4d8"/>
+<path d="M12 170 Q200 130 462 214 M6 200 Q200 165 468 236 M2 230 Q200 200 472 260" fill="none" stroke-width="4"/>
+<path d="M14 164 Q200 124 458 206 L462 214 Q200 132 12 172 Z" fill="#ff8a00" stroke-width="3"/>
+<path d="M4 224 Q200 194 470 254 L472 262 Q200 202 2 232 Z" fill="#ffd21a" stroke-width="3"/>
+<path d="M-10 290 L480 292 L500 312 L-10 316 Z" fill="#fff6cc"/>
+<circle cx="200" cy="262" r="10" fill="#ff8a00"/>
+<path d="M200 272 V292 M200 280 L190 288 M200 280 L210 288" fill="none" stroke-width="5"/>
+<circle cx="240" cy="258" r="13" fill="#3d8bff"/>
+<path d="M240 271 V292 M240 280 L228 288 M240 280 L252 288" fill="none" stroke-width="5"/>
+<path d="M520 270 q20 -10 40 0 t40 0 M100 340 q20 -10 40 0 t40 0 M400 340 q20 -10 40 0 t40 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+</g>
+</svg>

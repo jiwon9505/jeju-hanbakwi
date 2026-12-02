@@ -1,75 +1,83 @@
 import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
-import 'auth/ai_key_store.dart';
-import 'auth/auth_service.dart';
-import 'auth/favorites_store.dart';
+import 'controllers/load_controller.dart';
+import 'models/explorer_content.dart';
+import 'models/lang.dart';
+import 'models/server_data.dart';
+import 'speech.dart';
 
-/// 탐색 탭에 "이 조건으로 검색해 줘" 하고 전달하는 요청.
-/// 같은 조건을 두 번 보내도 새 요청으로 보이도록 객체 자체를 비교합니다.
-class ExploreRequest {
-  final String? q;
-  final String? theme;
-  final bool? indoor;
-  const ExploreRequest({this.q, this.theme, this.indoor});
-}
-
-/// 탭 이동과 탭 사이 전달을 맡는 작은 컨트롤러.
+/// 탭 이동 · 시작 화면 · 고른 언어를 맡는 작은 컨트롤러.
 class ShellController extends ChangeNotifier {
+  ShellController({this.introDone = false});
+
+  bool introDone;
   int tab = 0;
-  ExploreRequest? exploreRequest;
-  String? plannerPrefill;
-  int tripsRevision = 0; // 일정을 저장하면 올라가서 "내 여행"이 다시 불러옵니다.
+  Lang lang = Lang.ko;
+
+  void startExploring() {
+    introDone = true;
+    notifyListeners();
+  }
 
   void goTab(int index) {
     tab = index;
     notifyListeners();
   }
 
-  void goExplore({String? q, String? theme, bool? indoor}) {
-    exploreRequest = ExploreRequest(q: q, theme: theme, indoor: indoor);
-    tab = 1;
-    notifyListeners();
-  }
-
-  void goPlanner({String? prefill}) {
-    plannerPrefill = prefill;
-    tab = 2;
-    notifyListeners();
-  }
-
-  void tripsChanged() {
-    tripsRevision++;
+  void setLang(Lang next) {
+    lang = next;
     notifyListeners();
   }
 }
 
-/// 화면 어디서든 api · 로그인 · 찜 · 탭 컨트롤러를 꺼내 쓰게 해 주는 통로.
-/// (provider 같은 패키지 없이 Flutter 기본 InheritedWidget 만 씁니다.)
+/// 서버에서 받는 자료 세 가지. 앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다.
+class ExplorerData {
+  ExplorerData(ApiClient api)
+      : coastSpots = LoadController(api.getCoastSpots),
+        seaLife = LoadController(api.getSeaLife),
+        closedSeasons = LoadController(api.getClosedSeasons);
+
+  final LoadController<List<CoastSpot>> coastSpots;
+  final LoadController<List<SeaLifeStat>> seaLife;
+  final LoadController<ClosedSeasonList> closedSeasons;
+
+  void loadAll() {
+    coastSpots.load();
+    seaLife.load();
+    closedSeasons.load();
+  }
+
+  void dispose() {
+    coastSpots.dispose();
+    seaLife.dispose();
+    closedSeasons.dispose();
+  }
+}
+
+/// 화면 어디서든 문구 · 서버 자료 · 음성 · 탭 이동을 꺼내 쓰는 통로.
 class AppScope extends InheritedWidget {
   const AppScope({
     super.key,
-    required this.api,
-    required this.auth,
-    required this.favorites,
+    required this.content,
+    required this.data,
+    required this.speaker,
     required this.shell,
-    required this.aiKey,
     required super.child,
   });
 
-  final ApiClient api;
-  final AuthService auth;
-  final FavoritesStore favorites;
+  final ExplorerContent content;
+  final ExplorerData data;
+  final Speaker speaker;
   final ShellController shell;
-  final AiKeyStore aiKey; // 설정 화면에 넣은 내 AI 키
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
-    assert(scope != null, 'AppScope 가 위젯 트리에 없어요.');
+    assert(scope != null, 'AppScope 가 위젯 트리 위에 없어요.');
     return scope!;
   }
 
-  // 안에 든 객체들은 바뀌지 않으므로 다시 그릴 필요가 없습니다.
   @override
-  bool updateShouldNotify(AppScope oldWidget) => false;
+  bool updateShouldNotify(AppScope old) =>
+      content != old.content || data != old.data || speaker != old.speaker || shell != old.shell;
 }

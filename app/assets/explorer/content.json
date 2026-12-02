@@ -1,0 +1,2403 @@
+{
+ "_note": "web/src/lib 에서 app/tool/export_web_content.mjs 로 만든 파일입니다. 직접 고치지 말고 웹을 고친 뒤 다시 만드세요.",
+ "langOptions": [
+  {
+   "code": "ko",
+   "label": "한국어"
+  },
+  {
+   "code": "en",
+   "label": "EN"
+  },
+  {
+   "code": "ja",
+   "label": "日本語"
+  },
+  {
+   "code": "zh",
+   "label": "中文"
+  }
+ ],
+ "ui": {
+  "ko": {
+   "brand": "꼬마 탐험대",
+   "navLabel": "주 메뉴",
+   "navCoast": "해안 지도",
+   "navWords": "바다 낱말",
+   "navManners": "약속 · 안내",
+   "langLabel": "언어 선택",
+   "heroPre": "꼬마 탐험대의",
+   "heroTitle1": "제주 바다",
+   "heroTitle2": "암호해독",
+   "heroLead": "제주 해안의 포구 · 항 · 해변을 돌며 암호를 풀면, 해녀 삼춘들이 쓰던 제주어 바다 낱말이 나타나요.",
+   "btnMap": "해안 지도 열기",
+   "btnWords": "오늘의 낱말 보기",
+   "crewTitle": "함께 갈 꼬마 탐험대 크루",
+   "crewSub": "눌러 보세요! 제주어로 인사해요",
+   "crewListen": "인사 듣기",
+   "koOnlyNote": "",
+   "sec1Label": "핵심 구성 1",
+   "sec1Title": "4대 권역 해안 151선",
+   "sec1Desc": "동 · 서 · 남 · 북 바다를 골라 포구, 항, 해변, 해안 명소를 지도와 카드로 찾아봐요.",
+   "mapNote": "지도는 위치를 단순하게 나타낸 그림이에요",
+   "tapHint": "눌러서 자세히 보기",
+   "wordHere": "이곳의 바다 낱말",
+   "wordLink": "낱말 카드 보기 ›",
+   "badge": "눈으로만 감상해 주세요",
+   "sec2Label": "핵심 구성 2",
+   "sec2Title": "오늘의 바다 낱말 카드",
+   "sec2Desc": "장소에서 떠올려 볼 제주어의 뜻, 발음, 해녀 삼춘의 일하는 이야기를 짧게 읽어요.",
+   "meaningLabel": "뜻",
+   "storyLabel": "해녀 삼춘 이야기",
+   "listen": "소리 내어 듣기",
+   "videoOpen": "해녀 삼춘 영상 보기",
+   "videoClose": "영상 닫기",
+   "videoLabel": "해녀 삼춘 그림 영상",
+   "videoPlay": "재생",
+   "videoPause": "일시정지",
+   "videoReplay": "처음부터 다시 보기",
+   "videoPrev": "앞 장면",
+   "videoNext": "다음 장면",
+   "videoShot": "장면",
+   "videoReadAloud": "자막 읽어 주기",
+   "videoKeys": "스페이스: 재생 · 멈춤, ← →: 장면 넘기기, Esc: 닫기",
+   "sec3Label": "핵심 구성 3",
+   "sec3Title": "바다에서 지킬 것",
+   "r1": "해녀 작업장 (불턱 · 탈의장)",
+   "r1d": "해녀 삼춘의 일터예요. 들어가지 않아요.",
+   "r2": "마을어장",
+   "r2d": "마을이 가꾸는 바다 밭이에요. 해산물을 따지 않아요.",
+   "r3": "보호구역 · 출입 통제",
+   "r3d": "표지가 있으면 밖에서만 봐요.",
+   "wave": "파도가 높은 날은 방파제와 갯바위에 가까이 가지 않아요.",
+   "officialTitle": "가기 전에 공식 안내 확인",
+   "officialNote": "배편 시간 · 개방 시간 · 요금은 자주 바뀌어서 이 페이지에 적지 않아요. 아래 공식 페이지에서 확인해요.",
+   "visitjeju": "비짓제주",
+   "visitjejuD": "제주관광공사 · 관광지 개방 · 요금 · 섬 여객선",
+   "ferry": "여객선 운항 정보",
+   "ferryD": "한국해운조합 · 제주 오가는 여객선 실시간 운항 · 결항 · 예매",
+   "khoa": "바다누리 해양정보",
+   "khoaD": "국립해양조사원 · 물때 · 조석 예보",
+   "kma": "기상청 날씨누리",
+   "kmaD": "바다 날씨 · 풍랑 특보",
+   "foot1": "꼬마 탐험대 · 학습용 샘플",
+   "foot2": "제주어 뜻과 지킬 것은 공식 안내와 함께 확인해 주세요",
+   "missionWord": "미션",
+   "nearbyTitle": "가까운 어린이 갈 곳",
+   "nearbyNote": "해안마다 겹치지 않게 가장 가까운 한 곳을 골랐어요. 거리는 지도 위 직선거리이고, 가는 길 · 운영 시간 · 요금은 공식 안내에서 확인해요.",
+   "photoBy": "사진",
+   "noPhoto": "아직 저작권 없는 사진을 찾지 못했어요",
+   "photoLoading": "사진을 불러오는 중이에요",
+   "photoError": "서버에 연결하지 못해 사진을 못 불러왔어요",
+   "navSea": "바닷속 친구",
+   "sec4Label": "핵심 구성 4",
+   "sec4Title": "바닷속 친구 달력",
+   "sec4Desc": "마을어장 바닷속에는 동 · 서 · 남 · 북, 봄 · 여름 · 가을 · 겨울마다 어떤 친구가 얼마나 살까요? 진짜 조사 자료로 살펴봐요.",
+   "seaGlance": "한눈에 보기",
+   "seaGlanceNote": "동그라미가 클수록 ㎡당 생물량이 많아요. 안의 숫자는 출현종 수예요. 줄을 누르면 그 바다를 자세히 봐요.",
+   "seaSpecies": "출현종",
+   "seaSpeciesUnit": "종",
+   "seaDensity": "㎡당 개체수",
+   "seaDensityUnit": "마리",
+   "seaBiomass": "㎡당 생물량",
+   "seaNoDensity": "해조류는 개체수 자료가 없어요",
+   "seaTop": "이 계절 대표 친구",
+   "seaCatch": "수산물",
+   "seaCatchNote": "🧺 표시는 해녀가 따거나 잡는 수산물이에요.",
+   "seaFish": "이 바다에서 잡히는 물고기",
+   "seaFishMeta": "수협 위판 {days}일 · {count}종",
+   "seaFishNote": "🐟 물고기는 마을어장 조사에 없어서, 그 바다 수협(제주시 · 추자 · 성산포 · 서귀포 · 한림 · 모슬포)에 최근 1년 올라온 물고기로 골랐어요.",
+   "seaFishSource": "물고기 자료: 해양수산부 위판장별 어종별 위탁판매 집계 (공공데이터포털)",
+   "seaSamples": "조사",
+   "seaTimes": "번",
+   "seaFew": "조사가 적어요",
+   "seaNoData": "이 계절엔 조사 자료가 없어요",
+   "seaLoading": "바닷속 친구들을 불러오는 중이에요",
+   "seaError": "서버에 연결하지 못해 조사 자료를 못 불러왔어요",
+   "seaSource": "자료: 제주특별자치도 해양수산연구원 마을어장 생태환경 조사 (공공데이터포털)",
+   "seaMethod": "생물량 · 개체수는 조사 한 번의 평균이에요. 출현종 수는 조사가 많을수록 커져요. 대표 친구는 그 바다 · 계절에 유난히 많이 보인 생물이고, 한 바다 안에서 계절끼리 겹치지 않게 골랐어요. 위치를 알 수 없는 '용운' 정점은 뺐어요.",
+   "seaKoNames": "",
+   "seaGlanceNoteFish": "동그라미가 클수록 수협에 올라온 물고기 종류가 많아요. 안의 숫자는 물고기 종 수예요. 줄을 누르면 그 바다를 자세히 봐요.",
+   "seaFishKinds": "올라온 물고기",
+   "seaFishTop": "이 계절 대표 물고기",
+   "toolsLabel": "해녀 삼춘의 물질 도구",
+   "introListen": "바당이 말 듣기",
+   "introGo": "좋아, 날 따라와! 제주 바다로 출발!",
+   "sec5Label": "핵심 구성 5",
+   "gameTitle": "바닷가 쓰레기 줍기",
+   "gameDesc": "파도에 떠밀려 온 쓰레기를 눌러서 주워요. 꽃게 · 구쟁기 · 불가사리 같은 바다 친구는 그대로 두어요!",
+   "gameCount": "주운 쓰레기",
+   "gameHint": "쓰레기만 골라 주워요!",
+   "gameNice": "퐁! 잘 주웠어요",
+   "gameFriend": "앗, 바다 친구예요! 그대로 두어요",
+   "gameDone": "바다가 반짝반짝! 다 주웠어요",
+   "gameMistakes": "바다 친구를 건드린 횟수",
+   "gameAgain": "다시 하기",
+   "gamePickLabel": "눌러서 줍기",
+   "gameFriendLabel": "바다 친구(건드리지 않아요)",
+   "gameTip": "바닷가 쓰레기는 바다 친구들이 먹이로 잘못 알고 먹거나 몸에 걸릴 수 있어요. 진짜 바닷가에서는 어른과 함께 장갑을 끼고 주워요.",
+   "quizTitle": "금어기 퀴즈",
+   "quizSub": "이 친구, 언제 잡으면 안 될까?",
+   "quizAsk": ", 언제 잡으면 안 될까요?",
+   "quizRight": "딩동댕! 맞았어요",
+   "quizWrong": "아쉬워요! 정답을 볼까요?",
+   "quizPeriod": "의 금어기는 ",
+   "quizJeju": "제주 기준",
+   "quizMayChange": "시·도지사가 따로 고시하면 기간이 달라질 수 있어요.",
+   "quizWhy": "바다 친구들이 새로 태어나고 자랄 수 있게 잡지 않고 쉬게 해 주는 기간이에요.",
+   "quizNow": "지금이 바로 금어기예요!",
+   "quizNext": "다음 문제",
+   "quizLoading": "퀴즈를 불러오는 중이에요",
+   "quizError": "서버에 연결하지 못해 퀴즈를 못 불러왔어요",
+   "quizEmpty": "이 친구들은 아직 퀴즈가 없어요",
+   "quizRemind": "금어기가 아니어도 마을어장은 해녀 삼춘들의 바다 밭이라 우리는 따지 않아요.",
+   "quizSource": "금어기 자료",
+   "introHello": "혼저 옵서예! 나는 꼬마 탐험대원 바당이야. 같이 제주 바다 탐험 갈래?",
+   "introStart": "탐험 시작",
+   "introKidLabel": "바당이 — 눌러서 탐험 시작",
+   "introHint": "바당이를 눌러도 시작해요",
+   "musicLabel": "배경음악",
+   "musicOn": "배경음악 켜기",
+   "musicOff": "배경음악 끄기"
+  },
+  "en": {
+   "brand": "Little Explorers",
+   "navLabel": "Main menu",
+   "navCoast": "Coast Map",
+   "navWords": "Sea Words",
+   "navManners": "Rules & Info",
+   "langLabel": "Choose language",
+   "heroPre": "The Little Explorers’",
+   "heroTitle1": "Jeju Sea",
+   "heroTitle2": "Code Quest",
+   "heroLead": "Travel around Jeju’s ports, harbors and beaches, crack the codes, and discover the Jeju-language sea words used by haenyeo divers.",
+   "btnMap": "Open the coast map",
+   "btnWords": "See today’s sea word",
+   "crewTitle": "Meet the Little Explorers",
+   "crewSub": "Tap a friend to hear a Jeju greeting",
+   "crewListen": "hear greeting",
+   "koOnlyNote": "Names and Jeju words that can’t be translated are written as they sound, with the Korean beside them.",
+   "sec1Label": "Feature 1",
+   "sec1Title": "151 Coastal Spots in 4 Areas",
+   "sec1Desc": "Pick the east, west, south or north sea and explore ports, harbors, beaches and coastal sights on the map and cards.",
+   "mapNote": "The map is a simplified drawing",
+   "tapHint": "Tap for details",
+   "wordHere": "Sea word here",
+   "wordLink": "See word card ›",
+   "badge": "Please look, don’t touch",
+   "sec2Label": "Feature 2",
+   "sec2Title": "Today’s Sea Word Cards",
+   "sec2Desc": "Short cards about Jeju words: meaning, pronunciation, and how haenyeo divers work.",
+   "meaningLabel": "Meaning",
+   "storyLabel": "Haenyeo story",
+   "listen": "Listen",
+   "videoOpen": "Watch the haenyeo video",
+   "videoClose": "Close video",
+   "videoLabel": "Haenyeo picture video",
+   "videoPlay": "Play",
+   "videoPause": "Pause",
+   "videoReplay": "Watch again from the start",
+   "videoPrev": "Previous scene",
+   "videoNext": "Next scene",
+   "videoShot": "Scene",
+   "videoReadAloud": "Read captions aloud",
+   "videoKeys": "Space: play/pause, ← →: change scene, Esc: close",
+   "sec3Label": "Feature 3",
+   "sec3Title": "Rules by the Sea",
+   "r1": "Haenyeo workplaces (bulteok, changing rooms)",
+   "r1d": "These are haenyeo workplaces. Please don’t go in.",
+   "r2": "Village fishing grounds",
+   "r2d": "The village tends this sea like a farm. Don’t take any seafood.",
+   "r3": "Protected & restricted areas",
+   "r3d": "If you see a sign, watch from outside.",
+   "wave": "On rough-wave days, stay away from breakwaters and shore rocks.",
+   "officialTitle": "Check official info before you go",
+   "officialNote": "Ferry times, opening hours and fees change often, so they are not listed here. Please check the official pages below.",
+   "visitjeju": "Visit Jeju",
+   "visitjejuD": "Jeju Tourism Organization · opening, fees, island ferries",
+   "ferry": "Ferry status",
+   "ferryD": "Korea Shipping Association · live Jeju ferry status, cancellations & booking",
+   "khoa": "KHOA Ocean Info",
+   "khoaD": "Korea Hydrographic and Oceanographic Agency · tides",
+   "kma": "KMA Weather",
+   "kmaD": "Korea Meteorological Administration · marine weather",
+   "foot1": "Little Explorers · learning sample",
+   "foot2": "Please also check word meanings and rules with official sources",
+   "missionWord": "mission",
+   "nearbyTitle": "Nearest place for kids",
+   "nearbyNote": "Each coast gets its own nearest place, with no repeats. Distances are straight-line on the map; check routes, opening hours and fees on official sites.",
+   "photoBy": "Photo",
+   "noPhoto": "No copyright-free photo yet",
+   "photoLoading": "Loading photo…",
+   "photoError": "Could not reach the server, so no photo",
+   "navSea": "Sea friends",
+   "sec4Label": "Feature 4",
+   "sec4Title": "Sea friends calendar",
+   "sec4Desc": "Who lives in Jeju's village fishing grounds, and how many — east, west, south and north, in every season? Let's look at real survey data.",
+   "seaGlance": "At a glance",
+   "seaGlanceNote": "Bigger circle = more living weight per ㎡. The number inside is how many species were found. Tap a row to look closer.",
+   "seaSpecies": "Species",
+   "seaSpeciesUnit": "",
+   "seaDensity": "Animals per ㎡",
+   "seaDensityUnit": "",
+   "seaBiomass": "Weight per ㎡",
+   "seaNoDensity": "No head count for seaweed",
+   "seaTop": "Signature friends this season",
+   "seaCatch": "Seafood",
+   "seaCatchNote": "🧺 marks seafood that haenyeo divers harvest.",
+   "seaFish": "Fish caught in this sea",
+   "seaFishMeta": "{days} market days · {count} kinds",
+   "seaFishNote": "🐟 The village survey has no fish, so these come from fish sold at that sea's fishery co-op markets over the last year.",
+   "seaFishSource": "Fish data: Ministry of Oceans and Fisheries, auction sales by market and species (data.go.kr)",
+   "seaSamples": "Surveys",
+   "seaTimes": "",
+   "seaFew": "Few surveys",
+   "seaNoData": "No survey this season",
+   "seaLoading": "Calling our sea friends…",
+   "seaError": "Could not reach the server, so no survey data",
+   "seaSource": "Data: Jeju Marine and Fisheries Research Institute, village fishing ground survey (data.go.kr)",
+   "seaMethod": "Weight and head count are averages per survey. Species counts grow with more surveys. Signature friends are the ones seen unusually often in that sea and season, with no repeats between seasons. One station ('Yongun') was left out because its location is unknown.",
+   "seaKoNames": "Living things are named in Korean only.",
+   "seaGlanceNoteFish": "The bigger the circle, the more kinds of fish were sold at the co-op. The number inside is the number of fish kinds. Tap a row to see that sea.",
+   "seaFishKinds": "Fish kinds sold",
+   "seaFishTop": "Signature fish this season",
+   "toolsLabel": "Haenyeo diving tools",
+   "introListen": "Hear Badang",
+   "introGo": "Okay, follow me! Off to Jeju's sea!",
+   "sec5Label": "Feature 5",
+   "gameTitle": "Beach Clean-up",
+   "gameDesc": "Tap the trash the waves washed up to pick it up. Leave sea friends like crabs, turban shells and starfish alone!",
+   "gameCount": "Trash picked",
+   "gameHint": "Pick up only the trash!",
+   "gameNice": "Pop! Nice pick",
+   "gameFriend": "Oops, that's a sea friend! Leave it be",
+   "gameDone": "The sea is sparkling! All clean",
+   "gameMistakes": "Sea friends touched",
+   "gameAgain": "Play again",
+   "gamePickLabel": "tap to pick up",
+   "gameFriendLabel": "sea friend (leave it)",
+   "gameTip": "Sea friends can mistake beach trash for food or get tangled in it. On a real beach, pick it up with gloves and a grown-up.",
+   "quizTitle": "Closed Season Quiz",
+   "quizSub": "When must we not catch this friend?",
+   "quizAsk": ": when must we not catch it?",
+   "quizRight": "Ding-dong! That's right",
+   "quizWrong": "So close! Let's see the answer",
+   "quizPeriod": " — closed season: ",
+   "quizJeju": "in Jeju",
+   "quizMayChange": "The provincial governor can announce a different period.",
+   "quizWhy": "It's a rest time when no one catches them, so sea friends can be born and grow.",
+   "quizNow": "It's closed season right now!",
+   "quizNext": "Next question",
+   "quizLoading": "Loading the quiz…",
+   "quizError": "Could not reach the server, so the quiz did not load",
+   "quizEmpty": "No quiz for these friends yet",
+   "quizRemind": "Even outside closed season, village fishing grounds are the haenyeo's sea farm, so we don't take anything.",
+   "quizSource": "Closed season data",
+   "introHello": "Honjeo opseoye! (Welcome!) I’m Badang, a Little Explorer. Shall we explore Jeju’s sea together?",
+   "introStart": "Start exploring",
+   "introKidLabel": "Badang — tap to start exploring",
+   "introHint": "You can tap Badang to start, too",
+   "musicLabel": "Background music",
+   "musicOn": "Turn music on",
+   "musicOff": "Turn music off"
+  },
+  "ja": {
+   "brand": "ちびっこ探検隊",
+   "navLabel": "メインメニュー",
+   "navCoast": "海岸マップ",
+   "navWords": "海のことば",
+   "navManners": "約束・案内",
+   "langLabel": "言語を選ぶ",
+   "heroPre": "ちびっこ探検隊の",
+   "heroTitle1": "済州の海",
+   "heroTitle2": "暗号解読",
+   "heroLead": "済州の港や浜辺をめぐって暗号を解くと、海女(ヘニョ)さんたちが使っていた済州語の海のことばが現れます。",
+   "btnMap": "海岸マップを開く",
+   "btnWords": "今日のことばを見る",
+   "crewTitle": "いっしょに行く探検隊クルー",
+   "crewSub": "タップすると済州語であいさつ",
+   "crewListen": "あいさつを聞く",
+   "koOnlyNote": "訳せない名前や済州のことばは、読み方どおりにカタカナで書き、韓国語をそえています。",
+   "sec1Label": "機能 1",
+   "sec1Title": "4エリアの海岸151選",
+   "sec1Desc": "東・西・南・北の海を選んで、港や浜辺、海岸の名所を地図とカードで探そう。",
+   "mapNote": "地図は位置をかんたんに表した絵です",
+   "tapHint": "タップで詳しく",
+   "wordHere": "ここの海のことば",
+   "wordLink": "ことばカードへ ›",
+   "badge": "見るだけにしてください",
+   "sec2Label": "機能 2",
+   "sec2Title": "今日の海のことばカード",
+   "sec2Desc": "場所にちなむ済州語の意味・発音・海女さんの仕事の話を短く読もう。",
+   "meaningLabel": "意味",
+   "storyLabel": "海女さんの話",
+   "listen": "聞く",
+   "videoOpen": "海女さんの動画を見る",
+   "videoClose": "動画を閉じる",
+   "videoLabel": "海女さんの絵の動画",
+   "videoPlay": "再生",
+   "videoPause": "一時停止",
+   "videoReplay": "最初からもう一度見る",
+   "videoPrev": "前の場面",
+   "videoNext": "次の場面",
+   "videoShot": "場面",
+   "videoReadAloud": "字幕を読み上げる",
+   "videoKeys": "スペース: 再生・停止、← →: 場面を変える、Esc: 閉じる",
+   "sec3Label": "機能 3",
+   "sec3Title": "海での約束",
+   "r1": "海女の作業場(ブルトク・更衣所)",
+   "r1d": "海女さんの仕事場です。入らないでね。",
+   "r2": "村の漁場",
+   "r2d": "村が育てる海の畑です。海産物をとらないでね。",
+   "r3": "保護区域・立入禁止",
+   "r3d": "標識があれば外から見よう。",
+   "wave": "波が高い日は防波堤や磯に近づかないでね。",
+   "officialTitle": "出かける前に公式案内を確認",
+   "officialNote": "船の時刻・開放時間・料金はよく変わるので、ここには載せていません。下の公式ページで確認してね。",
+   "visitjeju": "Visit Jeju",
+   "visitjejuD": "済州観光公社・開放・料金・離島の船",
+   "ferry": "旅客船の運航情報",
+   "ferryD": "韓国海運組合・済州を行き来する旅客船のリアルタイム運航・欠航・予約",
+   "khoa": "バダヌリ海洋情報",
+   "khoaD": "韓国国立海洋調査院・潮汐予報",
+   "kma": "韓国気象庁",
+   "kmaD": "海の天気・波浪警報",
+   "foot1": "ちびっこ探検隊・学習用サンプル",
+   "foot2": "ことばの意味と約束は公式案内でも確認してね",
+   "missionWord": "ミッション",
+   "nearbyTitle": "いちばん近い子ども向けスポット",
+   "nearbyNote": "海岸ごとに重ならないよう、いちばん近い1か所を選びました。距離は地図上の直線距離です。行き方・営業時間・料金は公式案内で確認してね。",
+   "photoBy": "写真",
+   "noPhoto": "著作権フリーの写真はまだありません",
+   "photoLoading": "写真を読み込み中です",
+   "photoError": "サーバーにつながらず、写真を読み込めませんでした",
+   "navSea": "海の中の友だち",
+   "sec4Label": "機能 4",
+   "sec4Title": "海の中の友だちカレンダー",
+   "sec4Desc": "村の漁場の海の中には、東・西・南・北、春・夏・秋・冬ごとに、どんな友だちがどれくらいいるのかな？本当の調査データで見てみよう。",
+   "seaGlance": "ひと目で見る",
+   "seaGlanceNote": "丸が大きいほど㎡あたりの重さが多いよ。中の数字は見つかった種の数。行を押すとくわしく見られるよ。",
+   "seaSpecies": "出現種",
+   "seaSpeciesUnit": "種",
+   "seaDensity": "㎡あたりの数",
+   "seaDensityUnit": "匹",
+   "seaBiomass": "㎡あたりの重さ",
+   "seaNoDensity": "海藻は数のデータがありません",
+   "seaTop": "この季節の代表の友だち",
+   "seaCatch": "水産物",
+   "seaCatchNote": "🧺 は海女さんがとる水産物です。",
+   "seaFish": "この海でとれる魚",
+   "seaFishMeta": "水協のせり {days}日 · {count}種",
+   "seaFishNote": "🐟 村の漁場の調査には魚がないので、その海の水協に最近1年あがった魚から選びました。",
+   "seaFishSource": "魚の資料：海洋水産部 せり場別・魚種別 委託販売集計（公共データポータル）",
+   "seaSamples": "調査",
+   "seaTimes": "回",
+   "seaFew": "調査が少ないよ",
+   "seaNoData": "この季節は調査データがありません",
+   "seaLoading": "海の友だちを呼んでいます",
+   "seaError": "サーバーにつながらず、調査データを読み込めませんでした",
+   "seaSource": "資料：済州特別自治道 海洋水産研究院 村の漁場 生態環境調査（公共データポータル）",
+   "seaMethod": "重さと数は1回の調査の平均です。種の数は調査が多いほど大きくなります。代表の友だちはその海・季節に特に多く見られた生き物で、季節どうしで重ならないように選びました。場所がわからない「ヨンウン」地点は除きました。",
+   "seaKoNames": "生き物の名前は韓国語だけで書いています。",
+   "seaGlanceNoteFish": "丸が大きいほど水協にあがった魚の種類が多いよ。中の数字は魚の種類の数。行を押すとくわしく見られるよ。",
+   "seaFishKinds": "あがった魚",
+   "seaFishTop": "この季節の代表の魚",
+   "toolsLabel": "海女さんのムルチル道具",
+   "introListen": "パダンの声をきく",
+   "introGo": "よし、ついてきて！済州の海へ出発！",
+   "sec5Label": "機能 5",
+   "gameTitle": "浜辺のごみひろい",
+   "gameDesc": "波に打ち上げられたごみを押してひろおう。カニ・サザエ・ヒトデなど海の仲間はそのままにしてね！",
+   "gameCount": "ひろったごみ",
+   "gameHint": "ごみだけひろおう！",
+   "gameNice": "ポン！上手にひろえたね",
+   "gameFriend": "あっ、海の仲間だよ！そのままにしてね",
+   "gameDone": "海がキラキラ！ぜんぶひろったよ",
+   "gameMistakes": "海の仲間にさわった回数",
+   "gameAgain": "もう一度",
+   "gamePickLabel": "押してひろう",
+   "gameFriendLabel": "海の仲間（さわらない）",
+   "gameTip": "浜辺のごみは、海の仲間がえさとまちがえて食べたり体にからまったりします。本当の浜辺では大人といっしょに手ぶくろをしてひろおう。",
+   "quizTitle": "禁漁期クイズ",
+   "quizSub": "この仲間、いつとってはいけない？",
+   "quizAsk": "、いつとってはいけないかな？",
+   "quizRight": "ピンポーン！正解",
+   "quizWrong": "おしい！答えを見てみよう",
+   "quizPeriod": "の禁漁期は",
+   "quizJeju": "済州の基準",
+   "quizMayChange": "道知事が別に告示すると期間が変わることがあります。",
+   "quizWhy": "海の仲間が生まれて育つように、とらずに休ませてあげる期間だよ。",
+   "quizNow": "いまがちょうど禁漁期だよ！",
+   "quizNext": "次の問題",
+   "quizLoading": "クイズを読み込んでいます",
+   "quizError": "サーバーにつながらず、クイズを読み込めませんでした",
+   "quizEmpty": "この仲間のクイズはまだないよ",
+   "quizRemind": "禁漁期でなくても、村の漁場は海女さんたちの海の畑だから、わたしたちはとりません。",
+   "quizSource": "禁漁期の資料",
+   "introHello": "ホンジョ オプソイェ！（ようこそ！）ぼくはちびっこ探検隊のパダン。いっしょに済州の海を探検しよう！",
+   "introStart": "探検スタート",
+   "introKidLabel": "パダン — 押すと探検スタート",
+   "introHint": "パダンを押してもスタートできるよ",
+   "musicLabel": "BGM",
+   "musicOn": "BGMをつける",
+   "musicOff": "BGMを消す"
+  },
+  "zh": {
+   "brand": "小小探險隊",
+   "navLabel": "主選單",
+   "navCoast": "海岸地圖",
+   "navWords": "海洋詞語",
+   "navManners": "守則與資訊",
+   "langLabel": "選擇語言",
+   "heroPre": "小小探險隊的",
+   "heroTitle1": "濟州海洋",
+   "heroTitle2": "密碼解謎",
+   "heroLead": "走訪濟州的漁港、港口與海灘，解開密碼，就能發現海女們使用的濟州話海洋詞語。",
+   "btnMap": "打開海岸地圖",
+   "btnWords": "看今日詞語",
+   "crewTitle": "同行的小小探險隊",
+   "crewSub": "點一下聽濟州話問候",
+   "crewListen": "聽問候",
+   "koOnlyNote": "無法翻譯的名稱和濟州話依發音以羅馬字標示，並附上韓文。",
+   "sec1Label": "功能 1",
+   "sec1Title": "四大區域海岸151選",
+   "sec1Desc": "選擇東、西、南、北的海，用地圖和卡片探索漁港、港口、海灘與海岸景點。",
+   "mapNote": "地圖為簡化示意圖",
+   "tapHint": "點選看詳情",
+   "wordHere": "此地的海洋詞語",
+   "wordLink": "看詞語卡 ›",
+   "badge": "請只用眼睛欣賞",
+   "sec2Label": "功能 2",
+   "sec2Title": "今日海洋詞語卡",
+   "sec2Desc": "簡短閱讀濟州話詞語的意思、發音與海女工作的故事。",
+   "meaningLabel": "意思",
+   "storyLabel": "海女的故事",
+   "listen": "聆聽",
+   "videoOpen": "觀看海女影片",
+   "videoClose": "關閉影片",
+   "videoLabel": "海女圖畫影片",
+   "videoPlay": "播放",
+   "videoPause": "暫停",
+   "videoReplay": "從頭再看一次",
+   "videoPrev": "上一個場景",
+   "videoNext": "下一個場景",
+   "videoShot": "場景",
+   "videoReadAloud": "朗讀字幕",
+   "videoKeys": "空白鍵：播放・暫停，← →：切換場景，Esc：關閉",
+   "sec3Label": "功能 3",
+   "sec3Title": "海邊守則",
+   "r1": "海女作業場（火爐石圍、更衣室）",
+   "r1d": "這是海女的工作場所，請不要進入。",
+   "r2": "村莊漁場",
+   "r2d": "這是村莊照顧的海中田地，請不要採集海產。",
+   "r3": "保護區・禁止進入",
+   "r3d": "看到告示牌就在外面觀看。",
+   "wave": "浪大的日子不要靠近防波堤和海邊岩石。",
+   "officialTitle": "出發前請確認官方資訊",
+   "officialNote": "船班時間、開放時間與費用經常變動，因此不在此列出，請到下方官方網站確認。",
+   "visitjeju": "Visit Jeju",
+   "visitjejuD": "濟州觀光公社・開放、費用、離島渡輪",
+   "ferry": "客輪航班資訊",
+   "ferryD": "韓國海運組合・往返濟州客輪即時航班・停航・訂票",
+   "khoa": "韓國海洋資訊 (Badanuri)",
+   "khoaD": "韓國國立海洋調查院・潮汐預報",
+   "kma": "韓國氣象廳",
+   "kmaD": "海上天氣・風浪特報",
+   "foot1": "小小探險隊・學習用範例",
+   "foot2": "詞語意思與守則請一併參考官方資訊",
+   "missionWord": "任務",
+   "nearbyTitle": "最近的兒童好去處",
+   "nearbyNote": "每段海岸各選一個最近、且不重複的地點。距離為地圖上的直線距離；路線、營業時間和費用請查看官方資訊。",
+   "photoBy": "照片",
+   "noPhoto": "尚未找到無版權照片",
+   "photoLoading": "照片載入中",
+   "photoError": "無法連線到伺服器，照片載入失敗",
+   "navSea": "海裡的朋友",
+   "sec4Label": "功能 4",
+   "sec4Title": "海裡的朋友月曆",
+   "sec4Desc": "村落漁場的海裡，東、西、南、北，春、夏、秋、冬各有哪些朋友、有多少呢？用真正的調查資料來看看吧。",
+   "seaGlance": "一眼看懂",
+   "seaGlanceNote": "圓圈越大，每平方公尺的生物量越多。裡面的數字是出現的物種數。點一列可以看詳細。",
+   "seaSpecies": "出現物種",
+   "seaSpeciesUnit": "種",
+   "seaDensity": "每㎡個體數",
+   "seaDensityUnit": "隻",
+   "seaBiomass": "每㎡生物量",
+   "seaNoDensity": "海藻沒有個體數資料",
+   "seaTop": "這個季節的代表朋友",
+   "seaCatch": "水產",
+   "seaCatchNote": "🧺 表示海女採集的水產。",
+   "seaFish": "這片海捕到的魚",
+   "seaFishMeta": "水協拍賣 {days}天 · {count}種",
+   "seaFishNote": "🐟 村落漁場調查沒有魚類，所以從該海域水協最近一年拍賣的魚中挑選。",
+   "seaFishSource": "魚類資料：海洋水產部 各拍賣場各魚種委託銷售統計（公共資料入口網）",
+   "seaSamples": "調查",
+   "seaTimes": "次",
+   "seaFew": "調查較少",
+   "seaNoData": "這個季節沒有調查資料",
+   "seaLoading": "正在呼叫海裡的朋友",
+   "seaError": "無法連線到伺服器，調查資料載入失敗",
+   "seaSource": "資料：濟州特別自治道海洋水產研究院 村落漁場生態環境調查（公共資料入口網）",
+   "seaMethod": "生物量和個體數是每次調查的平均。物種數會隨調查次數增加。代表朋友是在該海域與季節特別常見的生物，各季節之間不重複。位置不明的「Yongun」測點已排除。",
+   "seaKoNames": "生物名稱只以韓文標示。",
+   "seaGlanceNoteFish": "圓圈越大，水協拍賣的魚種越多。裡面的數字是魚的種類數。點一列就能看那片海的詳細內容。",
+   "seaFishKinds": "拍賣魚種",
+   "seaFishTop": "這個季節的代表魚",
+   "toolsLabel": "海女的潛水工具",
+   "introListen": "聽 Badang 說話",
+   "introGo": "好，跟我來！出發去濟州的海！",
+   "sec5Label": "功能 5",
+   "gameTitle": "海邊撿垃圾",
+   "gameDesc": "點一下被海浪沖上岸的垃圾，把它撿起來。螃蟹、海螺、海星這些海洋朋友要留在原地喔！",
+   "gameCount": "撿到的垃圾",
+   "gameHint": "只撿垃圾喔！",
+   "gameNice": "啵！撿得好",
+   "gameFriend": "哎呀，那是海洋朋友！讓牠待著吧",
+   "gameDone": "大海閃閃發亮！全部撿完了",
+   "gameMistakes": "碰到海洋朋友的次數",
+   "gameAgain": "再玩一次",
+   "gamePickLabel": "點一下撿起來",
+   "gameFriendLabel": "海洋朋友（不要碰）",
+   "gameTip": "海邊的垃圾可能被海洋朋友誤當食物吃掉，或纏在身上。在真正的海邊，要和大人一起戴手套撿喔。",
+   "quizTitle": "禁漁期問答",
+   "quizSub": "這位朋友，什麼時候不能抓？",
+   "quizAsk": "，什麼時候不能抓呢？",
+   "quizRight": "叮咚！答對了",
+   "quizWrong": "可惜！來看看答案",
+   "quizPeriod": "的禁漁期是",
+   "quizJeju": "濟州標準",
+   "quizMayChange": "道知事另行公告時，期間可能不同。",
+   "quizWhy": "這是讓海洋朋友出生、長大的休息期，大家都不去抓。",
+   "quizNow": "現在正是禁漁期！",
+   "quizNext": "下一題",
+   "quizLoading": "正在載入問答",
+   "quizError": "無法連線到伺服器，問答載入失敗",
+   "quizEmpty": "這些朋友還沒有問答",
+   "quizRemind": "即使不是禁漁期，村落漁場也是海女們的海中田地，我們不去採。",
+   "quizSource": "禁漁期資料",
+   "introHello": "Honjeo opseoye！（歡迎！）我是小小探險隊員 Badang。一起去探險濟州的海吧！",
+   "introStart": "開始探險",
+   "introKidLabel": "Badang — 點一下開始探險",
+   "introHint": "點 Badang 也可以開始喔",
+   "musicLabel": "背景音樂",
+   "musicOn": "開啟背景音樂",
+   "musicOff": "關閉背景音樂"
+  }
+ },
+ "regionOrder": [
+  "east",
+  "west",
+  "south",
+  "north"
+ ],
+ "regionText": {
+  "north": {
+   "ko": [
+    "북쪽",
+    "북쪽 해안",
+    "제주시 쪽 바다"
+   ],
+   "en": [
+    "North",
+    "North coast",
+    "The sea by Jeju City"
+   ],
+   "ja": [
+    "北",
+    "北海岸",
+    "済州市側の海"
+   ],
+   "zh": [
+    "北",
+    "北海岸",
+    "濟州市一帶的海"
+   ]
+  },
+  "east": {
+   "ko": [
+    "동쪽",
+    "동쪽 해안",
+    "구좌 · 성산 · 우도 · 표선 쪽 바다"
+   ],
+   "en": [
+    "East",
+    "East coast",
+    "Gujwa · Seongsan · Udo · Pyoseon"
+   ],
+   "ja": [
+    "東",
+    "東海岸",
+    "旧左・城山・牛島・表善の海"
+   ],
+   "zh": [
+    "東",
+    "東海岸",
+    "舊左、城山、牛島、表善一帶"
+   ]
+  },
+  "south": {
+   "ko": [
+    "남쪽",
+    "남쪽 해안",
+    "서귀포 · 중문 · 안덕 쪽 바다"
+   ],
+   "en": [
+    "South",
+    "South coast",
+    "Seogwipo · Jungmun · Andeok"
+   ],
+   "ja": [
+    "南",
+    "南海岸",
+    "西帰浦・中文・安徳の海"
+   ],
+   "zh": [
+    "南",
+    "南海岸",
+    "西歸浦、中文、安德一帶"
+   ]
+  },
+  "west": {
+   "ko": [
+    "서쪽",
+    "서쪽 해안",
+    "애월 · 한림 · 한경 · 대정 쪽 바다"
+   ],
+   "en": [
+    "West",
+    "West coast",
+    "Aewol · Hallim · Hangyeong · Daejeong"
+   ],
+   "ja": [
+    "西",
+    "西海岸",
+    "涯月・翰林・翰京・大静の海"
+   ],
+   "zh": [
+    "西",
+    "西海岸",
+    "涯月、翰林、翰京、大靜一帶"
+   ]
+  }
+ },
+ "kindText": {
+  "beach": {
+   "ko": "해변",
+   "en": "Beach",
+   "ja": "ビーチ",
+   "zh": "海灘"
+  },
+  "sight": {
+   "ko": "명소",
+   "en": "Sight",
+   "ja": "名所",
+   "zh": "景點"
+  },
+  "port": {
+   "ko": "포구 · 항",
+   "en": "Port",
+   "ja": "港",
+   "zh": "漁港"
+  },
+  "island": {
+   "ko": "섬",
+   "en": "Island",
+   "ja": "島",
+   "zh": "島嶼"
+  }
+ },
+ "spots": {
+  "north": [
+   {
+    "name": {
+     "ko": "이호테우해수욕장",
+     "en": "Iho Tewoo Beach",
+     "ja": "イホテウ海水浴場",
+     "zh": "Iho Tewoo Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "제주시 이호일동",
+     "en": "Iho 1-dong, Jeju-si",
+     "ja": "チェジュ市 イホ1洞",
+     "zh": "Iho 1-dong, Jeju-si"
+    },
+    "x": 118,
+    "y": 28,
+    "overview": {
+     "ko": "빨간색과 흰색 말 모양 등대로 알려진 해변입니다. 해 질 무렵 노을 사진을 찍으러 많이 찾습니다.",
+     "en": "A beach known for its red and white horse-shaped lighthouses. Many people come at sunset to take photos.",
+     "ja": "赤と白の馬の形の灯台で知られる浜辺です。夕方には夕焼けの写真を撮りに多くの人が訪れます。",
+     "zh": "以紅白兩色馬形燈塔聞名的海灘。傍晚有很多人來拍夕陽。"
+    }
+   },
+   {
+    "name": {
+     "ko": "도두봉",
+     "en": "Dodubong Peak",
+     "ja": "トドゥボン",
+     "zh": "Dodubong Peak"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "제주시 도두일동",
+     "en": "Dodu 1-dong, Jeju-si",
+     "ja": "チェジュ市 トドゥ1洞",
+     "zh": "Dodu 1-dong, Jeju-si"
+    },
+    "x": 134,
+    "y": 22,
+    "overview": {
+     "ko": "공항 옆 바닷가에 있는 낮은 오름입니다. 10분이면 올라 비행기가 뜨고 내리는 모습과 바다 전망을 볼 수 있습니다.",
+     "en": "A low hill (oreum) by the sea next to the airport. Climb up in about 10 minutes to watch planes take off and land over the sea.",
+     "ja": "空港のそばの海辺にある低いオルム(小さな山)です。10分ほどで登れ、飛行機の離着陸と海が見えます。",
+     "zh": "機場旁海邊的低矮小山（oreum）。約10分鐘就能登頂，看飛機起降和大海。"
+    }
+   },
+   {
+    "name": {
+     "ko": "용두암",
+     "en": "Yongduam Rock",
+     "ja": "ヨンドゥアム",
+     "zh": "Yongduam Rock"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "제주시 용담이동",
+     "en": "Yongdam 2-dong, Jeju-si",
+     "ja": "チェジュ市 ヨンダム2洞",
+     "zh": "Yongdam 2-dong, Jeju-si"
+    },
+    "x": 152,
+    "y": 20,
+    "overview": {
+     "ko": "용이 머리를 든 모양의 바위입니다. 공항에서 가까워 여행 첫날이나 마지막 날 잠깐 들르기 좋습니다.",
+     "en": "A rock shaped like a dragon raising its head. It is close to the airport, so it is an easy stop on your first or last day.",
+     "ja": "竜が頭をもたげたような形の岩です。空港に近いので、旅の初日や最終日に立ち寄りやすい場所です。",
+     "zh": "形狀像龍抬頭的岩石。離機場很近，適合在旅行第一天或最後一天順路看看。"
+    }
+   },
+   {
+    "name": {
+     "ko": "함덕해수욕장",
+     "en": "Hamdeok Beach",
+     "ja": "ハムドク海水浴場",
+     "zh": "Hamdeok Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "제주시 조천읍",
+     "en": "Jocheon-eup, Jeju-si",
+     "ja": "チェジュ市 チョチョン邑",
+     "zh": "Jocheon-eup, Jeju-si"
+    },
+    "x": 206,
+    "y": 24,
+    "overview": {
+     "ko": "맑고 얕은 바다와 서우봉 산책로가 이어지는 해변입니다. 해변 앞에 카페가 많아 쉬어 가기 좋습니다.",
+     "en": "A beach with clear, shallow water and a walking trail up Seoubong. Lots of cafés by the beach for a rest.",
+     "ja": "澄んだ浅い海とソウボンの散歩道が続く浜辺です。浜辺の前にカフェが多く、ひと休みにぴったりです。",
+     "zh": "海水清澈又淺，還連著Seoubong散步道的海灘。海邊咖啡店很多，適合休息。"
+    }
+   }
+  ],
+  "east": [
+   {
+    "name": {
+     "ko": "월정리해변",
+     "en": "Woljeong-ri Beach",
+     "ja": "ウォルジョンリ海辺",
+     "zh": "Woljeong-ri Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "제주시 구좌읍",
+     "en": "Gujwa-eup, Jeju-si",
+     "ja": "チェジュ市 クジャ邑",
+     "zh": "Gujwa-eup, Jeju-si"
+    },
+    "x": 262,
+    "y": 40,
+    "overview": {
+     "ko": "밝은 물빛과 해변 카페 거리로 알려진 곳입니다. 바다를 보며 쉬고 해안도로를 따라 달려 보기 좋습니다.",
+     "en": "Known for its bright water and beachside cafés. Relax by the sea and ride along the coastal road.",
+     "ja": "明るい水の色と浜辺のカフェ通りで知られる場所です。海を見ながら休み、海岸道路を走るのも楽しいです。",
+     "zh": "以明亮的海水顏色和海邊咖啡街聞名。可以看海休息，也適合沿著海岸道路兜風。"
+    }
+   },
+   {
+    "name": {
+     "ko": "우도",
+     "en": "Udo Island",
+     "ja": "ウド",
+     "zh": "Udo Island"
+    },
+    "kind": "island",
+    "area": {
+     "ko": "제주시 우도면",
+     "en": "Udo-myeon, Jeju-si",
+     "ja": "チェジュ市 ウド面",
+     "zh": "Udo-myeon, Jeju-si"
+    },
+    "x": 324,
+    "y": 40,
+    "word": "구쟁기",
+    "mission": "테왁",
+    "overview": {
+     "ko": "성산항에서 배를 타고 들어가는 섬입니다. 해안도로를 한 바퀴 돌며 하얀 해변과 등대를 둘러봅니다. 배편은 공식 안내에서 확인하세요.",
+     "en": "An island you reach by boat from Seongsan Port. Go around the coastal road to see white beaches and a lighthouse. Check ferries on the official site.",
+     "ja": "ソンサン港から船で渡る島です。海岸道路を一周して白い浜辺や灯台を見て回ります。船の時刻は公式案内で確認してね。",
+     "zh": "從Seongsan港搭船前往的島。沿海岸道路繞一圈，看白色海灘和燈塔。船班請查看官方資訊。"
+    }
+   },
+   {
+    "name": {
+     "ko": "성산일출봉",
+     "en": "Seongsan Ilchulbong",
+     "ja": "ソンサン・イルチュルボン",
+     "zh": "Seongsan Ilchulbong"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 성산읍",
+     "en": "Seongsan-eup, Seogwipo-si",
+     "ja": "ソギポ市 ソンサン邑",
+     "zh": "Seongsan-eup, Seogwipo-si"
+    },
+    "x": 305,
+    "y": 75,
+    "word": "테왁",
+    "mission": "물질",
+    "overview": {
+     "ko": "바다 위로 솟은 분화구에 올라 일출을 보는 제주의 대표 명소입니다. 정상까지 계단길로 30분쯤 걸리며 유네스코 세계자연유산입니다.",
+     "en": "Jeju's famous crater rising from the sea, where people climb to see the sunrise. About 30 minutes of stairs to the top. It is a UNESCO World Natural Heritage site.",
+     "ja": "海からそびえる火口に登って日の出を見る、済州を代表する名所です。頂上まで階段で約30分。ユネスコ世界自然遺産です。",
+     "zh": "登上聳立於海面的火山口看日出，是濟州的代表景點。走階梯約30分鐘到頂，是聯合國教科文組織世界自然遺產。"
+    }
+   },
+   {
+    "name": {
+     "ko": "섭지코지",
+     "en": "Seopjikoji",
+     "ja": "ソプチコジ",
+     "zh": "Seopjikoji"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 성산읍",
+     "en": "Seongsan-eup, Seogwipo-si",
+     "ja": "ソギポ市 ソンサン邑",
+     "zh": "Seongsan-eup, Seogwipo-si"
+    },
+    "x": 300,
+    "y": 92,
+    "overview": {
+     "ko": "바다로 길게 뻗은 해안 언덕을 따라 걷는 산책로입니다. 등대와 성산일출봉이 한눈에 들어와 사진 찍기 좋습니다.",
+     "en": "A walking path along a hill stretching into the sea. You can see a lighthouse and Seongsan Ilchulbong at once — great for photos.",
+     "ja": "海に長く突き出た丘を歩く散歩道です。灯台とソンサン・イルチュルボンがひと目で見え、写真にぴったりです。",
+     "zh": "沿著伸入海中的海岸山丘散步的步道。燈塔和Seongsan Ilchulbong一覽無遺，很適合拍照。"
+    }
+   },
+   {
+    "name": {
+     "ko": "표선해수욕장",
+     "en": "Pyoseon Beach",
+     "ja": "ピョソン海水浴場",
+     "zh": "Pyoseon Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "서귀포시 표선면",
+     "en": "Pyoseon-myeon, Seogwipo-si",
+     "ja": "ソギポ市 ピョソン面",
+     "zh": "Pyoseon-myeon, Seogwipo-si"
+    },
+    "x": 268,
+    "y": 128,
+    "overview": {
+     "ko": "썰물 때 둥글고 넓은 모래밭이 드러나는 해변입니다. 물이 얕고 잔잔해 아이와 물놀이하기 좋습니다.",
+     "en": "At low tide a wide, round sandy beach appears. The water is shallow and calm, good for playing with kids.",
+     "ja": "引き潮になると丸く広い砂浜が現れる浜辺です。水が浅く穏やかで、子どもと水遊びしやすいです。",
+     "zh": "退潮時會露出又圓又寬的沙灘。海水淺又平靜，適合和孩子玩水。"
+    }
+   }
+  ],
+  "south": [
+   {
+    "name": {
+     "ko": "용머리해안",
+     "en": "Yongmeori Coast",
+     "ja": "ヨンモリ海岸",
+     "zh": "Yongmeori Coast"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 안덕면",
+     "en": "Andeok-myeon, Seogwipo-si",
+     "ja": "ソギポ市 アンドク面",
+     "zh": "Andeok-myeon, Seogwipo-si"
+    },
+    "x": 78,
+    "y": 136,
+    "overview": {
+     "ko": "파도가 깎은 층층의 사암 절벽을 따라 걷는 해안입니다. 물때와 날씨에 따라 출입이 제한되니 미리 확인해야 합니다.",
+     "en": "A coastal walk along layered sandstone cliffs carved by waves. Entry may close depending on tides and weather, so check first.",
+     "ja": "波が削った層状の砂岩の崖に沿って歩く海岸です。潮や天気によって立ち入りが制限されるので、事前に確認してね。",
+     "zh": "沿著被海浪侵蝕出層層紋路的砂岩懸崖散步的海岸。依潮汐和天氣可能限制進入，請先確認。"
+    }
+   },
+   {
+    "name": {
+     "ko": "중문색달해수욕장",
+     "en": "Jungmun Saekdal Beach",
+     "ja": "チュンムン・セクタル海水浴場",
+     "zh": "Jungmun Saekdal Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "서귀포시 색달동",
+     "en": "Saekdal-dong, Seogwipo-si",
+     "ja": "ソギポ市 セクタル洞",
+     "zh": "Saekdal-dong, Seogwipo-si"
+    },
+    "x": 114,
+    "y": 146,
+    "overview": {
+     "ko": "여러 색 모래와 높은 파도로 서핑하는 사람이 많은 해변입니다. 중문 관광단지와 가까워 함께 둘러보기 좋습니다.",
+     "en": "A beach with sand of many colors and big waves, popular with surfers. It is close to the Jungmun tourist area.",
+     "ja": "いろいろな色の砂と高い波で、サーフィンをする人が多い浜辺です。チュンムン観光団地に近く、一緒に回れます。",
+     "zh": "沙子有多種顏色、浪又高，衝浪的人很多。離Jungmun旅遊區很近，可以一起逛。"
+    }
+   },
+   {
+    "name": {
+     "ko": "대포 주상절리대",
+     "en": "Daepo Jusangjeolli Cliff",
+     "ja": "テポ・チュサンジョルリ",
+     "zh": "Daepo Jusangjeolli Cliff"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 중문동",
+     "en": "Jungmun-dong, Seogwipo-si",
+     "ja": "ソギポ市 チュンムン洞",
+     "zh": "Jungmun-dong, Seogwipo-si"
+    },
+    "x": 142,
+    "y": 148,
+    "overview": {
+     "ko": "육각형 돌기둥이 병풍처럼 늘어선 해안 절벽입니다. 전망대에서 파도가 기둥에 부딪히는 모습을 볼 수 있습니다.",
+     "en": "Coastal cliffs of hexagonal stone columns standing like a folding screen. From the viewing deck you can watch waves crash against them.",
+     "ja": "六角形の石柱が屏風のように並ぶ海岸の崖です。展望台から波が石柱にぶつかる様子が見られます。",
+     "zh": "六角形石柱像屏風般排列的海岸懸崖。從觀景台可以看到海浪拍打石柱。"
+    }
+   },
+   {
+    "name": {
+     "ko": "외돌개",
+     "en": "Oedolgae Rock",
+     "ja": "ウェドルゲ",
+     "zh": "Oedolgae Rock"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 서홍동",
+     "en": "Seohong-dong, Seogwipo-si",
+     "ja": "ソギポ市 ソホン洞",
+     "zh": "Seohong-dong, Seogwipo-si"
+    },
+    "x": 172,
+    "y": 153,
+    "overview": {
+     "ko": "바다 한가운데 홀로 선 바위기둥입니다. 올레길 해안 산책로를 따라 걸으며 절벽과 바다 풍경을 봅니다.",
+     "en": "A lone rock pillar standing in the sea. Walk the Olle coastal trail to see the cliffs and the sea.",
+     "ja": "海の中にひとりで立つ岩の柱です。オルレの海岸散歩道を歩きながら崖と海の景色を見ます。",
+     "zh": "獨自矗立在海中的岩柱。沿著Olle海岸步道散步，欣賞懸崖和海景。"
+    }
+   },
+   {
+    "name": {
+     "ko": "정방폭포",
+     "en": "Jeongbang Falls",
+     "ja": "チョンバン瀑布",
+     "zh": "Jeongbang Falls"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 동홍동",
+     "en": "Donghong-dong, Seogwipo-si",
+     "ja": "ソギポ市 トンホン洞",
+     "zh": "Donghong-dong, Seogwipo-si"
+    },
+    "x": 188,
+    "y": 152,
+    "overview": {
+     "ko": "폭포수가 바다로 바로 떨어지는 보기 드문 해안 폭포입니다. 계단을 내려가면 폭포 가까이에서 물보라를 느낄 수 있습니다.",
+     "en": "A rare waterfall that falls straight into the sea. Walk down the stairs to feel the spray up close.",
+     "ja": "滝の水がそのまま海に落ちる珍しい海岸の滝です。階段を下りると、すぐ近くで水しぶきを感じられます。",
+     "zh": "瀑布直接落入大海，是少見的海岸瀑布。走下階梯就能近距離感受水花。"
+    }
+   },
+   {
+    "name": {
+     "ko": "쇠소깍",
+     "en": "Soesokkak",
+     "ja": "セソッカク",
+     "zh": "Soesokkak"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 하효동",
+     "en": "Hahyo-dong, Seogwipo-si",
+     "ja": "ソギポ市 ハヒョ洞",
+     "zh": "Hahyo-dong, Seogwipo-si"
+    },
+    "x": 208,
+    "y": 149,
+    "overview": {
+     "ko": "민물과 바닷물이 만나는 깊은 물웅덩이 계곡입니다. 전통 배 테우나 카약 체험으로 계곡을 가까이에서 볼 수 있습니다.",
+     "en": "A deep pool where fresh water meets the sea. You can see it up close on a traditional raft (teu) or a kayak.",
+     "ja": "淡水と海水が出会う深い淵の渓谷です。伝統の筏(テウ)やカヤックで間近に見られます。",
+     "zh": "淡水與海水交會的深潭溪谷。可以搭傳統木筏（teu）或划獨木舟近距離欣賞。"
+    }
+   }
+  ],
+  "west": [
+   {
+    "name": {
+     "ko": "한담해안산책로",
+     "en": "Handam Coastal Walk",
+     "ja": "ハンダム海岸散歩道",
+     "zh": "Handam Coastal Walk"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "제주시 애월읍",
+     "en": "Aewol-eup, Jeju-si",
+     "ja": "チェジュ市 エウォル邑",
+     "zh": "Aewol-eup, Jeju-si"
+    },
+    "x": 76,
+    "y": 44,
+    "overview": {
+     "ko": "애월 바다를 바로 옆에 두고 걷는 해안 산책로입니다. 주변 카페에서 바다를 보며 쉬어 가기 좋습니다.",
+     "en": "A coastal walk right beside the Aewol sea. Cafés nearby let you rest while looking at the sea.",
+     "ja": "エウォルの海をすぐそばに歩く海岸の散歩道です。近くのカフェで海を見ながら休めます。",
+     "zh": "緊鄰Aewol海邊的海岸步道。可以在附近咖啡店看海休息。"
+    }
+   },
+   {
+    "name": {
+     "ko": "곽지해수욕장",
+     "en": "Gwakji Beach",
+     "ja": "クァクチ海水浴場",
+     "zh": "Gwakji Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "제주시 애월읍",
+     "en": "Aewol-eup, Jeju-si",
+     "ja": "チェジュ市 エウォル邑",
+     "zh": "Aewol-eup, Jeju-si"
+    },
+    "x": 62,
+    "y": 42,
+    "overview": {
+     "ko": "넓은 모래밭과 차가운 용천수 노천탕이 있는 해변입니다. 서쪽 해안도로 드라이브 중에 들르기 좋습니다.",
+     "en": "A beach with a wide sandy shore and an outdoor pool of cold spring water. A nice stop on a west-coast drive.",
+     "ja": "広い砂浜と冷たい湧き水の露天の水場がある浜辺です。西海岸ドライブの途中に寄りやすいです。",
+     "zh": "有寬闊沙灘和冰涼湧泉露天水池的海灘。適合西海岸兜風時順道停留。"
+    }
+   },
+   {
+    "name": {
+     "ko": "협재해수욕장",
+     "en": "Hyeopjae Beach",
+     "ja": "ヒョプチェ海水浴場",
+     "zh": "Hyeopjae Beach"
+    },
+    "kind": "beach",
+    "area": {
+     "ko": "제주시 한림읍",
+     "en": "Hallim-eup, Jeju-si",
+     "ja": "チェジュ市 ハルリム邑",
+     "zh": "Hallim-eup, Jeju-si"
+    },
+    "x": 40,
+    "y": 52,
+    "word": "물질",
+    "mission": "바당",
+    "overview": {
+     "ko": "에메랄드빛 얕은 바다와 흰 모래, 건너편 비양도 풍경으로 사랑받는 해변입니다. 물이 얕아 아이와 놀기에도 좋습니다.",
+     "en": "Loved for its emerald shallow water, white sand and the view of Biyangdo island. The water is shallow, good for kids.",
+     "ja": "エメラルド色の浅い海と白い砂、向かいのピヤンドの景色で人気の浜辺です。水が浅く、子どもとも遊びやすいです。",
+     "zh": "以翡翠色淺海、白沙和對面Biyangdo島的景色而受喜愛。海水淺，適合和孩子玩。"
+    }
+   },
+   {
+    "name": {
+     "ko": "수월봉",
+     "en": "Suwolbong Peak",
+     "ja": "スウォルボン",
+     "zh": "Suwolbong Peak"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "제주시 한경면",
+     "en": "Hangyeong-myeon, Jeju-si",
+     "ja": "チェジュ市 ハンギョン面",
+     "zh": "Hangyeong-myeon, Jeju-si"
+    },
+    "x": 20,
+    "y": 90,
+    "overview": {
+     "ko": "제주 서쪽 끝의 낮은 봉우리입니다. 화산재가 쌓인 절벽 지층과 차귀도로 지는 노을을 볼 수 있습니다.",
+     "en": "A low peak at Jeju's western tip. See cliff layers of piled-up volcanic ash and the sunset over Chagwido island.",
+     "ja": "済州の西の端にある低い峰です。火山灰が積もった崖の地層と、チャグィドに沈む夕日が見られます。",
+     "zh": "位於濟州西端的低矮山峰。可以看到火山灰堆積的懸崖地層，以及落向Chagwido島的夕陽。"
+    }
+   },
+   {
+    "name": {
+     "ko": "모슬포항",
+     "en": "Moseulpo Port",
+     "ja": "モスルポ港",
+     "zh": "Moseulpo Port"
+    },
+    "kind": "port",
+    "area": {
+     "ko": "서귀포시 대정읍",
+     "en": "Daejeong-eup, Seogwipo-si",
+     "ja": "ソギポ市 テジョン邑",
+     "zh": "Daejeong-eup, Seogwipo-si"
+    },
+    "x": 50,
+    "y": 122,
+    "word": "불턱",
+    "mission": "불턱",
+    "overview": {
+     "ko": "겨울 방어로 유명한 항구입니다. 송악산과 마라도 여객선 터미널이 가까워 함께 들르기 좋습니다.",
+     "en": "A port famous for winter yellowtail fish. Songaksan and the Marado ferry terminal are nearby.",
+     "ja": "冬のブリで有名な港です。ソンアクサンやマラド行きの旅客船ターミナルが近くにあります。",
+     "zh": "以冬季鰤魚聞名的港口。附近有Songaksan和前往Marado的客船碼頭。"
+    }
+   },
+   {
+    "name": {
+     "ko": "송악산 둘레길",
+     "en": "Songaksan Trail",
+     "ja": "ソンアクサン・トゥレギル",
+     "zh": "Songaksan Trail"
+    },
+    "kind": "sight",
+    "area": {
+     "ko": "서귀포시 대정읍",
+     "en": "Daejeong-eup, Seogwipo-si",
+     "ja": "ソギポ市 テジョン邑",
+     "zh": "Daejeong-eup, Seogwipo-si"
+    },
+    "x": 62,
+    "y": 132,
+    "overview": {
+     "ko": "바다 절벽을 따라 한 바퀴 도는 둘레길입니다. 가파르지 않고 마라도와 산방산이 보이는 풍경이 이어집니다.",
+     "en": "A trail looping along sea cliffs. It is not steep, with views of Marado and Sanbangsan all the way.",
+     "ja": "海の崖に沿って一周する遊歩道です。急ではなく、マラドやサンバンサンが見える景色が続きます。",
+     "zh": "沿著海邊懸崖繞一圈的步道。坡度不陡，沿途可以看到Marado和Sanbangsan。"
+    }
+   },
+   {
+    "name": {
+     "ko": "마라도",
+     "en": "Marado Island",
+     "ja": "マラド",
+     "zh": "Marado Island"
+    },
+    "kind": "island",
+    "area": {
+     "ko": "서귀포시 대정읍",
+     "en": "Daejeong-eup, Seogwipo-si",
+     "ja": "ソギポ市 テジョン邑",
+     "zh": "Daejeong-eup, Seogwipo-si"
+    },
+    "x": 66,
+    "y": 164,
+    "overview": {
+     "ko": "우리나라 가장 남쪽의 작은 섬입니다. 배로 들어가 한 시간쯤이면 섬 둘레를 한 바퀴 걸을 수 있습니다.",
+     "en": "Korea's southernmost small island. Take a boat there and walk all the way around it in about an hour.",
+     "ja": "韓国でいちばん南の小さな島です。船で渡り、1時間ほどで島を一周歩けます。",
+     "zh": "韓國最南端的小島。搭船過去，大約一小時就能繞島走一圈。"
+    }
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "불턱",
+   "video": "bulteok",
+   "reading": {
+    "ko": "[불턱]",
+    "en": "[bul-teok]",
+    "ja": "[プルトク]",
+    "zh": "[bul-teok]"
+   },
+   "place": {
+    "ko": "모슬포항",
+    "en": "Moseulpo Port",
+    "ja": "モスルポ港",
+    "zh": "Moseulpo Port"
+   },
+   "tone": "coral",
+   "meaning": {
+    "ko": "해녀가 물질 앞뒤로 불을 쬐며 쉬던, 돌담을 두른 자리",
+    "en": "A stone-walled spot where haenyeo warmed up by a fire before and after diving",
+    "ja": "海女が潜る前後に火にあたって休んだ、石垣で囲まれた場所",
+    "zh": "海女潛水前後烤火休息、以石牆圍起的地方"
+   },
+   "story": {
+    "ko": "차가운 바다에서 나온 해녀 삼춘들은 바람을 막는 돌담 안에 불을 피워 몸을 녹였어요. 옷을 갈아입고 오늘 바다가 어땠는지 이야기를 나누던 쉼터예요.",
+    "en": "Coming out of the cold sea, haenyeo warmed up by a fire inside a stone wall that blocked the wind. It was a resting place where they changed clothes and talked about the sea that day.",
+    "ja": "冷たい海から上がった海女さんたちは、風をさえぎる石垣の中で火をたいて体を温めました。着替えをして、今日の海の様子を話し合った休み場所です。",
+    "zh": "從冰冷的海裡上來後，海女們在擋風的石牆裡生火取暖。這是她們換衣服、聊聊今天海況的休息處。"
+   }
+  },
+  {
+   "word": "테왁",
+   "video": "tewak",
+   "reading": {
+    "ko": "[테왁]",
+    "en": "[te-wak]",
+    "ja": "[テワク]",
+    "zh": "[te-wak]"
+   },
+   "place": {
+    "ko": "성산일출봉 앞바다",
+    "en": "Sea off Seongsan Ilchulbong",
+    "ja": "ソンサン・イルチュルボンの前の海",
+    "zh": "Seongsan Ilchulbong 前方海域"
+   },
+   "tone": "yellow",
+   "meaning": {
+    "ko": "물 위에서 몸을 기대어 쉬는 둥근 뜸",
+    "en": "A round float haenyeo hold onto to rest on the water",
+    "ja": "海女が水面でつかまって休む丸い浮き",
+    "zh": "海女在水面上抓著休息的圓形浮球"
+   },
+   "story": {
+    "ko": "해녀는 테왁을 붙잡고 물 위에 떠서 숨을 골라요. 딴 해산물은 테왁 아래에 단 그물 자루, 망사리에 담아요. 옛날에는 박을 말려 테왁을 만들었어요.",
+    "en": "Haenyeo hold on to the tewak and float to catch their breath. The seafood they gather goes into a net bag called mangsari, hanging under the tewak. Long ago, tewak were made from dried gourds.",
+    "ja": "海女さんはテワクにつかまって水に浮かび、息を整えます。とった海産物はテワクの下につけた網の袋、マンサリに入れます。昔はひょうたんを干してテワクを作りました。",
+    "zh": "海女抓著tewak浮在水面上調整呼吸。採到的海產放進掛在下面的網袋mangsari。以前是把葫蘆曬乾做成tewak。"
+   }
+  },
+  {
+   "word": "구쟁기",
+   "video": "gujaengi",
+   "reading": {
+    "ko": "[구쟁기]",
+    "en": "[gu-jaeng-gi]",
+    "ja": "[クジェンギ]",
+    "zh": "[gu-jaeng-gi]"
+   },
+   "place": {
+    "ko": "우도",
+    "en": "Udo Island",
+    "ja": "ウド",
+    "zh": "Udo Island"
+   },
+   "tone": "mint",
+   "meaning": {
+    "ko": "‘소라’를 부르는 제주말",
+    "en": "The Jeju word for turban shell (sora)",
+    "ja": "サザエ(ソラ)を指す済州のことば",
+    "zh": "濟州話的「海螺（蠑螺）」"
+   },
+   "story": {
+    "ko": "해녀는 숨을 꾹 참고 바닷속으로 들어가 바위 틈의 구쟁기를 찾아요. 숨이 차면 물 위로 올라와 휘— 숨비소리를 내고, 다시 바닷속으로 들어가요.",
+    "en": "Haenyeo hold their breath, dive down and look for gujaengi between the rocks. When out of breath, they come up, let out a whistling sumbisori — “hwee—” — and dive again.",
+    "ja": "海女さんは息をぐっと止めて海にもぐり、岩のすき間のクジェンギを探します。息が苦しくなると水面に上がって「ヒュー」とスムビソリを出し、また海にもぐります。",
+    "zh": "海女屏住呼吸潛入海中，在岩縫裡找gujaengi。快喘不過氣時浮上水面，發出「咻——」的sumbisori（換氣聲），再潛回海裡。"
+   }
+  },
+  {
+   "word": "물질",
+   "video": "muljil",
+   "reading": {
+    "ko": "[물찔]",
+    "en": "[mul-jjil]",
+    "ja": "[ムルチル]",
+    "zh": "[mul-jjil]"
+   },
+   "place": {
+    "ko": "협재해수욕장",
+    "en": "Hyeopjae Beach",
+    "ja": "ヒョプチェ海水浴場",
+    "zh": "Hyeopjae Beach"
+   },
+   "tone": "lime",
+   "meaning": {
+    "ko": "해녀가 바닷속에 들어가 해산물을 따는 일",
+    "en": "The work of haenyeo diving into the sea to gather seafood",
+    "ja": "海女が海にもぐって海産物をとる仕事",
+    "zh": "海女潛入海中採集海產的工作"
+   },
+   "story": {
+    "ko": "해녀 삼춘들은 테왁을 들고 여럿이 함께 바다로 나가요. 숨이 긴 삼춘은 깊은 곳에서, 처음 배우는 해녀는 얕은 곳에서 서로를 살피며 물질해요. 끝나면 딴 것을 나누며 마을 바다를 함께 가꿔요.",
+    "en": "Haenyeo carry their tewak and head out to sea together. Those who can hold their breath long dive deep, while beginners stay in the shallows, and everyone keeps an eye on each other. Afterward they share the catch and care for the village sea together.",
+    "ja": "海女さんたちはテワクを持って、みんなでいっしょに海へ出ます。息の長い海女さんは深いところ、習いはじめの海女さんは浅いところで、おたがいを見守りながらムルチルをします。終わったらとったものを分け合い、村の海をいっしょに守ります。",
+    "zh": "海女們帶著tewak，一起出海。憋氣久的海女潛到深處，剛開始學的海女留在淺處，大家互相照看著進行muljil。結束後分享採到的海產，一起守護村莊的海。"
+   }
+  }
+ ],
+ "missionName": {
+  "바당": {
+   "ko": "바당",
+   "en": "Badang",
+   "ja": "バダン",
+   "zh": "Badang"
+  },
+  "물질": {
+   "ko": "물질",
+   "en": "Muljil",
+   "ja": "ムルジル",
+   "zh": "Muljil"
+  },
+  "불턱": {
+   "ko": "불턱",
+   "en": "Bulteok",
+   "ja": "プルトク",
+   "zh": "Bulteok"
+  },
+  "테왁": {
+   "ko": "테왁",
+   "en": "Tewak",
+   "ja": "テワク",
+   "zh": "Tewak"
+  }
+ },
+ "haenyeoTools": {
+  "tewak": {
+   "name": "테왁 · 망사리",
+   "gloss": {
+    "ko": "뜨는 공 · 그물 자루",
+    "en": "float & net bag",
+    "ja": "浮き・網袋",
+    "zh": "浮球・網袋"
+   }
+  },
+  "bitchang": {
+   "name": "빗창",
+   "gloss": {
+    "ko": "전복 따는 쇠",
+    "en": "abalone bar",
+    "ja": "アワビをはがす鉄",
+    "zh": "撬鮑魚的鐵條"
+   }
+  },
+  "golgaengi": {
+   "name": "골갱이",
+   "gloss": {
+    "ko": "작은 갈고리 호미",
+    "en": "little hook hoe",
+    "ja": "小さなかぎ鍬",
+    "zh": "小鉤鋤"
+   }
+  },
+  "nun": {
+   "name": "눈",
+   "gloss": {
+    "ko": "해녀 물안경",
+    "en": "diving goggles",
+    "ja": "海女の水中めがね",
+    "zh": "海女潛水鏡"
+   }
+  }
+ },
+ "crewOrder": [
+  "tewagi",
+  "gujaengi",
+  "sumbi",
+  "sungsungi"
+ ],
+ "crewSpeech": {
+  "tewagi": {
+   "name": "테왁이",
+   "text": "혼저 옵서예!",
+   "pitch": 1.5,
+   "rate": 1
+  },
+  "gujaengi": {
+   "name": "구쟁이",
+   "text": "동그라미 세모는, 바당!",
+   "pitch": 1.95,
+   "rate": 1.05
+  },
+  "sungsungi": {
+   "name": "숭숭이",
+   "text": "길은 내가 알아!",
+   "pitch": 1.3,
+   "rate": 0.85
+  },
+  "sumbi": {
+   "name": "숨비",
+   "text": "휘이~ 모여라!",
+   "pitch": 1.75,
+   "rate": 1.2
+  }
+ },
+ "crewText": {
+  "ko": {
+   "tewagi": {
+    "name": "테왁이",
+    "sub": "",
+    "role": "대장 · 동쪽 해안",
+    "quote": "“혼저 옵서예!”"
+   },
+   "gujaengi": {
+    "name": "구쟁이",
+    "sub": "",
+    "role": "암호 해독 · 서쪽 해안",
+    "quote": "“○△ 는 바당!”"
+   },
+   "sungsungi": {
+    "name": "숭숭이",
+    "sub": "",
+    "role": "지도 담당 · 북쪽 해안",
+    "quote": "“길은 내가 알아!”"
+   },
+   "sumbi": {
+    "name": "숨비",
+    "sub": "",
+    "role": "신호 담당 · 남쪽 해안",
+    "quote": "“휘— 모여라!”"
+   }
+  },
+  "en": {
+   "tewagi": {
+    "name": "Tewagi",
+    "sub": "테왁이",
+    "role": "Leader · East coast",
+    "quote": "“Honjeo opseoye! (Welcome!)”"
+   },
+   "gujaengi": {
+    "name": "Gujaengi",
+    "sub": "구쟁이",
+    "role": "Codebreaker · West coast",
+    "quote": "“○△ means badang — sea!”"
+   },
+   "sungsungi": {
+    "name": "Sungsungi",
+    "sub": "숭숭이",
+    "role": "Map keeper · North coast",
+    "quote": "“I know the way!”"
+   },
+   "sumbi": {
+    "name": "Sumbi",
+    "sub": "숨비",
+    "role": "Signaler · South coast",
+    "quote": "“Whee— gather round!”"
+   }
+  },
+  "ja": {
+   "tewagi": {
+    "name": "テワギ",
+    "sub": "테왁이",
+    "role": "隊長・東海岸",
+    "quote": "「ホンジョ オプソエ!(ようこそ!)」"
+   },
+   "gujaengi": {
+    "name": "クジェンイ",
+    "sub": "구쟁이",
+    "role": "暗号解読・西海岸",
+    "quote": "「○△はバダン(海)!」"
+   },
+   "sungsungi": {
+    "name": "スンスンイ",
+    "sub": "숭숭이",
+    "role": "地図係・北海岸",
+    "quote": "「道はまかせて!」"
+   },
+   "sumbi": {
+    "name": "スムビ",
+    "sub": "숨비",
+    "role": "合図係・南海岸",
+    "quote": "「ヒュー、集まれ!」"
+   }
+  },
+  "zh": {
+   "tewagi": {
+    "name": "特瓦吉",
+    "sub": "테왁이",
+    "role": "隊長・東海岸",
+    "quote": "「Honjeo opseoye！（歡迎！）」"
+   },
+   "gujaengi": {
+    "name": "古爭伊",
+    "sub": "구쟁이",
+    "role": "解碼員・西海岸",
+    "quote": "「○△ 就是 badang（海）！」"
+   },
+   "sungsungi": {
+    "name": "松松伊",
+    "sub": "숭숭이",
+    "role": "地圖員・北海岸",
+    "quote": "「路我最熟！」"
+   },
+   "sumbi": {
+    "name": "孫比",
+    "sub": "숨비",
+    "role": "信號員・南海岸",
+    "quote": "「咻——集合囉！」"
+   }
+  }
+ },
+ "badangVoice": {
+  "pitch": 1.25,
+  "rate": 1,
+  "gender": "male"
+ },
+ "wordVoice": {
+  "pitch": 1.8,
+  "rate": 0.85
+ },
+ "officialLinks": [
+  {
+   "id": "visitjeju",
+   "href": "https://www.visitjeju.net"
+  },
+  {
+   "id": "ferry",
+   "href": "https://island.theksa.co.kr/page/ferry_status"
+  },
+  {
+   "id": "khoa",
+   "href": "https://www.khoa.go.kr/oceangrid/khoa/intro.do"
+  },
+  {
+   "id": "kma",
+   "href": "https://www.weather.go.kr"
+  }
+ ],
+ "kidPlaces": {
+  "samseong": {
+   "name": {
+    "ko": "삼성혈",
+    "en": "Samseonghyeol",
+    "ja": "サムソンヒョル",
+    "zh": "Samseonghyeol"
+   },
+   "kind": "history",
+   "area": {
+    "ko": "제주시 이도일동",
+    "en": "Ido 1-dong, Jeju-si",
+    "ja": "チェジュ市 イド1洞",
+    "zh": "Ido 1-dong, Jeju-si"
+   },
+   "desc": {
+    "ko": "탐라를 세운 세 신인이 땅에서 솟아났다는 전설이 전해지는 곳으로, 오래된 나무 숲 산책도 좋아요.",
+    "en": "A site tied to the legend of the three founders of Tamna rising from the ground, with an old forest to walk in.",
+    "ja": "耽羅を建てた三人の神がわき出たという伝説が残る場所で、古い木の森の散歩も楽しめます。",
+    "zh": "流傳著建立耽羅的三位神人從地裡湧出傳說的地方，還能在古樹林中散步。"
+   }
+  },
+  "mokgwana": {
+   "name": {
+    "ko": "제주목 관아",
+    "en": "Jeju Mokgwana",
+    "ja": "チェジュ・モククァナ",
+    "zh": "Jeju Mokgwana"
+   },
+   "kind": "history",
+   "area": {
+    "ko": "제주시 삼도이동",
+    "en": "Samdo 2-dong, Jeju-si",
+    "ja": "チェジュ市 サムド2洞",
+    "zh": "Samdo 2-dong, Jeju-si"
+   },
+   "desc": {
+    "ko": "조선 시대 제주를 다스리던 관청 터로, 관덕정과 함께 옛 제주의 역사를 볼 수 있어요.",
+    "en": "The site of the office that governed Jeju in the Joseon era, next to Gwandeokjeong pavilion.",
+    "ja": "朝鮮時代に済州を治めた役所の跡で、クァンドクチョンと一緒に昔の済州の歴史が見られます。",
+    "zh": "朝鮮時代治理濟州的官府遺址，可以和觀德亭一起認識濟州的歷史。"
+   }
+  },
+  "saebyeol": {
+   "name": {
+    "ko": "새별오름",
+    "en": "Saebyeoloreum",
+    "ja": "セビョルオルム",
+    "zh": "Saebyeoloreum"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 애월읍",
+    "en": "Aewol-eup, Jeju-si",
+    "ja": "チェジュ市 エウォル邑",
+    "zh": "Aewol-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "가을 억새로 유명한 오름으로, 20~30분이면 올라 서쪽 들판과 바다를 내려다봐요.",
+    "en": "A hill (oreum) famous for autumn silver grass. Climb it in 20–30 minutes to look over the western fields and sea.",
+    "ja": "秋のススキで有名なオルムで、20〜30分で登って西の野原と海を見下ろせます。",
+    "zh": "以秋天芒草聞名的oreum，20到30分鐘就能登頂，俯瞰西邊的原野和大海。"
+   }
+  },
+  "nexon": {
+   "name": {
+    "ko": "넥슨컴퓨터박물관",
+    "en": "Nexon Computer Museum",
+    "ja": "ネクソン・コンピューター博物館",
+    "zh": "Nexon Computer Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "제주시 노형동",
+    "en": "Nohyeong-dong, Jeju-si",
+    "ja": "チェジュ市 ノヒョン洞",
+    "zh": "Nohyeong-dong, Jeju-si"
+   },
+   "desc": {
+    "ko": "컴퓨터와 게임의 역사를 직접 만지고 해 보며 둘러보는 박물관이에요.",
+    "en": "A museum where you can touch and play your way through the history of computers and games.",
+    "ja": "コンピューターとゲームの歴史に、実際にさわって遊べる博物館です。",
+    "zh": "可以親手摸、親自玩，認識電腦和遊戲歷史的博物館。"
+   }
+  },
+  "manjanggul": {
+   "name": {
+    "ko": "만장굴",
+    "en": "Manjanggul Lava Tube",
+    "ja": "マンジャングル",
+    "zh": "Manjanggul Lava Tube"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 구좌읍",
+    "en": "Gujwa-eup, Jeju-si",
+    "ja": "チェジュ市 クジャ邑",
+    "zh": "Gujwa-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "용암이 흘러 만든 긴 동굴로, 안은 일 년 내내 서늘해서 비 오는 날에도 좋아요.",
+    "en": "A long cave made by flowing lava. It stays cool all year, so it is good even on rainy days.",
+    "ja": "溶岩が流れてできた長い洞窟で、一年中ひんやりしていて雨の日にも行けます。",
+    "zh": "熔岩流動形成的長洞窟，一年四季都很涼爽，下雨天也能去。"
+   }
+  },
+  "maze": {
+   "name": {
+    "ko": "김녕미로공원",
+    "en": "Gimnyeong Maze Park",
+    "ja": "キムニョン迷路公園",
+    "zh": "Gimnyeong Maze Park"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 구좌읍",
+    "en": "Gujwa-eup, Jeju-si",
+    "ja": "チェジュ市 クジャ邑",
+    "zh": "Gujwa-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "나무 울타리로 만든 미로를 빠져나오는 체험 공원이에요.",
+    "en": "A park where you find your way out of a maze made of tree hedges.",
+    "ja": "木の垣根でできた迷路から抜け出す体験公園です。",
+    "zh": "從樹籬圍成的迷宮中找出路的體驗公園。"
+   }
+  },
+  "railbike": {
+   "name": {
+    "ko": "제주레일바이크",
+    "en": "Jeju Rail Bike",
+    "ja": "チェジュ・レールバイク",
+    "zh": "Jeju Rail Bike"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 구좌읍",
+    "en": "Gujwa-eup, Jeju-si",
+    "ja": "チェジュ市 クジャ邑",
+    "zh": "Gujwa-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "오름과 목장 사이 철길을 전동 레일바이크로 한 바퀴 도는 체험이에요.",
+    "en": "Ride an electric rail bike around tracks between hills and pastures.",
+    "ja": "オルムと牧場の間の線路を電動レールバイクで一周する体験です。",
+    "zh": "騎電動軌道自行車，沿著小火山丘和牧場間的鐵軌繞一圈。"
+   }
+  },
+  "bunker": {
+   "name": {
+    "ko": "빛의 벙커",
+    "en": "Bunker de Lumières",
+    "ja": "光のバンカー",
+    "zh": "Bunker de Lumières"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 성산읍",
+    "en": "Seongsan-eup, Seogwipo-si",
+    "ja": "ソギポ市 ソンサン邑",
+    "zh": "Seongsan-eup, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "벽과 바닥 가득 그림과 음악이 펼쳐지는 실내 미디어아트 전시관이에요.",
+    "en": "An indoor media-art hall where pictures and music fill the walls and floor.",
+    "ja": "壁や床いっぱいに絵と音楽が広がる屋内のメディアアート展示館です。",
+    "zh": "牆面和地板滿是畫作與音樂的室內媒體藝術展館。"
+   }
+  },
+  "aqua": {
+   "name": {
+    "ko": "아쿠아플라넷 제주",
+    "en": "Aqua Planet Jeju",
+    "ja": "アクアプラネット・チェジュ",
+    "zh": "Aqua Planet Jeju"
+   },
+   "kind": "museum",
+   "animal": true,
+   "area": {
+    "ko": "서귀포시 성산읍",
+    "en": "Seongsan-eup, Seogwipo-si",
+    "ja": "ソギポ市 ソンサン邑",
+    "zh": "Seongsan-eup, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "큰 수조와 바다 생물 전시, 공연을 볼 수 있는 실내 아쿠아리움이에요.",
+    "en": "An indoor aquarium with big tanks, sea creatures and shows.",
+    "ja": "大きな水槽と海の生き物の展示、ショーが見られる屋内水族館です。",
+    "zh": "有大型水族箱、海洋生物展示和表演的室內水族館。"
+   }
+  },
+  "folk": {
+   "name": {
+    "ko": "제주민속촌",
+    "en": "Jeju Folk Village",
+    "ja": "チェジュ民俗村",
+    "zh": "Jeju Folk Village"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 표선면",
+    "en": "Pyoseon-myeon, Seogwipo-si",
+    "ja": "ソギポ市 ピョソン面",
+    "zh": "Pyoseon-myeon, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "옛 제주의 초가와 마을 모습을 재현한 민속 마을이에요.",
+    "en": "A folk village that recreates old Jeju thatched houses and village life.",
+    "ja": "昔の済州のわらぶき屋根の家や村の様子を再現した民俗村です。",
+    "zh": "重現昔日濟州茅草屋和村落樣貌的民俗村。"
+   }
+  },
+  "sanbang": {
+   "name": {
+    "ko": "산방산",
+    "en": "Sanbangsan Mountain",
+    "ja": "サンバンサン",
+    "zh": "Sanbangsan Mountain"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 안덕면",
+    "en": "Andeok-myeon, Seogwipo-si",
+    "ja": "ソギポ市 アンドク面",
+    "zh": "Andeok-myeon, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "종 모양으로 우뚝 솟은 바위산으로, 중턱에 오르면 용머리해안과 바다가 한눈에 보여요.",
+    "en": "A bell-shaped rock mountain. Halfway up, you can see Yongmeori Coast and the sea.",
+    "ja": "鐘の形にそびえる岩山で、中腹まで登るとヨンモリ海岸と海がひと目で見えます。",
+    "zh": "像鐘一樣聳立的岩山，爬到半山腰就能把Yongmeori海岸和大海盡收眼底。"
+   }
+  },
+  "teddy": {
+   "name": {
+    "ko": "테디베어뮤지엄",
+    "en": "Teddy Bear Museum",
+    "ja": "テディベア・ミュージアム",
+    "zh": "Teddy Bear Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 색달동",
+    "en": "Saekdal-dong, Seogwipo-si",
+    "ja": "ソギポ市 セクタル洞",
+    "zh": "Saekdal-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "곰 인형으로 세계 명소와 역사 장면을 꾸민 실내 전시관이에요.",
+    "en": "An indoor museum where teddy bears recreate famous places and moments in history.",
+    "ja": "クマのぬいぐるみで世界の名所や歴史の場面を表した屋内展示館です。",
+    "zh": "用泰迪熊重現世界名勝和歷史場景的室內展館。"
+   }
+  },
+  "cheonjeyeon": {
+   "name": {
+    "ko": "천제연폭포",
+    "en": "Cheonjeyeon Falls",
+    "ja": "チョンジェヨン瀑布",
+    "zh": "Cheonjeyeon Falls"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 중문동",
+    "en": "Jungmun-dong, Seogwipo-si",
+    "ja": "ソギポ市 チュンムン洞",
+    "zh": "Jungmun-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "세 단으로 떨어지는 폭포와 다리가 있는 곳이에요. 계단이 많아 편한 신발이 좋아요.",
+    "en": "Three-tiered waterfalls with a bridge. There are many stairs, so wear comfy shoes.",
+    "ja": "三段に落ちる滝と橋がある場所です。階段が多いので歩きやすい靴で行こう。",
+    "zh": "有三層瀑布和橋的地方。階梯很多，建議穿好走的鞋。"
+   }
+  },
+  "cheonjiyeon": {
+   "name": {
+    "ko": "천지연폭포",
+    "en": "Cheonjiyeon Falls",
+    "ja": "チョンジヨン瀑布",
+    "zh": "Cheonjiyeon Falls"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 천지동",
+    "en": "Cheonji-dong, Seogwipo-si",
+    "ja": "ソギポ市 チョンジ洞",
+    "zh": "Cheonji-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "평탄한 숲길을 조금 걸으면 만나는 폭포로, 밤에도 조명이 켜져요.",
+    "en": "A waterfall at the end of a short, flat forest path. It is lit up at night too.",
+    "ja": "平らな森の道を少し歩くと出会える滝で、夜もライトアップされます。",
+    "zh": "沿著平坦的林間小路走一小段就能看到的瀑布，晚上也有燈光。"
+   }
+  },
+  "jungseop": {
+   "name": {
+    "ko": "이중섭미술관",
+    "en": "Lee Jung-seop Art Museum",
+    "ja": "イ・ジュンソプ美術館",
+    "zh": "Lee Jung-seop Art Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 서귀동",
+    "en": "Seogwi-dong, Seogwipo-si",
+    "ja": "ソギポ市 ソギ洞",
+    "zh": "Seogwi-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "화가 이중섭이 머물던 집 옆에 세운 미술관이에요.",
+    "en": "An art museum built next to the house where the painter Lee Jung-seop once lived.",
+    "ja": "画家イ・ジュンソプが暮らした家の隣に建てられた美術館です。",
+    "zh": "建在畫家Lee Jung-seop曾居住的房子旁邊的美術館。"
+   }
+  },
+  "hueree": {
+   "name": {
+    "ko": "휴애리 자연생활공원",
+    "en": "Hueree Nature Park",
+    "ja": "ヒュエリ自然生活公園",
+    "zh": "Hueree Nature Park"
+   },
+   "kind": "play",
+   "animal": true,
+   "area": {
+    "ko": "서귀포시 남원읍",
+    "en": "Namwon-eup, Seogwipo-si",
+    "ja": "ソギポ市 ナムウォン邑",
+    "zh": "Namwon-eup, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "계절 꽃 축제가 열리고 동물 먹이 주기 체험도 할 수 있는 공원이에요.",
+    "en": "A park with seasonal flower festivals where you can also feed animals.",
+    "ja": "季節の花祭りがあり、動物へのえさやり体験もできる公園です。",
+    "zh": "會舉辦季節花卉節，也能體驗餵動物的公園。"
+   }
+  },
+  "park981": {
+   "name": {
+    "ko": "9.81파크",
+    "en": "9.81 Park",
+    "ja": "9.81パーク",
+    "zh": "9.81 Park"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 애월읍",
+    "en": "Aewol-eup, Jeju-si",
+    "ja": "チェジュ市 エウォル邑",
+    "zh": "Aewol-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "경사로를 중력으로 내려오는 카트를 타는 테마파크예요. 이용 나이·키 조건은 공식 안내를 확인해요.",
+    "en": "A theme park where karts roll down slopes by gravity. Check age and height rules on the official site.",
+    "ja": "坂道を重力で下るカートに乗れるテーマパークです。年齢・身長の条件は公式案内で確認してね。",
+    "zh": "搭乘靠重力滑下坡道的卡丁車主題樂園。年齡和身高限制請查看官方資訊。"
+   }
+  },
+  "hallim": {
+   "name": {
+    "ko": "한림공원",
+    "en": "Hallim Park",
+    "ja": "ハルリム公園",
+    "zh": "Hallim Park"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "제주시 한림읍",
+    "en": "Hallim-eup, Jeju-si",
+    "ja": "チェジュ市 ハルリム邑",
+    "zh": "Hallim-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "야자수길, 용암동굴, 식물원이 한곳에 모인 공원이에요.",
+    "en": "A park with a palm-tree path, lava caves and a botanical garden all in one place.",
+    "ja": "ヤシの並木道、溶岩洞窟、植物園がひとつに集まった公園です。",
+    "zh": "椰子樹步道、熔岩洞窟和植物園集中在一起的公園。"
+   }
+  },
+  "modernArt": {
+   "name": {
+    "ko": "제주현대미술관",
+    "en": "Jeju Museum of Contemporary Art",
+    "ja": "チェジュ現代美術館",
+    "zh": "Jeju Museum of Contemporary Art"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "제주시 한경면",
+    "en": "Hangyeong-myeon, Jeju-si",
+    "ja": "チェジュ市 ハンギョン面",
+    "zh": "Hangyeong-myeon, Jeju-si"
+   },
+   "desc": {
+    "ko": "예술인 마을 안에 있는 미술관으로, 전시를 본 뒤 마을을 산책하듯 둘러봐요.",
+    "en": "An art museum inside an artists' village — stroll around the village after the exhibition.",
+    "ja": "芸術家の村の中にある美術館で、展示のあとは村を散歩するように回れます。",
+    "zh": "位於藝術家村內的美術館，看完展覽可以在村子裡散步。"
+   }
+  },
+  "osulloc": {
+   "name": {
+    "ko": "오설록 티뮤지엄",
+    "en": "Osulloc Tea Museum",
+    "ja": "オソルロク・ティーミュージアム",
+    "zh": "Osulloc Tea Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 안덕면",
+    "en": "Andeok-myeon, Seogwipo-si",
+    "ja": "ソギポ市 アンドク面",
+    "zh": "Andeok-myeon, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "넓은 녹차밭 옆에 있는 차 박물관으로, 차 문화 전시를 볼 수 있어요.",
+    "en": "A tea museum next to wide green tea fields, with exhibits on tea culture.",
+    "ja": "広い緑茶畑のそばにあるお茶の博物館で、お茶の文化の展示が見られます。",
+    "zh": "位於廣闊綠茶田旁的茶博物館，可以參觀茶文化展覽。"
+   }
+  },
+  "aero": {
+   "name": {
+    "ko": "제주항공우주박물관",
+    "en": "Jeju Aerospace Museum",
+    "ja": "チェジュ航空宇宙博物館",
+    "zh": "Jeju Aerospace Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 안덕면",
+    "en": "Andeok-myeon, Seogwipo-si",
+    "ja": "ソギポ市 アンドク面",
+    "zh": "Andeok-myeon, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "비행기와 우주를 주제로 한 큰 박물관으로, 체험 시설이 많아요.",
+    "en": "A big museum about airplanes and space, with lots of hands-on activities.",
+    "ja": "飛行機と宇宙がテーマの大きな博物館で、体験施設がたくさんあります。",
+    "zh": "以飛機和宇宙為主題的大型博物館，有很多體驗設施。"
+   }
+  },
+  "yeomiji": {
+   "name": {
+    "ko": "여미지식물원",
+    "en": "Yeomiji Botanical Garden",
+    "ja": "ヨミジ植物園",
+    "zh": "Yeomiji Botanical Garden"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 색달동",
+    "en": "Saekdal-dong, Seogwipo-si",
+    "ja": "ソギポ市 セクタル洞",
+    "zh": "Saekdal-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "큰 유리 온실 안에 열대 식물이 가득한 식물원이라 비 오는 날에도 좋아요.",
+    "en": "A botanical garden with tropical plants in a big glass greenhouse — fine on rainy days too.",
+    "ja": "大きなガラスの温室に熱帯植物がいっぱいの植物園で、雨の日にも楽しめます。",
+    "zh": "大型玻璃溫室裡滿是熱帶植物的植物園，下雨天也能去。"
+   }
+  }
+ },
+ "nearby": {
+  "이호테우해수욕장": {
+   "id": "nexon",
+   "km": 4
+  },
+  "도두봉": {
+   "id": "samseong",
+   "km": 5.6
+  },
+  "용두암": {
+   "id": "mokgwana",
+   "km": 0.9
+  },
+  "함덕해수욕장": {
+   "id": "manjanggul",
+   "km": 9.6
+  },
+  "월정리해변": {
+   "id": "maze",
+   "km": 3.1
+  },
+  "우도": {
+   "id": "railbike",
+   "km": 14
+  },
+  "성산일출봉": {
+   "id": "bunker",
+   "km": 4.5
+  },
+  "섭지코지": {
+   "id": "aqua",
+   "km": 1
+  },
+  "표선해수욕장": {
+   "id": "folk",
+   "km": 0.7
+  },
+  "용머리해안": {
+   "id": "sanbang",
+   "km": 1
+  },
+  "중문색달해수욕장": {
+   "id": "teddy",
+   "km": 0.7
+  },
+  "대포 주상절리대": {
+   "id": "cheonjeyeon",
+   "km": 1.7
+  },
+  "외돌개": {
+   "id": "cheonjiyeon",
+   "km": 1.2
+  },
+  "정방폭포": {
+   "id": "jungseop",
+   "km": 0.6
+  },
+  "쇠소깍": {
+   "id": "hueree",
+   "km": 6.3
+  },
+  "한담해안산책로": {
+   "id": "park981",
+   "km": 9.4
+  },
+  "곽지해수욕장": {
+   "id": "saebyeol",
+   "km": 10.6
+  },
+  "협재해수욕장": {
+   "id": "hallim",
+   "km": 0.5
+  },
+  "수월봉": {
+   "id": "modernArt",
+   "km": 10.7
+  },
+  "모슬포항": {
+   "id": "osulloc",
+   "km": 10.5
+  },
+  "송악산 둘레길": {
+   "id": "aero",
+   "km": 11.6
+  },
+  "마라도": {
+   "id": "yeomiji",
+   "km": 20.2
+  }
+ },
+ "kidKindText": {
+  "museum": {
+   "ko": "박물관 · 전시",
+   "en": "Museum",
+   "ja": "博物館・展示",
+   "zh": "博物館・展覽"
+  },
+  "play": {
+   "ko": "체험 · 자연",
+   "en": "Activity & nature",
+   "ja": "体験・自然",
+   "zh": "體驗・自然"
+  },
+  "history": {
+   "ko": "역사 · 유적",
+   "en": "History",
+   "ja": "歴史・史跡",
+   "zh": "歷史・古蹟"
+  }
+ },
+ "animalText": {
+  "ko": "동물",
+  "en": "Animals",
+  "ja": "動物",
+  "zh": "動物"
+ },
+ "taxonText": {
+  "benthos": {
+   "icon": "🐚",
+   "name": {
+    "ko": "수산 생물",
+    "en": "Sea creatures",
+    "ja": "海の生き物",
+    "zh": "海洋生物"
+   },
+   "hint": {
+    "ko": "소라 · 성게 · 고둥처럼 바닥에 사는 친구 (저서동물)",
+    "en": "Bottom dwellers like turban shells and sea urchins",
+    "ja": "サザエ・ウニ・巻き貝など海の底にすむ仲間",
+    "zh": "像海螺、海膽這樣住在海底的朋友"
+   }
+  },
+  "fish": {
+   "icon": "🐟",
+   "name": {
+    "ko": "물고기",
+    "en": "Fish",
+    "ja": "魚",
+    "zh": "魚類"
+   },
+   "hint": {
+    "ko": "옥돔 · 갈치 · 자리돔처럼 그 바다 수협에 올라온 물고기",
+    "en": "Fish like tilefish, hairtail and damselfish sold at that sea's fishery co-op",
+    "ja": "アマダイ・タチウオ・スズメダイなど、その海の水協にあがった魚",
+    "zh": "像馬頭魚、白帶魚、雀鯛這樣在該海域水協拍賣的魚"
+   }
+  },
+  "seaweed": {
+   "icon": "🌿",
+   "name": {
+    "ko": "해조류",
+    "en": "Seaweed",
+    "ja": "海藻",
+    "zh": "海藻"
+   },
+   "hint": {
+    "ko": "감태 · 모자반처럼 바닷속 숲을 만드는 친구",
+    "en": "Kelp and other seaweeds that make underwater forests",
+    "ja": "カジメ・ホンダワラなど海の森をつくる仲間",
+    "zh": "像昆布、馬尾藻這樣組成海中森林的朋友"
+   }
+  }
+ },
+ "seasonText": {
+  "spring": {
+   "icon": "🌸",
+   "name": {
+    "ko": "봄",
+    "en": "Spring",
+    "ja": "春",
+    "zh": "春"
+   }
+  },
+  "summer": {
+   "icon": "☀️",
+   "name": {
+    "ko": "여름",
+    "en": "Summer",
+    "ja": "夏",
+    "zh": "夏"
+   }
+  },
+  "autumn": {
+   "icon": "🍁",
+   "name": {
+    "ko": "가을",
+    "en": "Autumn",
+    "ja": "秋",
+    "zh": "秋"
+   }
+  },
+  "winter": {
+   "icon": "❄️",
+   "name": {
+    "ko": "겨울",
+    "en": "Winter",
+    "ja": "冬",
+    "zh": "冬"
+   }
+  }
+ },
+ "storyCaptions": {
+  "bulteok": {
+   "ko": [
+    "차가운 바다에서 해녀 삼춘이 올라와요. 부르르, 추워요!",
+    "바람을 막는 둥근 돌담 안에 모닥불을 피워요.",
+    "불을 쬐며 삼춘들끼리 오늘 바다 이야기를 나눠요.",
+    "몸이 따뜻해지면 다시 힘이 나요. 여기가 불턱이에요!"
+   ],
+   "en": [
+    "A haenyeo comes up out of the cold sea. Brrr, so cold!",
+    "Inside a round stone wall that blocks the wind, she lights a fire.",
+    "Warming by the fire, the haenyeo talk about the sea today.",
+    "Once warm, they feel strong again. This place is a bulteok!"
+   ],
+   "ja": [
+    "冷たい海から海女さんが上がってきたよ。ブルブル、寒い!",
+    "風をさえぎる丸い石垣の中で、たき火をおこすよ。",
+    "火にあたりながら、今日の海のことを話し合うよ。",
+    "体が温まると、また元気が出るね。ここがプルトクだよ!"
+   ],
+   "zh": [
+    "海女從冰冷的海裡上來了。哆嗦哆嗦，好冷！",
+    "在擋風的圓形石牆裡，生起一堆火。",
+    "大家一邊烤火，一邊聊今天的海。",
+    "身體暖和了，又有力氣了。這裡就是 bulteok！"
+   ]
+  },
+  "tewak": {
+   "ko": [
+    "해녀 삼춘의 둥근 뜸, 주황색 테왁이에요.",
+    "테왁을 꼭 안고 물 위에 둥둥 떠서 숨을 골라요.",
+    "딴 해산물은 테왁 아래 그물 자루, 망사리에 쏙!",
+    "옛날에는 박을 말려서 테왁을 만들었대요."
+   ],
+   "en": [
+    "This round orange float is the haenyeo’s tewak.",
+    "Hugging the tewak, she bobs on the water and catches her breath.",
+    "Seafood goes into the net bag under the tewak — the mangsari!",
+    "Long ago, people dried gourds to make a tewak."
+   ],
+   "ja": [
+    "海女さんの丸い浮き、オレンジ色のテワクだよ。",
+    "テワクをぎゅっと抱いて水にぷかぷか浮かび、息を整えるよ。",
+    "とった海の幸は、テワクの下の網の袋マンサリにポン!",
+    "昔はひょうたんを干してテワクを作ったんだって。"
+   ],
+   "zh": [
+    "這是海女圓圓的橘色浮球 tewak。",
+    "緊緊抱著 tewak，在水面上漂浮，調整呼吸。",
+    "採到的海產放進 tewak 下面的網袋 mangsari！",
+    "聽說以前是把葫蘆曬乾做成 tewak。"
+   ]
+  },
+  "gujaengi": {
+   "ko": [
+    "숨을 꾹 참고, 바닷속으로 쏙 들어가요.",
+    "바위 틈에서 뿔 달린 구쟁기를 찾았어요!",
+    "구쟁기를 망사리에 살짝 담아요.",
+    "물 위로 올라와 휘— 숨비소리를 내요."
+   ],
+   "en": [
+    "Holding her breath, she dives down into the sea.",
+    "Between the rocks — she finds a spiky gujaengi shell!",
+    "She gently puts the gujaengi into her mangsari net bag.",
+    "Back at the surface, she whistles “hwee—”: the sumbisori."
+   ],
+   "ja": [
+    "息をぐっと止めて、海の中へすっともぐるよ。",
+    "岩のすき間で、角のあるクジェンギを見つけた!",
+    "クジェンギをマンサリにそっと入れるよ。",
+    "水の上に出て「ヒュー」とスムビソリを出すよ。"
+   ],
+   "zh": [
+    "屏住呼吸，咻地潛進海裡。",
+    "在岩縫裡找到長著角的 gujaengi！",
+    "把 gujaengi 輕輕放進網袋 mangsari。",
+    "浮出水面，發出「咻——」的 sumbisori。"
+   ]
+  },
+  "muljil": {
+   "ko": [
+    "아침 바다, 해녀 삼춘들이 테왁을 들고 함께 나가요.",
+    "여럿이 서로 보이는 곳에 둥둥 떠서 물질을 시작해요.",
+    "숨이 긴 삼춘은 깊은 곳, 처음 배우는 해녀는 얕은 곳에서 해요.",
+    "망사리 가득! 딴 것을 나누며 마을 바다를 함께 가꿔요."
+   ],
+   "en": [
+    "In the morning, the haenyeo carry their tewak and head out together.",
+    "They float where they can see each other and start their muljil.",
+    "Long-breath divers go deep; beginners stay in the shallows.",
+    "A full mangsari! They share the catch and care for the village sea."
+   ],
+   "ja": [
+    "朝の海、海女さんたちがテワクを持っていっしょに出かけるよ。",
+    "おたがいが見えるところにぷかぷか浮かんで、ムルチルを始めるよ。",
+    "息の長い海女さんは深いところ、習いはじめの海女さんは浅いところで。",
+    "マンサリいっぱい!分け合いながら、村の海をいっしょに守るよ。"
+   ],
+   "zh": [
+    "早晨的海邊，海女們帶著 tewak 一起出發。",
+    "大家漂在看得見彼此的地方，開始 muljil。",
+    "憋氣久的海女潛到深處，剛學的海女留在淺處。",
+    "mangsari 裝得滿滿的！大家分享收穫，一起守護村莊的海。"
+   ]
+  }
+ },
+ "beachItemText": {
+  "bottle": {
+   "ko": "페트병",
+   "en": "plastic bottle",
+   "ja": "ペットボトル",
+   "zh": "寶特瓶"
+  },
+  "bag": {
+   "ko": "비닐봉지",
+   "en": "plastic bag",
+   "ja": "ビニール袋",
+   "zh": "塑膠袋"
+  },
+  "can": {
+   "ko": "음료 캔",
+   "en": "drink can",
+   "ja": "あき缶",
+   "zh": "飲料罐"
+  },
+  "net": {
+   "ko": "버려진 그물",
+   "en": "lost fishing net",
+   "ja": "すてられた網",
+   "zh": "廢棄漁網"
+  },
+  "foam": {
+   "ko": "스티로폼 조각",
+   "en": "styrofoam piece",
+   "ja": "発泡スチロールのかけら",
+   "zh": "保麗龍碎片"
+  },
+  "crab": {
+   "ko": "꽃게",
+   "en": "crab",
+   "ja": "カニ",
+   "zh": "螃蟹"
+  },
+  "shell": {
+   "ko": "구쟁기(소라)",
+   "en": "turban shell (gujaengi)",
+   "ja": "サザエ（クジェンギ）",
+   "zh": "海螺（gujaengi）"
+  },
+  "star": {
+   "ko": "불가사리",
+   "en": "starfish",
+   "ja": "ヒトデ",
+   "zh": "海星"
+  }
+ }
+}
