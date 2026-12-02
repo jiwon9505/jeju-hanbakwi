@@ -41,4 +41,11 @@ void main() {
       }
     }
   });
+
+  test('하단 탭 글자: 일본어 · 중국어는 한 줄에 들어가게 조금 작게', () {
+    expect(navLabelSize(Lang.ko), 12);
+    expect(navLabelSize(Lang.ja), 11);
+    final style = buildTheme(Lang.ja).navigationBarTheme.labelTextStyle!.resolve({});
+    expect(style!.fontSize, 11);
+  });
 }
