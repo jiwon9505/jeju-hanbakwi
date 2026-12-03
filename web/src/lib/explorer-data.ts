@@ -679,8 +679,9 @@ export const JEJUEO_LINKS: { id: "jejueo" | "jejueoArchive"; href: string }[] = 
 ];
 
 // 실사 AI 영상이 있는 이야기 — 있으면 그림 영상 대신 이 파일을 틀어요(자막 · 'AI 생성' 표시는 영상에 박혀 있음).
-// 불턱: 목소리를 ffmpeg 로 낮추고 떨림을 넣어 할머니 느낌. 테왁: 조금 높이고 또렷하게 해 활기찬 20대 느낌.
+// 불턱: 목소리를 ffmpeg 로 낮추고 떨림을 넣어 할머니 느낌. 테왁 · 구쟁기: 조금 높이고 또렷하게 해 활기찬 젊은 목소리.
 export const REAL_STORY_VIDEOS: Partial<Record<StoryId, string>> = {
   bulteok: "/haenyeo-video/bulteok.mp4",
   tewak: "/haenyeo-video/tewak.mp4",
+  gujaengi: "/haenyeo-video/gujaengi.mp4",
 };
