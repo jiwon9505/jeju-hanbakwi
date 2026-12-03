@@ -1,10 +1,11 @@
-// 이 파일이 하는 일: AI 플래너의 입력 폼(하고 싶은 여행 · 일수 · 동행 · 시작 날짜 · "일정 짜기" 버튼). 값은 위에서 받고, 바뀌면 알려 줄 뿐입니다.
+// 이 파일이 하는 일: AI 플래너의 입력 폼(하고 싶은 여행 · 일수 · 아이 나이 · 시작 날짜 · "일정 짜기" 버튼). 값은 위에서 받고, 바뀌면 알려 줄 뿐입니다.
 import { Loader2, Sparkles } from "lucide-react";
 import { btnPrimary, chip, inputClass } from "@/components/ui";
 import { todayString } from "@/lib/format";
 import type { PlanInput } from "@/lib/types";
 
-const COMPANIONS = ["혼자", "친구", "연인", "아이와", "부모님"];
+// 아이와 함께하는 여행이라 "누구와" 대신 아이 나이를 고릅니다. 서버 api/constants.py 의 CHILD_AGES 와 같아야 합니다.
+export const CHILD_AGES = ["0~3세", "4~6세", "7~9세", "10~12세"];
 
 export function PlanForm({
   input,
@@ -33,7 +34,7 @@ export function PlanForm({
           maxLength={500}
           rows={3}
           required
-          placeholder="예) 부모님과 많이 걷지 않는 코스로 다녀오고 싶어요"
+          placeholder="예) 아이와 많이 걷지 않고 바다에서 노는 코스로 다녀오고 싶어요"
           className="w-full rounded-card border border-line bg-surface px-4 py-3 text-sm placeholder:text-muted"
         />
       </label>
@@ -50,16 +51,16 @@ export function PlanForm({
       </fieldset>
 
       <fieldset className="space-y-2">
-        <legend className="font-semibold">누구와 가나요? (선택)</legend>
+        <legend className="font-semibold">아이가 몇 살인가요? (선택)</legend>
         <div className="flex flex-wrap gap-2">
-          {COMPANIONS.map((name) => (
+          {CHILD_AGES.map((name) => (
             <button
               key={name}
               type="button"
-              aria-pressed={input.companions === name}
+              aria-pressed={input.childAge === name}
               // 같은 칩을 다시 누르면 선택이 풀립니다
-              onClick={() => onChange({ companions: input.companions === name ? "" : name })}
-              className={chip(input.companions === name)}
+              onClick={() => onChange({ childAge: input.childAge === name ? "" : name })}
+              className={chip(input.childAge === name)}
             >
               {name}
             </button>

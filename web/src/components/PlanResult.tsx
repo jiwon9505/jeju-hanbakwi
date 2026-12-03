@@ -81,7 +81,7 @@ export function PlanResult({
                 onChange={(event) => save.setTitle(event.target.value)}
                 required
                 maxLength={60}
-                placeholder="일정 제목 (예: 부모님과 제주)"
+                placeholder="일정 제목 (예: 아이와 제주 바다)"
                 className={inputClass}
               />
             </label>

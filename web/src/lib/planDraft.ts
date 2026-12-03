@@ -21,7 +21,7 @@ function isDraft(value: unknown): value is PlanDraft {
   return (
     typeof request.message === "string" &&
     typeof request.days === "number" &&
-    typeof request.companions === "string" &&
+    typeof request.childAge === "string" && // 예전 보관본(companions)은 걸러져요
     typeof request.startDate === "string" &&
     (plan.mode === "ai" || plan.mode === "rule") &&
     typeof plan.answer === "string" &&

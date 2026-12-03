@@ -10,7 +10,7 @@ import { errorMessage, planTrip, saveTrip } from "@/lib/api";
 import { clearSessionDraft, loadSessionDraft, saveSessionDraft } from "@/lib/planDraft";
 import type { PlanInput, PlanResponse } from "@/lib/types";
 
-const EMPTY_INPUT: PlanInput = { message: "", days: 2, companions: "", startDate: "" };
+const EMPTY_INPUT: PlanInput = { message: "", days: 2, childAge: "", startDate: "" };
 
 // 진행 중인 일정 요청. 화면(컴포넌트)이 사라져도 이 값은 남아서, 돌아온 화면이 같은 요청을 이어받습니다.
 // (메뉴를 오가는 동안에만 남습니다. 새로 고치거나 탭을 닫으면 사라집니다)
@@ -82,7 +82,7 @@ export function usePlanner(initialMessage: string) {
       {
         message: request.message,
         days: request.days,
-        companions: request.companions || undefined,
+        child_age: request.childAge || undefined,
         start_date: request.startDate || undefined,
       },
       { aiKey: loadKey(window.localStorage), token },

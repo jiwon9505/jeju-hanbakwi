@@ -18,7 +18,7 @@ function fakeStorage(initial: Record<string, string> = {}) {
 
 const NOW = 1_800_000_000_000;
 const draft: PlanDraft = {
-  request: { message: "부모님과 제주", days: 2, companions: "부모님", startDate: "2026-12-01" },
+  request: { message: "아이와 제주", days: 2, childAge: "4~6세", startDate: "2026-12-01" },
   plan: {
     mode: "ai",
     answer: "추천 일정이에요",
@@ -60,6 +60,16 @@ describe("planDraft", () => {
       expect(loadDraft(storage, NOW)).toBeNull();
     }
   });
+  it("예전 보관본(누구와 companions, 아이 나이 없음)은 null — 아이 나이 칩으로 바뀌기 전 모양", () => {
+    const storage = fakeStorage();
+    saveDraft(storage, draft);
+    const key = Object.keys(storage.data)[0];
+    const { childAge: _childAge, ...old } = draft.request;
+    void _childAge;
+    storage.data[key] = JSON.stringify({ ...draft, request: { ...old, companions: "부모님" } });
+    expect(loadDraft(storage, NOW)).toBeNull();
+  });
+
   it("지우면 불러올 수 없다", () => {
     const storage = fakeStorage();
     saveDraft(storage, draft);

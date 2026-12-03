@@ -84,7 +84,7 @@ export type Weather = {
 export type PlanRequest = {
   message: string;
   days?: number;
-  companions?: string;
+  child_age?: string; // "0~3세" · "4~6세" · "7~9세" · "10~12세"
   start_date?: string;
 };
 
@@ -92,7 +92,7 @@ export type PlanRequest = {
 export type PlanInput = {
   message: string;
   days: number;
-  companions: string; // "" = 고르지 않음
+  childAge: string; // 아이 나이 칩, "" = 고르지 않음
   startDate: string; // "" = 고르지 않음
 };
 
