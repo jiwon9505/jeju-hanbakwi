@@ -101,3 +101,13 @@ describe("referenceFor", () => {
     expect(referenceFor("용두암", [s])).toEqual({ caution: "주의", url: null });
   });
 });
+
+describe("AI_COAST_PHOTOS 파일", () => {
+  it("표에 적은 명소마다 web/public/real/coast/번호.jpg 가 있다", async () => {
+    const { existsSync } = await import("node:fs");
+    const { AI_COAST_PHOTOS } = await import("./explorer-data");
+    const ids = Object.keys(AI_COAST_PHOTOS);
+    expect(ids).toEqual(expect.arrayContaining(["C004", "C005", "C006", "C007", "C008"]));
+    for (const id of ids) expect(existsSync(`public/real/coast/${id}.jpg`)).toBe(true);
+  });
+});
