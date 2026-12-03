@@ -269,6 +269,7 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
       <ul className="mt-2 flex flex-col gap-1 text-[14px]">
         <li>🛟 {p.safeWater}</li>
         <li>👀 {p.safeVillage}</li>
+        <li>🩺 {p.safeHealth}</li>
       </ul>
       {/* 운항 · 바다 날씨 · 개방은 추측하지 않고 공식 링크로(참고자료 1 · 2절) */}
       <p className="mt-2 font-display text-[15px]">{p.check}</p>

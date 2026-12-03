@@ -33,7 +33,8 @@ export interface PlanText {
   linkSea: string;
   linkVisit: string;
   safeWater: string; // 참고자료 3.7 물가 안전
-  safeVillage: string; // 참고자료 3.7 마을어장
+  safeVillage: string; // 참고자료 3.7 마을어장(해루질까지) + 2절 챗봇 3번째 줄(보기만)
+  safeHealth: string; // 참고자료 2절 챗봇 2번째 줄(안전 · 건강 · 법규)
   companions: Record<Companion, string>;
   notes: Record<TripNote, string>;
 }
@@ -69,7 +70,8 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     linkSea: "바다 날씨",
     linkVisit: "관광지 안내",
     safeWater: "갯바위 · 포구에 가기 전에 물때와 바다 날씨를 확인하고, 카약 · 스노클링은 구명조끼 필수. 위급하면 119.",
-    safeVillage: "바다 체험은 눈으로! 마을어장의 전복 · 소라 등은 주인이 있어 따면 안 돼요.",
+    safeVillage: "바다 체험은 눈으로! 마을어장의 전복 · 소라 등은 주인이 있어 따면 안 돼요. 해루질은 시간 · 장소 제한이 있을 수 있으니 제주도 안내를 확인하세요. 해녀 작업장 · 마을어장 · 보호구역은 보기만 하고 들어가거나 채취하지 않아요.",
+    safeHealth: "안전 · 건강(멀미약 포함) · 법규는 일반 정보만 알려 줘요. 현장 안내와 전문가 확인이 우선이에요.",
     companions: { baby: "아기와", kid: "어린이와", grandparents: "할머니 · 할아버지와", friends: "친구 가족과" },
     notes: {
       easy_walk: "계단이 많거나 길이 가파른 곳은 뺐어요.",
@@ -108,7 +110,8 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     linkSea: "Sea weather",
     linkVisit: "Visit Jeju",
     safeWater: "Check the tides and sea weather before going to rocky shores or harbors. Life jackets are a must for kayaking and snorkeling. In an emergency, call 119.",
-    safeVillage: "Enjoy the sea with your eyes! Abalone and conch in village fishing grounds belong to the villagers, so don't take them.",
+    safeVillage: "Enjoy the sea with your eyes! Abalone and conch in village fishing grounds belong to the villagers, so don't take them. Night shore foraging (haerujil) may be limited by time and place, so check Jeju Province's guidance. Haenyeo work areas, village fishing grounds and protected areas are for looking only: don't go in or take anything.",
+    safeHealth: "For safety, health (including motion-sickness medicine) and rules, we only give general information. On-site guidance and experts come first.",
     companions: { baby: "With a baby", kid: "With kids", grandparents: "With grandparents", friends: "With friends' families" },
     notes: {
       easy_walk: "We skipped places with lots of stairs or steep paths.",
@@ -147,7 +150,8 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     linkSea: "海の天気",
     linkVisit: "観光地案内",
     safeWater: "磯や港に行く前に潮の満ち引きと海の天気を確かめ、カヤック・シュノーケリングはライフジャケット必須。緊急時は119。",
-    safeVillage: "海の体験は目で楽しもう！村の漁場のアワビやサザエには持ち主がいるので、とってはいけません。",
+    safeVillage: "海の体験は目で楽しもう！村の漁場のアワビやサザエには持ち主がいるので、とってはいけません。夜の磯遊び（ヘルジル）は時間・場所の制限があることがあるので、済州道の案内を確かめてね。海女の作業場・村の漁場・保護区域は見るだけで、入ったりとったりしません。",
+    safeHealth: "安全・健康（酔い止めを含む）・きまりは一般的な情報だけ伝えるよ。現地の案内と専門家の確認が優先です。",
     companions: { baby: "赤ちゃんと", kid: "子どもと", grandparents: "おじいちゃん・おばあちゃんと", friends: "友だち家族と" },
     notes: {
       easy_walk: "階段が多い場所や坂が急な場所は外したよ。",
@@ -186,7 +190,8 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     linkSea: "海上天氣",
     linkVisit: "觀光資訊",
     safeWater: "去礁岩、港口前先確認潮汐和海上天氣，划獨木舟、浮潛一定要穿救生衣。緊急時撥119。",
-    safeVillage: "海邊體驗用眼睛看就好！村落漁場的鮑魚、海螺都有主人，不可以採。",
+    safeVillage: "海邊體驗用眼睛看就好！村落漁場的鮑魚、海螺都有主人，不可以採。夜間趕海（haerujil）可能有時間、地點限制，請確認濟州道的公告。海女作業場、村落漁場、保護區只能看，不進入也不採集。",
+    safeHealth: "安全、健康（含暈船藥）、法規只提供一般資訊，以現場指示和專家確認為優先。",
     companions: { baby: "帶寶寶", kid: "帶小孩", grandparents: "和爺爺奶奶", friends: "和朋友家庭" },
     notes: {
       easy_walk: "已排除樓梯多或路很陡的地方。",

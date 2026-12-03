@@ -57,5 +57,9 @@ describe("바당이 플래너 계산", () => {
     expect(PLAN_TEXT.ko.learning).toContain("학습용 결과물(공식 안내 아님)");
     expect(PLAN_TEXT.ko.safeWater).toContain("119");
     expect(PLAN_TEXT.ko.safeVillage).toContain("마을어장");
+    // 3.7 마을어장 문구는 해루질 문장까지, 2절 챗봇 규칙(보기만 · 현장 안내와 전문가 확인이 우선)
+    expect(PLAN_TEXT.ko.safeVillage).toContain("해루질은 시간 · 장소 제한이 있을 수 있으니 제주도 안내를 확인하세요");
+    expect(PLAN_TEXT.ko.safeVillage).toContain("보기만");
+    expect(PLAN_TEXT.ko.safeHealth).toContain("현장 안내와 전문가 확인이 우선");
   });
 });
