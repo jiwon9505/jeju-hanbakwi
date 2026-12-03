@@ -14,6 +14,7 @@ import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
+import { RealSeaViews } from "./RealSeaViews";
 import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
@@ -124,6 +125,8 @@ export function ExplorerHome() {
           )}
 
           <CoastExplorer lang={lang} t={t} />
+          {/* 그림 지도 뒤에 따로 액자로 감싼 실제 해안 풍경(AI 실사화 · 출처 표기) */}
+          <RealSeaViews lang={lang} t={t} />
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
           <BeachCleanupGame lang={lang} t={t} />

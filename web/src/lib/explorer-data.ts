@@ -640,3 +640,33 @@ export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "kma" | "kasi" | "kho
   { id: "jejueo", href: REF_LINKS.jejueo },
   { id: "jejueoArchive", href: REF_LINKS.jejueoArchive },
 ];
+
+/**
+ * '실제 해안 풍경 보기' — 참고자료(트윈쉽스 R1) 4.1 예시 이미지 3장.
+ * 지도 · 위성 · 지형 자료로 만든 장면을 AI 로 실사처럼 다듬은 근사 이미지예요(실제 풍경과 다를 수 있음).
+ * 이용 조건: 이번 과제 결과물에만, 출처 표기(credit)는 원문 그대로, 'AI 실사화 이미지'임을 밝히기.
+ */
+export const REAL_VIEWS: { src: string; title: Localized; caption: Localized; credit: string }[] = [
+  {
+    src: "/real/sanbang-hyeongje.jpg",
+    title: { ko: "산방산 · 형제섬", en: "Sanbangsan & Hyeongjeseom", ja: "サンバンサン・ヒョンジェソム", zh: "山房山・兄弟島" },
+    caption: { ko: "남쪽 바다 위에서 본 산방산과 형제섬", en: "Sanbangsan and Hyeongjeseom seen from the southern sea", ja: "南の海の上から見たサンバンサンとヒョンジェソム", zh: "從南邊海上看山房山和兄弟島" },
+    credit: "AI 실사화(근사) · © 국토교통부 브이월드 · © OpenStreetMap contributors (ODbL) · Copernicus DEM(*)",
+  },
+  {
+    src: "/real/hyeongje-sunrise.jpg",
+    title: { ko: "형제섬 일출", en: "Sunrise over Hyeongjeseom", ja: "ヒョンジェソムの日の出", zh: "兄弟島日出" },
+    caption: { ko: "사계해안에서 본 형제섬 위 일출 장면", en: "Sunrise above Hyeongjeseom, seen from Sagye Coast", ja: "サゲ海岸から見たヒョンジェソムの上の日の出", zh: "從沙溪海岸看兄弟島上的日出" },
+    credit: "AI 실사화(근사) · © 국토교통부 브이월드 · © OpenStreetMap contributors (ODbL) · Copernicus DEM(*)",
+  },
+  {
+    src: "/real/pogu.jpg",
+    title: { ko: "포구", en: "Small harbor (pogu)", ja: "ポグ（小さな港）", zh: "浦口（小漁港）" },
+    caption: { ko: "제주 포구의 작은 어선 장면", en: "Small fishing boats in a Jeju harbor", ja: "済州のポグに泊まる小さな漁船", zh: "濟州浦口的小漁船" },
+    credit: "AI 실사화(근사) · © 국토교통부 브이월드 · © OpenStreetMap contributors (ODbL)",
+  },
+];
+
+/** (*) 지형 자료 원문 표기 — 참고자료 4.1 그대로(번역하지 않음) */
+export const COPERNICUS_CREDIT =
+  "(*) produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved";

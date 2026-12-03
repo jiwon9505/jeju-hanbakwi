@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, introLine, stepIndex, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, OFFICIAL_LINKS, REF_LINKS, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
+import { BADANG_VOICE, COPERNICUS_CREDIT, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, OFFICIAL_LINKS, REAL_VIEWS, REF_LINKS, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
@@ -259,5 +259,19 @@ describe("첫 화면 배지 — 학습용 결과물 요약", () => {
     expect(UI_TEXT.en.learnBadge).toMatch(/Not official/);
     expect(UI_TEXT.ja.learnBadge).toContain("公式案内ではありません");
     expect(UI_TEXT.zh.learnBadge).toContain("非官方");
+  });
+});
+
+describe("실제 해안 풍경 보기 — AI 실사화 이미지 출처", () => {
+  it("참고자료 4.1 이미지 3장, 출처는 원문 그대로, 4개 언어 제목 · 설명", () => {
+    expect(REAL_VIEWS.map((v) => v.src)).toEqual(["/real/sanbang-hyeongje.jpg", "/real/hyeongje-sunrise.jpg", "/real/pogu.jpg"]);
+    for (const v of REAL_VIEWS) {
+      expect(v.credit).toMatch(/^AI 실사화\(근사\) · © 국토교통부 브이월드 · © OpenStreetMap contributors \(ODbL\)/);
+      for (const lang of ["ko", "en", "ja", "zh"] as const) expect(v.title[lang] && v.caption[lang]).toBeTruthy();
+    }
+    expect(REAL_VIEWS[2].credit).not.toContain("Copernicus");
+    expect(COPERNICUS_CREDIT).toContain("Copernicus WorldDEM-30 © DLR e.V. 2010-2014");
+    expect(UI_TEXT.ko.realAi).toBe("AI 실사화 이미지");
+    for (const lang of ["ko", "en", "ja", "zh"] as const) expect(UI_TEXT[lang].realNote).toBeTruthy();
   });
 });
