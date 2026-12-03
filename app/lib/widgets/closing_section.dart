@@ -95,6 +95,24 @@ class ClosingSection extends StatelessWidget {
             ],
           ),
         ),
+
+        // ③ AI 실사화 이미지 · AI 생성 영상 안내 — 웹 바닥글(SiteFooter)의 한 칸을 앱 맨 끝에 그대로 밝혀요
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(t['footAiT'], style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 4),
+              for (final key in const ['footAiPhoto', 'videoAi', 'aiUse'])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Text(t[key], style: TextStyle(fontSize: 13, height: 1.4, color: KidColors.ink.withValues(alpha: 0.65))),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }

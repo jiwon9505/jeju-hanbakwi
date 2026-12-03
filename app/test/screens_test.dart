@@ -74,15 +74,15 @@ void main() {
     // 동쪽 첫 명소(월정리해변)는 가짜 서버에 그림이 없어요
     expect(find.text('월정리해변'), findsWidgets);
     expect(find.textContaining('아직 저작권 없는 사진을 찾지 못했어요'), findsOneWidget);
-    // 목록에서 우도를 고르면 서버가 알려 준 그림(/coast/C010.svg)과 출처
+    // 목록에서 우도를 고르면 AI 실사화 이미지(근사)와 출처 — 웹처럼 22곳 모두 AI 이미지가 있어요
     final udoRow = find.text('우도').last;
     await scrollTo(tester, udoRow);
     await tester.tap(udoRow);
     await tester.pumpAndSettle();
     await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, 3000));
     await tester.pumpAndSettle();
-    await scrollTo(tester, find.textContaining('사진: 직접 그린 그림'));
-    expect(find.textContaining('사진: 직접 그린 그림 · CC0'), findsOneWidget);
+    await scrollTo(tester, find.textContaining('출처: AI 생성'));
+    expect(find.text('AI 실사화 이미지(근사)'), findsWidgets);
     expect(find.text('테왁 미션'), findsOneWidget);
     // 권역을 바꾸면 그 권역 첫 명소부터
     await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, 3000));
@@ -157,7 +157,7 @@ void main() {
     await scrollTo(tester, find.textContaining('주운 쓰레기는 나눠서'));
 
     // 그다음 지킬 것(핵심 구성 5): 해녀 이모의 제주어 구름 말풍선과 공식 링크
-    await scrollTo(tester, find.text('바다에서 지킬 것'));
+    await scrollTo(tester, find.text('바다에서 피할 것'));
     expect(find.text('핵심 구성 5'), findsOneWidget);
     await scrollTo(tester, find.text(content.haenyeoImoLine));
     // 해녀 이모 말풍선 🔊 → 해녀 할머니 목소리(여자 음성 · 낮고 느리게)로 제주어 그대로
@@ -165,7 +165,7 @@ void main() {
     expect(speaker.spoken.last, content.haenyeoImoLine);
     expect(speaker.voices.last.gender, VoiceGender.female);
     expect(speaker.voices.last.pitch, lessThan(1));
-    await scrollTo(tester, find.text('기상청 날씨누리'));
+    await scrollTo(tester, find.text('기상청 바다날씨'));
 
     // 맨 끝 마무리: 바당이 손하트 인사 듣기, 연락처(여행 정리는 웹에서 빠짐)
     expect(find.textContaining('여행 정리'), findsNothing);
@@ -173,6 +173,9 @@ void main() {
     await tester.tap(find.byTooltip('바당이 말 듣기'));
     expect(speaker.spoken.last, contains('또 만나'));
     expect(speaker.voices.last.gender, VoiceGender.male); // 바당이는 남자 어린이 목소리
+    // 웹 바닥글과 같은 AI 이미지 · 영상 안내 칸
+    await scrollTo(tester, find.text('AI 실사화 이미지 · 영상'));
+    expect(find.text(content.ui(Lang.ko)['videoAi']), findsOneWidget);
     await scrollTo(tester, find.text('119'));
     expect(find.text('112'), findsOneWidget);
 

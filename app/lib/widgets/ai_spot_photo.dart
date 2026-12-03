@@ -51,6 +51,8 @@ class AiSpotPhotoView extends StatelessWidget {
           const SizedBox(height: 8),
           Text(t['aiPhotoNote'], style: muted),
           Text('${t['aiPhotoSource']}: ${photo.tool} · ${t['aiPhotoMade']}', style: muted),
+          // 과제 목적 외 사용 제한 · 공식 링크 확인(웹 AiSpotPhoto 와 같음)
+          Text(t['aiUse'], style: muted),
         ],
       ),
     );
