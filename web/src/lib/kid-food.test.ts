@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS } from "./explorer-data";
+import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOOD_NAMES, SEA_FOODS } from "./explorer-data";
 import { foodsOfKind, googleMapUrl, naverMapUrl, oldShopLabel, placesFor } from "./kid-food";
 
 const HANGUL = /[가-힣]/;
@@ -96,5 +96,15 @@ describe("노포 표시", () => {
   });
   it("노포로 넣은 곳은 출처를 근거 한 줄에 적어요", () => {
     for (const p of KID_FOOD_PLACES.filter((x) => x.since !== undefined)) expect(p.note, p.name).toBeDefined();
+  });
+});
+
+describe("음식 이름 번역", () => {
+  it("허니-팁 음식마다 영 · 일 · 중 이름이 있어요", () => {
+    for (const food of SEA_FOODS) {
+      const names = SEA_FOOD_NAMES[food.name];
+      expect(names, food.name).toBeDefined();
+      for (const lang of ["en", "ja", "zh"] as const) expect(names[lang].length, `${food.name} ${lang}`).toBeGreaterThan(0);
+    }
   });
 });

@@ -5,7 +5,7 @@
 // 식당은 근거가 확인된 곳만(explorer-data.ts 의 KID_FOOD_PLACES · KID_BENEFIT_PLACES). 고르는 계산은 lib/kid-food.ts.
 import { useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
-import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS, type FoodKind } from "@/lib/explorer-data";
+import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOOD_NAMES, SEA_FOODS, type FoodKind } from "@/lib/explorer-data";
 import { FOOD_KIND_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, Localized } from "@/lib/explorer-types";
 import { foodsOfKind, googleMapUrl, oldShopLabel, placesFor } from "@/lib/kid-food";
@@ -74,6 +74,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
               <div className="flex flex-wrap items-center gap-2">
                 <SeafoodPic pic={food.pic} className="h-14 w-14 shrink-0" />
                 <span lang="ko" className="font-display text-2xl">{food.name}</span>
+                {lang !== "ko" && SEA_FOOD_NAMES[food.name] && <span className="text-[15px] text-kid-ink/75">{SEA_FOOD_NAMES[food.name][lang]}</span>}
                 {food.seven && <span className="rounded-pill bg-kid-orange px-2 py-0.5 text-[12px] text-white">{t.foodSeven}</span>}
               </div>
               <p className="mt-1 text-[15px] leading-snug text-kid-ink/80">{food.note[lang]}</p>

@@ -414,6 +414,23 @@ export type SeafoodPicKey = "abalone" | "tilefish" | "hairtail" | "urchin" | "sn
 export type FoodKind = "porridge" | "grill" | "soup" | "noodle" | "raw";
 export const FOOD_KINDS: FoodKind[] = ["porridge", "grill", "soup", "noodle", "raw"];
 
+/** 음식 이름 번역 — 화면엔 한국어 이름(가게에서 쓰는 말)을 크게, 다른 언어 화면에선 그 언어 뜻을 옆에 함께 적어요 */
+export const SEA_FOOD_NAMES: Record<string, Record<Exclude<Lang, "ko">, string>> = {
+  전복죽: { en: "Abalone porridge", ja: "アワビのおかゆ", zh: "鮑魚粥" },
+  보말죽: { en: "Sea snail porridge", ja: "ボマル（巻き貝）のおかゆ", zh: "海螺粥" },
+  옥돔구이: { en: "Grilled tilefish", ja: "アマダイの塩焼き", zh: "烤方頭魚" },
+  "고등어구이 · 조림": { en: "Grilled or braised mackerel", ja: "サバの塩焼き・煮付け", zh: "烤鯖魚・燉鯖魚" },
+  갈치국: { en: "Hairtail fish soup", ja: "タチウオのスープ", zh: "白帶魚湯" },
+  성게국: { en: "Sea urchin soup", ja: "ウニのスープ", zh: "海膽湯" },
+  각재기국: { en: "Horse mackerel soup", ja: "アジのスープ", zh: "竹筴魚湯" },
+  "맑은 해장국": { en: "Clear beef soup", ja: "あっさり牛肉スープ（ヘジャンクッ）", zh: "清燉牛肉湯" },
+  보말칼국수: { en: "Sea snail noodle soup", ja: "ボマル（巻き貝）のカルグクス", zh: "海螺刀切麵" },
+  고기국수: { en: "Pork noodle soup", ja: "豚肉のせ麺（コギククス）", zh: "豬肉湯麵" },
+  "메밀 국수": { en: "Buckwheat noodles", ja: "そば", zh: "蕎麥麵" },
+  회: { en: "Raw fish (sashimi)", ja: "刺身", zh: "生魚片" },
+  초밥: { en: "Sushi", ja: "寿司", zh: "壽司" },
+};
+
 export const SEA_FOODS: { name: string; pic: SeafoodPicKey; kind: FoodKind; seven: boolean; note: Localized }[] = [
   {
     name: "전복죽", kind: "porridge", pic: "abalone", seven: false,
