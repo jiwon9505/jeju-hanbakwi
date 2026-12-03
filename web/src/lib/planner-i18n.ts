@@ -78,6 +78,9 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
       boat: "배는 날씨 때문에 갑자기 안 뜰 수 있어요. 신분증을 챙기고, 운항은 공식 링크에서 확인하세요.",
       cold_sea: "아직 바닷물이 차가운 때예요. 물놀이 대신 모래놀이 · 산책을 해요.",
       missing: "말한 곳을 다 넣지 못했어요. 날을 늘리면 더 넣을 수 있어요.",
+      ask_official: "배 운항 · 결항 · 요금 · 개방 시간은 자주 바뀌어서 바당이가 추측해서 말하지 않아요. 아래 공식 링크에서 확인하세요!",
+      safety_first: "안전 · 건강(멀미 포함) · 법규는 일반 정보만 알려 줄 수 있어요. 현장 안내와 전문가(의사 · 약사 · 안전요원) 확인이 우선이에요. 위급하면 119!",
+      look_only: "해녀 작업장 · 마을어장 · 보호구역은 보기만 해요. 들어가거나 해산물을 따지 않아요. 사진도 먼저 물어봐요.",
     },
   },
   en: {
@@ -118,6 +121,9 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
       boat: "Boats can be cancelled suddenly because of the weather. Bring ID, and check sailings on the official link.",
       cold_sea: "The sea is still cold. Try sand play or a walk instead of swimming.",
       missing: "We couldn't fit every place you named. Add a day to fit more.",
+      ask_official: "Ferry runs, cancellations, prices and opening hours change often, so Badang won't guess. Please check the official links below!",
+      safety_first: "For safety, health (including seasickness) and laws, Badang can only share general info. On-site guidance and experts (doctors, pharmacists, lifeguards) come first. In an emergency, call 119!",
+      look_only: "Haenyeo work areas, village fishing grounds and protected areas are for looking only. Don't go in or pick seafood, and ask before taking photos.",
     },
   },
   ja: {
@@ -158,6 +164,9 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
       boat: "船は天気のせいで急に出ないことがあるよ。身分証を持って、運航は公式リンクで確かめてね。",
       cold_sea: "まだ海の水が冷たい時期だよ。水遊びの代わりに砂遊びや散歩をしよう。",
       missing: "言ってくれた場所を全部は入れられなかったよ。日数を増やすともっと入るよ。",
+      ask_official: "船の運航・欠航・料金・開いている時間はよく変わるので、バダンイは推測で言わないよ。下の公式リンクで確認してね！",
+      safety_first: "安全・健康（船酔いも）・法律は一般的な情報だけ伝えられるよ。現地の案内と専門家（医師・薬剤師・ライフガード）の確認が優先。緊急なら119！",
+      look_only: "海女の作業場・村の漁場・保護区域は見るだけ。入ったり海産物をとったりしないよ。写真もまず聞いてね。",
     },
   },
   zh: {
@@ -198,6 +207,9 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
       boat: "船可能因天氣突然停駛。請帶身分證，並到官方連結確認運航。",
       cold_sea: "海水還很冷，改玩沙或散步吧。",
       missing: "沒辦法排進你說的所有地方。多加一天就能排進更多。",
+      ask_official: "船班、停航、費用和開放時間常常變動，所以巴當不會用猜的。請到下方官方連結確認！",
+      safety_first: "安全、健康（含暈船）和法規只能提供一般資訊。以現場指引和專業人員（醫師、藥師、救生員）確認為優先。緊急時撥119！",
+      look_only: "海女作業場、村落漁場和保護區只能看。不進入、不採海產，拍照也要先詢問。",
     },
   },
 };

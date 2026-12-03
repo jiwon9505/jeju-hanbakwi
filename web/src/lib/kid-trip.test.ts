@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTripRequest, COMPANIONS, knownNotes, spotName, tripDate } from "./kid-trip";
+import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, spotName, tripDate } from "./kid-trip";
 import { PLAN_TEXT, withN } from "./planner-i18n";
 import { REF_LINKS } from "./explorer-data";
 
@@ -64,5 +64,19 @@ describe("바당이 플래너 계산", () => {
     expect(PLAN_TEXT.ko.safeVillage).toContain("해루질은 시간 · 장소 제한이 있을 수 있으니 제주도 안내를 확인하세요");
     expect(PLAN_TEXT.ko.safeVillage).toContain("보기만");
     expect(PLAN_TEXT.ko.safeHealth).toContain("현장 안내와 전문가 확인이 우선");
+  });
+});
+
+describe("answerNotes — 참고자료(R1) 챗봇 3줄 답", () => {
+  it("답 표시만 정해진 순서로 고르고, 모르는 값 · 일정 알림은 빼요", () => {
+    expect(answerNotes(["look_only", "easy_walk", "ask_official", "new_code"])).toEqual(["ask_official", "look_only"]);
+    expect(answerNotes([])).toEqual([]);
+  });
+  it("네 언어 모두 답 문구가 있고, 운항 답은 추측하지 않는다고 말해요", () => {
+    for (const lang of ["ko", "en", "ja", "zh"] as const) {
+      for (const n of ["ask_official", "safety_first", "look_only"] as const) expect(PLAN_TEXT[lang].notes[n].length).toBeGreaterThan(10);
+    }
+    expect(PLAN_TEXT.ko.notes.ask_official).toContain("추측");
+    expect(PLAN_TEXT.ko.notes.look_only).toContain("보기만");
   });
 });

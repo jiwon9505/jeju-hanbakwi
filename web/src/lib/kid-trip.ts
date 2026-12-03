@@ -38,8 +38,16 @@ export interface KidTripPlan {
   mentioned: string[];
 }
 
-export type TripNote = "easy_walk" | "boat" | "cold_sea" | "missing";
+export type TripNote = "easy_walk" | "boat" | "cold_sea" | "missing" | AnswerNote;
 const NOTES: TripNote[] = ["easy_walk", "boat", "cold_sea", "missing"];
+/** 참고자료(R1) 챗봇 3줄: 운항 · 요금 · 개방 / 안전 · 건강 · 법규 / 해녀 작업장 · 마을어장 질문에 붙는 '바당이의 답' */
+export type AnswerNote = "ask_official" | "safety_first" | "look_only";
+const ANSWERS: AnswerNote[] = ["ask_official", "safety_first", "look_only"];
+
+/** 글 질문에 대한 답 표시만 골라요(일정 알림과 따로, 답을 맨 위에 보여 주려고) */
+export function answerNotes(notes: string[]): AnswerNote[] {
+  return ANSWERS.filter((n) => notes.includes(n));
+}
 
 /** 고른 값으로 요청 만들기. 글은 앞뒤 빈칸을 지우고 300자까지, 날짜는 YYYY-MM-DD 일 때만 */
 export function buildTripRequest(form: { message: string; days: number; companions: Companion | null; date: string }): KidTripRequest {

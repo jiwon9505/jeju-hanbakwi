@@ -12,7 +12,7 @@ import { REF_LINKS } from "@/lib/explorer-data";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
-import { buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
+import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
 import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
 
 const REGION_BG: Record<RegionKey, string> = {
@@ -217,8 +217,19 @@ function BadangSays({ children }: { children: React.ReactNode }) {
 /** 바당이의 답: 날마다 권역 카드 + 오전 · 점심 · 오후, 끝에 알림 */
 function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; p: PlanText; onLunch: () => void }) {
   const notes = knownNotes(plan.notes);
+  const answers = answerNotes(plan.notes);
   return (
     <BadangSays>
+      {/* 글에 운항 · 안전 · 마을어장 질문이 있으면, 일정보다 먼저 참고자료(R1) 챗봇 3줄대로 답해요 */}
+      {answers.length > 0 && (
+        <ul className="mb-2 flex flex-col gap-1.5">
+          {answers.map((n) => (
+            <li key={n} className="rounded-[12px] border-2 border-kid-ink bg-kid-coral-light px-2.5 py-2 text-[15px] leading-snug">
+              {n === "ask_official" ? "🔗" : n === "safety_first" ? "🩺" : "👀"} {p.notes[n]}
+            </li>
+          ))}
+        </ul>
+      )}
       <p>{p.reply}</p>
       <ol className="mt-2 flex flex-col gap-2">
         {plan.days.map((d) => (
