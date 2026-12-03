@@ -246,6 +246,11 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
 
 /** 해녀 삼춘의 물질 도구(낱말 카드 구역 스티커). 이름은 제주어 그대로, 뜻풀이만 네 언어로. */
 export type HaenyeoToolId = "tewak" | "bitchang" | "golgaengi" | "nun";
+/** AI 실사화 이미지가 들어 있는 해안 명소 번호 → 만든 도구 이름.
+ *  web/public/real/coast/C001.jpg 처럼 파일을 넣은 뒤 여기에 한 줄 더합니다(docs/coast-ai-images.md).
+ *  표에 없는 명소는 지금 그림 · 사진이 그대로 나와요. */
+export const AI_COAST_PHOTOS: Record<string, string> = {};
+
 export const HAENYEO_TOOLS: Record<HaenyeoToolId, { name: string; gloss: Localized }> = {
   tewak: { name: "테왁 · 망사리", gloss: { ko: "뜨는 공 · 그물 자루", en: "float & net bag", ja: "浮き・網袋", zh: "浮球・網袋" } },
   bitchang: { name: "빗창", gloss: { ko: "전복 따는 쇠", en: "abalone bar", ja: "アワビをはがす鉄", zh: "撬鮑魚的鐵條" } },

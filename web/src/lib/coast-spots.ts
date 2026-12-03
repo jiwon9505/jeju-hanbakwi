@@ -39,6 +39,20 @@ export function photoFor(nameKo: string, list: CoastSpot[]): SpotPhotoInfo | nul
   return { url: s.image_url, credit: s.image_credit, license: s.image_license, sourceUrl: s.image_source_url };
 }
 
+export interface AiPhotoInfo {
+  url: string;
+  /** 이미지를 만든 도구 이름(출처 줄에 그대로) */
+  tool: string;
+}
+
+/** 명소의 AI 실사화 이미지를 찾습니다. table 은 '명소 번호 → 만든 도구'(explorer-data.ts 의 AI_COAST_PHOTOS).
+ *  표에 없는 곳이나 서버 자료를 아직 못 불러온 경우는 null — 화면은 원래 사진 · 그림을 보여 줍니다. */
+export function aiPhotoFor(nameKo: string, list: CoastSpot[], table: Record<string, string>): AiPhotoInfo | null {
+  const s = list.find((x) => x.name === nameKo);
+  const tool = s ? table[s.id]?.trim() : "";
+  return s && tool ? { url: `/real/coast/${s.id}.jpg`, tool } : null;
+}
+
 export interface SpotReference {
   caution: string | null;
   url: string | null;

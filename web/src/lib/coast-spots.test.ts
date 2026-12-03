@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchCoastSpots } from "./api";
-import { photoFor, referenceFor, type CoastSpot } from "./coast-spots";
+import { aiPhotoFor, photoFor, referenceFor, type CoastSpot } from "./coast-spots";
 
 function spot(over: Partial<CoastSpot>): CoastSpot {
   return {
@@ -13,6 +13,18 @@ function spot(over: Partial<CoastSpot>): CoastSpot {
 const withPhoto = spot({
   image_url: "https://upload.wikimedia.org/a.jpg", image_credit: "찍은 사람",
   image_license: "퍼블릭 도메인", image_source_url: "https://commons.wikimedia.org/wiki/File:a.jpg",
+});
+
+describe("aiPhotoFor", () => {
+  it("표에 있는 명소는 번호로 만든 주소와 도구 이름을 돌려줘요", () => {
+    expect(aiPhotoFor("용두암", [spot({})], { C001: "Google Gemini" })).toEqual({ url: "/real/coast/C001.jpg", tool: "Google Gemini" });
+  });
+
+  it("표에 없거나 도구 이름이 비었거나, 서버 자료가 없으면 null", () => {
+    expect(aiPhotoFor("용두암", [spot({})], {})).toBeNull();
+    expect(aiPhotoFor("용두암", [spot({})], { C001: "  " })).toBeNull();
+    expect(aiPhotoFor("용두암", [], { C001: "Google Gemini" })).toBeNull();
+  });
 });
 
 describe("photoFor", () => {

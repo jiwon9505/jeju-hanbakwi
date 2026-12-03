@@ -7,12 +7,13 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
+import { AiSpotPhoto } from "./AiSpotPhoto";
 import { SpotPhoto } from "./SpotPhoto";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
-import { photoFor, referenceFor } from "@/lib/coast-spots";
+import { aiPhotoFor, photoFor, referenceFor } from "@/lib/coast-spots";
 import { COAST_REF_TEXT } from "@/lib/coast-ref-i18n";
 import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
-import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
+import { AI_COAST_PHOTOS, REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
 
@@ -37,6 +38,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
   const sel = spots[selected];
+  const aiPhoto = aiPhotoFor(sel.name.ko, coast.spots, AI_COAST_PHOTOS);
   const detailRef = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
 
@@ -144,7 +146,12 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
                 </span>
               </div>
-              <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
+              {/* AI 실사화 이미지가 있는 명소는 차분한 액자 카드로, 없으면 원래 사진 · 그림 */}
+              {aiPhoto ? (
+                <AiSpotPhoto photo={aiPhoto} alt={sel.name[lang]} t={t} />
+              ) : (
+                <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
+              )}
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
               <SpotReferenceNote reference={referenceFor(sel.name.ko, coast.spots)} lang={lang} />
               {sel.word && (
