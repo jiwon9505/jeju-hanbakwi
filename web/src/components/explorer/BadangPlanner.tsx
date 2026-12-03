@@ -271,10 +271,10 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
         <li>👀 {p.safeVillage}</li>
         <li>🩺 {p.safeHealth}</li>
       </ul>
-      {/* 운항 · 바다 날씨 · 개방은 추측하지 않고 공식 링크로(참고자료 1 · 2절) */}
+      {/* 운항 · 바다 날씨 · 물때 · 개방은 추측하지 않고 공식 링크로(참고자료 1 · 2절) */}
       <p className="mt-2 font-display text-[15px]">{p.check}</p>
       <div className="mt-1 flex flex-wrap gap-1.5">
-        {([[REF_LINKS.ferryStatus, p.linkFerry], [REF_LINKS.seaWeather, p.linkSea], [REF_LINKS.visitjeju, p.linkVisit]] as const).map(([href, label]) => (
+        {([[REF_LINKS.ferryStatus, p.linkFerry], [REF_LINKS.seaWeather, p.linkSea], [REF_LINKS.visitjeju, p.linkVisit], [REF_LINKS.tide, p.linkTide]] as const).map(([href, label]) => (
           <a key={href} href={href} target="_blank" rel="noreferrer" className="flex min-h-10 items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-mint px-3 text-[14px] no-underline">
             {label}
             <ExternalLink size={13} aria-hidden="true" />

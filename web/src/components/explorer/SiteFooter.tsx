@@ -27,11 +27,17 @@ export function SiteFooter({ lang, t }: { lang: Lang; t: UiText }) {
 
   return (
     <footer className="border-t-[2.5px] border-kid-ink bg-white text-kid-ink/75">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 px-6 py-8">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 px-6 pb-36 pt-8">
         <FootBlock title={t.footNoticeT}>
           <p className="text-[15px] text-kid-ink">{t.foot1}</p>
           {/* footRights 에 '참고: 트윈쉽스 … 참고자료(R1)'가 이미 들어 있어 따로 적지 않아요 */}
           <p>{t.footRights}</p>
+        </FootBlock>
+        {/* AI 실사화 이미지 · AI 생성 영상은 따로 한 칸에 모아 밝혀요 */}
+        <FootBlock title={t.footAiT}>
+          <p>{t.footAiPhoto}</p>
+          <p>{t.videoAi}</p>
+          <p>{t.aiUse}</p>
         </FootBlock>
         <FootBlock title={t.footSrcT}>
           <ul className="flex flex-wrap gap-x-3 gap-y-1">

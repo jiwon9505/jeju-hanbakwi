@@ -17,6 +17,8 @@ export function AiSpotPhoto({ photo, alt, t }: { photo: AiPhotoInfo; alt: string
         <span className="text-kid-ink/60">
           {t.aiPhotoSource}: {photo.tool} · {t.aiPhotoMade}
         </span>
+        {/* 과제 목적 외 사용 제한 · 공식 링크 확인(참고자료 R1 2절) */}
+        <span className="text-kid-ink/60">{t.aiUse}</span>
       </figcaption>
     </figure>
   );

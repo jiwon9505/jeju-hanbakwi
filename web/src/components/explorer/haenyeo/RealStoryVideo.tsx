@@ -22,7 +22,12 @@ export function RealStoryVideo({ src, word, t, onClose }: Props) {
         </button>
       </div>
       <video src={src} controls playsInline preload="metadata" className="block aspect-video w-full rounded-[12px] border-2 border-kid-ink bg-kid-ink" />
-      <p className="text-xs text-kid-ink/60">{t.videoAi}</p>
+      {/* AI 영상 표시 · 제주어 대사 확인 · 과제 목적 외 사용 제한을 함께 */}
+      <div className="flex flex-col gap-0.5 text-xs leading-snug text-kid-ink/60">
+        <p>{t.videoAi}</p>
+        <p>{t.videoJejueo}</p>
+        <p>{t.aiUse}</p>
+      </div>
     </div>
   );
 }

@@ -123,3 +123,16 @@ describe("REAL_STORY_VIDEOS 파일", () => {
     for (const src of Object.values(REAL_STORY_VIDEOS)) expect(existsSync(`public${src}`)).toBe(true);
   });
 });
+
+describe("참고자료 기준 문구", () => {
+  it("물때 공식 링크는 바다누리, 플로깅 지원은 특정 연도 대신 공식 공고 확인으로", async () => {
+    const { REF_LINKS, OFFICIAL_LINKS } = await import("./explorer-data");
+    const { UI_TEXT } = await import("./explorer-i18n");
+    expect(REF_LINKS.tide).toContain("khoa.go.kr");
+    expect(OFFICIAL_LINKS.find((l) => l.id === "khoa")?.href).toBe(REF_LINKS.tide);
+    for (const t of Object.values(UI_TEXT)) {
+      expect(t.plogJejuD).not.toMatch(/20\d\d/);
+      expect(t.aiUse.length).toBeGreaterThan(0);
+    }
+  });
+});

@@ -654,6 +654,7 @@ export const KID_BENEFIT_PLACES: { group: BenefitGroup; name: string; query: str
 export const REF_LINKS = {
   ferryStatus: "https://komsa.or.kr/prog/pssgCurState/kor/sub03_0202/list.do?jbcd=G", // 한국해양교통안전공단 제주 운항현황
   seaWeather: "https://www.weather.go.kr/w/ocean/forecast/sea-forecast.do", // 기상청 바다날씨
+  tide: "https://www.khoa.go.kr/oceangrid/khoa/intro.do", // 국립해양조사원 바다누리(물때)
   visitjeju: "https://www.visitjeju.net/", // 제주관광공사 비짓제주
   sunrise: "https://astro.kasi.re.kr/life/pageView/9", // 한국천문연구원 일출일몰시각계산
   jejueo: "https://www.jeju.go.kr/jejueo/index.htm", // 제주어왓(제주어대사전)
@@ -669,7 +670,7 @@ export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "kma" | "kasi" | "kho
   { id: "visitjeju", href: REF_LINKS.visitjeju },
   { id: "kasi", href: REF_LINKS.sunrise },
   // 물때(조석)는 참고자료 1절에 없지만 갯바위 · 포구 안전에 필요해 국립해양조사원 바다누리를 남겨 둡니다.
-  { id: "khoa", href: "https://www.khoa.go.kr/oceangrid/khoa/intro.do" },
+  { id: "khoa", href: REF_LINKS.tide },
 ];
 
 /** 제주어 더 알아보기 — 공식 안내 칸이 아니라 낱말 카드의 '해녀 삼춘 이야기' 아래에 글로 적어요 */
