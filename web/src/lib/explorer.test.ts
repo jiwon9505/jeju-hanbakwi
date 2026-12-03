@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, introLine, stepIndex, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
+import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, OFFICIAL_LINKS, REF_LINKS, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
@@ -195,5 +195,47 @@ describe("크루 인사 — 나는 ○○야!", () => {
     expect(HAENYEO_IMO_VOICE.gender).toBe("female");
     expect(HAENYEO_IMO_VOICE.pitch).toBeLessThan(1);
     expect(HAENYEO_IMO_VOICE.rate).toBeLessThan(1);
+  });
+});
+
+describe("트윈쉽스 참고자료(R1) 반영 — 지킬 것 · 공식 링크", () => {
+  it("3.7 안전 문구 4개는 한국어 원문 그대로", () => {
+    const ko = UI_TEXT.ko;
+    expect(ko.safeDolphin).toBe("야생 돌고래는 볼 수도, 못 볼 수도 있어요. 배로 가까이 다가가거나 쫓아가는 등 돌고래를 방해하면 과태료(200만 원 이하)를 받을 수 있어요.");
+    expect(ko.safeFerry).toBe("배는 날씨 때문에 갑자기 안 뜰 수 있어요. 신분증을 챙기고, 운항은 공식 링크에서 확인하세요.");
+    expect(ko.safeFarm).toBe("바다 체험은 눈으로! 마을어장의 전복·소라 등은 주인이 있어 따면 안 돼요. 해루질은 시간·장소 제한이 있을 수 있으니 제주도 안내를 확인하세요.");
+    expect(ko.safeWater).toBe("갯바위·포구에 가기 전에 물때와 바다 날씨를 확인하고, 카약·스노클링은 구명조끼 필수. 위급하면 119.");
+  });
+
+  it("다른 언어도 과태료 금액 · 119 를 빠뜨리지 않는다", () => {
+    for (const lang of ["en", "ja", "zh"] as const) {
+      expect(UI_TEXT[lang].safeDolphin).toMatch(/200|2 million/);
+      expect(UI_TEXT[lang].safeWater).toMatch(/119/);
+    }
+  });
+
+  it("공식 링크는 참고자료 1절 주소를 쓴다", () => {
+    const href = (id: string) => OFFICIAL_LINKS.find((l) => l.id === id)?.href;
+    expect(href("ferry")).toBe(REF_LINKS.ferryStatus);
+    expect(href("kma")).toBe(REF_LINKS.seaWeather);
+    expect(href("visitjeju")).toBe(REF_LINKS.visitjeju);
+    expect(href("kasi")).toContain("astro.kasi.re.kr");
+    expect(href("jejueo")).toContain("jeju.go.kr/jejueo");
+    expect(REF_LINKS.dolphinLaw).toContain("law.go.kr");
+    // 링크 제목 · 설명이 4개 언어 모두 있다
+    for (const lang of ["ko", "en", "ja", "zh"] as const)
+      for (const l of OFFICIAL_LINKS) {
+        expect(UI_TEXT[lang][l.id]).toBeTruthy();
+        expect(UI_TEXT[lang][`${l.id}D` as keyof typeof UI_TEXT.ko]).toBeTruthy();
+      }
+  });
+});
+
+describe("바닥 문구 — 학습용 결과물 표시", () => {
+  it("4개 언어 모두 '학습용 결과물(공식 안내 아님)' 뜻을 담는다", () => {
+    expect(UI_TEXT.ko.foot1).toContain("학습용 결과물(공식 안내 아님)");
+    expect(UI_TEXT.en.foot1).toMatch(/not official/);
+    expect(UI_TEXT.ja.foot1).toContain("公式案内ではありません");
+    expect(UI_TEXT.zh.foot1).toContain("非官方");
   });
 });

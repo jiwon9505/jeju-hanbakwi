@@ -18,7 +18,7 @@ import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
-import { BADANG_VOICE } from "@/lib/explorer-data";
+import { BADANG_VOICE, REF_LINKS } from "@/lib/explorer-data";
 import { NavIcon } from "./NavIcon";
 import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
 import { speakText, warmUpVoices } from "@/lib/speech";
@@ -130,7 +130,13 @@ export function ExplorerHome() {
 
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">
           <span>{t.foot1}</span>
-          <span>{t.foot2}</span>
+          <span>
+            {t.foot2} ·{" "}
+            {/* 제주어 뜻은 참고자료(트윈쉽스 R1) 1절의 제주어왓에서 확인하도록 안내 */}
+            <a href={REF_LINKS.jejueo} target="_blank" rel="noopener noreferrer" className="text-kid-ink underline underline-offset-2">
+              {t.footJejueo}
+            </a>
+          </span>
         </footer>
       </div>
     </div>

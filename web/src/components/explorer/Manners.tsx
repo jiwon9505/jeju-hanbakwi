@@ -6,7 +6,7 @@ import { Samchun, Tewak } from "./haenyeo/Samchun";
 import { WalkingCrab } from "./WalkingCrab";
 import { LookOnlyIcon } from "./LookOnlyIcon";
 import { HaenyeoImoListen } from "./HaenyeoImoListen";
-import { HAENYEO_IMO_LINE, OFFICIAL_LINKS } from "@/lib/explorer-data";
+import { HAENYEO_IMO_LINE, OFFICIAL_LINKS, REF_LINKS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 
 /** 별 모양 스티커: 굵은 테두리 + 흰 반짝이 점 */
@@ -59,6 +59,13 @@ export function Manners({ t }: { t: UiText }) {
     { title: t.r2, desc: t.r2d, bg: "bg-kid-mint-light", star: "var(--color-kid-yellow)", tilt: "rotate-6" },
     { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6" },
   ];
+  // 참고자료(트윈쉽스 R1) 3.7 '꼭 넣어 줄 안전 문구' 4개. 한국어는 원문 그대로, 근거 · 확인 링크를 함께 붙입니다.
+  const safety = [
+    { icon: "🐬", title: t.safeDolphinT, text: t.safeDolphin, links: [[REF_LINKS.dolphinLaw, t.linkLaw]] },
+    { icon: "⛴️", title: t.safeFerryT, text: t.safeFerry, links: [[REF_LINKS.ferryStatus, t.linkFerry], [REF_LINKS.seaWeather, t.linkSea]] },
+    { icon: "🐚", title: t.safeFarmT, text: t.safeFarm, links: [[REF_LINKS.jejuGov, t.linkJeju]] },
+    { icon: "🛟", title: t.safeWaterT, text: t.safeWater, links: [[REF_LINKS.seaWeather, t.linkSea]] },
+  ] as const;
   return (
     <section id="manners" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light text-kid-ink">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
@@ -100,6 +107,26 @@ export function Manners({ t }: { t: UiText }) {
             ))}
           </div>
           <p className="mt-3.5 text-base text-kid-ink/80">{t.wave}</p>
+          <h3 className="mt-6 font-display text-2xl">{t.safeTitle}</h3>
+          <ul className="mt-3 flex flex-col gap-2.5">
+            {safety.map((s) => (
+              <li key={s.title} className="flex gap-3 rounded-2xl border-2 border-kid-ink bg-white px-4 py-3.5">
+                <span aria-hidden="true" className="text-2xl leading-none">{s.icon}</span>
+                <div className="min-w-0">
+                  <div className="text-lg">{s.title}</div>
+                  <p className="mt-0.5 text-base leading-relaxed text-kid-ink/80">{s.text}</p>
+                  <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                    {s.links.map(([href, label]) => (
+                      <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1 text-sm text-kid-ink underline underline-offset-2">
+                        {label}
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="min-w-0 flex-[1_1_420px]">

@@ -624,13 +624,17 @@ export const REF_LINKS = {
   visitjeju: "https://www.visitjeju.net/", // 제주관광공사 비짓제주
   sunrise: "https://astro.kasi.re.kr/life/pageView/9", // 한국천문연구원 일출일몰시각계산
   jejueo: "https://www.jeju.go.kr/jejueo/index.htm", // 제주어왓(제주어대사전)
+  dolphinLaw: "https://law.go.kr/LSW/lsRvsRsnListP.do?lsId=010298&chrClsCd=010102", // 국가법령정보센터 해양생태계법 개정이유(돌고래 과태료 근거)
+  jejuGov: "https://www.jeju.go.kr/", // 제주특별자치도(마을어장 · 해루질 안내)
 } as const;
 
-/** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
-export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
-  { id: "visitjeju", href: "https://www.visitjeju.net" },
-  // 한국해운조합 여객선 예매 사이트의 실시간 운항 정보(제주 오가는 여객선 포함, 2026-12-01 확인)
-  { id: "ferry", href: "https://island.theksa.co.kr/page/ferry_status" },
+/** 공식 안내 링크. 참고자료(트윈쉽스 R1) 1절 주소를 씁니다. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
+export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "kma" | "kasi" | "khoa" | "jejueo"; href: string | null }[] = [
+  { id: "ferry", href: REF_LINKS.ferryStatus },
+  { id: "kma", href: REF_LINKS.seaWeather },
+  { id: "visitjeju", href: REF_LINKS.visitjeju },
+  { id: "kasi", href: REF_LINKS.sunrise },
+  // 물때(조석)는 참고자료 1절에 없지만 갯바위 · 포구 안전에 필요해 국립해양조사원 바다누리를 남겨 둡니다.
   { id: "khoa", href: "https://www.khoa.go.kr/oceangrid/khoa/intro.do" },
-  { id: "kma", href: "https://www.weather.go.kr" },
+  { id: "jejueo", href: REF_LINKS.jejueo },
 ];
