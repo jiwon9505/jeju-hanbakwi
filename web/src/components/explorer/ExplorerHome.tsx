@@ -15,11 +15,12 @@ import { ExplorerIntro } from "./ExplorerIntro";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
 import { RealSeaViews } from "./RealSeaViews";
+import { SiteFooter } from "./SiteFooter";
 import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
-import { BADANG_VOICE, REF_LINKS } from "@/lib/explorer-data";
+import { BADANG_VOICE } from "@/lib/explorer-data";
 import { NavIcon } from "./NavIcon";
 import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
 import { speakText, warmUpVoices } from "@/lib/speech";
@@ -140,18 +141,8 @@ export function ExplorerHome() {
         {/* 화면 아래를 걸어 다니는 바당이 — 누르면 일정 짜 주는 대화창(바당이 플래너) */}
         <BadangPlanner lang={lang} />
 
-        <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">
-          <span>{t.foot1}</span>
-          <span>
-            {t.foot2} ·{" "}
-            {/* 제주어 뜻은 참고자료(트윈쉽스 R1) 1절의 제주어왓에서 확인하도록 안내 */}
-            <a href={REF_LINKS.jejueo} target="_blank" rel="noopener noreferrer" className="text-kid-ink underline underline-offset-2">
-              {t.footJejueo}
-            </a>
-          </span>
-          {/* 참고자료(트윈쉽스 R1) 2절 5번: 결과물의 권리 · 회사 활용 동의 */}
-          <span className="w-full">{t.footRights}</span>
-        </footer>
+        {/* 바닥: 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 한곳에 */}
+        <SiteFooter lang={lang} t={t} />
       </div>
     </div>
   );

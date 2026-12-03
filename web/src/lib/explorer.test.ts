@@ -299,3 +299,13 @@ describe("구성 5 — 바다에서 피할 것 · 추측 금지", () => {
       for (const k of ["noGuess", "mainLinks", "visitjeju", "kma", "ferry"] as const) expect(UI_TEXT[lang][k]).toBeTruthy();
   });
 });
+
+describe("구성 6 — 바닥 필수 고지 · 출처 모음", () => {
+  it("네 칸 제목과 주의사항이 4개 언어로 있고, 주의사항에 119", () => {
+    for (const lang of ["ko", "en", "ja", "zh"] as const) {
+      for (const k of ["footNoticeT", "footImgT", "footSrcT", "footCautionT"] as const) expect(UI_TEXT[lang][k]).toBeTruthy();
+      expect(UI_TEXT[lang].footCaution).toContain("119");
+    }
+    expect(UI_TEXT.ko.footImgT).toContain("AI 실사화 이미지");
+  });
+});
