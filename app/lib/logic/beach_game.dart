@@ -113,3 +113,38 @@ RoundState tap(RoundState s, int id) {
 
 /// 별 셋: 바다 친구를 한 번도 안 건드리면 3, 두 번까지 2, 그보다 많으면 1
 int starsFor(int mistakes) => mistakes == 0 ? 3 : (mistakes <= 2 ? 2 : 1);
+
+// ---------- 주운 뒤 효과(웹 globals.css 의 beach-burst · beach-carry · beach-bag 과 같은 시간표) ----------
+
+/// 효과 전체 길이(ms): 0.15초 쉬고 1.5초 동안 꽃게가 봉투까지 나르기
+const pickEffectMs = 1650;
+
+/// 줍깅 봉투가 놓인 곳(모래밭의 %) — 꽃게가 여기로 쓰레기를 날라 넣어요
+const bagX = 88.0, bagY = 82.0;
+
+/// 꽃게가 나르는 모습: 효과가 시작된 지 [ms] 일 때 위치(%) · 투명도 · 크기.
+/// 0~15% 나타나며 커지고, 80% 까지 봉투 위로 옆걸음, 끝에서 봉투 속으로 쏙(조금 내려가며 작아짐).
+({double x, double y, double opacity, double scale}) carryAt(double ms, double x0, double y0) {
+  final p = ((ms - 150) / 1500).clamp(0.0, 1.0);
+  if (ms < 150) return (x: x0, y: y0, opacity: 0, scale: 0.5);
+  if (p < 0.15) {
+    final k = p / 0.15;
+    return (x: x0 + (bagX - x0) * p / 0.8, y: y0 + (bagY - y0) * p / 0.8, opacity: k, scale: 0.5 + 0.5 * k);
+  }
+  if (p < 0.8) return (x: x0 + (bagX - x0) * p / 0.8, y: y0 + (bagY - y0) * p / 0.8, opacity: 1, scale: 1);
+  final k = (p - 0.8) / 0.2;
+  return (x: bagX, y: bagY + 4 * k, opacity: 1 - k, scale: 1 - 0.5 * k);
+}
+
+/// 봉투가 '통' 튀는 크기(가로, 세로): 쓰레기가 들어가는 1.35초부터 0.45초 동안
+(double, double) bagSquashAt(double ms) {
+  final p = (ms - 1350) / 450;
+  if (p <= 0 || p >= 1) return (1, 1);
+  if (p < 0.4) return (1 + 0.18 * p / 0.4, 1 - 0.12 * p / 0.4);
+  if (p < 0.7) {
+    final k = (p - 0.4) / 0.3;
+    return (1.18 - 0.24 * k, 0.88 + 0.2 * k);
+  }
+  final k = (p - 0.7) / 0.3;
+  return (0.94 + 0.06 * k, 1.08 - 0.08 * k);
+}

@@ -88,6 +88,11 @@ class _BeachGameViewState extends State<BeachGameView> {
                     children: [
                       const Positioned.fill(child: CustomPaint(painter: _BeachPainter())),
                       for (final it in round.items) _item(it, box, itemSize, t),
+                      // 주운 쓰레기: 반짝이 + 꽃게가 봉투로 나르기(움직임 줄이기 설정이면 효과 없이 사라져요)
+                      if (!MediaQuery.of(context).disableAnimations)
+                        for (final it in round.items)
+                          if (round.picked.contains(it.id)) _PickEffect(key: ValueKey('pick-${it.id}'), item: it, box: box),
+                      _TrashBag(count: round.picked.length, box: box),
                       if (_game.done) Positioned.fill(child: _doneLayer(t)),
                     ],
                   );
@@ -113,17 +118,9 @@ class _BeachGameViewState extends State<BeachGameView> {
       top: box.maxHeight * it.y / 100 - size / 2,
       width: size,
       height: size,
-      // 주운 쓰레기는 '퐁' 하고 위로 사라져요
+      // 주운 쓰레기는 그 자리에서 사라지고, 꽃게가 머리에 이고 봉투로 날라요(_PickEffect)
       child: picked
-          ? IgnorePointer(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 450),
-                builder: (context, v, child) =>
-                    Opacity(opacity: 1 - v, child: Transform.translate(offset: Offset(0, -40 * v), child: child)),
-                child: art,
-              ),
-            )
+          ? const SizedBox.shrink()
           : Semantics(
               button: true,
               label: trash ? '$name — ${t['gamePickLabel']}' : '$name — ${t['gameFriendLabel']}',
@@ -168,6 +165,133 @@ class _BeachGameViewState extends State<BeachGameView> {
       ),
     );
   }
+}
+
+/// 주운 자리의 반짝이 6개 + 쓰레기를 머리에 인 꽃게가 봉투까지 옆걸음(웹 beach-burst · beach-carry)
+class _PickEffect extends StatelessWidget {
+  const _PickEffect({super.key, required this.item, required this.box});
+  final BeachItem item;
+  final BoxConstraints box;
+
+  static const _burst = [0, 60, 120, 180, 240, 300]; // 반짝이가 퍼지는 방향(도)
+
+  @override
+  Widget build(BuildContext context) {
+    final w = box.maxWidth, h = box.maxHeight;
+    final trashSize = (w * 0.065).clamp(30.0, 48.0);
+    final crabSize = (w * 0.09).clamp(40.0, 64.0);
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: pickEffectMs.toDouble()),
+          duration: const Duration(milliseconds: pickEffectMs),
+          builder: (context, ms, _) {
+            final c = carryAt(ms, item.x, item.y);
+            final b = (ms / 700).clamp(0.0, 1.0); // 반짝이는 0.7초
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                if (b < 1)
+                  for (final a in _burst)
+                    Positioned(
+                      left: w * item.x / 100 + math.sin(a * math.pi / 180) * 46 * b - 11,
+                      top: h * item.y / 100 - math.cos(a * math.pi / 180) * 46 * b - 11,
+                      child: Opacity(
+                        opacity: 1 - b,
+                        child: Transform.scale(scale: 0.6 + 0.6 * b, child: const Text('✨', style: TextStyle(fontSize: 18))),
+                      ),
+                    ),
+                Positioned(
+                  left: w * c.x / 100 - crabSize / 2,
+                  top: h * c.y / 100 - (trashSize + crabSize - 8) / 2,
+                  child: Opacity(
+                    opacity: c.opacity,
+                    child: Transform.scale(
+                      scale: c.scale,
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        KidArt('beach_${item.kind}', width: trashSize, height: trashSize),
+                        Transform.translate(offset: const Offset(0, -8), child: KidArt('crab', width: crabSize, height: crabSize)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// 모래밭 오른쪽 아래의 줍깅 봉투(웹 TrashBag). 쓰레기가 들어갈 때마다(count 가 바뀜) 통 튀어요
+class _TrashBag extends StatelessWidget {
+  const _TrashBag({required this.count, required this.box});
+  final int count;
+  final BoxConstraints box;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = (box.maxWidth * 0.13).clamp(56.0, 92.0);
+    final still = count == 0 || MediaQuery.of(context).disableAnimations;
+    return Positioned(
+      right: box.maxWidth * 0.03,
+      bottom: box.maxHeight * 0.03,
+      width: size,
+      height: size,
+      child: IgnorePointer(
+        child: TweenAnimationBuilder<double>(
+          key: ValueKey('bag-$count'),
+          tween: Tween(begin: still ? pickEffectMs.toDouble() : 0, end: pickEffectMs.toDouble()),
+          duration: const Duration(milliseconds: pickEffectMs),
+          builder: (context, ms, child) {
+            final (sx, sy) = bagSquashAt(ms);
+            return Transform(alignment: Alignment.bottomCenter, transform: Matrix4.diagonal3Values(sx, sy, 1), child: child);
+          },
+          child: const CustomPaint(painter: _BagPainter()),
+        ),
+      ),
+    );
+  }
+}
+
+/// 민트색 줍깅 봉투(웹 TrashBag 의 SVG 를 100 × 100 기준으로 그대로)
+class _BagPainter extends CustomPainter {
+  const _BagPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 100, size.height / 100);
+    final line = Paint()
+      ..color = KidColors.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final body = Path()
+      ..moveTo(22, 38)
+      ..quadraticBezierTo(16, 92, 50, 94)
+      ..quadraticBezierTo(84, 92, 78, 38)
+      ..close();
+    canvas.drawPath(body, Paint()..color = KidColors.mint);
+    canvas.drawPath(body, line);
+    canvas.drawPath(Path()..moveTo(22, 38)..quadraticBezierTo(50, 30, 78, 38), line);
+    canvas.drawPath(
+        Path()
+          ..moveTo(40, 34)
+          ..quadraticBezierTo(36, 14, 50, 20)
+          ..quadraticBezierTo(64, 14, 60, 34),
+        line);
+    final faint = Paint()
+      ..color = KidColors.ink.withValues(alpha: 0.5)
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(38, 60), const Offset(62, 60), faint);
+    canvas.drawLine(const Offset(40, 72), const Offset(60, 72), faint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// 바다 · 물거품 · 모래밭(웹 게임의 바탕 그림, 400 × 300 기준을 늘려 그립니다)

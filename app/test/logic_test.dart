@@ -206,6 +206,19 @@ void main() {
     test('별: 0번 → 3, 1~2번 → 2, 3번부터 → 1', () {
       expect([starsFor(0), starsFor(1), starsFor(2), starsFor(3)], [3, 2, 2, 1]);
     });
+    test('주운 뒤: 꽃게가 주운 자리에서 나타나 봉투로 가서 사라지고, 봉투는 그때 통 튀어요', () {
+      expect(carryAt(0, 20, 30).opacity, 0);
+      final mid = carryAt(150 + 1500 * 0.5, 20, 30);
+      expect(mid.opacity, 1);
+      expect(mid.x, greaterThan(20));
+      expect(mid.x, lessThan(bagX));
+      final end = carryAt(pickEffectMs.toDouble(), 20, 30);
+      expect(end.x, bagX);
+      expect(end.opacity, closeTo(0, 1e-9));
+      expect(bagSquashAt(1000), (1, 1));
+      expect(bagSquashAt(1350 + 450 * 0.4).$1, closeTo(1.18, 1e-9));
+      expect(bagSquashAt(pickEffectMs + 500.0), (1, 1));
+    });
   });
 
   group('해녀 그림 영상 시간', () {
