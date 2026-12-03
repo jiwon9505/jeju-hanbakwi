@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchCoastSpots } from "./api";
-import { photoFor, type CoastSpot } from "./coast-spots";
+import { photoFor, referenceFor, type CoastSpot } from "./coast-spots";
 
 function spot(over: Partial<CoastSpot>): CoastSpot {
   return {
@@ -69,5 +69,23 @@ describe("화면의 해안 명소 ↔ 서버 DB 자료", () => {
     const dbNames = new Set(db.map((s) => s.name));
     const missing = Object.values(SPOTS).flat().map((s) => s.name.ko).filter((n) => !dbNames.has(n));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("referenceFor", () => {
+  it("주의 · 공식 링크가 있으면 돌려줘요", () => {
+    const s = spot({ caution: "방파제 위 파도 주의", official_url: "https://www.visitjeju.net/" });
+    expect(referenceFor("용두암", [s])).toEqual({ caution: "방파제 위 파도 주의", url: "https://www.visitjeju.net/" });
+  });
+
+  it("참고자료에 없는 곳 · 옛 서버(칸 없음) · 못 불러온 경우는 null", () => {
+    expect(referenceFor("용두암", [spot({ caution: null, official_url: null })])).toBeNull();
+    expect(referenceFor("용두암", [spot({})])).toBeNull();
+    expect(referenceFor("용두암", [])).toBeNull();
+  });
+
+  it("http(s) 가 아닌 링크는 버려요", () => {
+    const s = spot({ caution: "주의", official_url: "javascript:alert(1)" });
+    expect(referenceFor("용두암", [s])).toEqual({ caution: "주의", url: null });
   });
 });

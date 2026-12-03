@@ -9,7 +9,8 @@ import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
 import { SpotPhoto } from "./SpotPhoto";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
-import { photoFor } from "@/lib/coast-spots";
+import { photoFor, referenceFor } from "@/lib/coast-spots";
+import { COAST_REF_TEXT } from "@/lib/coast-ref-i18n";
 import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
 import { REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -144,6 +145,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
               </div>
               <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
+              <SpotReferenceNote reference={referenceFor(sel.name.ko, coast.spots)} lang={lang} />
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
                   <span className="text-[15px]">{t.wordHere}</span>
@@ -217,5 +219,34 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** 참고자료의 주의 한 줄 + 공식 안내 단추. 자료에 없는 곳이거나 서버가 꺼져 있으면 아무것도 그리지 않아요. */
+function SpotReferenceNote({ reference, lang }: { reference: ReturnType<typeof referenceFor>; lang: Lang }) {
+  if (!reference) return null;
+  const rt = COAST_REF_TEXT[lang];
+  return (
+    <div className="flex flex-wrap items-center gap-2.5 rounded-xl border-2 border-kid-ink bg-kid-yellow-light px-3.5 py-2.5">
+      {reference.caution && (
+        <p className="min-w-0 flex-1 basis-[220px] text-base">
+          <span aria-hidden>⚠️ </span>
+          <b>{rt.caution}</b>{" "}
+          {/* 주의 문구는 서버 자료라 한국어뿐 — 다른 언어에서는 '한국어 안내' 라고 알리고 원문을 작게 */}
+          {lang === "ko" ? reference.caution : <span className="text-kid-ink/80">({rt.koOnly}) <span lang="ko">{reference.caution}</span></span>}
+        </p>
+      )}
+      {reference.url && (
+        <a
+          href={reference.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto shrink-0 whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-3 py-1.5 text-sm font-bold"
+        >
+          {rt.official} ↗
+        </a>
+      )}
+      <span className="w-full text-[13px] text-kid-ink/70">{rt.source}</span>
+    </div>
   );
 }

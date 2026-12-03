@@ -19,6 +19,10 @@ export interface CoastSpot {
   image_credit: string | null;
   image_license: string | null;
   image_source_url: string | null;
+  /** 트윈쉽스 참고자료 3절의 '주의' 한 줄(한국어뿐). 같은 곳이 자료에 없으면 null. 옛 서버는 칸이 없을 수 있어요 */
+  caution?: string | null;
+  /** 참고자료의 '공식 링크'. 바뀌는 정보(운항 · 개방)는 여기서 확인하라고 보냅니다 */
+  official_url?: string | null;
 }
 
 export interface SpotPhotoInfo {
@@ -33,4 +37,18 @@ export function photoFor(nameKo: string, list: CoastSpot[]): SpotPhotoInfo | nul
   const s = list.find((x) => x.name === nameKo);
   if (!s?.image_url || !s.image_credit || !s.image_license || !s.image_source_url) return null;
   return { url: s.image_url, credit: s.image_credit, license: s.image_license, sourceUrl: s.image_source_url };
+}
+
+export interface SpotReference {
+  caution: string | null;
+  url: string | null;
+}
+
+/** 한국어 이름으로 참고자료의 주의 · 공식 링크를 찾습니다. 둘 다 없으면 null(화면에 아무것도 안 그림).
+ *  링크는 http(s) 로 시작할 때만 씁니다 — 이상한 주소(javascript: 등)를 단추로 만들지 않으려고. */
+export function referenceFor(nameKo: string, list: CoastSpot[]): SpotReference | null {
+  const s = list.find((x) => x.name === nameKo);
+  const caution = s?.caution?.trim() || null;
+  const url = s?.official_url && /^https?:\/\//.test(s.official_url) ? s.official_url : null;
+  return caution || url ? { caution, url } : null;
 }
