@@ -9,6 +9,7 @@ import 'tabs/home_tab.dart';
 import 'tabs/manners_tab.dart';
 import 'tabs/sea_life_tab.dart';
 import 'tabs/words_tab.dart';
+import '../widgets/badang_planner.dart';
 import '../widgets/lang_switch.dart';
 
 /// 탭 다섯 개를 담는 틀. 웹은 한 페이지를 내려 보며 구역을 옮기지만, 앱은 웹의 메뉴(해안 지도 · 바다 낱말 · 바닷속 친구 ·
@@ -63,6 +64,8 @@ class ExplorerShell extends StatelessWidget {
                 TickerMode(enabled: i == shell.tab, child: tab),
             ],
           ),
+          // 바당이 플래너(웹의 걸어 다니는 바당이) — 어느 탭에서든 오른쪽 아래에서 열어요
+          floatingActionButton: BadangPlannerButton(lang: lang),
           bottomNavigationBar: Container(
             decoration: const BoxDecoration(border: Border(top: BorderSide(color: KidColors.ink, width: kidBorder))),
             child: NavigationBar(

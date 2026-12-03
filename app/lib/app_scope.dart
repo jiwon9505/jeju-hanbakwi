@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
+import 'controllers/kid_trip_controller.dart';
 import 'controllers/load_controller.dart';
 import 'models/explorer_content.dart';
 import 'models/lang.dart';
@@ -31,16 +32,21 @@ class ShellController extends ChangeNotifier {
   }
 }
 
-/// 서버에서 받는 자료 세 가지. 앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다.
+/// 서버에서 받는 자료 세 가지(앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다)와
+/// 누를 때만 부르는 바당이 플래너.
 class ExplorerData {
   ExplorerData(ApiClient api)
       : coastSpots = LoadController(api.getCoastSpots),
         seaLife = LoadController(api.getSeaLife),
-        closedSeasons = LoadController(api.getClosedSeasons);
+        closedSeasons = LoadController(api.getClosedSeasons),
+        kidTrip = KidTripController(api.planKidTrip);
 
   final LoadController<List<CoastSpot>> coastSpots;
   final LoadController<List<SeaLifeStat>> seaLife;
   final LoadController<ClosedSeasonList> closedSeasons;
+
+  /// 바당이 플래너 — 대화창을 닫았다 열어도 짜 둔 일정이 남게 여기 둡니다
+  final KidTripController kidTrip;
 
   void loadAll() {
     coastSpots.load();
@@ -52,6 +58,7 @@ class ExplorerData {
     coastSpots.dispose();
     seaLife.dispose();
     closedSeasons.dispose();
+    kidTrip.dispose();
   }
 }
 

@@ -5,6 +5,7 @@ import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/speech.dart';
+import 'package:jeju_hanbakwi/widgets/badang_planner.dart';
 
 import 'support.dart';
 
@@ -206,5 +207,59 @@ void main() {
     await goTab(tester, '해안 지도');
     await scrollTo(tester, find.textContaining('사진을 못 불러왔어요'));
     expect(find.textContaining('사진을 못 불러왔어요'), findsOneWidget);
+  });
+
+  group('바당이 플래너', () {
+    final p = content.planText(Lang.ko);
+
+    Future<void> openPlanner(WidgetTester tester) async {
+      await tester.tap(find.text(p['bubble']));
+      await tester.pumpAndSettle();
+      expect(find.text(p['title']), findsOneWidget);
+    }
+
+    Future<void> sheetScrollTo(WidgetTester tester, Finder f) async {
+      final sheet = find.descendant(of: find.byType(BadangPlannerSheet), matching: find.byType(Scrollable)).first;
+      await tester.scrollUntilVisible(f, 200, scrollable: sheet);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('글 · 일수 · 나이대를 고르면 날마다 일정 · 가까운 어린이 갈 곳 · 안전 문구 · 공식 링크', (tester) async {
+      await open(tester);
+      await openPlanner(tester);
+      await tester.enterText(find.byType(TextField), '협재에서 모래놀이');
+      await tester.tap(find.text('3일'));
+      await tester.tap(find.text(p.companion('baby')));
+      await tester.pumpAndSettle();
+      await sheetScrollTo(tester, find.text(p['go']));
+      await tester.tap(find.text(p['go']));
+      await tester.pumpAndSettle();
+      // 내가 한 말 · 바당이의 답(글에 운항 질문 → 공식 링크 안내가 일정보다 먼저)
+      expect(find.text('협재에서 모래놀이'), findsOneWidget);
+      expect(find.textContaining(p.note('ask_official')), findsOneWidget);
+      await sheetScrollTo(tester, find.textContaining('아쿠아플라넷 제주'));
+      expect(find.textContaining('1.8km · ${p['indoor']}'), findsOneWidget);
+      expect(find.text('🧒 ${p['nearby']}'), findsOneWidget); // nearby 없는 둘째 날은 제목도 없어요
+      await sheetScrollTo(tester, find.textContaining(p['empty']));
+      await sheetScrollTo(tester, find.textContaining(p['safeHealth']));
+      await sheetScrollTo(tester, find.text(p['linkTide']));
+      for (final k in ['linkFerry', 'linkSea', 'linkVisit', 'linkTide']) {
+        expect(find.text(p[k]), findsOneWidget);
+      }
+      await sheetScrollTo(tester, find.text(p['again']));
+      await tester.tap(find.text(p['again']));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+    });
+
+    testWidgets('서버가 꺼져 있으면 안내와 다시 해 보기', (tester) async {
+      await open(tester, down: true);
+      await openPlanner(tester);
+      await sheetScrollTo(tester, find.text(p['go']));
+      await tester.tap(find.text(p['go']));
+      await tester.pumpAndSettle();
+      await sheetScrollTo(tester, find.text(p['retry']));
+      expect(find.text('⚠️ ${p['error']}'), findsOneWidget);
+    });
   });
 }
