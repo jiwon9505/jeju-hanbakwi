@@ -6,6 +6,7 @@
 // 일정 · 모집은 자주 바뀌어서 이 페이지에 적지 않고 링크로만 안내합니다(지어내지 않음).
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
+import { UpcycleBackdrop } from "./UpcycleBackdrop";
 import { checklistProgress } from "@/lib/beach-game";
 import { PLOGGING_LINKS, REF_LINKS, REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -18,7 +19,8 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
   const progress = checklistProgress(t.plogProgress, checked);
 
   return (
-    <div className="mx-auto mt-8 max-w-[900px] rounded-card border-[2.5px] border-kid-ink bg-white p-5 shadow-pop-lg sm:p-6">
+    <div className="relative isolate mx-auto mt-8 max-w-[900px] overflow-hidden rounded-card border-[2.5px] border-kid-ink bg-white p-5 shadow-pop-lg sm:p-6">
+      <UpcycleBackdrop />
       <h3 className="font-display text-[clamp(22px,3vw,30px)] leading-tight">
         <span aria-hidden="true">👟🧤 </span>
         {t.plogTitle}
@@ -91,6 +93,7 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
           </a>
         ))}
       </div>
+      <p className="mt-4 text-xs leading-relaxed text-kid-ink/60">♻️ {t.plogUpcycle}</p>
     </div>
   );
 }

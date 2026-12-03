@@ -227,6 +227,7 @@ body {
   80% { left: 88%; top: 82%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
   100% { left: 88%; top: 86%; opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
 }
+.upcycle-art { opacity: 0.22; }
 .beach-bag { animation: beach-bag 0.45s ease-out 1.35s; transform-origin: 50% 100%; }
 @keyframes beach-bag { 40% { transform: scale(1.18, 0.88); } 70% { transform: scale(0.94, 1.08); } }
 .beach-nope { animation: beach-nope 0.45s ease-in-out; }
