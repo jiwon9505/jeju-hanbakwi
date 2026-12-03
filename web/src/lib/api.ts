@@ -2,6 +2,7 @@
 // 주소와 응답 모양은 docs/api.md 를 따릅니다.
 import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
+import type { KidTripPlan, KidTripRequest } from "./kid-trip";
 import type { SeaLifeStat } from "./sea-life";
 
 /** 서버 주소. .env.local 의 NEXT_PUBLIC_API_URL (비밀 값이 아니라 공개 주소입니다) */
@@ -29,4 +30,15 @@ export async function fetchClosedSeasons(): Promise<ClosedSeasonList> {
 export async function fetchCoastSpots(): Promise<CoastSpot[]> {
   const body = await getJson<{ items: CoastSpot[]; total: number }>("/coast-spots");
   return body.items;
+}
+
+/** 바당이 플래너: 해안 명소로 아이와 다닐 1~3일 일정 (POST /kid-trip/plan, 규칙 방식) */
+export async function planKidTrip(body: KidTripRequest): Promise<KidTripPlan> {
+  const res = await fetch(`${API_URL}/kid-trip/plan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`서버 응답 ${res.status}: /kid-trip/plan`);
+  return (await res.json()) as KidTripPlan;
 }

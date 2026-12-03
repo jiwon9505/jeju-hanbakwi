@@ -1,0 +1,285 @@
+"use client";
+
+// 바당이 플래너 — 화면 아래를 왔다 갔다 걸어 다니는 바당이(챗봇). 누르면 대화창이 열리고,
+// '하고 싶은 여행 · 며칠 · 누구와 · 시작 날짜'를 고르면 서버(POST /kid-trip/plan)가 해안 명소로 일정을 짜 줘요.
+// 서버를 부르는 일은 hooks/useKidTrip → lib/api.ts, 이름 바꾸기 · 요청 만들기 같은 계산은 lib/kid-trip.ts.
+// 움직임 줄이기 설정이면 걷지 않고 왼쪽 아래에 가만히 서 있어요(globals.css).
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ExternalLink, MapPin, RotateCcw, Sparkles, X } from "lucide-react";
+import { BadangWink } from "./BadangWink";
+import { useKidTrip } from "@/hooks/useKidTrip";
+import { REF_LINKS } from "@/lib/explorer-data";
+import { HONEY_TIP_ID } from "@/lib/explorer-intro";
+import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
+import type { Lang, RegionKey } from "@/lib/explorer-types";
+import { buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
+import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
+
+const REGION_BG: Record<RegionKey, string> = {
+  north: "bg-kid-mint-light",
+  east: "bg-kid-yellow-light",
+  south: "bg-kid-coral-light",
+  west: "bg-kid-lime-light",
+};
+
+const chip = (on: boolean) =>
+  `min-h-11 rounded-pill border-2 border-kid-ink px-4 py-1.5 text-[15px] ${on ? "bg-kid-orange text-white shadow-pop" : "bg-white"}`;
+
+export function BadangPlanner({ lang }: { lang: Lang }) {
+  const p = PLAN_TEXT[lang];
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [days, setDays] = useState(2);
+  const [companions, setCompanions] = useState<Companion | null>(null);
+  const [date, setDate] = useState("");
+  const trip = useKidTrip();
+  const opener = useRef<HTMLButtonElement>(null);
+  const wishBox = useRef<HTMLTextAreaElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+
+  // 열리면 글 칸으로, Esc 로 닫으면 바당이 단추로 초점을 돌려줘요
+  useEffect(() => {
+    if (!open) return;
+    wishBox.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // 답이 오면 대화창 맨 아래(일정)가 보이게
+  useEffect(() => {
+    if (trip.status !== "idle") bottom.current?.scrollIntoView({ block: "nearest" });
+  }, [trip.status]);
+
+  function close() {
+    setOpen(false);
+    opener.current?.focus();
+  }
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    trip.submit(buildTripRequest({ message, days, companions, date }));
+  }
+
+  return (
+    <>
+      {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄을 왔다 갔다 */}
+      {!open && (
+        <div className="pointer-events-none fixed inset-x-3 bottom-[88px] z-40 h-0">
+          <button
+            ref={opener}
+            type="button"
+            aria-label={p.open}
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
+            className="badang-roam pointer-events-auto absolute bottom-0 flex flex-col items-center"
+          >
+            <span className="badang-bubble mb-1 whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-3 py-1 font-display text-[15px] shadow-pop">
+              {p.bubble}
+            </span>
+            <span className="badang-walk flex h-16 w-16 items-center justify-center rounded-full border-[2.5px] border-kid-ink bg-kid-sky shadow-pop">
+              <BadangWink className="h-14 w-14" />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="badang-planner-title"
+          className="fixed inset-x-2 bottom-2 z-50 flex max-h-[calc(100dvh-1rem)] flex-col overflow-hidden rounded-card border-[2.5px] border-kid-ink bg-white shadow-pop-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[420px] sm:max-h-[min(720px,calc(100dvh-2rem))]"
+        >
+          {/* 머리: 바당이 얼굴 + 제목 + 닫기 */}
+          <div className="flex items-center gap-2 border-b-[2.5px] border-kid-ink bg-kid-sky px-3 py-2">
+            <BadangWink className="h-11 w-11 shrink-0" />
+            <h2 id="badang-planner-title" className="grow font-display text-2xl">{p.title}</h2>
+            <button type="button" onClick={close} aria-label={p.close} className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-kid-ink bg-white">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-3 overflow-y-auto p-3 sm:p-4">
+            <BadangSays>{p.hello}</BadangSays>
+
+            {trip.status === "idle" || trip.status === "error" ? (
+              <form onSubmit={onSubmit} className="flex flex-col gap-3 rounded-[14px] border-2 border-kid-ink bg-kid-yellow-light p-3">
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-display text-lg">{p.wish}</span>
+                  <textarea
+                    ref={wishBox}
+                    value={message}
+                    maxLength={MESSAGE_MAX}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={p.wishPh}
+                    rows={3}
+                    className="resize-none rounded-[12px] border-2 border-kid-ink bg-white px-3 py-2 text-[16px]"
+                  />
+                </label>
+
+                <fieldset>
+                  <legend className="font-display text-lg">{p.days}</legend>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {TRIP_DAYS.map((n) => (
+                      <button key={n} type="button" aria-pressed={days === n} onClick={() => setDays(n)} className={chip(days === n)}>
+                        {withN(p.dayN, n)}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend className="font-display text-lg">{p.who}</legend>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {COMPANIONS.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        aria-pressed={companions === c}
+                        onClick={() => setCompanions(companions === c ? null : c)}
+                        className={chip(companions === c)}
+                      >
+                        {p.companions[c]}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <label className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-lg">{p.date}</span>
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="min-h-11 rounded-pill border-2 border-kid-ink bg-white px-3 text-[15px]"
+                  />
+                </label>
+
+                {trip.status === "error" && (
+                  <p role="alert" className="rounded-[12px] border-2 border-kid-ink bg-kid-coral-light px-3 py-2 text-[15px]">⚠️ {p.error}</p>
+                )}
+
+                <button type="submit" className="flex min-h-12 items-center justify-center gap-2 self-start rounded-pill border-[2.5px] border-kid-ink bg-kid-orange px-5 font-display text-lg text-white shadow-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+                  <Sparkles size={18} aria-hidden="true" />
+                  {trip.status === "error" ? p.retry : p.go}
+                </button>
+              </form>
+            ) : (
+              <>
+                {/* 내가 한 말 */}
+                <div className="self-end rounded-[14px] rounded-br-sm border-2 border-kid-ink bg-kid-mint-light px-3 py-2 text-[15px]">
+                  {trip.asked?.message || p.noWish}
+                  <span className="mt-1 block text-[13px] text-kid-ink/70">
+                    {[withN(p.dayN, trip.asked?.days ?? 2), trip.asked?.companions ? p.companions[trip.asked.companions] : null, tripDate(trip.asked?.start_date ?? null, lang)]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </div>
+
+                {trip.status === "loading" && (
+                  <BadangSays>
+                    <span role="status" className="badang-typing">{p.loading}</span>
+                  </BadangSays>
+                )}
+
+                {trip.status === "ok" && trip.plan && <PlanReply plan={trip.plan} lang={lang} p={p} onLunch={() => setOpen(false)} />}
+
+                {trip.status === "ok" && (
+                  <button type="button" onClick={trip.reset} className="flex min-h-11 items-center gap-1.5 self-start rounded-pill border-2 border-kid-ink bg-white px-4 text-[15px]">
+                    <RotateCcw size={16} aria-hidden="true" />
+                    {p.again}
+                  </button>
+                )}
+              </>
+            )}
+            <p className="text-center text-[12px] text-kid-ink/60">{p.learning}</p>
+            <div ref={bottom} />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** 바당이 말풍선(왼쪽) */
+function BadangSays({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-sky">
+        <BadangWink className="h-9 w-9" />
+      </span>
+      <div className="min-w-0 rounded-[14px] rounded-tl-sm border-2 border-kid-ink bg-kid-yellow-light px-3 py-2 text-[15px] leading-snug">{children}</div>
+    </div>
+  );
+}
+
+/** 바당이의 답: 날마다 권역 카드 + 오전 · 점심 · 오후, 끝에 알림 */
+function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; p: PlanText; onLunch: () => void }) {
+  const notes = knownNotes(plan.notes);
+  return (
+    <BadangSays>
+      <p>{p.reply}</p>
+      <ol className="mt-2 flex flex-col gap-2">
+        {plan.days.map((d) => (
+          <li key={d.day} className={`rounded-[12px] border-2 border-kid-ink p-2.5 ${REGION_BG[d.region]}`}>
+            <div className="flex flex-wrap items-baseline gap-x-2 font-display text-lg">
+              {withN(p.dayTitle, d.day)}
+              <span className="text-[15px]">· {REGION_TEXT[d.region][lang][1]}</span>
+              {tripDate(d.date, lang) && <span className="text-[13px] text-kid-ink/70">{tripDate(d.date, lang)}</span>}
+            </div>
+            {d.items.length === 0 ? (
+              <p className="mt-1 text-[14px]">{p.empty}</p>
+            ) : (
+              <ul className="mt-1.5 flex flex-col gap-1.5">
+                {d.items.map((it, i) => (
+                  <li key={it.spot_id}>
+                    {i === 1 && (
+                      <a href={`#${HONEY_TIP_ID}`} onClick={onLunch} className="mb-1.5 flex items-center gap-1.5 rounded-[10px] border-2 border-dashed border-kid-ink bg-white/70 px-2 py-1 text-[14px] no-underline">
+                        🍽️ <span className="font-display">{p.lunch}</span>
+                      </a>
+                    )}
+                    <div className="flex items-start gap-2 rounded-[10px] border-2 border-kid-ink bg-white px-2 py-1.5">
+                      <span className="shrink-0 rounded-pill bg-kid-ink px-2 py-0.5 text-[12px] text-white">{it.slot === "morning" ? p.morning : p.afternoon}</span>
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-center gap-x-1.5">
+                          <MapPin size={14} aria-hidden="true" className="shrink-0" />
+                          <span className="font-display text-[17px]">{spotName(it.name, it.region, lang)}</span>
+                          <span className="text-[12px] text-kid-ink/70">{KIND_TEXT[it.kind]?.[lang]}</span>
+                        </span>
+                        {/* 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만 */}
+                        {lang === "ko" && it.kid_tip && <span className="mt-0.5 block text-[13px] leading-snug text-kid-ink/80">🛟 {it.kid_tip}</span>}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+      {notes.length > 0 && (
+        <ul className="mt-2 flex flex-col gap-1 text-[14px]">
+          {notes.map((n) => (
+            <li key={n}>ℹ️ {p.notes[n]}</li>
+          ))}
+        </ul>
+      )}
+      {/* 참고자료 3.7 '꼭 넣어 줄 안전 문구' — 해안 일정이라 늘 붙여요 */}
+      <ul className="mt-2 flex flex-col gap-1 text-[14px]">
+        <li>🛟 {p.safeWater}</li>
+        <li>👀 {p.safeVillage}</li>
+      </ul>
+      {/* 운항 · 바다 날씨 · 개방은 추측하지 않고 공식 링크로(참고자료 1 · 2절) */}
+      <p className="mt-2 font-display text-[15px]">{p.check}</p>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {([[REF_LINKS.ferryStatus, p.linkFerry], [REF_LINKS.seaWeather, p.linkSea], [REF_LINKS.visitjeju, p.linkVisit]] as const).map(([href, label]) => (
+          <a key={href} href={href} target="_blank" rel="noreferrer" className="flex min-h-10 items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-mint px-3 text-[14px] no-underline">
+            {label}
+            <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </BadangSays>
+  );
+}

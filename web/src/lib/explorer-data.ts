@@ -614,6 +614,18 @@ export const KID_BENEFIT_PLACES: { group: BenefitGroup; name: string; query: str
   },
 ];
 
+/**
+ * 트윈쉽스 참고자료(R1, 2026-11-26) 1절 '공식 링크 — 바뀌는 정보는 여기서만 확인'의 주소.
+ * 운항 · 바다 날씨 · 개방 여부는 화면에 추측해서 적지 않고 이 링크로 보내요.
+ */
+export const REF_LINKS = {
+  ferryStatus: "https://komsa.or.kr/prog/pssgCurState/kor/sub03_0202/list.do?jbcd=G", // 한국해양교통안전공단 제주 운항현황
+  seaWeather: "https://www.weather.go.kr/w/ocean/forecast/sea-forecast.do", // 기상청 바다날씨
+  visitjeju: "https://www.visitjeju.net/", // 제주관광공사 비짓제주
+  sunrise: "https://astro.kasi.re.kr/life/pageView/9", // 한국천문연구원 일출일몰시각계산
+  jejueo: "https://www.jeju.go.kr/jejueo/index.htm", // 제주어왓(제주어대사전)
+} as const;
+
 /** 공식 안내 링크. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
 export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "khoa" | "kma"; href: string | null }[] = [
   { id: "visitjeju", href: "https://www.visitjeju.net" },

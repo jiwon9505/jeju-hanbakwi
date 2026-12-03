@@ -5,6 +5,7 @@
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
 import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
+import { BadangPlanner } from "./BadangPlanner";
 import { BeachCleanupGame } from "./BeachCleanupGame";
 import { ClosingSection } from "./ClosingSection";
 import { HoneyTipFab } from "./HoneyTipFab";
@@ -124,6 +125,8 @@ export function ExplorerHome() {
 
         {/* 끝까지 내리지 않아도 보이게: 화면 오른쪽 아래에 늘 떠 있는 '바당이의 허니-팁!' */}
         <HoneyTipFab t={t} />
+        {/* 화면 아래를 걸어 다니는 바당이 — 누르면 일정 짜 주는 대화창(바당이 플래너) */}
+        <BadangPlanner lang={lang} />
 
         <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-2 px-6 py-6 text-sm text-kid-ink/70">
           <span>{t.foot1}</span>
