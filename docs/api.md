@@ -192,7 +192,7 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 ```
 
 - `message` 선택(0~300자). 글에서 알아듣는 것: 명소 이름(먼저 넣음), 권역(동쪽 · 서쪽 · 남쪽 · 북쪽, 애월 · 성산 · 중문 · 공항 같은 동네), 해수욕장 · 물놀이(해변 먼저), 배 · 섬(섬 먼저), 걷기 싫음 · 유모차(계단 많은 곳 빼기).
-- `days` 1~3(기본 2). `companions` 선택: `baby`(아기) · `kid`(어린이) · `grandparents`(할머니 · 할아버지) · `friends`(친구 가족). `start_date` 선택(`YYYY-MM-DD`).
+- `days` 1~3(기본 2). `companions` 선택(나이대): `baby`(아기 0~3세) · `preschool`(유치원생 4~6세) · `elementary`(초등학생 7~12세) · `teen`(중 · 고등학생 13~18세). 예전 값 `kid` · `grandparents` · `friends` 도 받아요. `baby` · `grandparents` 는 걷기 쉬운 곳 위주. `start_date` 선택(`YYYY-MM-DD`).
 
 응답:
 

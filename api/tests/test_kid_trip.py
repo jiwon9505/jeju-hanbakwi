@@ -111,3 +111,11 @@ def test_plan_endpoint_503_when_db_fails(client, repo):
 
     repo.list_coast_spots = broken
     assert client.post("/kid-trip/plan", json={}).status_code == 503
+
+
+def test_age_groups_from_baby_to_student(client):
+    # 화면은 나이대(아기 · 유치원생 · 초등학생 · 중고등학생)로 골라요. 아기만 걷기 쉬운 곳 위주
+    for age in ("baby", "preschool", "elementary", "teen"):
+        assert client.post("/kid-trip/plan", json={"companions": age}).status_code == 200
+    for age in ("preschool", "elementary", "teen"):
+        assert "easy_walk" not in plan_kid_trip(SPOTS, days=3, companions=age)["notes"]

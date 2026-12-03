@@ -115,7 +115,8 @@ class KidTripRequest(BaseModel):
 
     message: str = Field(default="", max_length=300)
     days: int = Field(default=2, ge=1, le=3)
-    companions: Literal["baby", "kid", "grandparents", "friends"] | None = None
+    # 나이대: baby(0~3) · preschool(4~6) · elementary(7~12) · teen(13~18). kid · grandparents · friends 는 예전 화면용
+    companions: Literal["baby", "preschool", "elementary", "teen", "kid", "grandparents", "friends"] | None = None
     start_date: date | None = None
 
 
