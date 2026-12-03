@@ -290,3 +290,12 @@ describe("바다 낱말 카드 — 참고자료 이야기 · 출처", () => {
     expect(ko["물질"]).toContain("동의");
   });
 });
+
+describe("구성 5 — 바다에서 피할 것 · 추측 금지", () => {
+  it("제목은 '바다에서 피할 것', 추측 금지 문구와 단추 이름이 4개 언어로 있다", () => {
+    expect(UI_TEXT.ko.sec3Title).toBe("바다에서 피할 것");
+    expect(UI_TEXT.ko.noGuess).toContain("추측하지 않아요");
+    for (const lang of ["ko", "en", "ja", "zh"] as const)
+      for (const k of ["noGuess", "mainLinks", "visitjeju", "kma", "ferry"] as const) expect(UI_TEXT[lang][k]).toBeTruthy();
+  });
+});

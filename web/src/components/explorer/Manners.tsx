@@ -1,4 +1,4 @@
-// 핵심 구성 5 — 지킬 것과 공식 안내 링크.
+// 핵심 구성 5 — 바다에서 피할 것(마을어장 · 해녀 작업장 · 물가 안전 · 돌고래 · 결항)과 공식 안내 링크.
 // 배편·개방 시간은 지어내지 않고 링크로만 안내합니다.
 // 바탕은 밝은 파스텔(kid-yellow-light)이고, 카드는 굵은 테두리로 구분합니다.
 import { ExternalLink } from "lucide-react";
@@ -53,7 +53,7 @@ function HaenyeoImo() {
 }
 
 export function Manners({ t }: { t: UiText }) {
-  // '바다에서 지킬 것' 한 목록. 참고자료(트윈쉽스 R1) 3.7 안전 문구 4개를 여기에 합쳤어요.
+  // '바다에서 피할 것' 한 목록. 참고자료(트윈쉽스 R1) 3.7 안전 문구 4개를 여기에 합쳤어요.
   // 겹치던 것은 하나로: 마을어장은 원문(해루질까지) 한 장, 파도 높은 날 문장은 물가 안전 칸 안으로.
   // 별 스티커는 색 · 기울기를 조금씩 다르게 해 눈에 띄게 합니다. 링크는 근거 · 확인용이에요.
   const rules: { title: string; desc: string; bg: string; star: string; tilt: string; links: [string, string][] }[] = [
@@ -114,6 +114,23 @@ export function Manners({ t }: { t: UiText }) {
               </li>
             ))}
           </ul>
+          {/* 추측 금지 원칙: 배편 · 날씨 · 운영은 적지 않고, 가장 자주 쓰는 공식 링크 셋을 큰 단추로 바로 */}
+          <div className="mt-5 rounded-2xl border-2 border-kid-ink bg-white px-4 py-3.5">
+            <p className="text-base">🙅 {t.noGuess}</p>
+            <p className="mt-2 text-sm text-kid-ink/70">{t.mainLinks}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {([
+                [REF_LINKS.visitjeju, t.visitjeju],
+                [REF_LINKS.seaWeather, t.kma],
+                [REF_LINKS.ferryStatus, t.ferry],
+              ] as const).map(([href, label]) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-[2.5px] border-kid-ink bg-kid-orange px-4 py-2 text-base text-white no-underline shadow-pop">
+                  {label}
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div id="official" className="min-w-0 flex-[1_1_420px] scroll-mt-4">
