@@ -9,7 +9,7 @@
 //
 // 만드는 것
 //   app/assets/explorer/content.json   네 언어 문구, 해안 명소, 바다 낱말, 크루, 가까운 갈 곳 …
-//   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 그림
+//   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 · 플로깅 되살림 그림
 //   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
 //   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
 //   app/assets/real_coast/*.jpg        해안 명소 AI 실사화 이미지(웹 public/real/coast, 있을 때만)
@@ -155,6 +155,11 @@ for (const [id, file] of Object.entries(SCENE_FILES)) {
 }
 
 for (const [name, element] of Object.entries(art)) writeFileSync(join(OUT, "explorer", "art", `${name}.svg`), toSvg(element));
+
+// 어린이 플로깅 칸 뒤 '바다 쓰레기 되살림' 그림 다섯 장(웹 UpcycleBackdrop): 한 묶음으로 그려진 것을 그림마다 나눠 upcycle_0~4.svg 로
+const { UpcycleBackdrop } = await load("components/explorer/UpcycleBackdrop.mjs");
+const upcycle = renderToStaticMarkup(h(UpcycleBackdrop)).match(/<svg[\s\S]*?<\/svg>/g) ?? [];
+upcycle.forEach((svg, i) => writeFileSync(join(OUT, "explorer", "art", `upcycle_${i}.svg`), toSvg(h("div", { dangerouslySetInnerHTML: { __html: svg } }))));
 
 // ---------- 4) 해안 명소 그림 복사 ----------
 mkdirSync(join(OUT, "coast"), { recursive: true });

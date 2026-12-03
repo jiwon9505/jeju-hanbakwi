@@ -155,6 +155,8 @@ void main() {
     await scrollTo(tester, find.textContaining('어린이 플로깅'));
     await scrollTo(tester, find.text('세이브제주바다'));
     await scrollTo(tester, find.textContaining('주운 쓰레기는 나눠서'));
+    // 플로깅 칸 뒤 되살림 그림은 '그림 예시'라고 밝혀요(웹 plogUpcycle)
+    await scrollTo(tester, find.textContaining('그림 예시'));
 
     // 그다음 지킬 것(핵심 구성 5): 해녀 이모의 제주어 구름 말풍선과 공식 링크
     await scrollTo(tester, find.text('바다에서 피할 것'));
