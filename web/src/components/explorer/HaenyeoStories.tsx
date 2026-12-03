@@ -71,7 +71,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
           <div>
             {/* 실사 AI 영상이 있으면 그것을, 없으면 그림 영상을 틀어요 */}
             {REAL_STORY_VIDEOS[w.video] ? (
-              <RealStoryVideo key={w.video} src={REAL_STORY_VIDEOS[w.video] as string} word={w.word} t={t} onClose={close} />
+              <RealStoryVideo key={w.video} src={REAL_STORY_VIDEOS[w.video] as string} word={w.word} lang={lang} t={t} onClose={close} />
             ) : (
               <StoryPlayer key={w.video} id={w.video} word={w.word} lang={lang} t={t} onClose={close} />
             )}
