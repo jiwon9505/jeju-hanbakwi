@@ -390,6 +390,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 어린이 플로깅 칸 뒤 바다 쓰레기 되살림 그림(웹 UpcycleBackdrop 을 내보내기 도구로 upcycle_0~4.svg) 옅게 + '그림 예시' 설명(`plogUpcycle`) | ✅ test 63 통과('그림 예시' 기대 추가), 웹 빌드 375px 에서 그림 셋(병뚜껑 · 부표 화분 · 페트병 물고기)이 옅게, 설명 줄 표시 |
 | 녹음 목소리(바당이 7 · 크루 4 · 해녀 이모 1, 웹 voice-clip 규칙 — 바당이 인사는 한국어만, 낱말 · 크루 · 이모는 모든 언어, 못 틀면 기기 음성) | ✅ 사용자 허락 후 `audioplayers` 설치, test 66 통과(고르기 규칙 · 파일 12개 있음 · 못 틀면 TTS), 웹 빌드에서 시작 🔊 hello.mp3 · 탐험 시작 go.mp3 · 테왁이 crew/tewagi.mp3 200, 콘솔 오류 0. 안드로이드 기기 재생은 ⏳(이 PC 에서 APK 빌드 불가) |
 | 해녀 삼춘 AI 실사 영상 4개 + 안내(`videoAi` · `videoJejueo` · `aiUse`), 못 틀면 그림 영상으로 | ✅ 사용자 허락 후 `video_player` 설치(앱 약 34MB 늘어남), test 67 통과(못 트는 가짜 영상 → 그림 영상 테스트 추가), 웹 빌드 375px 에서 불턱 영상 bulteok.mp4 200 · 재생 · 진행 막대 · 안내 3줄, 콘솔 오류 0. analyze 27건 = 원래 25 + 새 파일 2개의 material import 안내(이 PC Flutter 가 모든 파일에 내는 것). 안드로이드 기기 재생은 ⏳(이 PC 에서 APK 빌드 불가) |
+| 바당이 플래너 ① 자료 층: 플래너 문구(PLAN_TEXT) · 공식 주소(REF_LINKS) 내보내기, `api_client.planKidTrip`(POST /kid-trip/plan) · 모델(nearby 없는 예전 답도) · `kid_trip_logic` · `KidTripController` | ✅ test 75 통과(요청 다듬기 · 알림 고르기 · 날짜 · 이름 바꾸기 · nearby 없는 날 · 짜는 중→짬 · 서버 꺼짐 · 마지막 요청만), 로컬 서버(8000) 실제 답에 days[].nearby(국립제주박물관 3.4km 실내) 모양 확인 |
 | 플래너 물때(바다누리) 링크 · 플래너 그날 가까운 어린이 갈 곳(days[].nearby, 웹 a7fad20) · 바당이의 허니-팁(구글 지도 · 네이버 지도 안내) · 바당이 피해 걷기 · 떠 있는 단추 | ⏳ 앱에 플래너 · 허니-팁 · 걸어 다니는 바당이가 아직 없어 옮길 곳이 없음(문구 `foodNaverTip` 은 content.json 에 들어 있음) |
 
 ## 사람이 해야 하는 일

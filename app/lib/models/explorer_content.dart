@@ -19,6 +19,16 @@ class UiText {
   String operator [](String key) => _map[key] ?? key;
 }
 
+/// 바당이 플래너 문구 한 언어치(웹 PlanText). 나이대 · 알림은 안쪽 표에서 찾아요. 없는 이름은 이름 그대로.
+class PlanText {
+  const PlanText(this._map);
+  final Map<String, dynamic> _map;
+
+  String operator [](String key) => _map[key] is String ? _map[key] as String : key;
+  String companion(String id) => ((_map['companions'] as Map?) ?? const {})[id] as String? ?? id;
+  String note(String id) => ((_map['notes'] as Map?) ?? const {})[id] as String? ?? id;
+}
+
 class CoastPlace {
   const CoastPlace({
     required this.name,
@@ -250,6 +260,10 @@ class ExplorerContent {
         haenyeoImoLine = j['haenyeoImoLine'] as String,
         haenyeoImoVoice = Voice.fromJson(j['haenyeoImoVoice'] as Map<String, dynamic>),
         aiCoastPhotos = ((j['aiCoastPhotos'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)),
+        _planText = {
+          for (final e in ((j['planText'] as Map?) ?? const {}).entries) Lang.parse(e.key as String): PlanText(Map<String, dynamic>.from(e.value as Map)),
+        },
+        refLinks = ((j['refLinks'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)),
         realStoryVideos = ((j['realStoryVideos'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)),
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
@@ -310,6 +324,14 @@ class ExplorerContent {
 
   /// 해안 명소 AI 실사화 이미지 — 명소 번호 → 만든 도구(웹 AI_COAST_PHOTOS). 비어 있으면 원래 그림만
   final Map<String, String> aiCoastPhotos;
+
+  final Map<Lang, PlanText> _planText;
+
+  /// 바당이 플래너 문구(웹 PLAN_TEXT). 없는 언어면 한국어
+  PlanText planText(Lang lang) => _planText[lang] ?? _planText[Lang.ko] ?? const PlanText({});
+
+  /// 공식 안내 주소(웹 REF_LINKS): ferryStatus · seaWeather · tide · visitjeju …
+  final Map<String, String> refLinks;
 
   /// 해녀 삼춘 이야기 AI 실사 영상 — 이야기 id → 앱 안 mp4 경로(웹 REAL_STORY_VIDEOS). 없는 이야기는 그림 영상
   final Map<String, String> realStoryVideos;

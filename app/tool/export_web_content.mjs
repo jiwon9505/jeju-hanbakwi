@@ -63,6 +63,7 @@ const data = await load("lib/explorer-data.mjs");
 const i18n = await load("lib/explorer-i18n.mjs");
 const nearby = await load("lib/explorer-nearby.mjs");
 const seaNames = await load("lib/sea-names.mjs");
+const planner = await load("lib/planner-i18n.mjs");
 
 const content = {
   _note: "web/src/lib 에서 app/tool/export_web_content.mjs 로 만든 파일입니다. 직접 고치지 말고 웹을 고친 뒤 다시 만드세요.",
@@ -86,6 +87,9 @@ const content = {
   haenyeoImoLine: data.HAENYEO_IMO_LINE,
   haenyeoImoVoice: data.HAENYEO_IMO_VOICE,
   aiCoastPhotos: data.AI_COAST_PHOTOS,
+  // 바당이 플래너 문구(웹 planner-i18n.ts)와 플래너 끝의 공식 링크(웹 REF_LINKS)
+  planText: planner.PLAN_TEXT,
+  refLinks: data.REF_LINKS,
   // 해녀 삼춘 AI 실사 영상: 웹 주소(/haenyeo-video/x.mp4) → 앱 안 파일(아래 8번에서 복사)
   realStoryVideos: Object.fromEntries(Object.entries(data.REAL_STORY_VIDEOS).map(([id, src]) => [id, `assets/haenyeo_video/${src.split("/").pop()}`])),
   kidPlaces: nearby.KID_PLACES,

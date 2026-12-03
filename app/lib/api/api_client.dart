@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/kid_trip.dart';
 import '../models/server_data.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
@@ -45,12 +46,21 @@ class ApiClient {
   Future<ClosedSeasonList> getClosedSeasons() async =>
       ClosedSeasonList.fromJson(await _get('/closed-seasons') as Map<String, dynamic>);
 
-  Future<dynamic> _get(String path) async {
+  /// 바당이 플래너: 해안 명소로 아이와 다닐 1~3일 일정 (POST /kid-trip/plan, 규칙 방식)
+  Future<KidTripPlan> planKidTrip(KidTripRequest req) async =>
+      KidTripPlan.fromJson(await _send('/kid-trip/plan', body: req.toJson()) as Map<String, dynamic>);
+
+  Future<dynamic> _get(String path) => _send(path);
+
+  /// [body] 가 있으면 POST(JSON), 없으면 GET
+  Future<dynamic> _send(String path, {Map<String, dynamic>? body}) async {
     final http.Response response;
     try {
-      response = await _client
-          .get(Uri.parse('$baseUrl$path'), headers: {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 30));
+      final uri = Uri.parse('$baseUrl$path');
+      final request = body == null
+          ? _client.get(uri, headers: {'Accept': 'application/json'})
+          : _client.post(uri, headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: jsonEncode(body));
+      response = await request.timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
       throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');

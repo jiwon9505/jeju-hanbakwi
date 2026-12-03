@@ -60,6 +60,25 @@ final sampleClosed = {
   'source_url': 'https://www.law.go.kr/법령/수산자원관리법시행령',
 };
 
+/// 바당이 플래너 답(docs/api.md 의 예). 둘째 날은 nearby 칸이 없는 예전 모양
+final sampleTrip = {
+  'days': [
+    {
+      'day': 1, 'date': '2027-07-20', 'region': 'west',
+      'items': [
+        {'slot': 'morning', 'spot_id': 'C017', 'name': '협재해수욕장', 'kind': 'beach', 'region': 'west', 'kid_tip': '해파리가 보이면 물에서 나와요'},
+        {'slot': 'afternoon', 'spot_id': 'C015', 'name': '한담해안산책로', 'kind': 'sight', 'region': 'west', 'kid_tip': '난간 안쪽으로 걸어요'},
+      ],
+      'nearby': [
+        {'spot_id': 6, 'title': '아쿠아플라넷 제주', 'category': '문화시설', 'indoor': true, 'km': 1.8},
+      ],
+    },
+    {'day': 2, 'date': '2027-07-21', 'region': 'north', 'items': []},
+  ],
+  'notes': ['easy_walk', 'ask_official', 'new_code'],
+  'mentioned': ['협재해수욕장'],
+};
+
 /// 주소마다 정해 둔 응답을 주는 가짜 서버. [down] 이면 서버가 꺼진 것처럼 연결 오류를 냅니다.
 ApiClient fakeApi({bool down = false}) {
   final client = MockClient((req) async {
@@ -68,6 +87,7 @@ ApiClient fakeApi({bool down = false}) {
       '/coast-spots' => sampleCoast,
       '/sea-life' => sampleSeaLife,
       '/closed-seasons' => sampleClosed,
+      '/kid-trip/plan' => sampleTrip,
       _ => null,
     };
     if (body == null) return http.Response('{"detail":"없음"}', 404);
