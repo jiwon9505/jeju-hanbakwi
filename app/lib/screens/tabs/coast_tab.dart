@@ -38,6 +38,9 @@ class _CoastTabState extends State<CoastTab> {
       color: KidColors.sky,
       children: [
         SectionHead(label: t['sec1Label'], title: t['sec1Title'], desc: t['sec1Desc']),
+        // 151 이 참고자료의 권역 · 장소 목록 수와 헷갈리지 않게, 숫자가 무엇을 센 것인지 밝힘
+        const SizedBox(height: 8),
+        Text(t['sec1Note'], style: TextStyle(fontSize: 13, color: KidColors.muted)),
         const SizedBox(height: 16),
         // 동 · 서 · 남 · 북 고르기 — 네 칸 한 줄
         Row(
