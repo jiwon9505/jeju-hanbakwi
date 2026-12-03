@@ -39,7 +39,7 @@ def test_ai_answer_with_db_spots_only():
     assert [s["id"] for s in out["spots"]] == ["C017"]
     system, turns = ai.calls[0]
     assert "월정리해변 · 동쪽 · 얕은 물에서만 놀아요" in system
-    assert "한국어" in system and "지어내지 마" in system
+    assert "한국어" in system and "지어내지 말고" in system
     assert turns == [{"role": "user", "text": "아기랑 갈 해변 알려 줘"}]
 
 
@@ -152,3 +152,15 @@ def test_gemini_error_raises(monkeypatch):
     monkeypatch.setattr(gemini.httpx, "post", fake_post)
     with pytest.raises(httpx.HTTPStatusError):
         gemini.ask_gemini("지시문", [{"role": "user", "text": "안녕"}])
+
+
+def test_guide_rules_on_top():
+    """참고자료 '설정 맨 위에 붙여 넣을 3줄'이 지시문 맨 앞에, 공식 링크와 함께"""
+    from services.badang_chat import build_system
+
+    system = build_system(SPOTS, "ko")
+    first3 = system.splitlines()[:3]
+    assert first3[0].startswith("1. 운항 시간, 요금, 결항, 개방 여부") and "공식 링크에서 확인하세요" in first3[0]
+    assert first3[1].startswith("2. 안전·건강(멀미약 포함)·법규") and "현장 안내와 전문가 확인이 우선" in first3[1]
+    assert first3[2].startswith("3. 제공된 자료에 없는") and "자료에 없어요" in first3[2] and "채취하지 않기" in first3[2]
+    assert "https://komsa.or.kr/" in system and "https://www.visitjeju.net/" in system
