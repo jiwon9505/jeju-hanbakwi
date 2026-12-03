@@ -83,7 +83,7 @@ class _CoastTabState extends State<CoastTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              JejuMap(region: region, spots: spots, selected: selected, label: c.regionText(region, lang, 1)),
+              JejuMap(region: region, spots: spots, selected: selected, label: c.regionText(region, lang, 1), badge: t['aiPhotoBadge'], credit: t['mapCredit']),
               const SizedBox(height: 8),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,

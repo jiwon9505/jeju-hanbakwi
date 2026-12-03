@@ -171,6 +171,8 @@ const REAL = join(WEB, "public", "real", "coast");
 mkdirSync(join(OUT, "real_coast"), { recursive: true });
 const real = existsSync(REAL) ? readdirSync(REAL).filter((f) => f.endsWith(".jpg")) : [];
 for (const f of real) copyFileSync(join(REAL, f), join(OUT, "real_coast", f));
+// 해안 지도(제주 타원) AI 실사화 이미지도 같은 폴더로
+copyFileSync(join(WEB, "public", "real", "jeju-map.jpg"), join(OUT, "real_coast", "jeju-map.jpg"));
 
 rmSync(BUILD, { recursive: true, force: true });
 console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장, AI 실사화 이미지 ${real.length}장을 app/assets 에 만들었습니다.`);

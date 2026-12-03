@@ -39,7 +39,7 @@
    "sec1Label": "핵심 구성 1",
    "sec1Title": "4대 권역 해안 151선",
    "sec1Desc": "동 · 서 · 남 · 북 바다를 골라 포구, 항, 해변, 해안 명소를 지도와 카드로 찾아봐요.",
-   "mapNote": "지도는 위치를 단순하게 나타낸 그림이에요",
+   "mapNote": "번호 위치는 대략이에요",
    "tapHint": "눌러서 자세히 보기",
    "wordHere": "이곳의 바다 낱말",
    "wordLink": "낱말 카드 보기 ›",
@@ -209,7 +209,8 @@
    "aiPhotoBadge": "AI 생성 이미지",
    "aiPhotoNote": "실제 풍경과 다를 수 있어요",
    "aiPhotoSource": "출처",
-   "aiPhotoMade": "명소 이름으로 만든 AI 실사화(근사) 이미지"
+   "aiPhotoMade": "명소 이름으로 만든 AI 실사화(근사) 이미지",
+   "mapCredit": "출처: AI로 만든 제주 실사화(근사) 이미지 · 실제 지형 · 위치와 다를 수 있어요"
   },
   "en": {
    "brand": "Little Explorers",
@@ -231,7 +232,7 @@
    "sec1Label": "Feature 1",
    "sec1Title": "151 Coastal Spots in 4 Areas",
    "sec1Desc": "Pick the east, west, south or north sea and explore ports, harbors, beaches and coastal sights on the map and cards.",
-   "mapNote": "The map is a simplified drawing",
+   "mapNote": "Number positions are approximate",
    "tapHint": "Tap for details",
    "wordHere": "Sea word here",
    "wordLink": "See word card ›",
@@ -401,7 +402,8 @@
    "aiPhotoBadge": "AI-generated image",
    "aiPhotoNote": "It may look different from the real place",
    "aiPhotoSource": "Source",
-   "aiPhotoMade": "AI photorealistic (approximate) image made from the spot name"
+   "aiPhotoMade": "AI photorealistic (approximate) image made from the spot name",
+   "mapCredit": "Source: AI-made photorealistic (approximate) image of Jeju · may differ from the real land and places"
   },
   "ja": {
    "brand": "ちびっこ探検隊",
@@ -423,7 +425,7 @@
    "sec1Label": "機能 1",
    "sec1Title": "4エリアの海岸151選",
    "sec1Desc": "東・西・南・北の海を選んで、港や浜辺、海岸の名所を地図とカードで探そう。",
-   "mapNote": "地図は位置をかんたんに表した絵です",
+   "mapNote": "番号の位置はおおよそです",
    "tapHint": "タップで詳しく",
    "wordHere": "ここの海のことば",
    "wordLink": "ことばカードへ ›",
@@ -593,7 +595,8 @@
    "aiPhotoBadge": "AI生成画像",
    "aiPhotoNote": "実際の景色とちがうことがあります",
    "aiPhotoSource": "出典",
-   "aiPhotoMade": "名所の名前からAIで作った実写風（近似）画像"
+   "aiPhotoMade": "名所の名前からAIで作った実写風（近似）画像",
+   "mapCredit": "出典：AIで作った済州の実写風（近似）画像・実際の地形や位置とちがうことがあります"
   },
   "zh": {
    "brand": "小小探險隊",
@@ -615,7 +618,7 @@
    "sec1Label": "功能 1",
    "sec1Title": "四大區域海岸151選",
    "sec1Desc": "選擇東、西、南、北的海，用地圖和卡片探索漁港、港口、海灘與海岸景點。",
-   "mapNote": "地圖為簡化示意圖",
+   "mapNote": "編號位置為大概",
    "tapHint": "點選看詳情",
    "wordHere": "此地的海洋詞語",
    "wordLink": "看詞語卡 ›",
@@ -785,7 +788,8 @@
    "aiPhotoBadge": "AI生成圖片",
    "aiPhotoNote": "可能與實際景色不同",
    "aiPhotoSource": "出處",
-   "aiPhotoMade": "依景點名稱以AI製作的寫實風（近似）圖片"
+   "aiPhotoMade": "依景點名稱以AI製作的寫實風（近似）圖片",
+   "mapCredit": "出處：以AI製作的濟州寫實風（近似）圖片・可能與實際地形和位置不同"
   }
  },
  "regionOrder": [
