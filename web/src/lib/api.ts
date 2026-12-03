@@ -1,6 +1,5 @@
 // 서버(api)를 부르는 곳. 화면과 hooks 는 fetch 를 직접 쓰지 않고 이 파일의 함수만 부릅니다.
 // 주소와 응답 모양은 docs/api.md 를 따릅니다.
-import type { ChatReply, ChatRequest } from "./badang-chat";
 import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
 import type { KidTripPlan, KidTripRequest } from "./kid-trip";
@@ -42,15 +41,4 @@ export async function planKidTrip(body: KidTripRequest): Promise<KidTripPlan> {
   });
   if (!res.ok) throw new Error(`서버 응답 ${res.status}: /kid-trip/plan`);
   return (await res.json()) as KidTripPlan;
-}
-
-/** 바당이 챗봇: 서버가 Gemini 로 답해요(화면은 Gemini 를 직접 부르지 않아요). POST /kid-trip/chat */
-export async function askBadang(body: ChatRequest): Promise<ChatReply> {
-  const res = await fetch(`${API_URL}/kid-trip/chat`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`서버 응답 ${res.status}: /kid-trip/chat`);
-  return (await res.json()) as ChatReply;
 }
