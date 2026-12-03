@@ -634,13 +634,17 @@ export const REF_LINKS = {
 } as const;
 
 /** 공식 안내 링크. 참고자료(트윈쉽스 R1) 1절 주소를 씁니다. href 가 null 이면 아직 주소를 정하지 못한 자리입니다(지어내지 않음). */
-export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "kma" | "kasi" | "khoa" | "jejueo" | "jejueoArchive"; href: string | null }[] = [
+export const OFFICIAL_LINKS: { id: "visitjeju" | "ferry" | "kma" | "kasi" | "khoa"; href: string | null }[] = [
   { id: "ferry", href: REF_LINKS.ferryStatus },
   { id: "kma", href: REF_LINKS.seaWeather },
   { id: "visitjeju", href: REF_LINKS.visitjeju },
   { id: "kasi", href: REF_LINKS.sunrise },
   // 물때(조석)는 참고자료 1절에 없지만 갯바위 · 포구 안전에 필요해 국립해양조사원 바다누리를 남겨 둡니다.
   { id: "khoa", href: "https://www.khoa.go.kr/oceangrid/khoa/intro.do" },
+];
+
+/** 제주어 더 알아보기 — 공식 안내 칸이 아니라 낱말 카드의 '해녀 삼춘 이야기' 아래에 글로 적어요 */
+export const JEJUEO_LINKS: { id: "jejueo" | "jejueoArchive"; href: string }[] = [
   { id: "jejueo", href: REF_LINKS.jejueo },
   { id: "jejueoArchive", href: REF_LINKS.jejueoArchive },
 ];

@@ -8,7 +8,7 @@ import { ExternalLink, Volume2 } from "lucide-react";
 import { HaenyeoStories } from "./HaenyeoStories";
 import { ToolStickerRow } from "./HaenyeoToolStickers";
 import { WORD_TONE } from "./wordTone";
-import { WORD_VOICE, WORDS } from "@/lib/explorer-data";
+import { JEJUEO_LINKS, WORD_VOICE, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
@@ -81,6 +81,19 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
         ))}
       </div>
       <HaenyeoStories lang={lang} t={t} />
+      {/* 제주어 더 알아보기: 해녀 삼춘 이야기 바로 아래에 글로(공식 안내 칸에서 옮김) */}
+      <p className="mt-4 text-base leading-relaxed text-kid-ink/80">
+        {t.jejueoMore}{" "}
+        {JEJUEO_LINKS.map((l, i) => (
+          <span key={l.id}>
+            {i > 0 && " · "}
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-kid-ink underline underline-offset-2">
+              {t[l.id]}
+            </a>{" "}
+            <span className="text-sm text-kid-ink/60">({t[`${l.id}D`]})</span>
+          </span>
+        ))}
+      </p>
     </section>
   );
 }

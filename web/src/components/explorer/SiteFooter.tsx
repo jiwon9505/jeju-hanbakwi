@@ -1,6 +1,6 @@
 // 맨 아래 바닥 — 필수 고지 · 참고 출처 · 주의사항을 세 칸으로 모아 한눈에 보게 합니다.
 // 참고자료(트윈쉽스 R1) 2절(학습용 결과물 표시 · 권리) · 1절(공식 링크)을 따릅니다.
-import { OFFICIAL_LINKS, REF_LINKS, WORDS } from "@/lib/explorer-data";
+import { JEJUEO_LINKS, OFFICIAL_LINKS, REF_LINKS, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -18,9 +18,10 @@ export function SiteFooter({ lang, t }: { lang: Lang; t: UiText }) {
   const storySources = WORDS.map((w) => w.ref).filter((r, i, all) => all.findIndex((x) => x.href === r.href) === i);
   const sources: [string, string][] = [
     ...OFFICIAL_LINKS.filter((l) => l.href).map((l) => [l.href as string, t[l.id]] as [string, string]),
+    ...JEJUEO_LINKS.map((l) => [l.href, t[l.id]] as [string, string]),
     [REF_LINKS.dolphinLaw, t.linkLaw],
     [REF_LINKS.jejuGov, t.linkJeju],
-    ...storySources.filter((r) => !OFFICIAL_LINKS.some((l) => l.href === r.href)).map((r) => [r.href, r.source[lang]] as [string, string]),
+    ...storySources.filter((r) => ![...OFFICIAL_LINKS, ...JEJUEO_LINKS].some((l) => l.href === r.href)).map((r) => [r.href, r.source[lang]] as [string, string]),
   ];
   const link = "text-kid-ink underline underline-offset-2";
 

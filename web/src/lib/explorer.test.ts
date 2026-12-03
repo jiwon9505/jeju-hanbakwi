@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clampIndex, htmlLang, introLine, stepIndex, mapPercent, missionLabel, spotListTitle, wordReading } from "./explorer";
-import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, MISSION_NAME, OFFICIAL_LINKS, REF_LINKS, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
+import { BADANG_VOICE, CREW_ORDER, CREW_SPEECH, HAENYEO_IMO_VOICE, JEJUEO_LINKS, MISSION_NAME, OFFICIAL_LINKS, REF_LINKS, REGION_ORDER, SPOTS, WORD_VOICE, WORDS } from "./explorer-data";
 import { CREW_TEXT, KIND_TEXT, REGION_TEXT, UI_TEXT } from "./explorer-i18n";
 import { distanceLabel, KID_PLACES, NEARBY } from "./explorer-nearby";
 import type { Localized } from "./explorer-types";
@@ -229,8 +229,11 @@ describe("트윈쉽스 참고자료(R1) 반영 — 지킬 것 · 공식 링크",
     expect(href("kma")).toBe(REF_LINKS.seaWeather);
     expect(href("visitjeju")).toBe(REF_LINKS.visitjeju);
     expect(href("kasi")).toContain("astro.kasi.re.kr");
-    expect(href("jejueo")).toContain("jeju.go.kr/jejueo");
-    expect(href("jejueoArchive")).toBe("https://www.jeju.go.kr/jedu/map/record.htm");
+    // 제주어왓 · 페우다는 공식 안내 칸이 아니라 해녀 삼춘 이야기 아래 글로
+    expect(href("jejueo")).toBeUndefined();
+    expect(JEJUEO_LINKS.find((l) => l.id === "jejueo")?.href).toContain("jeju.go.kr/jejueo");
+    expect(JEJUEO_LINKS.find((l) => l.id === "jejueoArchive")?.href).toBe("https://www.jeju.go.kr/jedu/map/record.htm");
+    for (const lang of ["ko", "en", "ja", "zh"] as const) expect(UI_TEXT[lang].jejueoMore).toBeTruthy();
     expect(REF_LINKS.dolphinLaw).toContain("law.go.kr");
     // 링크 제목 · 설명이 4개 언어 모두 있다
     for (const lang of ["ko", "en", "ja", "zh"] as const)
