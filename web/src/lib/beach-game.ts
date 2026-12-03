@@ -96,3 +96,9 @@ export function starsFor(mistakes: number): 1 | 2 | 3 {
   if (mistakes <= 2) return 2;
   return 1;
 }
+
+/** 바닷가 미션 체크리스트: '{n} / {total} 체크' 틀에 숫자를 넣고, 다 체크했는지 알려 줘요 */
+export function checklistProgress(template: string, checked: readonly boolean[]): { text: string; done: boolean } {
+  const n = checked.filter(Boolean).length;
+  return { text: template.replace("{n}", String(n)).replace("{total}", String(checked.length)), done: checked.length > 0 && n === checked.length };
+}

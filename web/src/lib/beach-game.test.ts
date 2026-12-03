@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isCleared, isTrash, makeRound, starsFor, tap, trashCount } from "./beach-game";
+import { checklistProgress, isCleared, isTrash, makeRound, starsFor, tap, trashCount } from "./beach-game";
+import { UI_TEXT } from "./explorer-i18n";
 
 describe("바닷가 쓰레기 줍기 — 판 만들기", () => {
   it("쓰레기 8 + 바다 친구 4, 같은 씨앗이면 늘 같은 배치", () => {
@@ -56,5 +57,23 @@ describe("바닷가 쓰레기 줍기 — 누르기", () => {
     expect(starsFor(1)).toBe(2);
     expect(starsFor(2)).toBe(2);
     expect(starsFor(3)).toBe(1);
+  });
+});
+
+describe("바닷가 미션 체크리스트", () => {
+  it("체크한 수를 틀에 넣고, 다 체크하면 done", () => {
+    expect(checklistProgress("{n} / {total} 체크", [true, false, false])).toEqual({ text: "1 / 3 체크", done: false });
+    expect(checklistProgress("{n} / {total} 체크", [true, true])).toEqual({ text: "2 / 2 체크", done: true });
+    expect(checklistProgress("{n} / {total}", []).done).toBe(false);
+  });
+
+  it("체크리스트에 돌고래 관찰 주의 · 구명조끼 · 119 가 4개 언어로 들어 있다", () => {
+    expect(UI_TEXT.ko.plogRule6).toContain("과태료");
+    expect(UI_TEXT.ko.plogRule7).toContain("구명조끼");
+    for (const lang of ["ko", "en", "ja", "zh"] as const) {
+      expect(UI_TEXT[lang].plogRule7).toContain("119");
+      expect(UI_TEXT[lang].plogProgress).toContain("{n}");
+      expect(UI_TEXT[lang].plogProgress).toContain("{total}");
+    }
   });
 });
