@@ -275,3 +275,18 @@ describe("실제 해안 풍경 보기 — AI 실사화 이미지 출처", () => 
     for (const lang of ["ko", "en", "ja", "zh"] as const) expect(UI_TEXT[lang].realNote).toBeTruthy();
   });
 });
+
+describe("바다 낱말 카드 — 참고자료 이야기 · 출처", () => {
+  it("카드마다 3.6 이야기와 잇는 한 줄과 출처 링크가 4개 언어로 있다", () => {
+    const allowed = ["ncms.nculture.org/stonecraft/story/6900", "ich.unesco.org", "jeju.go.kr/jejueo"];
+    for (const w of WORDS) {
+      expect(allowed.some((a) => w.ref.href.includes(a))).toBe(true);
+      for (const lang of ["ko", "en", "ja", "zh"] as const) expect(w.ref.text[lang] && w.ref.source[lang]).toBeTruthy();
+    }
+    const ko = Object.fromEntries(WORDS.map((w) => [w.word, w.ref.text.ko]));
+    expect(ko["불턱"]).toContain("원담");
+    expect(ko["테왁"]).toContain("유네스코");
+    expect(ko["구쟁기"]).toContain("제주어왓");
+    expect(ko["물질"]).toContain("동의");
+  });
+});

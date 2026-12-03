@@ -33,6 +33,8 @@ export interface SeaWord {
   tone: "coral" | "yellow" | "mint" | "lime";
   meaning: Localized;
   story: Localized;
+  /** 참고자료(트윈쉽스 R1) 3.6 이야기 한 꼭지와 잇는 한 줄 + 출처 */
+  ref: { text: Localized; source: Localized; href: string };
   /** 이 낱말을 해녀 삼춘이 몸으로 보여 주는 짧은 그림 영상 */
   video: StoryId;
 }

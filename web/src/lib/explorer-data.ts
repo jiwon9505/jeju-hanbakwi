@@ -266,6 +266,7 @@ export const WORDS: SeaWord[] = [
     word: "불턱", video: "bulteok", reading: { ko: "[불턱]", en: "[bul-teok]", ja: "[プルトク]", zh: "[bul-teok]" },
     place: sound("모슬포항", "Moseulpo Port", "モスルポ港"), tone: "coral",
     meaning: { ko: "해녀가 물질 앞뒤로 불을 쬐며 쉬던, 돌담을 두른 자리", en: "A stone-walled spot where haenyeo warmed up by a fire before and after diving", ja: "海女が潜る前後に火にあたって休んだ、石垣で囲まれた場所", zh: "海女潛水前後烤火休息、以石牆圍起的地方" },
+    ref: { text: {ko: "썰물에 물고기를 가두는 돌담은 원담, 물질 뒤 몸을 녹이던 돌울타리는 불턱이에요. 둘 다 들어가거나 오르지 않아요.", en: "A wondam is a stone wall that traps fish at low tide; a bulteok is the stone shelter where haenyeo warmed up after diving. Don't go in or climb on either.", ja: "引き潮で魚を閉じこめる石垣がウォンダム、ムルチルのあと体を温めた石囲いがプルトクです。どちらも入ったり登ったりしません。", zh: "退潮時把魚困住的石牆叫 wondam，潛水後取暖的石圍叫 bulteok。兩者都不要進去或爬上去。"}, source: { ko: "한국문화원연합회", en: "Korean Cultural Center Association", ja: "韓国文化院連合会", zh: "韓國文化院聯合會" }, href: "https://ncms.nculture.org/stonecraft/story/6900" },
     story: {
       ko: "차가운 바다에서 나온 해녀 삼춘들은 바람을 막는 돌담 안에 불을 피워 몸을 녹였어요. 옷을 갈아입고 오늘 바다가 어땠는지 이야기를 나누던 쉼터예요.",
       en: "Coming out of the cold sea, haenyeo warmed up by a fire inside a stone wall that blocked the wind. It was a resting place where they changed clothes and talked about the sea that day.",
@@ -277,6 +278,7 @@ export const WORDS: SeaWord[] = [
     word: "테왁", video: "tewak", reading: { ko: "[테왁]", en: "[te-wak]", ja: "[テワク]", zh: "[te-wak]" },
     place: { ko: "성산일출봉 앞바다", en: "Sea off Seongsan Ilchulbong", ja: "ソンサン・イルチュルボンの前の海", zh: "Seongsan Ilchulbong 前方海域" }, tone: "yellow",
     meaning: { ko: "물 위에서 몸을 기대어 쉬는 둥근 뜸", en: "A round float haenyeo hold onto to rest on the water", ja: "海女が水面でつかまって休む丸い浮き", zh: "海女在水面上抓著休息的圓形浮球" },
+    ref: { text: {ko: "산소통 없이 바다에 들어가 해산물을 캐는 제주 해녀 문화는 2016년 유네스코 인류무형문화유산에 올랐어요.", en: "The culture of Jeju haenyeo, who dive without air tanks to gather seafood, was added to UNESCO's Intangible Cultural Heritage list in 2016.", ja: "酸素ボンベなしで海にもぐり海産物をとる済州の海女文化は、2016年にユネスコ無形文化遺産に登録されました。", zh: "不用氧氣瓶潛入海中採集海產的濟州海女文化，於2016年列入聯合國教科文組織人類非物質文化遺產。"}, source: { ko: "유네스코", en: "UNESCO", ja: "ユネスコ", zh: "聯合國教科文組織" }, href: "https://ich.unesco.org/en/RL/culture-of-jeju-haenyo-women-divers-01068" },
     story: {
       ko: "해녀는 테왁을 붙잡고 물 위에 떠서 숨을 골라요. 딴 해산물은 테왁 아래에 단 그물 자루, 망사리에 담아요. 옛날에는 박을 말려 테왁을 만들었어요.",
       en: "Haenyeo hold on to the tewak and float to catch their breath. The seafood they gather goes into a net bag called mangsari, hanging under the tewak. Long ago, tewak were made from dried gourds.",
@@ -288,6 +290,7 @@ export const WORDS: SeaWord[] = [
     word: "구쟁기", video: "gujaengi", reading: { ko: "[구쟁기]", en: "[gu-jaeng-gi]", ja: "[クジェンギ]", zh: "[gu-jaeng-gi]" },
     place: sound("우도", "Udo Island", "ウド"), tone: "mint",
     meaning: { ko: "‘소라’를 부르는 제주말", en: "The Jeju word for turban shell (sora)", ja: "サザエ(ソラ)を指す済州のことば", zh: "濟州話的「海螺（蠑螺）」" },
+    ref: { text: {ko: "구쟁기처럼 제주어 한 마디를 쓸 때는 뜻과 쓰임을 제주어왓에서 먼저 확인해요.", en: "When you use a Jeju word like gujaengi, check its meaning and usage on Jejueo Wat first.", ja: "クジェンギのような済州語を使うときは、意味と使い方を先に済州語ワッで確かめよう。", zh: "使用 gujaengi 這樣的濟州話時，先到 Jejueo Wat 確認意思和用法。"}, source: { ko: "제주어왓", en: "Jejueo Wat", ja: "済州語ワッ", zh: "Jejueo Wat" }, href: "https://www.jeju.go.kr/jejueo/index.htm" },
     story: {
       ko: "해녀는 숨을 꾹 참고 바닷속으로 들어가 바위 틈의 구쟁기를 찾아요. 숨이 차면 물 위로 올라와 휘— 숨비소리를 내고, 다시 바닷속으로 들어가요.",
       en: "Haenyeo hold their breath, dive down and look for gujaengi between the rocks. When out of breath, they come up, let out a whistling sumbisori — “hwee—” — and dive again.",
@@ -299,6 +302,7 @@ export const WORDS: SeaWord[] = [
     word: "물질", video: "muljil", reading: { ko: "[물찔]", en: "[mul-jjil]", ja: "[ムルチル]", zh: "[mul-jjil]" },
     place: sound("협재해수욕장", "Hyeopjae Beach", "ヒョプチェ海水浴場"), tone: "lime",
     meaning: { ko: "해녀가 바닷속에 들어가 해산물을 따는 일", en: "The work of haenyeo diving into the sea to gather seafood", ja: "海女が海にもぐって海産物をとる仕事", zh: "海女潛入海中採集海產的工作" },
+    ref: { text: {ko: "물질은 해녀 삼춘의 생업이에요. 존중하고, 일하는 모습을 찍을 때는 먼저 동의를 받아요.", en: "Muljil is how haenyeo make a living. Respect their work, and ask first before taking photos of them working.", ja: "ムルチルは海女さんの仕事です。大切にして、働く姿を撮るときは先に許しをもらおう。", zh: "muljil 是海女的生計。請尊重，拍攝她們工作前要先徵得同意。"}, source: { ko: "유네스코", en: "UNESCO", ja: "ユネスコ", zh: "聯合國教科文組織" }, href: "https://ich.unesco.org/en/RL/culture-of-jeju-haenyo-women-divers-01068" },
     story: {
       ko: "해녀 삼춘들은 테왁을 들고 여럿이 함께 바다로 나가요. 숨이 긴 삼춘은 깊은 곳에서, 처음 배우는 해녀는 얕은 곳에서 서로를 살피며 물질해요. 끝나면 딴 것을 나누며 마을 바다를 함께 가꿔요.",
       en: "Haenyeo carry their tewak and head out to sea together. Those who can hold their breath long dive deep, while beginners stay in the shallows, and everyone keeps an eye on each other. Afterward they share the catch and care for the village sea together.",
