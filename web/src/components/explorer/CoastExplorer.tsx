@@ -71,6 +71,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
             <div className="text-base text-kid-ink/70">{t.sec1Label}</div>
             <h2 className="mt-1.5 font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec1Title}</h2>
             <p className="mt-2.5 max-w-[640px] text-lg text-kid-ink/80">{t.sec1Desc}</p>
+            <p className="mt-2 max-w-[640px] text-sm text-kid-ink/60">{t.sec1Note}</p>
           </div>
           {/* 휴대폰에서는 네 칸 한 줄(북쪽만 아래로 떨어지지 않게) */}
           <div role="tablist" aria-label={t.sec1Title} className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
