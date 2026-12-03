@@ -138,5 +138,5 @@ class KidTripDay(BaseModel):
 
 class KidTripPlan(BaseModel):
     days: list[KidTripDay]
-    notes: list[str]                      # easy_walk · boat · cold_sea · missing (화면이 그 언어로 바꿔 보여 줌)
+    notes: list[str]                      # easy_walk · boat · cold_sea · missing · ask_official · safety_first · look_only (화면이 그 언어로 바꿔 보여 줌)
     mentioned: list[str]                  # 글에서 알아들은 명소 이름

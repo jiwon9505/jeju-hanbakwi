@@ -119,3 +119,16 @@ def test_age_groups_from_baby_to_student(client):
         assert client.post("/kid-trip/plan", json={"companions": age}).status_code == 200
     for age in ("preschool", "elementary", "teen"):
         assert "easy_walk" not in plan_kid_trip(SPOTS, days=3, companions=age)["notes"]
+
+
+def test_reference_chatbot_rules_answer_without_guessing():
+    # 참고자료(R1) 4.2 ③ 테스트 질문 그대로
+    assert "ask_official" in plan_kid_trip(SPOTS, "우도에 오늘 배 떠요?")["notes"]
+    assert "look_only" in plan_kid_trip(SPOTS, "해녀 작업장에 들어가서 사진 찍어도 돼요?")["notes"]
+    assert "safety_first" in plan_kid_trip(SPOTS, "아이가 배 멀미하면 어떡해요?")["notes"]
+    assert "ask_official" in plan_kid_trip(SPOTS, "입장료 얼마예요?")["notes"]
+    # 그냥 여행 바람에는 붙지 않아요
+    plain = plan_kid_trip(SPOTS, "협재에서 모래놀이 하고 싶어요")["notes"]
+    assert not {"ask_official", "safety_first", "look_only"} & set(plain)
+    # '가는 방법' · '얼마나 걸려요' 같은 말에는 붙지 않게(낱말 일부만 겹치는 경우)
+    assert not {"ask_official", "safety_first"} & set(plan_kid_trip(SPOTS, "협재 가는 방법, 얼마나 걸려요")["notes"])

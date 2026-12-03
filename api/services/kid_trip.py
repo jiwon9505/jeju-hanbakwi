@@ -33,6 +33,15 @@ EASY_WORDS = ["걷기 싫", "많이 걷지", "조금만 걷", "유모차", "힘�
 EASY_COMPANIONS = {"baby", "grandparents"}
 COLD_MONTHS = {11, 12, 1, 2, 3, 4}
 
+# 참고자료(트윈쉽스 R1) '챗봇 설정 3줄'을 규칙으로: 이런 질문엔 추측해서 답하지 않고 정해진 안내(표시)만 붙여요.
+#   1) 운항 · 요금 · 결항 · 개방 → 공식 링크에서 확인  2) 안전 · 건강 · 법규 → 일반 정보만, 현장 안내 · 전문가 우선
+#   3) 해녀 작업장 · 마을어장 · 보호구역 → 보기만, 들어가거나 채취하지 않기
+ANSWER_WORDS = {
+    "ask_official": ["배 떠", "배 뜨", "배떠", "배뜨", "운항", "결항", "요금", "가격", "얼마예요", "얼마에요", "얼마죠", "얼마인가", "입장료", "문 열", "개방", "운영 시간", "몇 시"],
+    "safety_first": ["멀미", "다쳤", "다치", "아파", "아프", "응급", "병원", "벌금", "과태료", "불법", "법규", "법적", "위험해", "안전해"],
+    "look_only": ["해녀 작업장", "작업장", "마을어장", "어장", "보호구역", "채취", "해루질", "전복 따", "소라 따", "잡아도", "주워 가"],
+}
+
 
 def _says(text: str, name: str) -> bool:
     """명소 이름을 말했나. '협재해수욕장'은 '협재', '월정리해변'은 '월정리'만 써도 알아들어요"""
@@ -120,5 +129,7 @@ def plan_kid_trip(spots: list[dict], message: str = "", days: int = 2, companion
         notes.append("cold_sea")
     if any(m not in used for m in wish["mentioned"]):
         notes.append("missing")
+    text = message or ""
+    notes += [note for note, words in ANSWER_WORDS.items() if any(w in text for w in words)]
     names = {s["id"]: s["name"] for s in spots}
     return {"days": out_days, "notes": notes, "mentioned": [names[m] for m in wish["mentioned"]]}
