@@ -214,6 +214,15 @@ describe("트윈쉽스 참고자료(R1) 반영 — 지킬 것 · 공식 링크",
     }
   });
 
+  it("바다 안전은 '바다에서 지킬 것'에 합쳐서 겹치는 문구(따로 된 제목 · 짧은 마을어장 설명)가 없다", () => {
+    for (const lang of ["ko", "en", "ja", "zh"] as const) {
+      const keys = Object.keys(UI_TEXT[lang]);
+      expect(keys).not.toContain("safeTitle");
+      expect(keys).not.toContain("safeFarmT");
+      expect(keys).not.toContain("r2d");
+    }
+  });
+
   it("공식 링크는 참고자료 1절 주소를 쓴다", () => {
     const href = (id: string) => OFFICIAL_LINKS.find((l) => l.id === id)?.href;
     expect(href("ferry")).toBe(REF_LINKS.ferryStatus);

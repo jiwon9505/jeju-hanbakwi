@@ -53,19 +53,17 @@ function HaenyeoImo() {
 }
 
 export function Manners({ t }: { t: UiText }) {
-  // 세 가지 약속마다 앞에 별 스티커를 붙여 눈에 띄게 합니다(색·기울기를 조금씩 다르게).
-  const rules = [
-    { title: t.r1, desc: t.r1d, bg: "bg-kid-coral-light", star: "var(--color-kid-orange)", tilt: "-rotate-12" },
-    { title: t.r2, desc: t.r2d, bg: "bg-kid-mint-light", star: "var(--color-kid-yellow)", tilt: "rotate-6" },
-    { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6" },
+  // '바다에서 지킬 것' 한 목록. 참고자료(트윈쉽스 R1) 3.7 안전 문구 4개를 여기에 합쳤어요.
+  // 겹치던 것은 하나로: 마을어장은 원문(해루질까지) 한 장, 파도 높은 날 문장은 물가 안전 칸 안으로.
+  // 별 스티커는 색 · 기울기를 조금씩 다르게 해 눈에 띄게 합니다. 링크는 근거 · 확인용이에요.
+  const rules: { title: string; desc: string; bg: string; star: string; tilt: string; links: [string, string][] }[] = [
+    { title: t.r1, desc: t.r1d, bg: "bg-kid-coral-light", star: "var(--color-kid-orange)", tilt: "-rotate-12", links: [] },
+    { title: t.r2, desc: t.safeFarm, bg: "bg-kid-mint-light", star: "var(--color-kid-yellow)", tilt: "rotate-6", links: [[REF_LINKS.jejuGov, t.linkJeju]] },
+    { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6", links: [] },
+    { title: t.safeWaterT, desc: `${t.safeWater} ${t.wave}`, bg: "bg-kid-coral-light", star: "var(--color-kid-blue)", tilt: "rotate-12", links: [[REF_LINKS.seaWeather, t.linkSea]] },
+    { title: t.safeDolphinT, desc: t.safeDolphin, bg: "bg-kid-mint-light", star: "var(--color-kid-orange)", tilt: "-rotate-6", links: [[REF_LINKS.dolphinLaw, t.linkLaw]] },
+    { title: t.safeFerryT, desc: t.safeFerry, bg: "bg-kid-lime-light", star: "var(--color-kid-yellow)", tilt: "rotate-6", links: [[REF_LINKS.ferryStatus, t.linkFerry], [REF_LINKS.seaWeather, t.linkSea]] },
   ];
-  // 참고자료(트윈쉽스 R1) 3.7 '꼭 넣어 줄 안전 문구' 4개. 한국어는 원문 그대로, 근거 · 확인 링크를 함께 붙입니다.
-  const safety = [
-    { icon: "🐬", title: t.safeDolphinT, text: t.safeDolphin, links: [[REF_LINKS.dolphinLaw, t.linkLaw]] },
-    { icon: "⛴️", title: t.safeFerryT, text: t.safeFerry, links: [[REF_LINKS.ferryStatus, t.linkFerry], [REF_LINKS.seaWeather, t.linkSea]] },
-    { icon: "🐚", title: t.safeFarmT, text: t.safeFarm, links: [[REF_LINKS.jejuGov, t.linkJeju]] },
-    { icon: "🛟", title: t.safeWaterT, text: t.safeWater, links: [[REF_LINKS.seaWeather, t.linkSea]] },
-  ] as const;
   return (
     <section id="manners" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light text-kid-ink">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 py-14">
@@ -95,34 +93,23 @@ export function Manners({ t }: { t: UiText }) {
               </p>
             </div>
           </div>
-          <div className="mt-6 flex flex-col gap-2.5 text-kid-ink">
+          <ul className="mt-6 flex flex-col gap-2.5 text-kid-ink">
             {rules.map((r) => (
-              <div key={r.title} className={`flex items-center gap-3.5 rounded-2xl border-2 border-kid-ink px-4 py-3.5 ${r.bg}`}>
+              <li key={r.title} className={`flex items-center gap-3.5 rounded-2xl border-2 border-kid-ink px-4 py-3.5 ${r.bg}`}>
                 <StarSticker color={r.star} className={r.tilt} />
                 <div className="min-w-0">
                   <div className="text-xl">{r.title}</div>
-                  <div className="mt-0.5 text-base text-kid-ink/80">{r.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3.5 text-base text-kid-ink/80">{t.wave}</p>
-          <h3 className="mt-6 font-display text-2xl">{t.safeTitle}</h3>
-          <ul className="mt-3 flex flex-col gap-2.5">
-            {safety.map((s) => (
-              <li key={s.title} className="flex gap-3 rounded-2xl border-2 border-kid-ink bg-white px-4 py-3.5">
-                <span aria-hidden="true" className="text-2xl leading-none">{s.icon}</span>
-                <div className="min-w-0">
-                  <div className="text-lg">{s.title}</div>
-                  <p className="mt-0.5 text-base leading-relaxed text-kid-ink/80">{s.text}</p>
-                  <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
-                    {s.links.map(([href, label]) => (
-                      <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1 text-sm text-kid-ink underline underline-offset-2">
-                        {label}
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
+                  <p className="mt-0.5 text-base leading-relaxed text-kid-ink/80">{r.desc}</p>
+                  {r.links.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                      {r.links.map(([href, label]) => (
+                        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1 text-sm text-kid-ink underline underline-offset-2">
+                          {label}
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
