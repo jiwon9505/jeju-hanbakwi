@@ -111,3 +111,12 @@ describe("AI_COAST_PHOTOS 파일", () => {
     for (const id of ids) expect(existsSync(`public/real/coast/${id}.jpg`)).toBe(true);
   });
 });
+
+describe("REAL_STORY_VIDEOS 파일", () => {
+  it("실사 영상을 적은 이야기마다 public 에 mp4 가 있다 — 불턱은 꼭", async () => {
+    const { existsSync } = await import("node:fs");
+    const { REAL_STORY_VIDEOS } = await import("./explorer-data");
+    expect(REAL_STORY_VIDEOS.bulteok).toBe("/haenyeo-video/bulteok.mp4");
+    for (const src of Object.values(REAL_STORY_VIDEOS)) expect(existsSync(`public${src}`)).toBe(true);
+  });
+});

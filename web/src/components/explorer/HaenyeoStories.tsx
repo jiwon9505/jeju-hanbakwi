@@ -5,10 +5,11 @@
 
 import { useState } from "react";
 import { Clapperboard } from "lucide-react";
+import { RealStoryVideo } from "./haenyeo/RealStoryVideo";
 import { StoryPlayer } from "./haenyeo/StoryPlayer";
 import { ToolSticker } from "./HaenyeoToolStickers";
 import { WORD_TONE, WORD_TONE_LIGHT } from "./wordTone";
-import { WORDS } from "@/lib/explorer-data";
+import { REAL_STORY_VIDEOS, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -68,7 +69,12 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
         </div>
         {open && (
           <div>
-            <StoryPlayer key={w.video} id={w.video} word={w.word} lang={lang} t={t} onClose={close} />
+            {/* 실사 AI 영상이 있으면 그것을, 없으면 그림 영상을 틀어요 */}
+            {REAL_STORY_VIDEOS[w.video] ? (
+              <RealStoryVideo key={w.video} src={REAL_STORY_VIDEOS[w.video] as string} word={w.word} t={t} onClose={close} />
+            ) : (
+              <StoryPlayer key={w.video} id={w.video} word={w.word} lang={lang} t={t} onClose={close} />
+            )}
           </div>
         )}
       </div>

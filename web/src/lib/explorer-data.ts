@@ -3,7 +3,7 @@
 // 이름·지역처럼 번역할 수 없는 말은 소리 나는 대로 적습니다: 영어·중국어는 로마자, 일본어는 가타카나.
 // 배편 시간·요금처럼 자주 바뀌는 정보는 지어내지 않고 공식 페이지 링크로만 안내합니다.
 // 서버(api)에 해안 명소 주소가 생기면 이 파일 대신 lib/api.ts 로 불러옵니다.
-import type { CrewId, Localized, RegionKey, SeaWord, Spot } from "./explorer-types";
+import type { CrewId, Localized, RegionKey, SeaWord, Spot, StoryId } from "./explorer-types";
 
 /** 고유 이름: 한국어 · 로마자 · 가타카나. 중국어 화면은 로마자를 씁니다. */
 function sound(ko: string, roman: string, kana: string): Localized {
@@ -677,3 +677,9 @@ export const JEJUEO_LINKS: { id: "jejueo" | "jejueoArchive"; href: string }[] = 
   { id: "jejueo", href: REF_LINKS.jejueo },
   { id: "jejueoArchive", href: REF_LINKS.jejueoArchive },
 ];
+
+// 실사 AI 영상이 있는 이야기 — 있으면 그림 영상 대신 이 파일을 틀어요(자막 · 'AI 생성' 표시는 영상에 박혀 있음).
+// 불턱: 사용자가 만든 AI 영상, 목소리는 ffmpeg 로 낮추고 떨림을 넣어 할머니 느낌으로 바꿈.
+export const REAL_STORY_VIDEOS: Partial<Record<StoryId, string>> = {
+  bulteok: "/haenyeo-video/bulteok.mp4",
+};
