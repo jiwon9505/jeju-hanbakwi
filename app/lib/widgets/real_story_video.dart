@@ -2,9 +2,11 @@
 // 아래에 글로도 한 번 더 밝혀요(AI 영상 · 제주어 대사 확인 · 과제 목적 외 사용 제한).
 // 영상을 못 틀면(파일 없음 · 기기가 영상 재생을 못 함) [fallback](그림 영상)으로 바꿔 화면이 죽지 않게 합니다.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 
 import '../app_scope.dart';
+import '../logic/video_caption.dart';
 import '../models/lang.dart';
 import '../theme.dart';
 
@@ -36,16 +38,37 @@ class _RealStoryVideoState extends State<RealStoryVideo> {
   late final VideoPlayerController _video = widget.makeController(widget.asset);
   bool _ready = false;
   bool _failed = false;
+  List<Cue> _cues = const []; // 번역 자막(한국어 화면 · 파일이 없으면 비어 있어요)
 
   @override
   void initState() {
     super.initState();
+    _loadCaptions();
     _video.addListener(_onChange);
     _video.initialize().then((_) {
       if (mounted) setState(() => _ready = true);
     }).catchError((Object _) {
       if (mounted) setState(() => _failed = true);
     });
+  }
+
+  @override
+  void didUpdateWidget(RealStoryVideo old) {
+    super.didUpdateWidget(old);
+    if (old.lang != widget.lang) _loadCaptions(); // 영상을 보다가 화면 언어를 바꿔도 그 언어 자막으로
+  }
+
+  /// 화면 언어의 번역 자막 파일을 읽어요. 못 읽으면 자막 없이(영상은 그대로)
+  Future<void> _loadCaptions() async {
+    final lang = widget.lang;
+    final file = captionAsset(widget.asset, lang);
+    var cues = const <Cue>[];
+    if (file != null) {
+      try {
+        cues = parseVtt(await rootBundle.loadString(file));
+      } catch (_) {}
+    }
+    if (mounted && widget.lang == lang) setState(() => _cues = cues);
   }
 
   void _onChange() {
@@ -73,6 +96,29 @@ class _RealStoryVideoState extends State<RealStoryVideo> {
       if (v.duration > Duration.zero && v.position >= v.duration) _video.seekTo(Duration.zero);
       _video.play();
     }
+  }
+
+  /// 번역 자막을 영상 위쪽에 겹쳐요 — 아래의 박힌 한국어 자막 · 왼쪽 위 AI 표시를 피해 세로 12%, 가운데, 폭 92%(웹 VTT 위치와 같음)
+  Widget _withCaption(Widget video) {
+    final text = captionAt(_cues, _video.value.position);
+    if (text == null) return video;
+    return LayoutBuilder(
+      builder: (context, box) => Stack(children: [
+        Positioned.fill(child: video),
+        Positioned(
+          top: box.maxHeight * 0.12,
+          left: box.maxWidth * 0.04,
+          width: box.maxWidth * 0.92,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(6)),
+              child: Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, height: 1.3, color: Colors.white)),
+            ),
+          ),
+        ),
+      ]),
+    );
   }
 
   @override
@@ -108,7 +154,7 @@ class _RealStoryVideoState extends State<RealStoryVideo> {
                   aspectRatio: _ready ? _video.value.aspectRatio : 16 / 9,
                   // 불러오는 동안은 멈춘 글(계속 도는 표시는 테스트의 pumpAndSettle 을 막아요)
                   child: _ready
-                      ? GestureDetector(onTap: _toggle, child: VideoPlayer(_video))
+                      ? GestureDetector(onTap: _toggle, child: _withCaption(VideoPlayer(_video)))
                       : const Center(child: Text('🎬 …', style: TextStyle(fontSize: 22, color: Colors.white))),
                 ),
               ),

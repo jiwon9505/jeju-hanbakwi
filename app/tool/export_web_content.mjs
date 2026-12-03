@@ -201,7 +201,14 @@ for (const who of ["badang", "crew", "imo"]) {
 // ---------- 8) 해녀 삼춘 AI 실사 영상 복사(웹 public/haenyeo-video 의 mp4 — 자막은 영상 안에 박혀 있어요) ----------
 mkdirSync(join(OUT, "haenyeo_video"), { recursive: true });
 const videos = Object.values(data.REAL_STORY_VIDEOS).map((src) => src.split("/").pop());
-for (const f of videos) copyFileSync(join(WEB, "public", "haenyeo-video", f), join(OUT, "haenyeo_video", f));
+for (const f of videos) {
+  copyFileSync(join(WEB, "public", "haenyeo-video", f), join(OUT, "haenyeo_video", f));
+  // 번역 자막(en · ja · zh). 한국어는 영상에 박혀 있어 복사하지 않아요(app/lib/logic/video_caption.dart)
+  for (const lang of ["en", "ja", "zh"]) {
+    const vtt = f.replace(/\.mp4$/, `.${lang}.vtt`);
+    if (existsSync(join(WEB, "public", "haenyeo-video", vtt))) copyFileSync(join(WEB, "public", "haenyeo-video", vtt), join(OUT, "haenyeo_video", vtt));
+  }
+}
 
 rmSync(BUILD, { recursive: true, force: true });
 console.log(`해녀 삼춘 AI 영상 ${videos.length}개를 app/assets/haenyeo_video 에 복사했습니다.`);
