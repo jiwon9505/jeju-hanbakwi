@@ -221,6 +221,7 @@ describe("트윈쉽스 참고자료(R1) 반영 — 지킬 것 · 공식 링크",
     expect(href("visitjeju")).toBe(REF_LINKS.visitjeju);
     expect(href("kasi")).toContain("astro.kasi.re.kr");
     expect(href("jejueo")).toContain("jeju.go.kr/jejueo");
+    expect(href("jejueoArchive")).toBe("https://www.jeju.go.kr/jedu/map/record.htm");
     expect(REF_LINKS.dolphinLaw).toContain("law.go.kr");
     // 링크 제목 · 설명이 4개 언어 모두 있다
     for (const lang of ["ko", "en", "ja", "zh"] as const)
@@ -237,5 +238,7 @@ describe("바닥 문구 — 학습용 결과물 표시", () => {
     expect(UI_TEXT.en.foot1).toMatch(/not official/);
     expect(UI_TEXT.ja.foot1).toContain("公式案内ではありません");
     expect(UI_TEXT.zh.foot1).toContain("非官方");
+    expect(UI_TEXT.ko.footRights).toContain("결과물의 권리는 교육생에게");
+    for (const lang of ["en", "ja", "zh"] as const) expect(UI_TEXT[lang].footRights).toContain("R1");
   });
 });

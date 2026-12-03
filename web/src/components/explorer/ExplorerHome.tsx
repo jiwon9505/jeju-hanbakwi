@@ -137,6 +137,8 @@ export function ExplorerHome() {
               {t.footJejueo}
             </a>
           </span>
+          {/* 참고자료(트윈쉽스 R1) 2절 5번: 결과물의 권리 · 회사 활용 동의 */}
+          <span className="w-full">{t.footRights}</span>
         </footer>
       </div>
     </div>
