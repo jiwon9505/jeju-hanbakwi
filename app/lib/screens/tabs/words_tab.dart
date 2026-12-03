@@ -45,12 +45,21 @@ class _WordsTabState extends State<WordsTab> {
         // 해녀 삼춘의 물질 도구 스티커
         Text(t['toolsLabel'], textAlign: TextAlign.end, style: TextStyle(fontSize: 13, color: KidColors.muted)),
         const SizedBox(height: 4),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            for (final (id, tilt) in const [('bitchang', -0.14), ('golgaengi', 0.1), ('nun', -0.07)])
-              Padding(padding: const EdgeInsets.only(left: 10), child: ToolSticker(id: id, lang: lang, tilt: tilt)),
-          ],
+        // 크기 · 기울기 · 높이 · 사이를 저마다 다르게(웹 ToolStickerRow) — 줄 세운 듯하지 않고 손으로 툭툭 붙인 느낌
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (final (id, tilt, size, lift, gap) in const [
+                ('bitchang', -0.244, 70.0, 14.0, 0.0),
+                ('golgaengi', 0.157, 86.0, -12.0, 8.0),
+                ('nun', -0.052, 64.0, 4.0, 12.0),
+              ])
+                Padding(padding: EdgeInsets.only(left: gap), child: ToolSticker(id: id, lang: lang, tilt: tilt, size: size, lift: lift)),
+            ],
+          ),
         ),
         const SizedBox(height: 20),
         for (final w in c.words) ...[
@@ -130,39 +139,45 @@ class _WordsTabState extends State<WordsTab> {
 
 /// 해녀 삼춘의 물질 도구 스티커(웹 ToolSticker). 이름은 제주어 그대로, 아래 작은 글씨로 고른 언어의 뜻풀이.
 class ToolSticker extends StatelessWidget {
-  const ToolSticker({super.key, required this.id, required this.lang, this.tilt = 0, this.size = 76});
+  const ToolSticker({super.key, required this.id, required this.lang, this.tilt = 0, this.size = 76, this.lift = 0});
 
   final String id;
   final Lang lang;
   final double tilt;
   final double size;
 
+  /// 위(-)아래(+)로 비켜 붙이는 거리 — 높이를 조금씩 달리해 손으로 붙인 듯
+  final double lift;
+
   @override
   Widget build(BuildContext context) {
     final tool = AppScope.of(context).content.haenyeoTools[id];
     if (tool == null) return const SizedBox.shrink();
-    return Transform.rotate(
-      angle: tilt,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          KidArt('tool_$id', width: size, height: size),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: KidColors.ink, width: 2),
-              boxShadow: kidPop,
+    return Transform.translate(
+      offset: Offset(0, lift),
+      child: Transform.rotate(
+        angle: tilt,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            KidArt('tool_$id', width: size, height: size),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: KidColors.ink, width: 2),
+                boxShadow: kidPop,
+              ),
+              child: Column(
+                children: [
+                  Text(tool.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  Text(tool.gloss.of(lang), style: TextStyle(fontSize: 11, color: KidColors.muted)),
+                ],
+              ),
             ),
-            child: Column(
-              children: [
-                Text(tool.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                Text(tool.gloss.of(lang), style: TextStyle(fontSize: 11, color: KidColors.muted)),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -262,7 +277,7 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
           ),
         ),
         // 묶음 오른쪽 위 모서리에 붙인 테왁 · 망사리 스티커
-        Positioned(right: -4, top: -30, child: ToolSticker(id: 'tewak', lang: lang, tilt: 0.14, size: 64)),
+        Positioned(right: -4, top: -30, child: ToolSticker(id: 'tewak', lang: lang, tilt: 0.227, size: 70, lift: -4)),
       ],
     );
   }
