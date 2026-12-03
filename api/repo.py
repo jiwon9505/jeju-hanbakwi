@@ -38,6 +38,12 @@ class SupabaseRepo:
         result = query.order("id").range(start, start + size - 1).execute()
         return result.data, result.count or 0
 
+    def list_kid_spots(self, themes):
+        """테마(theme_tags)가 하나라도 겹치고 위치가 있는 관광지. 플래너의 '가까운 어린이 갈 곳'용 → 목록"""
+        columns = "id,title,category,lat,lng,indoor,theme_tags"
+        result = self.db.table("spots").select(columns).overlaps("theme_tags", list(themes)).not_.is_("lat", "null").order("id").execute()
+        return result.data
+
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None

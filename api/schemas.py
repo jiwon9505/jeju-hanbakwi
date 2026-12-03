@@ -158,11 +158,22 @@ class KidTripItem(BaseModel):
     kid_tip: str = ""
 
 
+class KidTripNearby(BaseModel):
+    """그날 해안 명소 가까이 어린이와 갈 만한 관광지(/spots 의 id)"""
+
+    spot_id: int
+    title: str
+    category: str = ""
+    indoor: bool = False
+    km: float
+
+
 class KidTripDay(BaseModel):
     day: int
     date: str | None = None
     region: str
     items: list[KidTripItem]
+    nearby: list[KidTripNearby] = []
 
 
 class KidTripPlan(BaseModel):

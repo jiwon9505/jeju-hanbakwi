@@ -132,3 +132,49 @@ def test_reference_chatbot_rules_answer_without_guessing():
     assert not {"ask_official", "safety_first", "look_only"} & set(plain)
     # '가는 방법' · '얼마나 걸려요' 같은 말에는 붙지 않게(낱말 일부만 겹치는 경우)
     assert not {"ask_official", "safety_first"} & set(plan_kid_trip(SPOTS, "협재 가는 방법, 얼마나 걸려요")["notes"])
+
+
+# ---------- 가까운 어린이 갈 곳 ----------
+from services.kid_trip import nearby_kid_places  # noqa: E402
+
+
+def place(pid, title, lat, lng, tags=("아이와",), indoor=False):
+    return {"id": pid, "title": title, "category": "문화시설", "lat": lat, "lng": lng, "indoor": indoor, "theme_tags": list(tags)}
+
+
+HYEOPJAE = {**coast("C017", "협재해수욕장", "beach", "west"), "lat": 33.394, "lng": 126.2397}
+
+
+def test_nearby_only_close_kid_places_in_order():
+    places = [
+        place(1, "먼 박물관", 33.5136, 126.549),            # 제주시 — 30km 넘게 멂
+        place(2, "가까운 체험관", 33.40, 126.25, ("체험",)),  # 1km 남짓
+        place(3, "조금 먼 공원", 33.42, 126.30),             # 6km 남짓
+        place(4, "아이 테마 아님", 33.395, 126.24, ("카페",)),
+        place(5, "위치 없음", None, None),
+        place(6, "협재해수욕장", 33.394, 126.2397),          # 그날 해안 명소와 같은 이름
+        place(7, "더 먼 곳", 33.45, 126.33),
+    ]
+    out = nearby_kid_places([HYEOPJAE], places)
+    assert [p["spot_id"] for p in out] == [2, 3]          # 최대 2곳, 가까운 순서
+    assert out[0]["km"] < out[1]["km"] <= 12 and out[0]["title"] == "가까운 체험관"
+
+
+def test_nearby_empty_without_positions():
+    assert nearby_kid_places([coast("C001", "이호테우해수욕장", "beach", "north")], [place(1, "어딘가", 33.5, 126.5)]) == []
+
+
+def test_plan_has_nearby_per_day():
+    spots = [{**s, "lat": 33.394, "lng": 126.2397} if s["id"] == "C017" else s for s in SPOTS]
+    plan = plan_kid_trip(spots, "협재 가요", days=1, kid_places=[place(2, "가까운 체험관", 33.40, 126.25)])
+    assert plan["days"][0]["nearby"][0]["spot_id"] == 2
+    assert all("nearby" in d for d in plan_kid_trip(SPOTS, days=3)["days"])
+
+
+def test_plan_endpoint_keeps_working_when_kid_places_fail(client, repo):
+    def broken(*_):
+        raise RuntimeError("관광지 꺼짐")
+
+    repo.list_kid_spots = broken
+    res = client.post("/kid-trip/plan", json={})
+    assert res.status_code == 200 and all(d["nearby"] == [] for d in res.json()["days"])

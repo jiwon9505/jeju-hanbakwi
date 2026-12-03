@@ -10,6 +10,7 @@ DB 를 직접 만지지 않고, 주소(routers/kid_trip.py)가 repo 에서 받�
 AI 가 아니라서 지어낸 장소가 나올 일이 없고, 같은 요청엔 늘 같은 답이 나옵니다.
 """
 
+import math
 from datetime import date, timedelta
 
 from constants import REGIONS
@@ -32,6 +33,11 @@ ISLAND_WORDS = ["배 타", "배타", "섬"]
 EASY_WORDS = ["걷기 싫", "많이 걷지", "조금만 걷", "유모차", "힘들지 않", "편하게"]
 EASY_COMPANIONS = {"baby", "grandparents"}
 COLD_MONTHS = {11, 12, 1, 2, 3, 4}
+
+# 그날 해안 명소 가까이 '어린이와 갈 만한 곳'(관광지 중 이 테마). 차로 15~20분 안쪽이면 같은 날 들르기 쉬워서 12km.
+KID_THEMES = ("아이와", "체험")
+NEARBY_KM = 12
+NEARBY_MAX = 2
 
 # 참고자료(트윈쉽스 R1) '챗봇 설정 3줄'을 규칙으로: 이런 질문엔 추측해서 답하지 않고 정해진 안내(표시)만 붙여요.
 #   1) 운항 · 요금 · 결항 · 개방 → 공식 링크에서 확인  2) 안전 · 건강 · 법규 → 일반 정보만, 현장 안내 · 전문가 우선
@@ -84,8 +90,34 @@ def _pick_two(pool: list[dict], wish: dict) -> list[dict]:
     return [first] + rest[:1]
 
 
+def _km(a: dict, b: dict) -> float:
+    """두 곳 사이 곧은 거리(km). 제주 안에서는 이 정도 계산이면 충분해요."""
+    lat1, lng1, lat2, lng2 = map(math.radians, (a["lat"], a["lng"], b["lat"], b["lng"]))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lng2 - lng1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def _has_place(s: dict) -> bool:
+    return s.get("lat") is not None and s.get("lng") is not None
+
+
+def nearby_kid_places(day_spots: list[dict], places: list[dict]) -> list[dict]:
+    """그날 간 해안 명소 가까이(NEARBY_KM 안) 어린이와 갈 만한 곳, 가까운 순서로 NEARBY_MAX 곳. DB 에 있는 관광지만."""
+    here = [s for s in day_spots if _has_place(s)]
+    names = {s["name"] for s in day_spots}
+    found = []
+    for p in places:
+        if not _has_place(p) or p["title"] in names or not set(KID_THEMES) & set(p.get("theme_tags") or []):
+            continue
+        km = min((_km(s, p) for s in here), default=None)
+        if km is not None and km <= NEARBY_KM:
+            found.append({"spot_id": p["id"], "title": p["title"], "category": p.get("category", ""),
+                          "indoor": bool(p.get("indoor")), "km": round(km, 1)})
+    return sorted(found, key=lambda f: (f["km"], f["spot_id"]))[:NEARBY_MAX]
+
+
 def plan_kid_trip(spots: list[dict], message: str = "", days: int = 2, companions: str | None = None,
-                  start_date: date | None = None) -> dict:
+                  start_date: date | None = None, kid_places: list[dict] | None = None) -> dict:
     wish = read_message(message, spots)
     easy = wish["easy"] or companions in EASY_COMPANIONS
     usable = [s for s in spots if s.get("region") in REGIONS]
@@ -117,6 +149,7 @@ def plan_kid_trip(spots: list[dict], message: str = "", days: int = 2, companion
                  "kid_tip": s.get("kid_tip", "")}
                 for slot, s in zip(["morning", "afternoon"], picks)
             ],
+            "nearby": nearby_kid_places(picks, kid_places or []),
         })
 
     chosen = [it for d in out_days for it in d["items"]]
