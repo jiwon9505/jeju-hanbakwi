@@ -1,7 +1,7 @@
 "use client";
 
 // 바당이 플래너 — 화면 아래를 왔다 갔다 걸어 다니는 바당이(챗봇). 누르면 대화창이 열리고,
-// '하고 싶은 여행 · 며칠 · 누구와 · 시작 날짜'를 고르면 서버(POST /kid-trip/plan)가 해안 명소로 일정을 짜 줘요.
+// '하고 싶은 여행 · 며칠 · 아이 나이대 · 시작 날짜'를 고르면 서버(POST /kid-trip/plan)가 해안 명소로 일정을 짜 줘요.
 // 서버를 부르는 일은 hooks/useKidTrip → lib/api.ts, 이름 바꾸기 · 요청 만들기 같은 계산은 lib/kid-trip.ts.
 // 움직임 줄이기 설정이면 걷지 않고 왼쪽 아래에 가만히 서 있어요(globals.css).
 import { useEffect, useRef, useState, type FormEvent } from "react";

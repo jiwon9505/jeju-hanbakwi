@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTripRequest, knownNotes, spotName, tripDate } from "./kid-trip";
+import { buildTripRequest, COMPANIONS, knownNotes, spotName, tripDate } from "./kid-trip";
 import { PLAN_TEXT, withN } from "./planner-i18n";
 import { REF_LINKS } from "./explorer-data";
 
@@ -11,6 +11,9 @@ describe("바당이 플래너 계산", () => {
     expect(buildTripRequest({ message: "가".repeat(400), days: 9, companions: null, date: "" })).toMatchObject({ days: 3, start_date: null });
     expect(buildTripRequest({ message: "가".repeat(400), days: 0, companions: null, date: "내일" }).message).toHaveLength(300);
     expect(buildTripRequest({ message: "", days: 0, companions: null, date: "" }).days).toBe(1);
+    // 나이대(아기부터 학생까지)를 고르면 그 값 그대로 서버에 보내요
+    expect(buildTripRequest({ message: "", days: 2, companions: "teen", date: "" }).companions).toBe("teen");
+    expect(COMPANIONS).toEqual(["baby", "preschool", "elementary", "teen"]);
   });
 
   it("명소 이름은 고른 언어로, 모르는 이름은 그대로", () => {

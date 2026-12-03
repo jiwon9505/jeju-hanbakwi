@@ -3,8 +3,9 @@
 import { SPOTS } from "./explorer-data";
 import type { Lang, RegionKey, SpotKind } from "./explorer-types";
 
-export type Companion = "baby" | "kid" | "grandparents" | "friends";
-export const COMPANIONS: Companion[] = ["baby", "kid", "grandparents", "friends"];
+/** 함께 가는 아이의 나이대: 아기(0~3) · 유치원생(4~6) · 초등학생(7~12) · 중고등학생(13~18) */
+export type Companion = "baby" | "preschool" | "elementary" | "teen";
+export const COMPANIONS: Companion[] = ["baby", "preschool", "elementary", "teen"];
 export const TRIP_DAYS = [1, 2, 3] as const;
 export const MESSAGE_MAX = 300;
 
