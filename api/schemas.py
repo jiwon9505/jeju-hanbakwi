@@ -120,6 +120,35 @@ class KidTripRequest(BaseModel):
     start_date: date | None = None
 
 
+class ChatTurn(BaseModel):
+    """바당이 챗봇의 앞 대화 한 개. user = 사람, model = 바당이"""
+
+    role: Literal["user", "model"]
+    text: str = Field(min_length=1, max_length=600)
+
+
+class BadangChatRequest(BaseModel):
+    """바당이 챗봇 요청 (POST /kid-trip/chat)"""
+
+    message: str = Field(min_length=1, max_length=300)
+    lang: Literal["ko", "en", "ja", "zh"] = "ko"
+    history: list[ChatTurn] = Field(default_factory=list, max_length=6)
+
+
+class ChatSpot(BaseModel):
+    id: str
+    name: str
+    region: str
+    kind: str
+
+
+class BadangChatReply(BaseModel):
+    reply: str                            # 바당이 답. source 가 rule 이면 빈 글(화면이 그 언어로 안내)
+    source: Literal["ai", "rule"]
+    notes: list[str]                      # ask_official · safety_first · look_only (참고자료 R1 챗봇 3줄)
+    spots: list[ChatSpot]                 # 질문 · 답에 나온 해안 명소(DB 에 있는 것만)
+
+
 class KidTripItem(BaseModel):
     slot: Literal["morning", "afternoon"]
     spot_id: str

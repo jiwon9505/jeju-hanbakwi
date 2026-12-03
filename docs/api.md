@@ -98,6 +98,7 @@
 | GET | `/coast-spots` | - | 해안 명소 목록 (꼬마 탐험대) |
 | GET | `/coast-spots/{id}` | - | 해안 명소 한 곳 (없으면 404) |
 | POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
+| POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
@@ -226,6 +227,34 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 - `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음).
 - `mentioned` 는 글에서 알아들은 명소 이름입니다.
 - `date` 는 `start_date` 가 없으면 `null`. `start_date` 모양이 틀리면 `422`. DB 가 응답하지 않으면 `503`.
+
+### POST /kid-trip/chat
+
+꼬마 탐험대 '바당이에게 묻기'가 부릅니다(기획: [badang-chat.md](badang-chat.md)). 서버가 해안 명소 목록을 지시문에 넣어 Gemini 에게 묻습니다.
+키(`GEMINI_API_KEY`)가 없거나 Gemini 가 실패 · 15초를 넘기면 `source: "rule"` 과 빈 `reply` 를 돌려줍니다(화면이 그 언어로 안내). DB 가 꺼져 있어도 명소 없이 답합니다.
+
+요청:
+
+```json
+{ "message": "아기랑 갈 해변 알려 줘", "lang": "ko", "history": [{ "role": "user", "text": "안녕" }, { "role": "model", "text": "안녕! 나는 바당이야." }] }
+```
+
+- `message` 1~300자. `lang` `ko` · `en` · `ja` · `zh`(기본 `ko`, 답 언어). `history` 앞 대화 6개까지, 한 개 600자까지, `role` 은 `user` · `model` 만. 서버는 대화를 저장하지 않습니다.
+
+응답:
+
+```json
+{
+  "reply": "협재해수욕장은 물이 얕아서 아기랑 놀기 좋아! …",
+  "source": "ai",
+  "notes": [],
+  "spots": [{ "id": "C017", "name": "협재해수욕장", "region": "west", "kind": "beach" }]
+}
+```
+
+- `reply` 600자까지. `notes` 는 `/kid-trip/plan` 과 같은 참고자료(R1) 표시(`ask_official` · `safety_first` · `look_only`) — AI 답과 따로 늘 붙습니다.
+- `spots` 는 질문 · 답에 나온 해안 명소 중 **DB 에 있는 것만**(AI 가 지어낸 장소는 단추가 되지 않음).
+- 잘못된 요청(빈 글, 301자, 모르는 언어, 앞 대화 7개 · 모르는 role)은 422.
 
 ### GET /sea-life
 
