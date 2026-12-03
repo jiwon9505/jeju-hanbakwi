@@ -33,8 +33,8 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <div className={`relative mt-8 rounded-[22px] border-[2.5px] border-kid-ink p-5 text-kid-ink shadow-pop-lg sm:p-6 ${WORD_TONE_LIGHT[w.tone]}`}>
       {/* 묶음 오른쪽 위 모서리에 붙인 테왁 · 망사리 스티커 */}
-      <div className="absolute -right-2 -top-9 sm:right-4">
-        <ToolSticker id="tewak" lang={lang} tilt={8} size={84} />
+      <div className="absolute -right-3 -top-10 sm:right-10">
+        <ToolSticker id="tewak" lang={lang} tilt={13} size={90} lift={-4} />
       </div>
       <h3 className="font-display text-[clamp(24px,3vw,32px)] leading-tight">{t.storyLabel}</h3>
       <div role="group" aria-label={t.storyLabel} className="mt-4 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">

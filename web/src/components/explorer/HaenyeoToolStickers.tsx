@@ -77,11 +77,12 @@ const DRAWINGS: Record<HaenyeoToolId, () => React.JSX.Element> = {
   nun: Nun,
 };
 
-export function ToolSticker({ id, lang, tilt = 0, size = 96 }: { id: HaenyeoToolId; lang: Lang; tilt?: number; size?: number }) {
+/** lift: 위(-)아래(+)로 비켜 붙이는 거리(px) — 줄을 맞춰 세우지 않고 손으로 붙인 듯 */
+export function ToolSticker({ id, lang, tilt = 0, size = 96, lift = 0 }: { id: HaenyeoToolId; lang: Lang; tilt?: number; size?: number; lift?: number }) {
   const tool = HAENYEO_TOOLS[id];
   const Drawing = DRAWINGS[id];
   return (
-    <figure className="tool-sticker m-0 flex shrink-0 flex-col items-center" style={{ transform: `rotate(${tilt}deg)` }}>
+    <figure className="tool-sticker m-0 flex shrink-0 flex-col items-center" style={{ transform: `translateY(${lift}px) rotate(${tilt}deg)` }}>
       <svg viewBox="0 0 100 100" aria-hidden="true" className="drop-shadow-[2px_3px_0_rgba(20,20,20,0.3)]" style={{ width: `min(${size}px, 21vw)`, height: `min(${size}px, 21vw)` }}>
         <Drawing />
       </svg>
@@ -95,13 +96,20 @@ export function ToolSticker({ id, lang, tilt = 0, size = 96 }: { id: HaenyeoTool
 
 /** 구역 머리 오른쪽에 붙는 스티커 묶음 */
 export function ToolStickerRow({ lang, label }: { lang: Lang; label: string }) {
-  const tilts: [HaenyeoToolId, number][] = [["bitchang", -8], ["golgaengi", 6], ["nun", -4]];
+  // 크기 · 기울기 · 높이를 저마다 다르게, 사이도 고르지 않게 — 줄 세운 듯 어색하지 않게 손으로 툭툭 붙인 느낌
+  const stickers: { id: HaenyeoToolId; tilt: number; size: number; lift: number; gap: string }[] = [
+    { id: "bitchang", tilt: -14, size: 84, lift: 14, gap: "" },
+    { id: "golgaengi", tilt: 9, size: 104, lift: -12, gap: "-ml-1 sm:ml-1" },
+    { id: "nun", tilt: -3, size: 78, lift: 4, gap: "ml-1 sm:ml-5" },
+  ];
   return (
     <div role="group" aria-label={label} className="flex flex-col items-end gap-1">
       <span className="text-[13px] text-kid-ink/70">{label}</span>
-      <div className="flex items-end justify-end gap-2 sm:gap-4">
-        {tilts.map(([id, tilt]) => (
-          <ToolSticker key={id} id={id} lang={lang} tilt={tilt} />
+      <div className="flex items-end justify-end pt-3">
+        {stickers.map((s) => (
+          <div key={s.id} className={s.gap}>
+            <ToolSticker id={s.id} lang={lang} tilt={s.tilt} size={s.size} lift={s.lift} />
+          </div>
         ))}
       </div>
     </div>

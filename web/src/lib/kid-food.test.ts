@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS } from "./explorer-data";
-import { foodsOfKind, naverMapUrl, oldShopLabel, placesFor } from "./kid-food";
+import { foodsOfKind, googleMapUrl, naverMapUrl, oldShopLabel, placesFor } from "./kid-food";
 
 const HANGUL = /[가-힣]/;
+
+describe("googleMapUrl", () => {
+  it("검색어를 구글 지도 공식 검색 주소로 바꿔요", () => {
+    expect(googleMapUrl("옥돔식당 모슬포")).toBe(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("옥돔식당 모슬포")}`);
+    expect(googleMapUrl("a b")).toBe("https://www.google.com/maps/search/?api=1&query=a%20b");
+  });
+});
 
 describe("naverMapUrl", () => {
   it("검색어를 주소에 안전하게 넣어요", () => {

@@ -8,7 +8,7 @@ import { ExternalLink, MapPin } from "lucide-react";
 import { BENEFIT_GROUPS, FOOD_KINDS, KID_BENEFIT_PLACES, KID_FOOD_PLACES, SEA_FOODS, type FoodKind } from "@/lib/explorer-data";
 import { FOOD_KIND_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang, Localized } from "@/lib/explorer-types";
-import { foodsOfKind, naverMapUrl, oldShopLabel, placesFor } from "@/lib/kid-food";
+import { foodsOfKind, googleMapUrl, oldShopLabel, placesFor } from "@/lib/kid-food";
 import { BadangWink } from "./BadangWink";
 import { HoneyPot } from "./HoneyPot";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
@@ -37,6 +37,8 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
       </h3>
       <p className="mt-1 keep-ko font-display text-[clamp(18px,2.4vw,22px)] leading-snug">{t.foodTitle}</p>
       <p className="mt-2 text-[16px] text-kid-ink/80">{t.foodLead}</p>
+      {/* 식당 링크는 외국인도 아는 구글 지도로 — 한국에선 네이버 지도가 더 정확하다는 것만 괄호로 알려요 */}
+      <p className="mt-1 text-[14px] text-kid-ink/70">{t.foodNaverTip}</p>
 
       {/* 갈래 고르기 — 누르면 바로 아래 내용만 바뀌어요(화면이 위아래로 움직이지 않게) */}
       <div role="group" aria-label={t.foodTitle} className="mt-4 flex flex-wrap gap-2">
@@ -98,7 +100,7 @@ function PlaceList({ title, places, lang, t }: { title: string; places: Place[];
         {places.map((p) => (
           <li key={p.name}>
             <a
-              href={naverMapUrl(p.query)}
+              href={googleMapUrl(p.query)}
               target="_blank"
               rel="noreferrer"
               className="flex min-h-12 items-center gap-2.5 rounded-[12px] border-2 border-kid-ink bg-kid-sky px-2.5 py-2 no-underline sm:px-3 shadow-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
@@ -120,7 +122,7 @@ function PlaceList({ title, places, lang, t }: { title: string; places: Place[];
               </span>
               <span className="flex shrink-0 items-center gap-1 rounded-pill bg-kid-mint px-2 py-1 text-[13px]">
                 {/* 휴대폰에선 아이콘만 보여 동네 이름이 접히지 않게(읽어 주기는 그대로) */}
-                <span className="sr-only sm:not-sr-only">{t.foodNaver}</span>
+                <span className="sr-only sm:not-sr-only">{t.foodGoogle}</span>
                 <ExternalLink size={14} aria-hidden="true" />
               </span>
             </a>

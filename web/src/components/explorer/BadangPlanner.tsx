@@ -3,11 +3,12 @@
 // 바당이 플래너 — 화면 아래를 왔다 갔다 걸어 다니는 바당이(챗봇). 누르면 대화창이 열리고,
 // '하고 싶은 여행 · 며칠 · 아이 나이대 · 시작 날짜'를 고르면 서버(POST /kid-trip/plan)가 해안 명소로 일정을 짜 줘요.
 // 서버를 부르는 일은 hooks/useKidTrip → lib/api.ts, 이름 바꾸기 · 요청 만들기 같은 계산은 lib/kid-trip.ts.
-// 움직임 줄이기 설정이면 걷지 않고 왼쪽 아래에 가만히 서 있어요(globals.css).
+// 움직임 줄이기 설정이면 걷는 몸짓 없이 빈 칸으로 바로 옮겨요(globals.css).
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ExternalLink, MapPin, RotateCcw, Sparkles, X } from "lucide-react";
 import { BadangSays } from "./BadangSays";
 import { BadangWink } from "./BadangWink";
+import { useBadangDodge } from "@/hooks/useBadangDodge";
 import { useKidTrip } from "@/hooks/useKidTrip";
 import { REF_LINKS } from "@/lib/explorer-data";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
@@ -37,6 +38,8 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
   const opener = useRef<HTMLButtonElement>(null);
   const wishBox = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const lane = useRef<HTMLDivElement>(null);
+  const dodge = useBadangDodge(lane, !open, { w: 120, h: 104 }, 88);
 
   // 열리면 글 칸으로, Esc 로 닫으면 바당이 단추로 초점을 돌려줘요
   useEffect(() => {
@@ -64,16 +67,20 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄을 왔다 갔다 */}
+      {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄에서, 아래에 누르는 것이 없는 칸으로만 옮겨 다녀요.
+          빈 칸이 없으면 흐려지고 눌리지 않게 비켜서, 아래 단추 · 링크를 그대로 누를 수 있어요(hooks/useBadangDodge). */}
       {!open && (
-        <div className="pointer-events-none fixed inset-x-3 bottom-[88px] z-40 h-0">
+        <div ref={lane} className="pointer-events-none fixed inset-x-0 bottom-[88px] z-40 h-0">
           <button
             ref={opener}
             type="button"
             aria-label={p.open}
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
-            className="badang-roam pointer-events-auto absolute bottom-0 flex flex-col items-center"
+            style={{ left: dodge.x }}
+            className={`badang-dodge absolute bottom-0 flex w-[120px] flex-col items-center ${
+              dodge.hidden ? "pointer-events-none translate-y-6 opacity-20" : "pointer-events-auto"
+            }`}
           >
             <span className="badang-bubble mb-1 whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-3 py-1 font-display text-[15px] shadow-pop">
               {p.bubble}

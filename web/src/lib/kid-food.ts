@@ -7,6 +7,14 @@ export function naverMapUrl(query: string): string {
   return `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
 }
 
+/**
+ * 구글 지도 검색 바로가기(공식 Maps URL 방식). 외국인 여행자는 네이버를 잘 몰라 기본 링크는 구글 지도로 해요.
+ * 한국에서는 네이버 지도가 더 정확해서, 화면에 '네이버 지도 앱을 깔면 더 정확해요' 안내를 함께 적어요.
+ */
+export function googleMapUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 /** 고른 메뉴를 파는 식당만 */
 export function placesFor(dish: string, places: KidFoodPlace[]): KidFoodPlace[] {
   return places.filter((p) => p.dish === dish);
