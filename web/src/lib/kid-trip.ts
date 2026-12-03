@@ -25,11 +25,21 @@ export interface KidTripItem {
   kid_tip: string;
 }
 
+/** 그날 해안 명소 가까이 어린이와 갈 만한 곳(서버가 DB 관광지에서 골라 줌, 12km 안 · 최대 2곳) */
+export interface KidTripNearby {
+  spot_id: number;
+  title: string;
+  category: string;
+  indoor: boolean;
+  km: number;
+}
+
 export interface KidTripDay {
   day: number;
   date: string | null;
   region: RegionKey;
   items: KidTripItem[];
+  nearby?: KidTripNearby[]; // 예전 서버 답에는 없어요
 }
 
 export interface KidTripPlan {

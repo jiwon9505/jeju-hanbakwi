@@ -12,6 +12,7 @@ import { useBadangDodge } from "@/hooks/useBadangDodge";
 import { useKidTrip } from "@/hooks/useKidTrip";
 import { REF_LINKS } from "@/lib/explorer-data";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
+import { googleMapUrl } from "@/lib/kid-food";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
 import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
@@ -261,6 +262,21 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
                   </li>
                 ))}
               </ul>
+            )}
+            {/* 그날 해안 명소 가까이 어린이 갈 곳 — 서버가 DB 관광지에서만 골라 줘요. 누르면 구글 지도 */}
+            {(d.nearby ?? []).length > 0 && (
+              <div className="mt-1.5">
+                <p className="text-[13px] font-display">🧒 {p.nearby}</p>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {d.nearby!.map((n) => (
+                    <a key={n.spot_id} href={googleMapUrl(`제주 ${n.title}`)} target="_blank" rel="noreferrer" className="flex min-h-9 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
+                      {n.title}
+                      <span className="text-kid-ink/70">· {n.km}km{n.indoor ? ` · ${p.indoor}` : ""}</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             )}
           </li>
         ))}
