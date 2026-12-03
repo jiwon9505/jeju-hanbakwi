@@ -157,12 +157,24 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
 
                 <label className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-lg">{p.date}</span>
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    className="min-h-11 rounded-pill border-2 border-kid-ink bg-white px-3 text-[15px]"
-                  />
+                  {/* 브라우저 날짜 칸은 '연도-월-일'을 컴퓨터 언어로만 보여 줘서, 보이는 글은 화면 언어로 따로 적고
+                      진짜 날짜 칸은 그 위에 투명하게 덮어 둬요(누르면 달력이 열려요) */}
+                  <span className="relative inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 text-[15px] focus-within:ring-2 focus-within:ring-kid-blue">
+                    <span aria-hidden="true">📅 {tripDate(date, lang) ?? p.datePick}</span>
+                    <input
+                      type="date"
+                      value={date}
+                      onChange={(e) => setDate(e.target.value)}
+                      onClick={(e) => {
+                        try {
+                          e.currentTarget.showPicker?.();
+                        } catch {
+                          // showPicker 를 못 쓰는 브라우저는 원래처럼 눌러서 고르기
+                        }
+                      }}
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    />
+                  </span>
                 </label>
 
                 {trip.status === "error" && (

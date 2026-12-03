@@ -15,6 +15,7 @@ export interface PlanText {
   dayN: string; // {n}
   who: string;
   date: string;
+  datePick: string; // 날짜를 아직 안 골랐을 때 칸에 보이는 글
   go: string;
   loading: string;
   error: string;
@@ -55,6 +56,7 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     dayN: "{n}일",
     who: "아이 나이대는? (선택)",
     date: "시작 날짜 (선택)",
+    datePick: "날짜 고르기",
     go: "일정 짜기",
     loading: "바당이가 일정을 짜고 있어요…",
     error: "앗, 서버에 닿지 않았어요. 잠시 뒤 다시 눌러 주세요.",
@@ -101,6 +103,7 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     dayN: "{n} day(s)",
     who: "Child's age group? (optional)",
     date: "Start date (optional)",
+    datePick: "Pick a date",
     go: "Make my plan",
     loading: "Badang is making your plan…",
     error: "Oops, we couldn't reach the server. Please try again in a moment.",
@@ -147,6 +150,7 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     dayN: "{n}日",
     who: "子どもの年齢は？（任意）",
     date: "出発日（任意）",
+    datePick: "日付をえらぶ",
     go: "日程をつくる",
     loading: "バダンが日程をつくっているよ…",
     error: "あれ、サーバーにつながりませんでした。少ししてからもう一度押してね。",
@@ -193,6 +197,7 @@ export const PLAN_TEXT: Record<Lang, PlanText> = {
     dayN: "{n}天",
     who: "孩子的年齡層？（可不選）",
     date: "出發日期（可不選）",
+    datePick: "選擇日期",
     go: "排行程",
     loading: "Badang 正在排行程…",
     error: "哎呀，連不上伺服器。請稍後再按一次。",
