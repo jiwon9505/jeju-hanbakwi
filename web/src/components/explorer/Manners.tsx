@@ -53,7 +53,8 @@ function HaenyeoImo() {
 }
 
 export function Manners({ t }: { t: UiText }) {
-  // '바다에서 피할 것' 한 목록. 참고자료(트윈쉽스 R1) 3.7 안전 문구 4개를 여기에 합쳤어요.
+  // '바다에서 피할 것' 한 목록. 참고자료(트윈쉽스 R1) 3.7 안전 문구를 여기에 합쳤어요.
+  // 결항 · 승선 문구는 '가기 전에 공식 안내 확인'의 여객선 운항현황 칸에 붙어 있어 여기서는 뺐어요.
   // 겹치던 것은 하나로: 마을어장은 원문(해루질까지) 한 장, 파도 높은 날 문장은 물가 안전 칸 안으로.
   // 별 스티커는 색 · 기울기를 조금씩 다르게 해 눈에 띄게 합니다. 링크는 근거 · 확인용이에요.
   const rules: { title: string; desc: string; bg: string; star: string; tilt: string; links: [string, string][] }[] = [
@@ -62,7 +63,6 @@ export function Manners({ t }: { t: UiText }) {
     { title: t.r3, desc: t.r3d, bg: "bg-kid-lime-light", star: "var(--color-kid-blue)", tilt: "-rotate-6", links: [] },
     { title: t.safeWaterT, desc: `${t.safeWater} ${t.wave}`, bg: "bg-kid-coral-light", star: "var(--color-kid-blue)", tilt: "rotate-12", links: [[REF_LINKS.seaWeather, t.linkSea]] },
     { title: t.safeDolphinT, desc: t.safeDolphin, bg: "bg-kid-mint-light", star: "var(--color-kid-orange)", tilt: "-rotate-6", links: [[REF_LINKS.dolphinLaw, t.linkLaw]] },
-    { title: t.safeFerryT, desc: t.safeFerry, bg: "bg-kid-lime-light", star: "var(--color-kid-yellow)", tilt: "rotate-6", links: [[REF_LINKS.ferryStatus, t.linkFerry], [REF_LINKS.seaWeather, t.linkSea]] },
   ];
   return (
     <section id="manners" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-yellow-light text-kid-ink">
@@ -131,6 +131,8 @@ export function Manners({ t }: { t: UiText }) {
                     {link.href && <ExternalLink size={16} aria-hidden="true" />}
                   </span>
                   <span className="text-sm text-kid-ink/70">{desc}</span>
+                  {/* 참고자료 3.7 결항 · 승선 문구(원문)는 운항현황 칸에 함께 — 지킬 것 목록과 겹치지 않게 한곳에만 */}
+                  {link.id === "ferry" && <span className="text-sm text-kid-ink">⛴️ {t.safeFerry}</span>}
                 </>
               );
               // 주소를 아직 정하지 못한 칸(href: null)은 링크 대신 자리만 보여 줍니다(지어내지 않음).
