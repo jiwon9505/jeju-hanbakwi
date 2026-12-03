@@ -3,7 +3,9 @@
 import datetime as dt  # 필드 이름 date 와 겹치지 않게 dt 로 부릅니다
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from constants import CHILD_AGES
 
 
 class Spot(BaseModel):
@@ -67,8 +69,18 @@ class Weather(BaseModel):
 class PlanRequest(BaseModel):
     message: str = Field(min_length=1, max_length=500)
     days: int = Field(default=2, ge=1, le=3)
-    companions: str | None = Field(default=None, max_length=20)
+    child_age: str | None = None  # CHILD_AGES 중 하나. 옛 화면이 보내는 companions 는 무시됩니다(모르는 필드)
     start_date: dt.date | None = None
+
+    @field_validator("child_age")
+    @classmethod
+    def _known_child_age(cls, value: str | None) -> str | None:
+        # 빈 글자는 "고르지 않음"으로 봅니다. 그 밖의 모르는 값은 422.
+        if value in (None, ""):
+            return None
+        if value not in CHILD_AGES:
+            raise ValueError(f"child_age 는 {', '.join(CHILD_AGES)} 중 하나")
+        return value
 
 
 class PlanItem(BaseModel):

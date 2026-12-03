@@ -88,3 +88,16 @@ def test_take_mentioned_for_day():
     assert left == []
 
     assert take_mentioned_for_day([], is_last_day=True) == []
+
+
+def test_child_age_picks_themes_and_tells_ai():
+    """아이 나이 칩: 규칙 방식은 나이에 맞는 테마를 먼저 찾고, AI 에게는 챙길 것을 한 줄로 알려 줍니다."""
+    from constants import CHILD_AGES, THEMES
+    from services.plan_common import CHILD_AGE_HINTS, child_age_line
+    from services.plan_rule import CHILD_AGE_THEMES
+
+    assert list(CHILD_AGE_THEMES) == CHILD_AGES and list(CHILD_AGE_HINTS) == CHILD_AGES
+    for themes in CHILD_AGE_THEMES.values():
+        assert set(themes) <= set(THEMES)
+    assert child_age_line(request(child_age="0~3세")).startswith("아이 나이: 0~3세 — 유모차")
+    assert child_age_line(request()) == "아이 나이: 정해지지 않음"

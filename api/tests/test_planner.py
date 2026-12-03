@@ -146,7 +146,7 @@ def test_no_key_means_ai_is_never_called():
 
 
 def test_plan_endpoint(client):
-    response = client.post("/agent/plan", json={"message": "아이와 2일", "days": 2, "companions": "아이와", "start_date": "2026-12-01"})
+    response = client.post("/agent/plan", json={"message": "아이와 2일", "days": 2, "child_age": "4~6세", "start_date": "2026-12-01"})
     assert response.status_code == 200
     body = response.json()
     assert body["mode"] == "rule"
@@ -155,3 +155,12 @@ def test_plan_endpoint(client):
 
     assert client.post("/agent/plan", json={"message": ""}).status_code == 422
     assert client.post("/agent/plan", json={"message": "x", "days": 4}).status_code == 422
+
+
+def test_child_age_only_known_values(client):
+    """아이 나이는 정해진 칩 값만 받습니다. 빈 글자는 고르지 않음, 옛 화면의 companions 는 무시."""
+    ok = {"message": "제주 2일", "days": 1, "start_date": "2026-12-01"}
+    for age in ["0~3세", "4~6세", "7~9세", "10~12세", ""]:
+        assert client.post("/agent/plan", json={**ok, "child_age": age}).status_code == 200, age
+    assert client.post("/agent/plan", json={**ok, "child_age": "15세"}).status_code == 422
+    assert client.post("/agent/plan", json={**ok, "companions": "부모님"}).status_code == 200

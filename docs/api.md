@@ -192,10 +192,13 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 요청:
 
 ```json
-{ "message": "부모님과 2박 3일, 많이 걷지 않는 코스", "days": 2, "companions": "부모님", "start_date": "2026-12-01" }
+{ "message": "아이와 2박 3일, 많이 걷지 않는 코스", "days": 2, "child_age": "4~6세", "start_date": "2026-12-01" }
 ```
 
-- `message` 필수(1~500자). `days` 1~3(기본 2). `companions`, `start_date` 는 선택.
+- `message` 필수(1~500자). `days` 1~3(기본 2). `child_age`, `start_date` 는 선택.
+- `child_age`: 함께 가는 아이 나이 — `0~3세` · `4~6세` · `7~9세` · `10~12세` 중 하나(`api/constants.py` 의 `CHILD_AGES`). 빈 글자는 고르지 않음, 그 밖의 값은 `422`.
+  - 규칙 방식은 나이에 맞는 테마를 먼저 찾고(`plan_rule.py` 의 `CHILD_AGE_THEMES`), AI 에게는 나이와 챙길 것을 알려 줍니다(`plan_common.py` 의 `CHILD_AGE_HINTS`).
+  - 예전의 `companions`(누구와)는 없어졌습니다. 옛 화면이 보내도 오류 없이 무시합니다.
 - 헤더 `X-Gemini-Key`(선택): 사용자가 설정 화면에 넣은 자기 Gemini 키. 있으면 이 요청은 그 키로 AI 를 부릅니다. 영문 · 숫자 · `_` · `-` · `.` 20~200자가 아니면 `422`.
   - 서버는 이 키를 **그 요청에만 쓰고 저장하지도, 로그에 남기지도 않습니다.** 키는 사용자의 기기(웹: 브라우저 저장소, 앱: 기기 보안 저장소)에만 있습니다.
   - 헤더가 없으면 지금까지처럼 서버의 키(없으면 규칙)로 짭니다.

@@ -24,6 +24,22 @@ class Planner(Protocol):
         ...
 
 
+# 아이 나이마다 일정에서 챙길 것. AI 에게 그대로 알려 줍니다(규칙 방식은 plan_rule.py 의 CHILD_AGE_THEMES).
+CHILD_AGE_HINTS = {
+    "0~3세": "유모차 · 수유 · 낮잠을 생각해 많이 걷지 않고 이동이 짧은 곳, 하루 2~3곳",
+    "4~6세": "짧게 걷고 직접 만지며 노는 체험, 오래 기다리거나 서 있지 않는 곳",
+    "7~9세": "체험 · 박물관처럼 배우며 노는 곳, 1시간 안팎 걷기는 괜찮음",
+    "10~12세": "오름 · 역사 · 체험처럼 조금 도전적인 곳도 좋음",
+}
+
+
+def child_age_line(request: PlanRequest) -> str:
+    """AI 에게 보내는 요청 글 중 아이 나이 한 줄."""
+    if not request.child_age:
+        return "아이 나이: 정해지지 않음"
+    return f"아이 나이: {request.child_age} — {CHILD_AGE_HINTS[request.child_age]}"
+
+
 def korea_today(now: datetime | None = None) -> date:
     """한국 기준 오늘 날짜.
 

@@ -10,13 +10,13 @@ from schemas import PlanRequest
 from services.plan_common import trip_dates, weather_by_date
 from services.weather import is_rainy
 
-# 누구와 가는지에 따라 먼저 찾아볼 테마
-COMPANION_THEMES = {
-    "아이와": ["아이와", "체험", "박물관"],
-    "부모님": ["숲", "폭포", "역사"],
-    "연인": ["사진", "카페", "바다"],
-    "친구": ["체험", "바다", "시장"],
-    "혼자": ["숲", "오름", "카페"],
+# 아이 나이에 따라 먼저 찾아볼 테마 (CHILD_AGES 와 같은 열쇠, 값은 THEMES 안에서)
+# 어릴수록 걷기 편한 바다 · 숲, 클수록 배우며 노는 박물관 · 조금 힘든 오름
+CHILD_AGE_THEMES = {
+    "0~3세": ["아이와", "바다", "숲"],
+    "4~6세": ["아이와", "체험", "바다"],
+    "7~9세": ["아이와", "체험", "박물관"],
+    "10~12세": ["체험", "박물관", "오름"],
 }
 
 # 하루에 한 지역씩 돕니다.
@@ -107,7 +107,7 @@ class RulePlanner:
         repo = self.repo
         asked_themes = [t for t in THEMES if t in request.message]  # 글에서 직접 말한 테마
         themes = list(asked_themes)
-        for theme in COMPANION_THEMES.get(request.companions or "", []):
+        for theme in CHILD_AGE_THEMES.get(request.child_age or "", []):
             if theme not in themes:
                 themes.append(theme)
 

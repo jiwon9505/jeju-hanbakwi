@@ -11,7 +11,7 @@ import time
 from config import settings
 from constants import AREAS, CATEGORIES, THEMES, TIMES
 from schemas import PlanRequest
-from services.plan_common import brief, trip_dates, weather_by_date
+from services.plan_common import brief, child_age_line, trip_dates, weather_by_date
 from services.weather import WeatherUnavailable, is_rainy
 
 # AI 에게 한 번 묻고 기다리는 최대 시간(밀리초). 넘으면 오류가 나고 규칙 방식으로 넘어갑니다.
@@ -28,6 +28,7 @@ SYSTEM_PROMPT = f"""너는 제주 여행 일정을 짜 주는 플래너다.
 - 반드시 search_spots 도구로 찾은 관광지만 일정에 넣는다. 도구 결과에 없는 장소를 지어내지 않는다.
 - 먼저 get_weather 로 날씨를 확인하고, 비나 눈이 오는 날은 실내(indoor) 위주로 고른다.
 - 하루에 3~4곳, 같은 날은 가까운 지역끼리 묶는다. 같은 장소를 두 번 넣지 않는다.
+- 요청에 아이 나이가 있으면 그 나이 아이가 즐기고 지치지 않을 곳을 고르고, reason 에 왜 그 나이에 맞는지 적는다.
 - 점심에는 category 가 음식점이나 쇼핑(시장)인 곳만 넣는다. 알맞은 곳이 없으면 점심은 뺀다.
 - 사용할 수 있는 테마: {", ".join(THEMES)} / 지역: {", ".join(AREAS)}
 - 도구는 모두 합쳐 5번 이내로 부른다.
@@ -163,7 +164,7 @@ def ask_gemini(
     prompt = (
         f"여행 요청: {request.message}\n"
         f"기간: {request.days}일 ({dates[0]} 부터)\n"
-        f"동행: {request.companions or '정해지지 않음'}"
+        f"{child_age_line(request)}"
     )
     tools = {"search_spots": search_spots, "get_weather": get_weather}
     client = genai.Client(api_key=api_key or settings.gemini_api_key, http_options=types.HttpOptions(timeout=AI_TIMEOUT_MS))
