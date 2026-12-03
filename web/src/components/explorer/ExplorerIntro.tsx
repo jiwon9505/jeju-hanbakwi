@@ -50,6 +50,7 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
         <p className="mt-2 text-center font-kr-serif text-xl sm:text-2xl">
           {t.heroTitle1} {t.heroTitle2}
         </p>
+        <p className="mt-1 text-center text-base text-kid-ink/75 sm:text-lg">{t.heroSub}</p>
 
         {/* 말풍선 — 동글동글한 모양 + 꼬불 꼬리 + 반짝 별 · 하트 */}
         <p

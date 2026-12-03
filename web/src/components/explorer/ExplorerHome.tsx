@@ -106,6 +106,8 @@ export function ExplorerHome() {
                 <br />
                 {t.heroTitle2}
               </h1>
+              {/* 이름 아래 한 줄 설명 — '바당(바다) · 비밀 낱말'이 무엇인지 바로 알게 */}
+              <p className="mt-3 font-kr-serif text-[clamp(18px,2.4vw,24px)] text-kid-ink/80">{t.heroSub}</p>
               <p className="mt-5 max-w-[500px] text-xl leading-relaxed">{t.heroLead}</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a href="#coast" className="rounded-[14px] border-[2.5px] border-kid-ink bg-kid-orange px-5 py-3.5 text-lg no-underline shadow-pop">{t.btnMap}</a>

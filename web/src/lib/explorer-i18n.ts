@@ -14,7 +14,7 @@ const KO = {
   // sec1~5Label 의 숫자는 화면에 나오는 순서: 1 해안 → 2 낱말 → 3 바닷속 친구 → 4 쓰레기 줍기 게임 → 5 지킬 것 · 안내
   brand: "꼬마 탐험대",
   navLabel: "주 메뉴", navCoast: "해안 지도", navWords: "바다 낱말", navManners: "약속 · 안내", langLabel: "언어 선택",
-  heroPre: "꼬마 탐험대의", heroTitle1: "제주 바다", heroTitle2: "암호해독",
+  heroPre: "꼬마 탐험대의", heroTitle1: "제주 바당", heroTitle2: "비밀 낱말", heroSub: "제주어 낱말을 풀며 떠나는 바다 탐험",
   heroLead: "제주 해안의 포구 · 항 · 해변을 돌며 암호를 풀면, 해녀 삼춘들이 쓰던 제주어 바다 낱말이 나타나요.",
   learnBadge: "학습용 결과물 · 공식 안내 아님", learnBadgeNote: "가기 전에는 아래 공식 링크로 확인해요",
   btnMap: "해안 지도 열기", btnWords: "오늘의 낱말 보기",
@@ -159,7 +159,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
   en: {
     brand: "Little Explorers",
     navLabel: "Main menu", navCoast: "Coast Map", navWords: "Sea Words", navManners: "Rules & Info", langLabel: "Choose language",
-    heroPre: "The Little Explorers’", heroTitle1: "Jeju Sea", heroTitle2: "Code Quest",
+    heroPre: "The Little Explorers’", heroTitle1: "Jeju Badang", heroTitle2: "Secret Words", heroSub: "A sea adventure decoding Jeju words",
     heroLead: "Travel around Jeju’s ports, harbors and beaches, crack the codes, and discover the Jeju-language sea words used by haenyeo divers.",
     learnBadge: "Learning project · Not official guidance", learnBadgeNote: "Check the official links below before you go",
     btnMap: "Open the coast map", btnWords: "See today’s sea word",
@@ -299,7 +299,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
   ja: {
     brand: "ちびっこ探検隊",
     navLabel: "メインメニュー", navCoast: "海岸マップ", navWords: "海のことば", navManners: "約束・案内", langLabel: "言語を選ぶ",
-    heroPre: "ちびっこ探検隊の", heroTitle1: "済州の海", heroTitle2: "暗号解読",
+    heroPre: "ちびっこ探検隊の", heroTitle1: "済州バダン", heroTitle2: "ひみつのことば", heroSub: "済州語のことばを解きながら出かける海の探検",
     heroLead: "済州の港や浜辺をめぐって暗号を解くと、海女(ヘニョ)さんたちが使っていた済州語の海のことばが現れます。",
     learnBadge: "学習用の成果物・公式案内ではありません", learnBadgeNote: "出かける前に下の公式リンクで確かめてね",
     btnMap: "海岸マップを開く", btnWords: "今日のことばを見る",
@@ -439,7 +439,7 @@ export const UI_TEXT: Record<Lang, UiText> = {
   zh: {
     brand: "小小探險隊",
     navLabel: "主選單", navCoast: "海岸地圖", navWords: "海洋詞語", navManners: "守則與資訊", langLabel: "選擇語言",
-    heroPre: "小小探險隊的", heroTitle1: "濟州海洋", heroTitle2: "密碼解謎",
+    heroPre: "小小探險隊的", heroTitle1: "濟州 Badang", heroTitle2: "秘密詞語", heroSub: "一邊解開濟州話詞語、一邊出發的海洋探險",
     heroLead: "走訪濟州的漁港、港口與海灘，解開密碼，就能發現海女們使用的濟州話海洋詞語。",
     learnBadge: "學習用成果・非官方指南", learnBadgeNote: "出發前請用下方官方連結確認",
     btnMap: "打開海岸地圖", btnWords: "看今日詞語",
