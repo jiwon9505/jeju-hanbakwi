@@ -250,6 +250,7 @@ class ExplorerContent {
         haenyeoImoLine = j['haenyeoImoLine'] as String,
         haenyeoImoVoice = Voice.fromJson(j['haenyeoImoVoice'] as Map<String, dynamic>),
         aiCoastPhotos = ((j['aiCoastPhotos'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)),
+        realStoryVideos = ((j['realStoryVideos'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, v as String)),
         kidPlaces = {
           for (final e in (j['kidPlaces'] as Map<String, dynamic>).entries)
             e.key: KidPlace(
@@ -309,6 +310,9 @@ class ExplorerContent {
 
   /// 해안 명소 AI 실사화 이미지 — 명소 번호 → 만든 도구(웹 AI_COAST_PHOTOS). 비어 있으면 원래 그림만
   final Map<String, String> aiCoastPhotos;
+
+  /// 해녀 삼춘 이야기 AI 실사 영상 — 이야기 id → 앱 안 mp4 경로(웹 REAL_STORY_VIDEOS). 없는 이야기는 그림 영상
+  final Map<String, String> realStoryVideos;
   final Map<String, KidPlace> kidPlaces;
   final Map<String, Nearby> nearby;
   final Map<String, Localized> kidKindText;

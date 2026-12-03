@@ -14,6 +14,7 @@
 //   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
 //   app/assets/real_coast/*.jpg        해안 명소 AI 실사화 이미지(웹 public/real/coast, 있을 때만)
 //   app/assets/voice/**/*.mp3          바당이 · 크루 · 해녀 이모 녹음 목소리(웹 public/voice)
+//   app/assets/haenyeo_video/*.mp4     해녀 삼춘 이야기 AI 실사 영상(웹 public/haenyeo-video)
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createRequire } from "node:module";
@@ -85,6 +86,8 @@ const content = {
   haenyeoImoLine: data.HAENYEO_IMO_LINE,
   haenyeoImoVoice: data.HAENYEO_IMO_VOICE,
   aiCoastPhotos: data.AI_COAST_PHOTOS,
+  // 해녀 삼춘 AI 실사 영상: 웹 주소(/haenyeo-video/x.mp4) → 앱 안 파일(아래 8번에서 복사)
+  realStoryVideos: Object.fromEntries(Object.entries(data.REAL_STORY_VIDEOS).map(([id, src]) => [id, `assets/haenyeo_video/${src.split("/").pop()}`])),
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,
@@ -191,6 +194,12 @@ for (const who of ["badang", "crew", "imo"]) {
   }
 }
 
+// ---------- 8) 해녀 삼춘 AI 실사 영상 복사(웹 public/haenyeo-video 의 mp4 — 자막은 영상 안에 박혀 있어요) ----------
+mkdirSync(join(OUT, "haenyeo_video"), { recursive: true });
+const videos = Object.values(data.REAL_STORY_VIDEOS).map((src) => src.split("/").pop());
+for (const f of videos) copyFileSync(join(WEB, "public", "haenyeo-video", f), join(OUT, "haenyeo_video", f));
+
 rmSync(BUILD, { recursive: true, force: true });
+console.log(`해녀 삼춘 AI 영상 ${videos.length}개를 app/assets/haenyeo_video 에 복사했습니다.`);
 console.log(`녹음 목소리 ${voices}개를 app/assets/voice 에 복사했습니다.`);
 console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장, AI 실사화 이미지 ${real.length}장을 app/assets 에 만들었습니다.`);

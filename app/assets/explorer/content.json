@@ -2106,6 +2106,12 @@
   "C021": "AI 생성",
   "C022": "AI 생성"
  },
+ "realStoryVideos": {
+  "bulteok": "assets/haenyeo_video/bulteok.mp4",
+  "tewak": "assets/haenyeo_video/tewak.mp4",
+  "gujaengi": "assets/haenyeo_video/gujaengi.mp4",
+  "muljil": "assets/haenyeo_video/muljil.mp4"
+ },
  "kidPlaces": {
   "samseong": {
    "name": {

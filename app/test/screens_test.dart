@@ -105,7 +105,9 @@ void main() {
     await scrollTo(tester, find.text('해녀 삼춘 영상 보기'));
     await tester.tap(find.text('해녀 삼춘 영상 보기'));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text(content.storyCaptions('bulteok', Lang.ko).first), findsOneWidget);
+    // 불턱은 AI 실사 영상 — 아래에 AI 영상 · 제주어 대사 · 사용 제한 안내 세 줄
+    expect(find.text(content.ui(Lang.ko)['videoAi']), findsOneWidget);
+    expect(find.text(content.ui(Lang.ko)['videoJejueo']), findsOneWidget);
     await scrollTo(tester, find.text('영상 닫기'));
     await tester.tap(find.text('영상 닫기'));
     await tester.pumpAndSettle();

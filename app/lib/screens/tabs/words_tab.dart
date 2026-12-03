@@ -9,6 +9,7 @@ import '../../models/lang.dart';
 import '../../speech.dart';
 import '../../theme.dart';
 import '../../widgets/kid_ui.dart';
+import '../../widgets/real_story_video.dart';
 import '../../widgets/story_player.dart';
 
 class WordsTab extends StatefulWidget {
@@ -198,6 +199,10 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
   int _picked = 0;
   bool _open = false; // 한 번에 영상 하나만(소리 읽기가 겹치지 않게). 다른 이야기를 고르면 닫힙니다.
 
+  /// 직접 그린 그림 영상(실사 영상이 없거나 못 틀 때)
+  Widget _drawnStory(String id, String word, Lang lang) =>
+      StoryPlayer(key: ValueKey(id), id: id, word: word, lang: lang, onClose: () => setState(() => _open = false));
+
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context).content;
@@ -267,13 +272,18 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
               ),
               if (_open) ...[
                 const SizedBox(height: 14),
-                StoryPlayer(
-                  key: ValueKey(w.video),
-                  id: w.video,
-                  word: w.word,
-                  lang: lang,
-                  onClose: () => setState(() => _open = false),
-                ),
+                // 실사 AI 영상이 있으면 그것을, 없거나 못 틀면 그림 영상을(웹 HaenyeoStories)
+                if (c.realStoryVideos[w.video] case final asset?)
+                  RealStoryVideo(
+                    key: ValueKey('real-${w.video}'),
+                    asset: asset,
+                    word: w.word,
+                    lang: lang,
+                    onClose: () => setState(() => _open = false),
+                    fallback: _drawnStory(w.video, w.word, lang),
+                  )
+                else
+                  _drawnStory(w.video, w.word, lang),
               ],
             ],
           ),
