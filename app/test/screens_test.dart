@@ -41,19 +41,22 @@ void main() {
     await scrollTo(tester, find.text('탐험 시작'));
     await tester.tap(find.text('탐험 시작'));
     await tester.pumpAndSettle();
+    // 한국어 화면은 녹음(go.mp3)을 먼저 틀고, 못 틀면(테스트 기본) 기기 음성으로 같은 말
+    expect(speaker.clips, ['voice/badang/go.mp3']);
     expect(speaker.spoken, ['좋아, 날 따라와! 제주 바다로 출발!']);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('함께 갈 꼬마 탐험대 크루'), findsOneWidget);
   });
 
   testWidgets('시작 화면에서 언어를 고르면 탭 화면도 그 언어로 나와요', (tester) async {
-    await open(tester, skipIntro: false);
+    final speaker = await open(tester, skipIntro: false);
     await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
     expect(find.text('Little Explorers'), findsOneWidget);
     await scrollTo(tester, find.text('Start exploring'));
     await tester.tap(find.text('Start exploring'));
     await tester.pumpAndSettle();
+    expect(speaker.clips, isEmpty); // 바당이 인사 녹음은 한국어뿐 — 영어는 기기 음성
     expect(find.text('Coast Map'), findsWidgets); // 하단 탭
   });
 
@@ -97,6 +100,7 @@ void main() {
     await goTab(tester, '바다 낱말');
     await tester.tap(find.bySemanticsLabel('불턱 — 소리 내어 듣기'));
     await tester.pumpAndSettle();
+    expect(speaker.clips.last, 'voice/badang/word-bulteok.mp3');
     expect(speaker.spoken.last, '불턱');
     await scrollTo(tester, find.text('해녀 삼춘 영상 보기'));
     await tester.tap(find.text('해녀 삼춘 영상 보기'));

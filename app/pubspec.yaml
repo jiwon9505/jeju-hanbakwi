@@ -39,6 +39,8 @@ dependencies:
   flutter_tts: ^4.2.3
   # 공식 안내(비짓제주 · 여객선 · 바다누리 · 기상청) 링크를 바깥 브라우저로 여는 데 씁니다.
   url_launcher: ^6.3.2
+  # 녹음한 바당이 · 크루 · 해녀 이모 목소리(mp3)를 틉니다. 못 틀면 flutter_tts 로 대신 읽어요(lib/speech.dart).
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -86,6 +88,9 @@ flutter:
     - assets/coast/
     - assets/nav/
     - assets/real_coast/
+    - assets/voice/badang/
+    - assets/voice/crew/
+    - assets/voice/imo/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

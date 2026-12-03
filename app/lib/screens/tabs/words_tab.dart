@@ -3,8 +3,10 @@
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
+import '../../logic/voice_clip.dart';
 import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
+import '../../speech.dart';
 import '../../theme.dart';
 import '../../widgets/kid_ui.dart';
 import '../../widgets/story_player.dart';
@@ -27,9 +29,9 @@ class _WordsTabState extends State<WordsTab> {
       _pump = (word: word, n: (_pump?.n ?? 0) + 1);
       _speaking = word;
     });
-    // 녹음 대신 기기 음성이라 제주 억양이 아닌 표준어 억양이에요. 음성이 없는 기기면 통 튀기만 해요.
-    final started = await scope.speaker.speak(word,
-        lang: Lang.ko, voice: scope.content.wordVoice, onDone: () => mounted ? setState(() => _speaking = null) : null);
+    // 녹음한 바당이 목소리(모든 언어). 못 틀면 기기 음성(표준어 억양), 그것도 없으면 통 튀기만 해요.
+    final started = await scope.speaker.say(word,
+        lang: Lang.ko, voice: scope.content.wordVoice, clip: wordClip(word), onDone: () => mounted ? setState(() => _speaking = null) : null);
     if (!started && mounted) setState(() => _speaking = null);
   }
 

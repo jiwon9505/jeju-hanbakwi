@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../logic/voice_clip.dart';
+import '../speech.dart';
 import '../theme.dart';
 import '../widgets/kid_ui.dart';
 import '../widgets/lang_switch.dart';
@@ -20,7 +22,7 @@ class IntroScreen extends StatelessWidget {
         final t = scope.content.ui(lang);
         void start() {
           // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 합니다
-          scope.speaker.speak(t['introGo'], lang: lang, voice: scope.content.badangVoice);
+          scope.speaker.say(t['introGo'], lang: lang, voice: scope.content.badangVoice, clip: badangClip(BadangClip.go, lang));
           shell.startExploring();
         }
 
@@ -63,7 +65,7 @@ class IntroScreen extends StatelessWidget {
                                 tooltip: t['introListen'],
                                 style: IconButton.styleFrom(backgroundColor: KidColors.yellow, foregroundColor: KidColors.ink),
                                 onPressed: () =>
-                                    scope.speaker.speak(t['introHello'], lang: lang, voice: scope.content.badangVoice),
+                                    scope.speaker.say(t['introHello'], lang: lang, voice: scope.content.badangVoice, clip: badangClip(BadangClip.hello, lang)),
                                 icon: const Icon(Icons.volume_up),
                               ),
                             ],

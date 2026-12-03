@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
+import '../logic/voice_clip.dart';
 import '../models/lang.dart';
+import '../speech.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
 
@@ -46,7 +48,7 @@ class ClosingSection extends StatelessWidget {
                           foregroundColor: KidColors.ink,
                           side: const BorderSide(color: KidColors.ink, width: 2),
                         ),
-                        onPressed: () => scope.speaker.speak(t['byeHello'], lang: lang, voice: c.badangVoice),
+                        onPressed: () => scope.speaker.say(t['byeHello'], lang: lang, voice: c.badangVoice, clip: badangClip(BadangClip.bye, lang)),
                         icon: const Icon(Icons.volume_up, size: 20),
                       ),
                     ],

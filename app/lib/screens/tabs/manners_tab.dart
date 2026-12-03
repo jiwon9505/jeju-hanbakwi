@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
+import '../../logic/voice_clip.dart';
 import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
+import '../../speech.dart';
 import '../../theme.dart';
 import '../../widgets/beach_game_view.dart';
 import '../../widgets/closing_section.dart';
@@ -75,7 +77,7 @@ class MannersTab extends StatelessWidget {
                         ),
                         onPressed: () => AppScope.of(context)
                             .speaker
-                            .speak(c.haenyeoImoLine, lang: Lang.ko, voice: c.haenyeoImoVoice),
+                            .say(c.haenyeoImoLine, lang: Lang.ko, voice: c.haenyeoImoVoice, clip: imoClip),
                         icon: const Icon(Icons.volume_up, size: 20),
                       ),
                     ],

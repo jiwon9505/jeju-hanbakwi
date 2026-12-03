@@ -1,13 +1,17 @@
 // 웹 lib/*.test.ts 와 같은 규칙을 Dart 로 옮긴 계산들의 시험. 웹과 같은 답이 나와야 합니다.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/logic/beach_game.dart';
 import 'package:jeju_hanbakwi/logic/closed_season_logic.dart';
 import 'package:jeju_hanbakwi/logic/explorer_logic.dart';
 import 'package:jeju_hanbakwi/logic/sea_life_logic.dart';
 import 'package:jeju_hanbakwi/logic/story_timeline.dart';
+import 'package:jeju_hanbakwi/logic/voice_clip.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/models/server_data.dart';
+import 'package:jeju_hanbakwi/speech.dart';
 
 import 'support.dart';
 
@@ -218,6 +222,39 @@ void main() {
       expect(bagSquashAt(1000), (1, 1));
       expect(bagSquashAt(1350 + 450 * 0.4).$1, closeTo(1.18, 1e-9));
       expect(bagSquashAt(pickEffectMs + 500.0), (1, 1));
+    });
+  });
+
+  group('녹음 목소리 고르기(웹 voice-clip 규칙)', () {
+    test('바당이 인사는 한국어 화면만 녹음, 낱말 · 크루 · 이모는 언제나 녹음', () {
+      expect(badangClip(BadangClip.hello, Lang.ko), 'voice/badang/hello.mp3');
+      expect(badangClip(BadangClip.bye, Lang.en), isNull);
+      expect(wordClip('테왁'), 'voice/badang/word-tewak.mp3');
+      expect(wordClip('없는낱말'), isNull);
+      expect(crewClip('sumbi'), 'voice/crew/sumbi.mp3');
+      expect(crewClip('nobody'), isNull);
+      expect(imoClip, 'voice/imo/line.mp3');
+    });
+    test('녹음 파일이 앱에 모두 들어 있어요', () {
+      final all = [
+        for (final c in BadangClip.values) badangClip(c, Lang.ko)!,
+        for (final w in ['불턱', '테왁', '구쟁기', '물질']) wordClip(w)!,
+        for (final id in ['tewagi', 'gujaengi', 'sumbi', 'sungsungi']) crewClip(id)!,
+        imoClip,
+      ];
+      for (final f in all) {
+        expect(File('assets/$f').existsSync(), isTrue, reason: f);
+      }
+    });
+    test('녹음을 틀면 기기 음성은 읽지 않고, 못 틀면 기기 음성으로', () async {
+      final s = SilentSpeaker();
+      await s.say('불턱', lang: Lang.ko, voice: const Voice(pitch: 1, rate: 1), clip: 'voice/badang/word-bulteok.mp3');
+      expect(s.clips.length, 1);
+      expect(s.spoken, ['불턱']);
+      s.clipsWork = true;
+      await s.say('테왁', lang: Lang.ko, voice: const Voice(pitch: 1, rate: 1), clip: 'voice/badang/word-tewak.mp3');
+      expect(s.clips.length, 2);
+      expect(s.spoken, ['불턱']); // 녹음을 틀었으니 기기 음성은 그대로
     });
   });
 

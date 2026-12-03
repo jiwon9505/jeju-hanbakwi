@@ -13,6 +13,7 @@
 //   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
 //   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
 //   app/assets/real_coast/*.jpg        해안 명소 AI 실사화 이미지(웹 public/real/coast, 있을 때만)
+//   app/assets/voice/**/*.mp3          바당이 · 크루 · 해녀 이모 녹음 목소리(웹 public/voice)
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createRequire } from "node:module";
@@ -179,5 +180,17 @@ for (const f of real) copyFileSync(join(REAL, f), join(OUT, "real_coast", f));
 // 해안 지도(제주 타원) AI 실사화 이미지도 같은 폴더로
 copyFileSync(join(WEB, "public", "real", "jeju-map.jpg"), join(OUT, "real_coast", "jeju-map.jpg"));
 
+// ---------- 7) 녹음 목소리 복사(바당이 · 크루 · 해녀 이모, 웹 public/voice — 규칙은 app/lib/logic/voice_clip.dart) ----------
+let voices = 0;
+for (const who of ["badang", "crew", "imo"]) {
+  const from = join(WEB, "public", "voice", who);
+  mkdirSync(join(OUT, "voice", who), { recursive: true });
+  for (const f of readdirSync(from).filter((f) => f.endsWith(".mp3"))) {
+    copyFileSync(join(from, f), join(OUT, "voice", who, f));
+    voices++;
+  }
+}
+
 rmSync(BUILD, { recursive: true, force: true });
+console.log(`녹음 목소리 ${voices}개를 app/assets/voice 에 복사했습니다.`);
 console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장, AI 실사화 이미지 ${real.length}장을 app/assets 에 만들었습니다.`);
