@@ -1,6 +1,6 @@
-// 맨 아래 바닥 — 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 네 칸으로 모아 한눈에 보게 합니다.
-// 참고자료(트윈쉽스 R1) 2절(학습용 결과물 표시 · 권리) · 4.1(이미지 출처 원문 그대로) · 1절(공식 링크)을 따릅니다.
-import { COPERNICUS_CREDIT, OFFICIAL_LINKS, REAL_VIEWS, REF_LINKS, WORDS } from "@/lib/explorer-data";
+// 맨 아래 바닥 — 필수 고지 · 참고 출처 · 주의사항을 세 칸으로 모아 한눈에 보게 합니다.
+// 참고자료(트윈쉽스 R1) 2절(학습용 결과물 표시 · 권리) · 1절(공식 링크)을 따릅니다.
+import { OFFICIAL_LINKS, REF_LINKS, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -31,15 +31,6 @@ export function SiteFooter({ lang, t }: { lang: Lang; t: UiText }) {
           <p className="text-[15px] text-kid-ink">{t.foot1}</p>
           {/* footRights 에 '참고: 트윈쉽스 … 참고자료(R1)'가 이미 들어 있어 따로 적지 않아요 */}
           <p>{t.footRights}</p>
-        </FootBlock>
-        <FootBlock title={t.footImgT}>
-          {REAL_VIEWS.map((v) => (
-            <p key={v.src}>
-              {v.title[lang]} — <span lang="ko">{v.credit}</span>
-            </p>
-          ))}
-          <p lang="en" className="text-[12px] text-kid-ink/60">{COPERNICUS_CREDIT}</p>
-          <p>{t.realNote}</p>
         </FootBlock>
         <FootBlock title={t.footSrcT}>
           <ul className="flex flex-wrap gap-x-3 gap-y-1">
