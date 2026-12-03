@@ -204,7 +204,8 @@
    "introHint": "바당이를 눌러도 시작해요",
    "musicLabel": "배경음악",
    "musicOn": "배경음악 켜기",
-   "musicOff": "배경음악 끄기"
+   "musicOff": "배경음악 끄기",
+   "sec1Note": "151곳은 이 서비스가 모은 제주 해안 데이터를 동 · 서 · 남 · 북 네 탐험 권역으로 나눈 수예요. 참고자료의 권역 구분(동부 · 서부 · 서남부 · 남부 · 제주시 북부/원거리)과는 나누는 방법이 달라요."
   },
   "en": {
    "brand": "Little Explorers",
@@ -391,7 +392,8 @@
    "introHint": "You can tap Badang to start, too",
    "musicLabel": "Background music",
    "musicOn": "Turn music on",
-   "musicOff": "Turn music off"
+   "musicOff": "Turn music off",
+   "sec1Note": "The 151 spots come from this service’s Jeju coast data, grouped into four exploration areas (east, west, south, north). Reference materials may group areas differently (east, west, southwest, south, north Jeju City / remote)."
   },
   "ja": {
    "brand": "ちびっこ探検隊",
@@ -578,7 +580,8 @@
    "introHint": "パダンを押してもスタートできるよ",
    "musicLabel": "BGM",
    "musicOn": "BGMをつける",
-   "musicOff": "BGMを消す"
+   "musicOff": "BGMを消す",
+   "sec1Note": "151か所は、このサービスの済州海岸データを東・西・南・北の4つの探検エリアに分けた数です。参考資料のエリア区分（東部・西部・南西部・南部・済州市北部／遠距離）とは分け方が違います。"
   },
   "zh": {
    "brand": "小小探險隊",
@@ -765,7 +768,8 @@
    "introHint": "點 Badang 也可以開始喔",
    "musicLabel": "背景音樂",
    "musicOn": "開啟背景音樂",
-   "musicOff": "關閉背景音樂"
+   "musicOff": "關閉背景音樂",
+   "sec1Note": "151處是本服務的濟州海岸資料，依東、西、南、北四個探險區域分類的數量。與參考資料的區域劃分（東部、西部、西南部、南部、濟州市北部／遠距離）分法不同。"
   }
  },
  "regionOrder": [
