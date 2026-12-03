@@ -3,7 +3,8 @@
 const RED = "var(--color-kid-red)";
 const INK = "var(--color-kid-ink)";
 
-function Crab() {
+/** 꽃게 그림 — 쓰레기 줍기 게임에서 쓰레기를 봉투로 나르는 꽃게도 이 그림을 써요 */
+export function Crab() {
   return (
     <svg viewBox="0 0 600 600" className="h-full w-full" aria-hidden="true">
       {/* 다리 (양쪽 세 개씩) */}

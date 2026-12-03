@@ -217,12 +217,22 @@ body {
 @keyframes crab-snip { 50% { transform: rotate(-10deg); } }
 
 /* 바닷가 쓰레기 줍기(BeachCleanupGame): 주우면 퐁 하고 위로 사라짐 · 친구를 누르면 도리도리 · 친구는 살짝 꼼지락 · 다 주우면 반짝 */
-.beach-pick { animation: beach-pick 0.45s ease-in forwards; }
+/* 쓰레기 줍기: 반짝이 퍼짐 → 꽃게가 봉투(오른쪽 아래 88% · 84%)로 나르기 → 봉투가 통 */
+.beach-burst > span { position: absolute; left: 0; top: 0; font-size: clamp(14px, 3vw, 22px); transform: translate(-50%, -50%) rotate(var(--a)); animation: beach-burst 0.7s ease-out forwards; }
+@keyframes beach-burst { from { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.6); } to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-46px) scale(1.2); } }
+.beach-carry { left: var(--x0); top: var(--y0); opacity: 0; transform: translate(-50%, -50%); animation: beach-carry 1.5s ease-in-out 0.15s forwards; }
+@keyframes beach-carry {
+  0% { left: var(--x0); top: var(--y0); opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80% { left: 88%; top: 82%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { left: 88%; top: 86%; opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+}
+.beach-bag { animation: beach-bag 0.45s ease-out 1.35s; transform-origin: 50% 100%; }
+@keyframes beach-bag { 40% { transform: scale(1.18, 0.88); } 70% { transform: scale(0.94, 1.08); } }
 .beach-nope { animation: beach-nope 0.45s ease-in-out; }
 .beach-friend { animation: beach-wiggle 2.4s ease-in-out infinite; }
 .beach-sparkle { animation: beach-sparkle 1.2s ease-in-out infinite; }
 .beach-foam { animation: beach-foam 3s ease-in-out infinite; }
-@keyframes beach-pick { to { transform: translate(-50%, -140%) scale(0.3); opacity: 0; } }
 @keyframes beach-nope { 20%, 60% { transform: translateX(-6px) rotate(-8deg); } 40%, 80% { transform: translateX(6px) rotate(8deg); } }
 @keyframes beach-wiggle { 50% { transform: rotate(6deg); } }
 @keyframes beach-sparkle { 50% { transform: scale(1.15); opacity: 0.7; } }
@@ -239,7 +249,8 @@ body {
   .beach-friend,
   .beach-sparkle,
   .beach-foam { animation: none !important; }
-  .beach-pick { animation: none !important; opacity: 0; }
+  .beach-burst > span, .beach-carry { animation: none !important; opacity: 0; }
+  .beach-bag { animation: none !important; }
   .crew-pump { animation: none !important; }
   .crab-walk { left: calc(50% - 39px); animation: none !important; }
   .crab-bob,
