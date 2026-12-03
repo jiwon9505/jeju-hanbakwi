@@ -146,8 +146,8 @@ class PlanApi extends FakeApi {
   final saveCalls = <String>[];
 
   @override
-  Future<PlanResult> plan({required String message, int days = 2, String? companions, String? startDate}) async {
-    planCalls.add({'message': message, 'days': days, 'companions': companions, 'startDate': startDate});
+  Future<PlanResult> plan({required String message, int days = 2, String? childAge, String? startDate}) async {
+    planCalls.add({'message': message, 'days': days, 'childAge': childAge, 'startDate': startDate});
     if (failPlan) throw const ApiException('지금은 이 기능을 쓸 수 없어요.', statusCode: 503);
     return PlanResult(
       mode: 'ai',

@@ -170,13 +170,15 @@ void main() {
 
     await tester.enterText(find.byType(TextField), '바다 보고 싶어요');
     await tester.tap(find.text('3일'));
-    await tester.tap(find.text('연인'));
+    await tester.tap(find.text('7~9세'));
     await tester.tap(find.text('일정 짜기'));
     await tester.pumpAndSettle();
 
     expect(api.planCalls.single, containsPair('message', '바다 보고 싶어요'));
     expect(api.planCalls.single, containsPair('days', 3));
-    expect(api.planCalls.single, containsPair('companions', '연인'));
+    expect(api.planCalls.single, containsPair('childAge', '7~9세'));
+    expect(find.text('아이가 몇 살인가요? (선택)'), findsOneWidget);
+    expect(find.text('연인'), findsNothing); // 예전 '누구와' 칩은 없어요
     expect(find.text('추천이에요'), findsOneWidget);
     expect(find.text('내 여행에 저장'), findsOneWidget);
   });

@@ -8,26 +8,26 @@ void main() {
     final api = PlanApi();
     final c = PlannerController(api: api);
     expect(c.days, 2); // 기본값
-    expect(c.companion, isNull);
+    expect(c.childAge, isNull);
 
     c.message = '  바다 보고 싶어요 ';
     c.setDays(3);
-    c.setCompanion('연인');
+    c.setChildAge('4~6세');
     c.setStartDate(DateTime(2026, 12, 3));
     await c.submit();
 
-    expect(api.planCalls.single, {'message': '바다 보고 싶어요', 'days': 3, 'companions': '연인', 'startDate': '2026-12-03'});
+    expect(api.planCalls.single, {'message': '바다 보고 싶어요', 'days': 3, 'childAge': '4~6세', 'startDate': '2026-12-03'});
   });
 
-  test('동행·날짜는 null 로 되돌릴 수 있다(선택 사항)', () {
+  test('아이 나이·날짜는 null 로 되돌릴 수 있다(선택 사항)', () {
     final c = PlannerController(api: PlanApi());
-    c.setCompanion('친구');
+    c.setChildAge('10~12세');
     c.setStartDate(DateTime(2026, 12, 3));
 
-    c.setCompanion(null);
+    c.setChildAge(null);
     c.setStartDate(null);
 
-    expect(c.companion, isNull);
+    expect(c.childAge, isNull);
     expect(c.startDate, isNull);
   });
 

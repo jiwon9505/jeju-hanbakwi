@@ -37,7 +37,7 @@ class _TitleDialogState extends State<_TitleDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: '예: 부모님과 제주'),
+        decoration: const InputDecoration(hintText: '예: 아이와 제주 바다'),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),

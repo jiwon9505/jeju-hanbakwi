@@ -241,8 +241,8 @@ void main() {
         return jsonResponse({'mode': 'ai', 'answer': '좋아요', 'itinerary': [], 'sources': []});
       }),
     );
-    final plan = await api.plan(message: '부모님과 제주', days: 3, companions: '부모님', startDate: '2026-12-01');
-    expect(body, {'message': '부모님과 제주', 'days': 3, 'companions': '부모님', 'start_date': '2026-12-01'});
+    final plan = await api.plan(message: '아이와 제주', days: 3, childAge: '4~6세', startDate: '2026-12-01');
+    expect(body, {'message': '아이와 제주', 'days': 3, 'child_age': '4~6세', 'start_date': '2026-12-01'});
     expect(plan.mode, 'ai');
   });
 

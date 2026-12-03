@@ -86,13 +86,13 @@ class ApiClient {
   Future<PlanResult> plan({
     required String message,
     int days = 2,
-    String? companions,
+    String? childAge,
     String? startDate,
   }) async {
     final body = <String, dynamic>{
       'message': message,
       'days': days,
-      if (companions != null && companions.isNotEmpty) 'companions': companions,
+      if (childAge != null && childAge.isNotEmpty) 'child_age': childAge, // 아이 나이 칩(0~3세 …)
       if (startDate != null && startDate.isNotEmpty) 'start_date': startDate,
     };
     // 내 AI 키가 있으면 이 요청에만 함께 보냅니다(다른 주소에는 붙이지 않습니다). 서버는 저장하지 않습니다.

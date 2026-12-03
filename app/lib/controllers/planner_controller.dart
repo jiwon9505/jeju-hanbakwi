@@ -10,14 +10,15 @@ class PlannerController extends ChangeNotifier with SafeNotifier {
 
   final ApiClient api;
 
-  /// 선택지(칩)로 보여 줄 "누구와" 목록.
-  static const companionOptions = ['혼자', '친구', '연인', '아이와', '부모님'];
+  /// 선택지(칩)로 보여 줄 아이 나이. 아이와 함께하는 여행이라 "누구와" 대신 아이 나이로 코스를 맞춥니다.
+  /// 서버 api/constants.py 의 CHILD_AGES 와 같아야 합니다.
+  static const childAgeOptions = ['0~3세', '4~6세', '7~9세', '10~12세'];
 
   // ---- 입력값 ----
   // 글은 화면의 입력창이 직접 들고 있고, 바뀔 때마다 여기로 복사됩니다(타이핑마다 다시 그리지 않으려고 알림은 없음).
   String message = '';
   int days = 2;
-  String? companion; // 선택 사항
+  String? childAge; // 선택 사항
   DateTime? startDate; // 선택 사항
 
   // ---- 결과 ----
@@ -34,8 +35,8 @@ class PlannerController extends ChangeNotifier with SafeNotifier {
     notifyListeners();
   }
 
-  void setCompanion(String? value) {
-    companion = value;
+  void setChildAge(String? value) {
+    childAge = value;
     notifyListeners();
   }
 
@@ -59,7 +60,7 @@ class PlannerController extends ChangeNotifier with SafeNotifier {
       final plan = await api.plan(
         message: message.trim(),
         days: days,
-        companions: companion,
+        childAge: childAge,
         startDate: startDate == null ? null : dateText(startDate!),
       );
       if (isDisposed) return;

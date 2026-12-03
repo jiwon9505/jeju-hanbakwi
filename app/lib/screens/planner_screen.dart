@@ -10,7 +10,7 @@ import '../widgets/title_dialog.dart';
 import 'settings_screen.dart';
 import 'spot_detail_screen.dart';
 
-/// AI 플래너 화면: 입력(하고 싶은 여행 · 며칠 · 누구와 · 시작 날짜) → 결과(설명 + 일자별 타임라인).
+/// AI 플래너 화면: 입력(하고 싶은 여행 · 며칠 · 아이 나이 · 시작 날짜) → 결과(설명 + 일자별 타임라인).
 /// 입력값·요청·저장 상태는 [PlannerController] 가 들고 있고, 이 화면은 그리기와 대화상자만 맡습니다.
 class PlannerScreen extends StatefulWidget {
   const PlannerScreen({super.key});
@@ -136,7 +136,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
           maxLines: 4,
           maxLength: 500,
           decoration: InputDecoration(
-            hintText: '예: 부모님과 많이 걷지 않는 코스로 가고 싶어요',
+            hintText: '예: 아이와 많이 걷지 않고 바다에서 노는 코스로 가고 싶어요',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.card)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.card),
@@ -162,18 +162,18 @@ class _PlannerScreenState extends State<PlannerScreen> {
           onSelectionChanged: (s) => c.setDays(s.first),
         ),
         const SizedBox(height: 16),
-        const Text('누구와 가나요?', style: TextStyle(fontWeight: FontWeight.w700)),
+        const Text('아이가 몇 살인가요? (선택)', style: TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final option in PlannerController.companionOptions)
+            for (final option in PlannerController.childAgeOptions)
               ChoiceChip(
                 label: Text(option),
-                selected: c.companion == option,
+                selected: c.childAge == option,
                 // 다시 누르면 선택 해제(선택 사항이라서)
-                onSelected: (on) => c.setCompanion(on ? option : null),
+                onSelected: (on) => c.setChildAge(on ? option : null),
               ),
           ],
         ),
