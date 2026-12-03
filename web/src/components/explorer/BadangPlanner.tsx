@@ -3,16 +3,21 @@
 // 바당이 플래너 — 화면 아래를 왔다 갔다 걸어 다니는 바당이(챗봇). 누르면 대화창이 열리고,
 // '하고 싶은 여행 · 며칠 · 아이 나이대 · 시작 날짜'를 고르면 서버(POST /kid-trip/plan)가 해안 명소로 일정을 짜 줘요.
 // 서버를 부르는 일은 hooks/useKidTrip → lib/api.ts, 이름 바꾸기 · 요청 만들기 같은 계산은 lib/kid-trip.ts.
+// 위의 두 칸으로 [일정 짜기] 와 [바당이에게 묻기](Gemini 챗봇, BadangChat)를 오가요.
 // 움직임 줄이기 설정이면 걷지 않고 왼쪽 아래에 가만히 서 있어요(globals.css).
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ExternalLink, MapPin, RotateCcw, Sparkles, X } from "lucide-react";
+import { BadangChat } from "./BadangChat";
+import { BadangSays } from "./BadangSays";
 import { BadangWink } from "./BadangWink";
+import { useBadangChat } from "@/hooks/useBadangChat";
 import { useKidTrip } from "@/hooks/useKidTrip";
 import { REF_LINKS } from "@/lib/explorer-data";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
 import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
+import { CHAT_TEXT } from "@/lib/chat-i18n";
 import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
 
 const REGION_BG: Record<RegionKey, string> = {
@@ -27,12 +32,16 @@ const chip = (on: boolean) =>
 
 export function BadangPlanner({ lang }: { lang: Lang }) {
   const p = PLAN_TEXT[lang];
+  const c = CHAT_TEXT[lang];
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"plan" | "chat">("plan");
   const [message, setMessage] = useState("");
   const [days, setDays] = useState(2);
   const [companions, setCompanions] = useState<Companion | null>(null);
   const [date, setDate] = useState("");
   const trip = useKidTrip();
+  // 대화는 여기서 들고 있어요 — 칸을 바꾸거나 명소 단추로 창을 닫았다 열어도 이어지게
+  const chat = useBadangChat(lang);
   const opener = useRef<HTMLButtonElement>(null);
   const wishBox = useRef<HTMLTextAreaElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
@@ -100,7 +109,27 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
             </button>
           </div>
 
+          {/* 일정 짜기 ↔ 바당이에게 묻기 */}
+          <div role="tablist" aria-label={p.title} className="grid grid-cols-2 gap-1.5 border-b-2 border-kid-ink/20 bg-white px-3 py-2">
+            {(["plan", "chat"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => setMode(m)}
+                className={`min-h-11 rounded-pill border-2 border-kid-ink px-2 font-display text-[16px] ${mode === m ? "bg-kid-orange text-white shadow-pop" : "bg-white"}`}
+              >
+                {m === "plan" ? c.tabPlan : c.tabChat}
+              </button>
+            ))}
+          </div>
+
           <div className="flex flex-col gap-3 overflow-y-auto p-3 sm:p-4">
+            {mode === "chat" ? (
+              <BadangChat lang={lang} chat={chat} onSpot={() => setOpen(false)} />
+            ) : (
+            <>
             <BadangSays>{p.hello}</BadangSays>
 
             {trip.status === "idle" || trip.status === "error" ? (
@@ -193,24 +222,14 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
                 )}
               </>
             )}
+            </>
+            )}
             <p className="text-center text-[12px] text-kid-ink/60">{p.learning}</p>
             <div ref={bottom} />
           </div>
         </div>
       )}
     </>
-  );
-}
-
-/** 바당이 말풍선(왼쪽) */
-function BadangSays({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-start gap-2">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-sky">
-        <BadangWink className="h-9 w-9" />
-      </span>
-      <div className="min-w-0 rounded-[14px] rounded-tl-sm border-2 border-kid-ink bg-kid-yellow-light px-3 py-2 text-[15px] leading-snug">{children}</div>
-    </div>
   );
 }
 
