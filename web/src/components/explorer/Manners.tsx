@@ -116,7 +116,7 @@ export function Manners({ t }: { t: UiText }) {
           </ul>
         </div>
 
-        <div className="min-w-0 flex-[1_1_420px]">
+        <div id="official" className="min-w-0 flex-[1_1_420px] scroll-mt-4">
           <h3 className="font-display text-[28px]">{t.officialTitle}</h3>
           <p className="mt-2.5 text-base leading-relaxed text-kid-ink/80">{t.officialNote}</p>
           <div className="mt-[18px] grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5">

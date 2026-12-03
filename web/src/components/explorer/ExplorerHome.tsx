@@ -90,6 +90,15 @@ export function ExplorerHome() {
           {/* 첫 화면: 제목 + 크루 */}
           <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-10 px-6 pb-10 pt-14">
             <div className="min-w-0 flex-[1_1_420px]">
+              {/* 참고자료(트윈쉽스 R1): 결과물 맨 위에서 '학습용 결과물(공식 안내 아님)'임을 작고 분명하게 밝혀요. 누르면 공식 링크로 */}
+              <a
+                href="#official"
+                className="mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 text-sm text-kid-ink no-underline"
+                title={t.learnBadgeNote}
+              >
+                <Info size={16} aria-hidden="true" />
+                {t.learnBadge}
+              </a>
               <div className="font-kr-serif text-[30px]">{t.heroPre}</div>
               <h1 id={INTRO_FOCUS_ID} tabIndex={-1} className="mt-2 font-display text-[clamp(46px,7vw,88px)] leading-[1.02]">
                 {t.heroTitle1}

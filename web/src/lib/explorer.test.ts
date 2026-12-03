@@ -251,3 +251,13 @@ describe("바닥 문구 — 학습용 결과물 표시", () => {
     for (const lang of ["en", "ja", "zh"] as const) expect(UI_TEXT[lang].footRights).toContain("R1");
   });
 });
+
+describe("첫 화면 배지 — 학습용 결과물 요약", () => {
+  it("4개 언어 모두 맨 위 배지에 '공식 안내 아님'을 담는다", () => {
+    expect(UI_TEXT.ko.learnBadge).toContain("학습용 결과물");
+    expect(UI_TEXT.ko.learnBadge).toContain("공식 안내 아님");
+    expect(UI_TEXT.en.learnBadge).toMatch(/Not official/);
+    expect(UI_TEXT.ja.learnBadge).toContain("公式案内ではありません");
+    expect(UI_TEXT.zh.learnBadge).toContain("非官方");
+  });
+});
