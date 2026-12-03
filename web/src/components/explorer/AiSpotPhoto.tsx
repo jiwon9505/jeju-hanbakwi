@@ -8,8 +8,9 @@ import type { UiText } from "@/lib/explorer-i18n";
 export function AiSpotPhoto({ photo, alt, t }: { photo: AiPhotoInfo; alt: string; t: UiText }) {
   return (
     <figure className="flex flex-col gap-2 rounded-[14px] border border-kid-ink/20 bg-white p-2.5">
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px]">
-        <Image src={photo.url} alt={`${alt} (${t.aiPhotoBadge})`} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover" />
+      {/* 사진마다 가로세로 비율이 달라(가로로 긴 사진이 많음) 16:9 로 잘라 키우면 흐려져요. 제 비율 그대로, 화질 90 으로 */}
+      <div className="relative w-full overflow-hidden rounded-[10px]">
+        <Image src={photo.url} alt={`${alt} (${t.aiPhotoBadge})`} width={0} height={0} quality={90} sizes="(max-width: 768px) 100vw, 640px" className="block h-auto w-full" />
         <span className="absolute left-2 top-2 rounded-pill bg-kid-ink/80 px-2.5 py-0.5 text-[12px] text-white">{t.aiPhotoBadge}</span>
       </div>
       <figcaption className="flex flex-col gap-0.5 px-1 text-[13px] leading-snug text-kid-ink/70">

@@ -110,6 +110,15 @@ describe("AI_COAST_PHOTOS 파일", () => {
     expect(ids).toHaveLength(22); // 동 · 서 · 남 · 북 22곳 모두
     for (const id of ids) expect(existsSync(`public/real/coast/${id}.jpg`)).toBe(true);
   });
+
+  it("화면에서 흐리지 않게 사진 가로가 1000px 이상", async () => {
+    const sharp = (await import("sharp")).default;
+    const { AI_COAST_PHOTOS } = await import("./explorer-data");
+    for (const id of Object.keys(AI_COAST_PHOTOS)) {
+      const { width } = await sharp(`public/real/coast/${id}.jpg`).metadata();
+      expect(width ?? 0).toBeGreaterThanOrEqual(1000);
+    }
+  });
 });
 
 describe("REAL_STORY_VIDEOS 파일", () => {
