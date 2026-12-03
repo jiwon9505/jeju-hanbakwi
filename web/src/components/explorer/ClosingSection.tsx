@@ -13,7 +13,7 @@ import { speakText } from "@/lib/speech";
 export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <section id="bye" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-sky">
-      <div className="mx-auto max-w-[1200px] px-6 py-14">
+      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6">
         {/* ① 바당이 마무리 인사 */}
         <div className="flex flex-wrap items-end justify-center gap-2">
           <IntroKid pose="heart" className="h-auto w-[120px] shrink-0" />

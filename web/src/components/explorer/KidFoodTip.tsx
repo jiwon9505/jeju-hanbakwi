@@ -27,7 +27,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
 
   return (
     // id: 화면 어디서나 떠 있는 '허니-팁' 단추(HoneyTipFab)가 이리로 데려와요
-    <div id={HONEY_TIP_ID} className="mx-auto mt-6 max-w-[900px] scroll-mt-4 rounded-card border-[2.5px] border-kid-ink bg-kid-yellow-light p-5 shadow-pop-lg sm:p-6">
+    <div id={HONEY_TIP_ID} className="mx-auto mt-6 max-w-[900px] scroll-mt-4 rounded-card border-[2.5px] border-kid-ink bg-kid-yellow-light p-3.5 shadow-pop-lg sm:p-6">
       {/* 꿀단지 스티커 + 바당이의 허니팁 + 윙크하는 바당이 */}
       <h3 className="flex items-center gap-2 font-display text-[clamp(24px,3.4vw,34px)] leading-tight">
         <HoneyPot className="honey-sticker h-12 w-12 shrink-0" />
@@ -50,7 +50,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
 
       <div aria-live="polite" className="mt-4 flex flex-col gap-3">
         {pick === "benefit" ? (
-          <div className="rounded-[14px] border-2 border-kid-ink bg-white p-4">
+          <div className="rounded-[14px] border-2 border-kid-ink bg-white p-3 sm:p-4">
             <div className="flex items-center gap-2">
               <span aria-hidden="true" className="text-4xl">🎁</span>
               <span className="font-display text-2xl">{t.foodBenefit}</span>
@@ -68,7 +68,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
           </div>
         ) : (
           foodsOfKind(pick, SEA_FOODS).map((food) => (
-            <div key={food.name} className="rounded-[14px] border-2 border-kid-ink bg-white p-4">
+            <div key={food.name} className="rounded-[14px] border-2 border-kid-ink bg-white p-3 sm:p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <SeafoodPic pic={food.pic} className="h-14 w-14 shrink-0" />
                 <span lang="ko" className="font-display text-2xl">{food.name}</span>
@@ -101,7 +101,7 @@ function PlaceList({ title, places, lang, t }: { title: string; places: Place[];
               href={naverMapUrl(p.query)}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-12 items-center gap-2.5 rounded-[12px] border-2 border-kid-ink bg-kid-sky px-3 py-2 no-underline shadow-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              className="flex min-h-12 items-center gap-2.5 rounded-[12px] border-2 border-kid-ink bg-kid-sky px-2.5 py-2 no-underline sm:px-3 shadow-pop active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
             >
               <MapPin size={18} aria-hidden="true" className="shrink-0" />
               <span className="min-w-0 grow">

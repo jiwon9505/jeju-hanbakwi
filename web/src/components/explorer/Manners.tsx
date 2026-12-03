@@ -73,10 +73,10 @@ export function Manners({ t }: { t: UiText }) {
             <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             {/* 해녀 이모가 테왁을 들고 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요) */}
             {/* 🔊 단추가 들어 있어 role="img" 로 묶지 않아요. 화면 읽기는 말풍선 글과 뜻을 그대로 읽어요 */}
-            <div className="flex items-end gap-6 sm:gap-8">
+            <div className="flex items-end gap-3 sm:gap-8">
               <HaenyeoImo />
               {/* 구름 모양 말풍선: 뭉게뭉게 테두리는 SVG(늘어나도 선 두께는 그대로), 꼬리는 이모 쪽으로 작은 구름 방울 둘 */}
-              <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 items-center gap-2 keep-ko px-9 py-8 font-round text-lg leading-snug">
+              <p className="relative mb-16 flex min-w-0 max-w-[320px] flex-1 flex-col items-start gap-2 keep-ko px-6 sm:flex-row sm:items-center py-7 font-round text-base leading-snug sm:px-9 sm:py-8 sm:text-lg">
                 <CloudShape />
                 {/* 휴대폰에서는 말풍선이 좁아 제주어 글이 들어갈 자리를 위해 작은 그림을 숨겨요 */}
                 <span className="relative hidden sm:inline-flex">
