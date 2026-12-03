@@ -101,7 +101,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
         <div className="mx-auto mt-7 flex max-w-[1000px] flex-wrap gap-6">
           {/* 지도 + 고른 명소 자세히 */}
           <div className="min-w-0 flex-[3_1_480px] rounded-[22px] border-[2.5px] border-kid-ink bg-white px-5 pb-5 pt-6">
-            <JejuMap region={region} spots={spots} selected={selected} label={REGION_TEXT[region][lang][1]} />
+            <JejuMap region={region} spots={spots} selected={selected} label={REGION_TEXT[region][lang][1]} badge={t.aiPhotoBadge} credit={t.mapCredit} />
             <div className="mt-2.5 flex flex-wrap justify-between gap-2 text-[15px] text-kid-ink/70">
               <span>{REGION_TEXT[region][lang][2]}</span>
               <span>{t.mapNote}</span>
