@@ -44,3 +44,22 @@ def test_drawn_pictures_exist_in_web_public():
 
 def test_every_spot_has_a_picture():
     assert all(s["image_url"] for s in SPOTS)
+
+# 트윈쉽스 참고자료(R1) 3절과 정확히 같은 곳만. 바꾸면 docs/api.md 의 대응표도 함께 고칩니다.
+REFERENCE_MATCHES = {"C001", "C005", "C006", "C009", "C011", "C014", "C018", "C019", "C020", "C022"}
+
+
+def test_reference_caution_and_link_only_for_matched_spots():
+    for s in SPOTS:
+        if s["id"] in REFERENCE_MATCHES:
+            assert s["caution"] and s["official_url"].startswith(("https://", "http://"))
+        else:
+            # 참고자료에 없는 곳은 지어내지 않고 비워 둡니다. (도두봉 C021 ≠ 도두항 X04)
+            assert s["caution"] is None and s["official_url"] is None
+
+
+def test_reference_columns_are_in_seed_sql():
+    assert "caution, official_url)" in SEED
+    for s in SPOTS:
+        if s["official_url"]:
+            assert f"'{s['official_url']}'" in SEED

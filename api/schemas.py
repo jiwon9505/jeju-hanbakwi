@@ -46,6 +46,9 @@ class CoastSpot(BaseModel):
     image_credit: str | None = None
     image_license: str | None = None
     image_source_url: str | None = None
+    # 트윈쉽스 참고자료 3절의 '주의' · '공식 링크'. 같은 곳이 자료에 있을 때만 있고, 없으면 None (지어내지 않기)
+    caution: str | None = None
+    official_url: str | None = None
 
 
 class CoastSpotList(BaseModel):

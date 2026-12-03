@@ -44,7 +44,7 @@ class SupabaseRepo:
 
     # ---------- 해안 명소 (꼬마 탐험대) ----------
     # updated_at 은 화면에 필요 없어서 고르는 칸에서 뺍니다.
-    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url"
+    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,caution,official_url"
 
     def list_coast_spots(self, region=None, kind=None):
         """해안 명소를 id 순서로 돌려줍니다. 20곳 남짓이라 쪽을 나누지 않습니다. → (목록, 전체 개수)"""

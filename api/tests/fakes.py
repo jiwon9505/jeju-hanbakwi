@@ -54,6 +54,8 @@ def make_coast(spot_id: str, name: str, kind: str, region: str, photo: bool = Fa
         "image_credit": "찍은 사람" if photo else None,
         "image_license": "퍼블릭 도메인" if photo else None,
         "image_source_url": "https://example.com/a" if photo else None,
+        "caution": "방파제 위 파도 주의" if spot_id == "C001" else None,
+        "official_url": "https://www.visitjeju.net/" if spot_id == "C001" else None,
     }
 
 

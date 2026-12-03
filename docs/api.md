@@ -53,7 +53,9 @@
   "image_url": "/coast/C002.svg",
   "image_credit": "직접 그린 그림",
   "image_license": "CC0",
-  "image_source_url": "/coast/C002.svg"
+  "image_source_url": "/coast/C002.svg",
+  "caution": null,
+  "official_url": null
 }
 ```
 
@@ -63,6 +65,8 @@
 - 사진 네 칸(`image_url`, `image_credit`, `image_license`, `image_source_url`)은 모두 `null` 일 수 있습니다. 화면은 **네 칸이 다 있을 때만** 사진을 보여 주고, 출처를 사진 아래에 함께 적습니다.
 - 지금 22곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
   앱(Flutter)은 같은 파일을 `app/assets/coast/` 에 함께 넣어 두고(`app/tool/export_web_content.mjs` 가 복사), `/` 로 시작하는 주소는 그 파일로 엽니다.
+- `caution`, `official_url`: 트윈쉽스 참고자료(R1) 3절 「해안 장소 목록」의 **주의** 한 줄과 **공식 링크** 하나입니다. 참고자료에 **정확히 같은 곳이 있을 때만** 채우고, 없으면 둘 다 `null` 입니다(지어내지 않음). 운항·개방 여부 같은 바뀌는 정보는 적지 않고 링크로 보냅니다. `caution` 은 한국어뿐입니다.
+  같은 곳 10곳: C001↔X05 · C005↔E01(도항선) · C006↔E11 · C009↔S05 · C011↔N07 · C014↔N05(테우) · C018↔S07 · C019↔S06 · C020↔S01(여객선) · C022↔W04. (도두봉 C021 과 도두항 X04 는 다른 곳)
 
 ### Itinerary (일정)
 

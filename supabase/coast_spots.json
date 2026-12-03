@@ -12,7 +12,9 @@
     "image_url": "/coast/C001.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C001.svg"
+    "image_source_url": "/coast/C001.svg",
+    "caution": "방파제 위 파도 주의",
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019997"
   },
   {
     "id": "C002",
@@ -27,7 +29,9 @@
     "image_url": "/coast/C002.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C002.svg"
+    "image_source_url": "/coast/C002.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C003",
@@ -42,7 +46,9 @@
     "image_url": "/coast/C003.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C003.svg"
+    "image_source_url": "/coast/C003.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C004",
@@ -57,7 +63,9 @@
     "image_url": "/coast/C004.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C004.svg"
+    "image_source_url": "/coast/C004.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C005",
@@ -72,7 +80,9 @@
     "image_url": "/coast/C005.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C005.svg"
+    "image_source_url": "/coast/C005.svg",
+    "caution": "도항선 — 신분증·승선신고서. 렌터카 반입 제한 확인",
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014703"
   },
   {
     "id": "C006",
@@ -87,7 +97,9 @@
     "image_url": "/coast/C006.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C006.svg"
+    "image_source_url": "/coast/C006.svg",
+    "caution": "유산 범위와 지질공원 범위 구분",
+    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349&menuId=DOM_000001719003000000"
   },
   {
     "id": "C007",
@@ -102,7 +114,9 @@
     "image_url": "/coast/C007.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C007.svg"
+    "image_source_url": "/coast/C007.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C008",
@@ -117,7 +131,9 @@
     "image_url": "/coast/C008.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C008.svg"
+    "image_source_url": "/coast/C008.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C009",
@@ -132,7 +148,9 @@
     "image_url": "/coast/C009.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C009.svg"
+    "image_source_url": "/coast/C009.svg",
+    "caution": "파도·물때로 통제될 수 있음",
+    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=dragon"
   },
   {
     "id": "C010",
@@ -147,7 +165,9 @@
     "image_url": "/coast/C010.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C010.svg"
+    "image_source_url": "/coast/C010.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C011",
@@ -162,7 +182,9 @@
     "image_url": "/coast/C011.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C011.svg"
+    "image_source_url": "/coast/C011.svg",
+    "caution": "지정 전망대에서만",
+    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=joosang"
   },
   {
     "id": "C012",
@@ -177,7 +199,9 @@
     "image_url": "/coast/C012.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C012.svg"
+    "image_source_url": "/coast/C012.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C013",
@@ -192,7 +216,9 @@
     "image_url": "/coast/C013.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C013.svg"
+    "image_source_url": "/coast/C013.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C014",
@@ -207,7 +233,9 @@
     "image_url": "/coast/C014.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C014.svg"
+    "image_source_url": "/coast/C014.svg",
+    "caution": "테우·조각배 — 비·만조 때 중단",
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500384"
   },
   {
     "id": "C015",
@@ -222,7 +250,9 @@
     "image_url": "/coast/C015.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C015.svg"
+    "image_source_url": "/coast/C015.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C016",
@@ -237,7 +267,9 @@
     "image_url": "/coast/C016.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C016.svg"
+    "image_source_url": "/coast/C016.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C017",
@@ -252,7 +284,9 @@
     "image_url": "/coast/C017.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C017.svg"
+    "image_source_url": "/coast/C017.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C018",
@@ -267,7 +301,9 @@
     "image_url": "/coast/C018.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C018.svg"
+    "image_source_url": "/coast/C018.svg",
+    "caution": "항만 작업 방해 금지",
+    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020343"
   },
   {
     "id": "C019",
@@ -282,7 +318,9 @@
     "image_url": "/coast/C019.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C019.svg"
+    "image_source_url": "/coast/C019.svg",
+    "caution": "통제 구간·유적 진입 금지",
+    "official_url": "https://m.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500378&menuId=DOM_000001718002000000"
   },
   {
     "id": "C020",
@@ -297,7 +335,9 @@
     "image_url": "/coast/C020.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C020.svg"
+    "image_source_url": "/coast/C020.svg",
+    "caution": "여객선 — 출발 항구(운진항·송악산항) 확인, 신분증",
+    "official_url": "http://www.maradoferry.co.kr/"
   },
   {
     "id": "C021",
@@ -312,7 +352,9 @@
     "image_url": "/coast/C021.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C021.svg"
+    "image_source_url": "/coast/C021.svg",
+    "caution": null,
+    "official_url": null
   },
   {
     "id": "C022",
@@ -327,6 +369,8 @@
     "image_url": "/coast/C022.svg",
     "image_credit": "직접 그린 그림",
     "image_license": "CC0",
-    "image_source_url": "/coast/C022.svg"
+    "image_source_url": "/coast/C022.svg",
+    "caution": "통제 구간 우회 금지",
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500388&menuId=DOM_000001718008000000"
   }
 ]

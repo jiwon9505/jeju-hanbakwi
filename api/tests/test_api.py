@@ -50,7 +50,7 @@ def test_coast_spots_all(client):
     assert [s["id"] for s in body["items"]] == ["C001", "C002", "C004", "C005", "C010"]
     assert set(body["items"][0]) == {
         "id", "name", "kind", "region", "area", "lat", "lng", "overview", "kid_tip",
-        "image_url", "image_credit", "image_license", "image_source_url",
+        "image_url", "image_credit", "image_license", "image_source_url", "caution", "official_url",
     }
 
 
@@ -78,6 +78,14 @@ def test_coast_spot_detail_and_404(client):
     missing = client.get("/coast-spots/C999")
     assert missing.status_code == 404
     assert "detail" in missing.json()
+
+
+def test_coast_spot_reference_caution_and_link(client):
+    # 참고자료에 같은 곳이 있으면 주의 · 공식 링크가 내려가고, 없으면 null 로 내려갑니다.
+    ihoteu = client.get("/coast-spots/C001").json()
+    assert ihoteu["caution"] and ihoteu["official_url"].startswith("https://")
+    yongduam = client.get("/coast-spots/C002").json()
+    assert yongduam["caution"] is None and yongduam["official_url"] is None
 
 
 # ---------------------------------------------------------------- 마을어장 생물 조사 요약
