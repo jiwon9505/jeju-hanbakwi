@@ -74,6 +74,19 @@ SpotPhoto? photoFor(String nameKo, List<CoastSpot> list) {
   return null;
 }
 
+/// 해안 명소 AI 실사화 이미지 — 앱에 함께 넣은 파일 경로와 만든 도구(출처 줄에 그대로).
+typedef AiPhoto = ({String asset, String tool});
+
+/// 명소의 AI 실사화 이미지를 찾습니다(웹 aiPhotoFor). 표에 없거나 서버 자료가 없으면 null — 원래 사진 · 그림을 보여 줘요.
+AiPhoto? aiPhotoFor(String nameKo, List<CoastSpot> list, Map<String, String> table) {
+  for (final s in list) {
+    if (s.name != nameKo) continue;
+    final tool = table[s.id]?.trim() ?? '';
+    return tool.isEmpty ? null : (asset: 'assets/real_coast/${s.id}.jpg', tool: tool);
+  }
+  return null;
+}
+
 /// 서버가 알려 준 그림 주소를 앱에서 열 곳으로 바꿉니다.
 /// `/coast/C001.svg` 처럼 `/` 로 시작하는 웹 그림은 앱에 함께 넣은 assets/coast/ 에서 읽습니다
 /// (웹 서버를 켜지 않아도 그림이 나오게). `https://…` 는 그대로 인터넷에서 받습니다.

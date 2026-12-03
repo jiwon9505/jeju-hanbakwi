@@ -12,7 +12,8 @@
 //   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 그림
 //   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
 //   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+//   app/assets/real_coast/*.jpg        해안 명소 AI 실사화 이미지(웹 public/real/coast, 있을 때만)
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -82,6 +83,7 @@ const content = {
   contacts: data.CONTACTS,
   haenyeoImoLine: data.HAENYEO_IMO_LINE,
   haenyeoImoVoice: data.HAENYEO_IMO_VOICE,
+  aiCoastPhotos: data.AI_COAST_PHOTOS,
   kidPlaces: nearby.KID_PLACES,
   nearby: nearby.NEARBY,
   kidKindText: nearby.KID_KIND_TEXT,
@@ -164,5 +166,11 @@ mkdirSync(join(OUT, "nav"), { recursive: true });
 const nav = readdirSync(join(WEB, "public", "nav")).filter((f) => f.endsWith(".svg"));
 for (const f of nav) copyFileSync(join(WEB, "public", "nav", f), join(OUT, "nav", f));
 
+// ---------- 6) 해안 명소 AI 실사화 이미지 복사(사람이 만들어 넣은 것만 — docs/coast-ai-images.md) ----------
+const REAL = join(WEB, "public", "real", "coast");
+mkdirSync(join(OUT, "real_coast"), { recursive: true });
+const real = existsSync(REAL) ? readdirSync(REAL).filter((f) => f.endsWith(".jpg")) : [];
+for (const f of real) copyFileSync(join(REAL, f), join(OUT, "real_coast", f));
+
 rmSync(BUILD, { recursive: true, force: true });
-console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장을 app/assets 에 만들었습니다.`);
+console.log(`content.json, 그림 ${Object.keys(art).length}장, 해안 그림 ${coast.length}장, 메뉴 그림 ${nav.length}장, AI 실사화 이미지 ${real.length}장을 app/assets 에 만들었습니다.`);

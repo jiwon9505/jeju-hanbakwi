@@ -8,6 +8,7 @@ import '../../models/lang.dart';
 import '../../theme.dart';
 import '../../widgets/jeju_map.dart';
 import '../../widgets/kid_ui.dart';
+import '../../widgets/ai_spot_photo.dart';
 import '../../widgets/spot_photo.dart';
 
 class CoastTab extends StatefulWidget {
@@ -172,12 +173,17 @@ class _SpotDetail extends StatelessWidget {
         const SizedBox(height: 10),
         ListenableBuilder(
           listenable: coast,
-          builder: (context, _) => SpotPhotoView(
-            status: coast.status,
-            photo: photoFor(spot.name.ko, coast.value ?? const []),
-            t: t,
-            onRetry: coast.load,
-          ),
+          builder: (context, _) {
+            // AI 실사화 이미지가 있는 명소는 차분한 액자 카드로, 없으면 원래 사진 · 그림
+            final ai = aiPhotoFor(spot.name.ko, coast.value ?? const [], c.aiCoastPhotos);
+            if (ai != null) return AiSpotPhotoView(photo: ai, t: t);
+            return SpotPhotoView(
+              status: coast.status,
+              photo: photoFor(spot.name.ko, coast.value ?? const []),
+              t: t,
+              onRetry: coast.load,
+            );
+          },
         ),
         const SizedBox(height: 10),
         Text(spot.overview.of(lang), style: const TextStyle(fontSize: 17, height: 1.5)),

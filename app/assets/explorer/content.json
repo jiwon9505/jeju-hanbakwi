@@ -205,7 +205,11 @@
    "musicLabel": "배경음악",
    "musicOn": "배경음악 켜기",
    "musicOff": "배경음악 끄기",
-   "sec1Note": "151곳은 이 서비스가 모은 제주 해안 데이터를 동 · 서 · 남 · 북 네 탐험 권역으로 나눈 수예요. 참고자료의 권역 구분(동부 · 서부 · 서남부 · 남부 · 제주시 북부/원거리)과는 나누는 방법이 달라요."
+   "sec1Note": "151곳은 이 서비스가 모은 제주 해안 데이터를 동 · 서 · 남 · 북 네 탐험 권역으로 나눈 수예요. 참고자료의 권역 구분(동부 · 서부 · 서남부 · 남부 · 제주시 북부/원거리)과는 나누는 방법이 달라요.",
+   "aiPhotoBadge": "AI 생성 이미지",
+   "aiPhotoNote": "실제 풍경과 다를 수 있어요",
+   "aiPhotoSource": "출처",
+   "aiPhotoMade": "명소 이름으로 만든 AI 실사화(근사) 이미지"
   },
   "en": {
    "brand": "Little Explorers",
@@ -393,7 +397,11 @@
    "musicLabel": "Background music",
    "musicOn": "Turn music on",
    "musicOff": "Turn music off",
-   "sec1Note": "The 151 spots come from this service’s Jeju coast data, grouped into four exploration areas (east, west, south, north). Reference materials may group areas differently (east, west, southwest, south, north Jeju City / remote)."
+   "sec1Note": "The 151 spots come from this service’s Jeju coast data, grouped into four exploration areas (east, west, south, north). Reference materials may group areas differently (east, west, southwest, south, north Jeju City / remote).",
+   "aiPhotoBadge": "AI-generated image",
+   "aiPhotoNote": "It may look different from the real place",
+   "aiPhotoSource": "Source",
+   "aiPhotoMade": "AI photorealistic (approximate) image made from the spot name"
   },
   "ja": {
    "brand": "ちびっこ探検隊",
@@ -581,7 +589,11 @@
    "musicLabel": "BGM",
    "musicOn": "BGMをつける",
    "musicOff": "BGMを消す",
-   "sec1Note": "151か所は、このサービスの済州海岸データを東・西・南・北の4つの探検エリアに分けた数です。参考資料のエリア区分（東部・西部・南西部・南部・済州市北部／遠距離）とは分け方が違います。"
+   "sec1Note": "151か所は、このサービスの済州海岸データを東・西・南・北の4つの探検エリアに分けた数です。参考資料のエリア区分（東部・西部・南西部・南部・済州市北部／遠距離）とは分け方が違います。",
+   "aiPhotoBadge": "AI生成画像",
+   "aiPhotoNote": "実際の景色とちがうことがあります",
+   "aiPhotoSource": "出典",
+   "aiPhotoMade": "名所の名前からAIで作った実写風（近似）画像"
   },
   "zh": {
    "brand": "小小探險隊",
@@ -769,7 +781,11 @@
    "musicLabel": "背景音樂",
    "musicOn": "開啟背景音樂",
    "musicOff": "關閉背景音樂",
-   "sec1Note": "151處是本服務的濟州海岸資料，依東、西、南、北四個探險區域分類的數量。與參考資料的區域劃分（東部、西部、西南部、南部、濟州市北部／遠距離）分法不同。"
+   "sec1Note": "151處是本服務的濟州海岸資料，依東、西、南、北四個探險區域分類的數量。與參考資料的區域劃分（東部、西部、西南部、南部、濟州市北部／遠距離）分法不同。",
+   "aiPhotoBadge": "AI生成圖片",
+   "aiPhotoNote": "可能與實際景色不同",
+   "aiPhotoSource": "出處",
+   "aiPhotoMade": "依景點名稱以AI製作的寫實風（近似）圖片"
   }
  },
  "regionOrder": [
@@ -3536,5 +3552,6 @@
    "ja": "チュジャ島",
    "zh": "楸子島"
   }
- }
+ },
+ "aiCoastPhotos": {}
 }

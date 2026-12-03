@@ -67,6 +67,14 @@ void main() {
       expect(imageSource('/coast/C010.svg'), (isAsset: true, path: 'assets/coast/C010.svg'));
       expect(imageSource('https://upload.wikimedia.org/a.jpg').isAsset, isFalse);
     });
+
+    test('AI 실사화 이미지는 표에 있는 명소만, 번호로 앱 파일 경로를 만듦', () {
+      const udo = CoastSpot(id: 'C005', name: '우도');
+      expect(aiPhotoFor('우도', [udo], {'C005': 'Google Gemini'}), (asset: 'assets/real_coast/C005.jpg', tool: 'Google Gemini'));
+      expect(aiPhotoFor('우도', [udo], {}), isNull);
+      expect(aiPhotoFor('우도', [udo], {'C005': ' '}), isNull);
+      expect(aiPhotoFor('우도', [], {'C005': 'Google Gemini'}), isNull);
+    });
   });
 
   group('바닷속 친구 계산', () {
