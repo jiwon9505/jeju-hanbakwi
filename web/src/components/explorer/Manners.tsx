@@ -114,30 +114,14 @@ export function Manners({ t }: { t: UiText }) {
               </li>
             ))}
           </ul>
-          {/* 추측 금지 원칙: 배편 · 날씨 · 운영은 적지 않고, 가장 자주 쓰는 공식 링크 셋을 큰 단추로 바로 */}
-          <div className="mt-5 rounded-2xl border-2 border-kid-ink bg-white px-4 py-3.5">
-            <p className="text-base">🙅 {t.noGuess}</p>
-            <p className="mt-2 text-sm text-kid-ink/70">{t.mainLinks}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {([
-                [REF_LINKS.visitjeju, t.visitjeju],
-                [REF_LINKS.seaWeather, t.kma],
-                [REF_LINKS.ferryStatus, t.ferry],
-              ] as const).map(([href, label]) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-[2.5px] border-kid-ink bg-kid-orange px-4 py-2 text-base text-white no-underline shadow-pop">
-                  {label}
-                  <ExternalLink size={16} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div id="official" className="min-w-0 flex-[1_1_420px] scroll-mt-4">
           <h3 className="font-display text-[28px]">{t.officialTitle}</h3>
-          <p className="mt-2.5 text-base leading-relaxed text-kid-ink/80">{t.officialNote}</p>
+          {/* 추측 금지 원칙: 배편 · 날씨 · 운영은 이 페이지에 적지 않고 아래 공식 링크로만 */}
+          <p className="mt-2.5 rounded-2xl border-2 border-kid-ink bg-white px-4 py-3 text-base leading-relaxed">🙅 {t.noGuess}</p>
           <div className="mt-[18px] grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5">
-            {OFFICIAL_LINKS.map((link) => {
+            {OFFICIAL_LINKS.map((link, i) => {
               const title = t[link.id];
               const desc = t[`${link.id}D` as keyof UiText];
               const body = (
@@ -156,7 +140,7 @@ export function Manners({ t }: { t: UiText }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 flex-col gap-1 rounded-[14px] border-2 border-kid-ink bg-white px-4 py-3.5 text-kid-ink no-underline shadow-pop"
+                  className={`flex min-h-12 flex-col gap-1 rounded-[14px] border-2 border-kid-ink px-4 py-3.5 text-kid-ink no-underline shadow-pop ${i < 3 ? "bg-kid-coral-light" : "bg-white"}`}
                 >
                   {body}
                 </a>

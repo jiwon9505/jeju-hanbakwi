@@ -295,8 +295,11 @@ describe("구성 5 — 바다에서 피할 것 · 추측 금지", () => {
   it("제목은 '바다에서 피할 것', 추측 금지 문구와 단추 이름이 4개 언어로 있다", () => {
     expect(UI_TEXT.ko.sec3Title).toBe("바다에서 피할 것");
     expect(UI_TEXT.ko.noGuess).toContain("추측하지 않아요");
+    // 추측 금지 안내는 '가기 전에 공식 안내 확인' 한곳에만(겹치던 안내 문구 · 단추 제목은 지움)
+    expect(Object.keys(UI_TEXT.ko)).not.toContain("officialNote");
+    expect(Object.keys(UI_TEXT.ko)).not.toContain("mainLinks");
     for (const lang of ["ko", "en", "ja", "zh"] as const)
-      for (const k of ["noGuess", "mainLinks", "visitjeju", "kma", "ferry"] as const) expect(UI_TEXT[lang][k]).toBeTruthy();
+      for (const k of ["noGuess", "visitjeju", "kma", "ferry"] as const) expect(UI_TEXT[lang][k]).toBeTruthy();
   });
 });
 
