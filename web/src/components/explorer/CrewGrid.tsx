@@ -1,6 +1,6 @@
 "use client";
 
-// 크루 카드 네 장. 누르면 브라우저 음성으로 "나는 ○○야!" 하고 제주어 인사를 읽어 줍니다(크루마다 다른 귀여운 목소리).
+// 크루 카드 네 장. 누르면 녹음한 명랑한 목소리(없으면 브라우저 음성)로 "나는 ○○야!" 하고 제주어 인사를 읽어 줍니다(크루마다 다른 귀여운 목소리).
 import { useEffect, useState } from "react";
 import { Volume2 } from "lucide-react";
 import { CrewCharacter } from "./Characters";
@@ -9,6 +9,7 @@ import { CREW_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { CrewId, Lang } from "@/lib/explorer-types";
 import { introLine } from "@/lib/explorer";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
+import { CREW_CLIPS, playClip, stopClip } from "@/lib/voice-clip";
 
 const CARD_STYLE: Record<CrewId, string> = {
   tewagi: "bg-kid-yellow -rotate-2",
@@ -23,13 +24,18 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
   const [pump, setPump] = useState<{ id: CrewId; n: number } | null>(null);
 
   // 화면을 떠나면 말하던 것을 멈춥니다.
-  useEffect(() => stopSpeaking, []);
+  useEffect(() => () => {
+    stopSpeaking();
+    stopClip();
+  }, []);
 
   function greet(id: CrewId) {
     setPump((p) => ({ id, n: (p?.n ?? 0) + 1 }));
     const voice = CREW_SPEECH[id];
-    const started = speakKorean(introLine(voice.name, voice.text), voice, () => setSpeaking(null));
-    setSpeaking(started ? id : null);
+    const done = () => setSpeaking(null);
+    // 녹음한 크루 목소리로, 못 틀면 브라우저 음성으로
+    setSpeaking(id);
+    playClip(CREW_CLIPS[id], done, () => setSpeaking(speakKorean(introLine(voice.name, voice.text), voice, done) ? id : null));
   }
 
   return (

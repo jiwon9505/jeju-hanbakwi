@@ -3,7 +3,7 @@
 // 파일을 못 틀면(오래된 브라우저 · 파일 없음) 원래처럼 브라우저 음성으로 읽어요 — 화면이 조용히 죽지 않게.
 import { BADANG_VOICE } from "./explorer-data";
 import { SPEECH_LANG } from "./explorer";
-import type { Lang } from "./explorer-types";
+import type { CrewId, Lang } from "./explorer-types";
 import { speakText } from "./speech";
 
 const DIR = "/voice/badang";
@@ -23,6 +23,17 @@ export const WORD_CLIPS: Record<string, string> = {
   구쟁기: `${DIR}/word-gujaengi.mp3`,
   물질: `${DIR}/word-muljil.mp3`,
 };
+
+/** 크루 자기소개("나는 ○○야! …") — 명랑하게(1.08배 · 음높이 1.12). 크루 인사는 한국어라 어느 언어 화면에서든 */
+export const CREW_CLIPS: Record<CrewId, string> = {
+  tewagi: "/voice/crew/tewagi.mp3",
+  gujaengi: "/voice/crew/gujaengi.mp3",
+  sumbi: "/voice/crew/sumbi.mp3",
+  sungsungi: "/voice/crew/sungsungi.mp3",
+};
+
+/** 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리(음높이 0.86 · 떨림) */
+export const IMO_CLIP = "/voice/imo/line.mp3";
 
 let current: HTMLAudioElement | null = null;
 
