@@ -1,6 +1,6 @@
 // 핵심 구성 2 — 오늘의 바다 낱말 카드 네 장(장소 · 낱말 · 읽는 법 · 뜻).
 // 해녀 삼춘 이야기와 그림 영상은 카드 아래 한 곳(HaenyeoStories)에 모았습니다.
-// 🔊 단추를 누르면 낱말을 귀여운 목소리(브라우저 음성, WORD_VOICE)로 읽고, 큰 낱말이 통 튀어요(crew-pump).
+// 🔊 단추를 누르면 바당이가 녹음한 낱말 소리(lib/voice-clip, 없으면 브라우저 음성 WORD_VOICE)로 읽고, 큰 낱말이 통 튀어요(crew-pump).
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ import { JEJUEO_LINKS, WORD_VOICE, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
+import { playClip, stopClip, WORD_CLIPS } from "@/lib/voice-clip";
 
 export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
   const [speaking, setSpeaking] = useState<string | null>(null);
@@ -19,12 +20,20 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
   const [pump, setPump] = useState<{ word: string; n: number } | null>(null);
 
   // 화면을 떠나면 읽던 소리를 멈춥니다.
-  useEffect(() => stopSpeaking, []);
+  useEffect(() => () => {
+    stopSpeaking();
+    stopClip();
+  }, []);
 
   function say(word: string) {
     setPump((p) => ({ word, n: (p?.n ?? 0) + 1 }));
-    const started = speakKorean(word, WORD_VOICE, () => setSpeaking(null));
-    setSpeaking(started ? word : null);
+    const done = () => setSpeaking(null);
+    const tts = () => setSpeaking(speakKorean(word, WORD_VOICE, done) ? word : null);
+    // 바당이가 녹음한 낱말이 있으면 그 소리로, 못 틀면 브라우저 음성으로
+    const clip = WORD_CLIPS[word];
+    if (!clip) return tts();
+    setSpeaking(word);
+    playClip(clip, done, tts);
   }
 
   return (

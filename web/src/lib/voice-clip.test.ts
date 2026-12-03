@@ -1,0 +1,13 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { WORDS } from "./explorer-data";
+import { BADANG_CLIPS, WORD_CLIPS } from "./voice-clip";
+
+describe("바당이 녹음", () => {
+  it("인사 세 개와 낱말 카드 네 개의 녹음 파일이 public 에 있다", () => {
+    for (const src of [...Object.values(BADANG_CLIPS), ...Object.values(WORD_CLIPS)]) expect(existsSync(`public${src}`)).toBe(true);
+  });
+  it("오늘의 바다 낱말 카드의 낱말마다 녹음이 있다", () => {
+    for (const w of new Set(WORDS.map((x) => x.word))) expect(WORD_CLIPS[w]).toBeDefined();
+  });
+});

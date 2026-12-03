@@ -7,10 +7,8 @@ import { Volume2 } from "lucide-react";
 import { IntroBoat } from "./IntroBoat";
 import { IntroSky } from "./IntroSky";
 import { LangSwitch } from "./LangSwitch";
-import { BADANG_VOICE } from "@/lib/explorer-data";
-import { SPEECH_LANG } from "@/lib/explorer";
 import type { UiText } from "@/lib/explorer-i18n";
-import { speakText } from "@/lib/speech";
+import { badangSay } from "@/lib/voice-clip";
 import type { Lang } from "@/lib/explorer-types";
 
 type Props = {
@@ -62,7 +60,7 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
               서버 그림과 같도록 늘 그리고, 음성이 없는 브라우저에서는 눌러도 조용히 지나가요. */}
           <button
             type="button"
-            onClick={() => speakText(t.introHello, SPEECH_LANG[lang], BADANG_VOICE, () => {})}
+            onClick={() => badangSay("hello", t.introHello, lang)}
             aria-label={t.introListen}
             className="ml-2 inline-flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
           >

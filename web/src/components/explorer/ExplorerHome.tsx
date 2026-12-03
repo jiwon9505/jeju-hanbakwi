@@ -19,10 +19,10 @@ import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
-import { BADANG_VOICE } from "@/lib/explorer-data";
 import { NavIcon } from "./NavIcon";
-import { htmlLang, SPEECH_LANG } from "@/lib/explorer";
-import { speakText, warmUpVoices } from "@/lib/speech";
+import { htmlLang } from "@/lib/explorer";
+import { warmUpVoices } from "@/lib/speech";
+import { badangSay } from "@/lib/voice-clip";
 import { UI_TEXT } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -43,7 +43,7 @@ export function ExplorerHome() {
 
   function startExploring() {
     music.playIfWanted(); // 누르는 순간이어야 브라우저가 소리를 허락합니다
-    speakText(t.introGo, SPEECH_LANG[lang], BADANG_VOICE, () => {}); // 바당이: "좋아, 날 따라와!"
+    badangSay("go", t.introGo, lang); // 바당이: "좋아, 날 따라와!" (한국어는 녹음)
     intro.start();
   }
 

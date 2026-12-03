@@ -1,0 +1,55 @@
+// 바당이 녹음 소리. 브라우저 음성(TTS)은 표준어 억양이라, 한국어 화면에서는 사용자가 녹음한 바당이 목소리를 틀어요.
+// 녹음은 docs/voice-script.md 의 글과 같고, 조금 빠르고 높게(귀엽게) 다듬었어요.
+// 파일을 못 틀면(오래된 브라우저 · 파일 없음) 원래처럼 브라우저 음성으로 읽어요 — 화면이 조용히 죽지 않게.
+import { BADANG_VOICE } from "./explorer-data";
+import { SPEECH_LANG } from "./explorer";
+import type { Lang } from "./explorer-types";
+import { speakText } from "./speech";
+
+const DIR = "/voice/badang";
+
+/** 바당이 인사: 시작 화면 🔊 · '탐험 시작' · 맨 끝 마무리 인사 */
+export const BADANG_CLIPS = {
+  hello: `${DIR}/hello.mp3`,
+  go: `${DIR}/go.mp3`,
+  bye: `${DIR}/bye.mp3`,
+} as const;
+export type BadangClip = keyof typeof BADANG_CLIPS;
+
+/** 오늘의 바다 낱말 카드 🔊 — 낱말은 번역하지 않으니 어느 언어 화면에서든 녹음을 틀어요 */
+export const WORD_CLIPS: Record<string, string> = {
+  불턱: `${DIR}/word-bulteok.mp3`,
+  테왁: `${DIR}/word-tewak.mp3`,
+  구쟁기: `${DIR}/word-gujaengi.mp3`,
+  물질: `${DIR}/word-muljil.mp3`,
+};
+
+let current: HTMLAudioElement | null = null;
+
+/** 녹음을 틀어요. 틀지 못하면 onFail 을 불러요(브라우저 음성으로 대신 읽게). */
+export function playClip(src: string, onEnd: () => void, onFail: () => void): void {
+  stopClip();
+  if (typeof Audio === "undefined") return onFail();
+  const audio = new Audio(src);
+  current = audio;
+  audio.onended = () => {
+    if (current === audio) current = null;
+    onEnd();
+  };
+  audio.play().catch(() => {
+    if (current === audio) current = null;
+    onFail();
+  });
+}
+
+export function stopClip(): void {
+  current?.pause();
+  current = null;
+}
+
+/** 바당이가 말해요: 한국어 화면은 녹음, 다른 언어는 그 언어 브라우저 음성 */
+export function badangSay(clip: BadangClip, text: string, lang: Lang): void {
+  const tts = () => speakText(text, SPEECH_LANG[lang], BADANG_VOICE, () => {});
+  if (lang === "ko") playClip(BADANG_CLIPS[clip], () => {}, tts);
+  else tts();
+}

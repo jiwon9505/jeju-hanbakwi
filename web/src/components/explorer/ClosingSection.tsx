@@ -4,11 +4,10 @@
 import { Phone, Volume2 } from "lucide-react";
 import { IntroKid } from "./IntroKid";
 import { KidFoodTip } from "./KidFoodTip";
-import { BADANG_VOICE, CONTACTS } from "@/lib/explorer-data";
-import { SPEECH_LANG } from "@/lib/explorer";
+import { CONTACTS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
-import { speakText } from "@/lib/speech";
+import { badangSay } from "@/lib/voice-clip";
 
 export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
   return (
@@ -21,7 +20,7 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
             {t.byeHello}
             <button
               type="button"
-              onClick={() => speakText(t.byeHello, SPEECH_LANG[lang], BADANG_VOICE, () => {})}
+              onClick={() => badangSay("bye", t.byeHello, lang)}
               aria-label={t.introListen}
               className="ml-2 inline-flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
             >
