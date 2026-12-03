@@ -57,7 +57,7 @@ export default function HomePage() {
             <Sparkles size={20} className="text-primary" aria-hidden="true" />
             AI에게 일정 맡기기
           </h2>
-          <p className="text-sm text-muted">누구와, 며칠 가는지만 알려 주세요. 날씨까지 고려해 일정을 짜 드려요.</p>
+          <p className="text-sm text-muted">아이 나이와 며칠 가는지만 알려 주세요. 날씨까지 고려해 일정을 짜 드려요.</p>
         </div>
         <Link href="/planner" className={btnPrimary}>
           일정 짜러 가기
