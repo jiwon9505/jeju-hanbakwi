@@ -8,6 +8,7 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { UpcycleBackdrop } from "./UpcycleBackdrop";
 import { checklistProgress } from "@/lib/beach-game";
+import { checklistSound, playChime, playClap, SPARKLE } from "@/lib/chime";
 import { PLOGGING_LINKS, REF_LINKS, REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
@@ -17,6 +18,18 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
   const rules = [t.plogRule1, t.plogRule2, t.plogRule3, t.plogRule4, t.plogRule5, t.plogRule6, t.plogRule7];
   const [checked, setChecked] = useState<boolean[]>(() => rules.map(() => false));
   const progress = checklistProgress(t.plogProgress, checked);
+
+  // 소리는 누르는 순간(이벤트) 안에서 내야 브라우저가 허락해요. 끌 때는 조용히.
+  function toggle(i: number) {
+    const next = checked.map((v, j) => (j === i ? !v : v));
+    const sound = checklistSound(checked, next);
+    if (sound === "tick") playChime(SPARKLE, 0.14);
+    if (sound === "done") {
+      playClap();
+      playChime();
+    }
+    setChecked(next);
+  }
 
   return (
     <div className="relative isolate mx-auto mt-8 max-w-[900px] overflow-hidden rounded-card border-[2.5px] border-kid-ink bg-white p-5 shadow-pop-lg sm:p-6">
@@ -71,7 +84,7 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
               <input
                 type="checkbox"
                 checked={checked[i]}
-                onChange={() => setChecked((c) => c.map((v, j) => (j === i ? !v : v)))}
+                onChange={() => toggle(i)}
                 className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-kid-orange)]"
               />
               <span className={checked[i] ? "text-kid-ink/60 line-through" : ""}>{r}</span>

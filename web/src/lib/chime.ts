@@ -77,3 +77,71 @@ export function playBoing(volume = 0.16): void {
     // Web Audio 를 못 쓰는 브라우저: 소리 없이 화면만
   }
 }
+
+/** 띠리링 — 미션 칸 하나를 채웠을 때. 솔 · 시 · 레 · 높은 솔로 빠르게 올라가는 신나는 소리 */
+export const SPARKLE: ChimeNote[] = [
+  { midi: 79, at: 0, len: 0.12 },
+  { midi: 83, at: 0.06, len: 0.12 },
+  { midi: 86, at: 0.12, len: 0.12 },
+  { midi: 91, at: 0.18, len: 0.3 },
+];
+
+/** 체크리스트 칸이 바뀔 때 낼 소리: 끈 칸은 조용히, 켠 칸은 띠리링, 마지막 칸까지 채우면 박수 */
+export function checklistSound(before: boolean[], after: boolean[]): "none" | "tick" | "done" {
+  const count = (a: boolean[]) => a.filter(Boolean).length;
+  if (count(after) <= count(before)) return "none";
+  return after.length > 0 && after.every(Boolean) ? "done" : "tick";
+}
+
+export type ClapBurst = { at: number; len: number; gain: number };
+
+/**
+ * 박수 — '짝짝 짝짝짝' 리듬을 세 번. 손뼉 하나는 아주 짧은 잡음(노이즈) 터짐이고,
+ * 여러 사람이 치는 것처럼 조금씩 어긋난 터짐 3개를 겹쳐요. 같은 값이 나오게 무작위는 쓰지 않아요.
+ */
+export function clapBursts(rounds = 3): ClapBurst[] {
+  const beat = [0, 0.16, 0.42, 0.56, 0.7]; // 짝짝 (쉬고) 짝짝짝
+  const roundLen = 0.95;
+  const people = [0, 0.011, 0.023]; // 사람마다 살짝 늦게
+  const out: ClapBurst[] = [];
+  for (let r = 0; r < rounds; r++) {
+    for (const b of beat) {
+      for (const [k, d] of people.entries()) {
+        out.push({ at: r * roundLen + b + d, len: 0.08, gain: 1 - k * 0.25 });
+      }
+    }
+  }
+  return out;
+}
+
+let noise: AudioBuffer | null = null;
+
+/** 박수 소리. 소리를 못 내는 브라우저에서는 조용히 넘어가요. */
+export function playClap(volume = 0.35): void {
+  try {
+    ctx ??= new AudioContext();
+    void ctx.resume();
+    if (!noise) {
+      noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.1), ctx.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const t0 = ctx.currentTime + 0.02;
+    for (const c of clapBursts()) {
+      const src = ctx.createBufferSource();
+      const band = ctx.createBiquadFilter(); // 손뼉 소리 높이대(1~2kHz)만 남겨요
+      const gain = ctx.createGain();
+      src.buffer = noise;
+      band.type = "bandpass";
+      band.frequency.value = 1400;
+      band.Q.value = 0.8;
+      gain.gain.setValueAtTime(volume * c.gain, t0 + c.at);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + c.at + c.len);
+      src.connect(band).connect(gain).connect(ctx.destination);
+      src.start(t0 + c.at);
+      src.stop(t0 + c.at + c.len + 0.02);
+    }
+  } catch {
+    // Web Audio 를 못 쓰는 브라우저: 소리 없이 화면만
+  }
+}
