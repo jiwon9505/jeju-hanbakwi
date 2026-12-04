@@ -26,7 +26,7 @@ class MannersTab extends StatelessWidget {
     final t = c.ui(lang);
     final rules = [
       (title: t['r1'], desc: t['r1d'], bg: KidColors.coralLight, star: KidColors.orange, tilt: -0.2),
-      (title: t['r2'], desc: t['r2d'], bg: KidColors.mintLight, star: KidColors.yellow, tilt: 0.1),
+      (title: t['r2'], desc: t['safeFarm'], bg: KidColors.mintLight, star: KidColors.yellow, tilt: 0.1),
       (title: t['r3'], desc: t['r3d'], bg: KidColors.limeLight, star: KidColors.blue, tilt: -0.1),
     ];
     return TabPage(

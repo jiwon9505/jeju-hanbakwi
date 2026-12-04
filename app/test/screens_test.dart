@@ -186,6 +186,9 @@ void main() {
     expect(speaker.spoken.last, content.haenyeoImoLine);
     expect(speaker.voices.last.gender, VoiceGender.female);
     expect(speaker.voices.last.pitch, lessThan(1));
+    // 마을어장 카드는 웹처럼 safeFarm 설명(없는 열쇠 'r2d' 가 그대로 보이면 안 돼요)
+    await scrollTo(tester, find.text(content.ui(Lang.ko)['safeFarm']));
+    expect(find.text('r2d'), findsNothing);
     await scrollTo(tester, find.text('기상청 바다날씨'));
 
     // 맨 끝 마무리: 바당이 손하트 인사 듣기, 연락처(여행 정리는 웹에서 빠짐)
