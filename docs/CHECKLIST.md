@@ -483,3 +483,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 마무리 인사만 사용자가 준 새 녹음으로 교체(다른 바당이 녹음은 그대로). 앞 쉼 자르기 · 1.15배 빠르게 · 1.08배 높게 · 소리 크기를 hello 에 맞춰 `bye.wav`(4.8초, WAV — ffmpeg 가 없어 MP3 못 만듦). 웹 `voice-clip.ts` 는 `bye.wav` 를 쓰고 `OUTDATED_CLIPS` 를 비움, 앱 `badangClip` 은 한국어면 `voice/badang/bye.wav`. 옛 `bye.mp3` 는 웹 · 앱에서 지움. `export_web_content.mjs` 가 `.wav` 도 복사 | ✅ 웹 vitest 158 · lint · tsc, 앱 flutter analyze(새 경고 없음) · flutter test 95 | ✅ 웹 개발 서버(3000)에서 마무리 🔊 누르면 `/voice/badang/bye.wav` 를 틂(길이 4.81초). ⏳ 귀로 듣고 다른 바당이와 목소리가 맞는지 · 앱 기기에서 재생 — 사용자 확인 필요. ⏳ 배포는 예약 작업(2026-12-05)으로 |
 | 크루 구쟁이 자기소개를 사용자가 준 새 녹음으로 교체(`voice/crew/gujaengi.wav`, 3.3초, 받은 그대로 — 다른 크루 녹음과 같은 방식). 코드 변경 없음 | ✅ vitest 녹음 파일 있음 검사 통과 | ✅ 웹 3000 에서 홈 크루 구쟁이를 누르면 새 `gujaengi.wav`(3.34초)를 틂. ⏳ 귀로 듣기 · 앱 기기 재생은 사용자 확인 필요 |
 | 앱 '바다에서 피할 것' 다시 확인: 구름 말풍선 글 가운데 정렬(0a47711)이 로컬 빌드에서 구름 안에 들어감. 같은 칸 마을어장 카드에 없는 열쇠 `r2d` 가 그대로 보이던 것을 웹처럼 `safeFarm` 설명으로 고침(`manners_tab.dart`) | ✅ flutter test 95(화면 테스트에 'r2d' 안 보임 · safeFarm 보임 추가), analyze 새 경고 없음 | ✅ `flutter build web` + 5000 번, 360 · 400px 한국어: 말풍선 글 · 🔊 가 구름 안 가운데, 마을어장 설명 문장 표시. 배포본(kkoma-tamheomdae-app)은 아직 옛 버전이라 '봅서/예!' 로 끊기고 구름 가장자리에 붙음 → ⏳ 배포(예약 작업) 뒤 다시 확인 |
+
+## README 를 강사 README 모양에 맞춤 (2026-12-04)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 강사 저장소 README(lsy3709/jeju-hanbakwi) 순서를 따라 고침: 맨 위 구조 그림 · 폴더 표 → 제출물(번호 1 영상 · 2 PDF · 3 배포 주소 · QR · 4 pptx) → 문서 → 브랜치(내 작업 `my-jeju`, `main` · `step-*` 은 강사 샘플) → 규칙 → 튜토리얼 → 처음 실행하기 → VS Code 에서 작업하기 → 검사 → 데이터 가져오기(`fetch_fish` · `build_sea_life`) → 배포 → 내 주제로 바꾸기 → 외부 서비스 | — (문서) | ✅ README 안 상대 링크가 가리키는 파일이 모두 있음, `origin/main` · `step-7` README 가 강사 샘플(「제주 한 바퀴」)인 것 확인 / ⏳ GitHub 화면에서 목차 링크 · QR 그림 표시 |

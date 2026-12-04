@@ -3,32 +3,47 @@
 > 제주어 낱말을 풀며 떠나는 바다 탐험
 
 아이와 부모가 제주 해안의 포구 · 항 · 해변을 돌며 **해녀의 제주어 바다 낱말**(불턱 · 테왁 · 구쟁기 · 물질)을 만나고, 바다에서 지킬 약속을 배우고, 아이와 갈 일정까지 짜 보는 웹 · 앱입니다.
-웹과 앱이 같은 서버 · 같은 DB를 쓰는 구조를 따라 만든 수업용 프로젝트이고, 한국어 · English · 日本語 · 中文 네 언어로 볼 수 있어요.
+웹과 앱이 **같은 서버, 같은 DB** 를 쓰는 수업 구조([강사 샘플 「제주 한 바퀴」](https://github.com/lsy3709/jeju-hanbakwi))를 따라, 주제를 "아이와 함께하는 제주 바다 탐험"으로 바꿔 만들었어요. 한국어 · English · 日本語 · 中文 네 언어로 볼 수 있습니다.
 
-- 웹: https://kkoma-tamheomdae.vercel.app
-- 앱(Flutter 웹 빌드): https://kkoma-tamheomdae-app.vercel.app
-- 서버(API 문서): https://jeju-hanbakwi-api-rho.vercel.app/docs
+```
+[web  Next.js] ─┐                     ┌─ Supabase (PostgreSQL)
+                ├─→ [api  FastAPI] ───┼─ Gemini (바당이 챗봇)
+[app  Flutter] ─┘                     └─ 해안 명소 22곳 · 바다 친구 요약(마을어장 조사 · 수협 위판)
+
+[api/tools/fetch_fish.py · build_sea_life.py]  공공데이터 → 권역 × 계절 요약 → DB 에 넣을 SQL
+```
+
+화면(web · app)은 **서버(api)의 주소만 부르고**, DB · AI · 외부 자료는 서버만 만집니다. 자세한 설명은 [docs/architecture.md](docs/architecture.md).
+
+| 폴더 | 내용 |
+|---|---|
+| `web/` | 웹 화면 (Next.js 16, Tailwind) |
+| `app/` | 휴대폰 앱 (Flutter — 안드로이드 · 웹) — [app/README.md](app/README.md) |
+| `api/` | 서버 (FastAPI) — 주소(`routers/`) → 일(`services/`) → DB(`repo.py`) · 데이터 도구(`tools/`) · 테스트 |
+| `supabase/` | DB 만들기(`migrations/`)와 데이터(`seed_*.sql`, `*.json`) |
+| `docs/` | 문서(아래 "문서" 표) · 포트폴리오 · 소개 영상 · QR |
+| `dev/` | 내 PC에서 연습하는 Docker 로컬 DB |
 
 ## 목차
 
-1. [제출물 — 포트폴리오 · 소개 영상 · 배포 주소 · QR](#제출물) — 무엇을 만들었는지 한눈에
+1. [제출물 — 영상 · 포트폴리오 · 배포 주소](#제출물--영상--포트폴리오--배포-주소) — 무엇을 만들었는지 한눈에
 2. [무엇을 할 수 있나](#무엇을-할-수-있나) — 기능 8가지
-3. [구조](#구조) · [폴더](#폴더) — 화면은 서버만, 서버만 DB · AI 를
+3. [문서](#문서) · [브랜치](#브랜치) · [지키는 규칙](#지키는-규칙)
 4. [다시 열었을 때 — 10분 튜토리얼](#다시-열었을-때--10분-튜토리얼) — 오랜만에 열어 다시 켜기
-5. [처음 실행하기](#처음-실행하기) — 새 PC에서 처음부터
-6. [검사](#검사) · [배포](#배포) — 고친 뒤 확인하고 올리기
-7. [문서](#문서) · [지키는 규칙](#지키는-규칙) · [내 주제로 바꾸기](#내-주제로-바꾸기) · [쓰는 외부 서비스와 자료](#쓰는-외부-서비스와-자료)
+5. [처음 실행하기](#처음-실행하기) · [VS Code 에서 작업하기](#vs-code-에서-작업하기) — 새 PC에서 처음부터
+6. [검사](#검사) · [데이터 가져오기](#데이터-가져오기) · [배포](#배포) — 고친 뒤 확인하고 올리기
+7. [내 주제로 바꾸기](#내-주제로-바꾸기) · [쓰는 외부 서비스와 자료](#쓰는-외부-서비스와-자료)
 
-## 제출물
+## 제출물 — 영상 · 포트폴리오 · 배포 주소
 
-| 무엇 | 파일 · 주소 | 내용 |
+최종 프로젝트에서 내는 묶음입니다. 파일은 [docs/](docs) 폴더에 있습니다.
+
+| 번호 | 무엇 | 어디 |
 |---|---|---|
-| 포트폴리오 PPT | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) | 38쪽 — 개요 · 설계 · 기능 · 테스트 · 배포 · 한계 (학교안심 돌담체 내장) |
-| 포트폴리오 PDF | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) | 같은 내용을 A4 문서 26쪽으로 |
-| 기능 소개 영상 | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) | 2분 24초 · 소리 없음 — 실제 화면 캡처로 기능 14가지를 차례로 |
-| 시연 영상 대본 | [docs/demo-script.md](docs/demo-script.md) | 1인 3분 시연 시간표 (직접 녹화할 때) |
-
-### 배포 주소와 QR 코드
+| 1 | 기능 소개 영상 (2분 24초, 소리 없음 — 실제 화면 캡처로 기능 14가지) | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 직접 녹화할 때 대본 [docs/demo-script.md](docs/demo-script.md) |
+| 2 | 포트폴리오 (PDF, A4 26쪽) | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
+| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [QR 그림](docs/qr) |
+| 4 | 포트폴리오 pptx (38장, 학교안심 돌담체 내장) | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |
 
 휴대폰 카메라로 QR 을 비추면 바로 열립니다.
 
@@ -52,27 +67,6 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 | 바당이의 허니-팁 | 아이와 가기 좋은 제주 바다 음식과 식당(구글 지도 연결) |
 | 목소리 | 바당이 · 크루 · 해녀 이모의 녹음 목소리 (대본: [docs/voice-script.md](docs/voice-script.md)) |
 
-## 구조
-
-```
-[web  Next.js] ─┐                     ┌─ Supabase (PostgreSQL · 구글 로그인)
-                ├─→ [api  FastAPI] ───┼─ Gemini (바당이 챗봇)
-[app  Flutter] ─┘                     └─ 공공데이터 요약(마을어장 · 위판) · 해안 명소 자료
-```
-
-화면(web · app)은 **서버(api)의 주소만 부르고**, DB · AI · 외부 API는 서버만 만집니다. 자세한 설명은 [docs/architecture.md](docs/architecture.md).
-
-## 폴더
-
-| 폴더 | 내용 |
-|---|---|
-| `web/` | 웹 화면 (Next.js 16, Tailwind) |
-| `app/` | 휴대폰 앱 (Flutter) — [app/README.md](app/README.md) |
-| `api/` | 서버 (FastAPI) — 주소(`routers/`) → 일(`services/`) → DB(`repo.py`) |
-| `supabase/` | DB 만들기(`migrations/`)와 데이터(`seed_*.sql`, `*.json`) |
-| `docs/` | 설계 · API 명세 · 디자인 기준 · 배포 · 체크리스트 등 |
-| `dev/` | 내 PC에서 연습하는 Docker 로컬 DB |
-
 ## 문서
 
 | 문서 | 내용 |
@@ -92,6 +86,16 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 | [체크리스트](docs/CHECKLIST.md) | 기능마다 테스트 · 실제 실행 · 화면 확인 결과 (확인하지 못한 것은 ⏳) |
 | [일차별 진행](docs/steps.md) · [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 수업 진행과 분석 기록 |
 | [사진 출처](docs/photo-credits.md) | 사진 저작자 · 라이선스 |
+
+## 브랜치
+
+내 작업은 **`my-jeju`** 브랜치에 있습니다(배포도 이 브랜치). `main` · `step-1` ~ `step-7` 은 강사 샘플 「제주 한 바퀴」의 완성본과 일차별 상태로, 수업을 다시 따라갈 때 씁니다(쓰는 방법은 [docs/steps.md](docs/steps.md)).
+
+| 브랜치 | 무엇 |
+|---|---|
+| `my-jeju` | 꼬마 탐험대 — 이 README 가 설명하는 내 프로젝트 |
+| `main` | 강사 샘플 완성본 |
+| `step-1` ~ `step-7` | 강사 샘플의 일차별 상태 |
 
 ## 지키는 규칙
 
@@ -200,6 +204,18 @@ flutter run --dart-define-from-file=env.json
 
 앱을 켜기 전에 서버를 먼저 켜세요. 더 자세한 것은 [app/README.md](app/README.md).
 
+## VS Code 에서 작업하기
+
+1. VS Code 에서 **이 저장소 폴더 하나**를 엽니다(`파일 > 폴더 열기`). 오른쪽 아래 "권장 확장 설치"를 누릅니다.
+2. `Ctrl+Shift+P` → `Tasks: Run Task` 에서 고릅니다.
+
+| 작업 | 하는 일 |
+|---|---|
+| 웹 실행 (web · localhost:3000) | 웹 개발 서버를 띄움 (서버는 `start.cmd` 나 위 2번으로 먼저 켜 둠) |
+| 검사: 웹 (lint · 타입 · 테스트) | 고친 뒤 깨진 곳이 없는지 확인 |
+
+3. 앱은 터미널에서 실행합니다 — 크롬: `flutter run -d chrome --dart-define-from-file=env.json`, 에뮬레이터: 에뮬레이터를 먼저 켜고 `flutter run --dart-define-from-file=env.json`.
+
 ## 검사
 
 고친 뒤에는 아래가 모두 통과해야 합니다.
@@ -211,6 +227,18 @@ flutter run --dart-define-from-file=env.json
 | 앱 | `cd app && flutter analyze && flutter test` |
 
 VS Code에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "웹 실행"과 "검사: 웹"을 쓸 수 있어요.
+
+## 데이터 가져오기
+
+해안 명소 22곳은 직접 만든 자료(`supabase/coast_spots.json` → `seed_coast_spots.sql`)이고, 바다 친구 달력은 공공데이터를 받아 **권역 × 계절로 요약**해 넣습니다.
+
+```bash
+cd api
+python -m tools.fetch_fish        # 수협 위판 기록 → api/data/raw/fish.csv (FISH_API_KEY 필요)
+python -m tools.build_sea_life    # 마을어장 조사 CSV(+물고기) → supabase/sea_life_stats.json · seed_sea_life.sql
+```
+
+마을어장 조사 원본(15110779 해조류 · 15110776 저서동물)은 공공데이터포털에서 받아 `api/data/raw/` 에 두며, 원본은 git 에 올리지 않습니다. 만든 SQL 은 Supabase SQL Editor 에서 실행합니다.
 
 ## 배포
 
