@@ -70,7 +70,7 @@ export function Manners({ t }: { t: UiText }) {
         <div className="min-w-0 flex-[1_1_420px]">
           <div className="text-base text-kid-ink/70">{t.sec5Label}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-6">
-            <h2 className="max-w-[300px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
+            <h2 className="max-w-[340px] font-display text-[clamp(30px,4vw,46px)] leading-tight">{t.sec3Title}</h2>
             {/* 해녀 이모가 테왁을 들고 손을 흔들며 제주어로 "눈으로만 봅서예!" — 아래 작은 글씨는 뜻(눈으로만 감상해 주세요) */}
             {/* 🔊 단추가 들어 있어 role="img" 로 묶지 않아요. 화면 읽기는 말풍선 글과 뜻을 그대로 읽어요 */}
             <div className="flex items-end gap-3 sm:gap-8">
