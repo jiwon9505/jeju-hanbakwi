@@ -83,9 +83,14 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+/* 입력칸 안내 글(placeholder)은 따로 정해 주어야 낱말 단위로 바뀝니다('싶어/요' 방지). */
+:lang(ko)::placeholder {
+  word-break: keep-all;
+}
 :lang(ja),
 :lang(zh),
-.lang-cjk {
+.lang-cjk,
+.lang-cjk ::placeholder {
   word-break: normal;
 }
 
