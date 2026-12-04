@@ -48,6 +48,18 @@ void main() {
     expect(googleMapUrl('옥돔식당 모슬포').queryParameters['query'], '옥돔식당 모슬포');
   });
 
+  test('떠 있는 허니-팁 단추: 약속 · 안내에서 허니팁 칸이 보일 때만 숨어요', () {
+    expect(showHoneyFab(tab: 0, mannersTab: 4, tipOnScreen: true), isTrue); // 다른 탭이면 칸이 뒤에 있어도 보임
+    expect(showHoneyFab(tab: 4, mannersTab: 4, tipOnScreen: false), isTrue);
+    expect(showHoneyFab(tab: 4, mannersTab: 4, tipOnScreen: true), isFalse);
+  });
+
+  test('허니팁 칸이 화면에 보이는지: 위아래 여백 80 안으로 들어와야 보임', () {
+    expect(tipOnScreen(top: 900, bottom: 2000, screenHeight: 844), isFalse); // 아직 아래
+    expect(tipOnScreen(top: 700, bottom: 1800, screenHeight: 844), isTrue);
+    expect(tipOnScreen(top: -1500, bottom: 50, screenHeight: 844), isFalse); // 이미 위로 지나감
+  });
+
   test('노포 표시: 해가 있으면 함께, 0 이면 노포만', () {
     expect(oldShopLabel(1954, Lang.ko), '노포 · 1954년부터');
     expect(oldShopLabel(1954, Lang.en), 'Old local favorite · since 1954');

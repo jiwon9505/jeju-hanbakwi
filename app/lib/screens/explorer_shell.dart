@@ -9,7 +9,10 @@ import 'tabs/home_tab.dart';
 import 'tabs/manners_tab.dart';
 import 'tabs/sea_life_tab.dart';
 import 'tabs/words_tab.dart';
+import '../logic/explorer_logic.dart';
+import '../logic/kid_food_logic.dart';
 import '../widgets/badang_planner.dart';
+import '../widgets/kid_food_tip.dart';
 import '../widgets/lang_switch.dart';
 
 /// 탭 다섯 개를 담는 틀. 웹은 한 페이지를 내려 보며 구역을 옮기지만, 앱은 웹의 메뉴(해안 지도 · 바다 낱말 · 바닷속 친구 ·
@@ -64,8 +67,20 @@ class ExplorerShell extends StatelessWidget {
                 TickerMode(enabled: i == shell.tab, child: tab),
             ],
           ),
-          // 바당이 플래너(웹의 걸어 다니는 바당이) — 어느 탭에서든 오른쪽 아래에서 열어요
-          floatingActionButton: BadangPlannerButton(lang: lang),
+          // 오른쪽 아래: 바당이의 허니-팁!(허니팁 칸으로 데려가기) + 바당이 플래너(웹의 걸어 다니는 바당이)
+          // 위아래로 쌓아요: 옆으로 나란히 두면 영어 · 일본어 문구가 휴대폰 폭을 넘어요
+          floatingActionButton: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              // 허니팁 칸이 화면에 보이는 동안엔 숨어요(가리지 않게)
+              if (showHoneyFab(tab: shell.tab, mannersTab: ExplorerTab.manners, tipOnScreen: shell.honeyTipOnScreen)) ...[
+                HoneyTipButton(lang: lang),
+                const SizedBox(height: 8),
+              ],
+              BadangPlannerButton(lang: lang),
+            ],
+          ),
           bottomNavigationBar: Container(
             decoration: const BoxDecoration(border: Border(top: BorderSide(color: KidColors.ink, width: kidBorder))),
             child: NavigationBar(

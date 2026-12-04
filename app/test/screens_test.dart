@@ -219,6 +219,21 @@ void main() {
     expect(find.text('제주신라호텔 더 파크뷰'), findsOneWidget);
   });
 
+  testWidgets('떠 있는 허니-팁! 단추: 홈에서 누르면 약속 · 안내의 허니팁 칸으로, 칸이 보이면 단추는 숨어요', (tester) async {
+    await open(tester);
+    final t = content.ui(Lang.ko);
+    final fab = find.bySemanticsLabel(t['foodFab']);
+    expect(fab, findsOneWidget);
+    await tester.tap(fab);
+    await tester.pumpAndSettle();
+    expect(find.text('핵심 구성 4').hitTestable(), findsNothing); // 게임(탭 맨 위)이 아니라 허니팁까지 내려와 있어요
+    expect(find.text(t['foodHoney']).hitTestable(), findsOneWidget);
+    expect(fab, findsNothing);
+    // 다른 탭으로 가면 단추가 다시 보여요
+    await goTab(tester, '바다 낱말');
+    expect(fab, findsOneWidget);
+  });
+
   testWidgets('서버가 꺼져 있어도 화면이 죽지 않고 안내를 보여요', (tester) async {
     await open(tester, down: true);
     await goTab(tester, '바닷속 친구');

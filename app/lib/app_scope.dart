@@ -30,6 +30,18 @@ class ShellController extends ChangeNotifier {
     lang = next;
     notifyListeners();
   }
+
+  /// 바당이의 허니팁 칸(약속 · 안내 맨 끝). 떠 있는 '허니-팁!' 단추가 이 자리로 데려가요.
+  final honeyTipKey = GlobalKey(debugLabel: 'honeyTip');
+
+  /// 허니팁 칸이 지금 화면에 보이는지(보이는 동안엔 떠 있는 단추를 숨겨 가리지 않게 — 웹 HoneyTipFab 과 같음)
+  bool honeyTipOnScreen = false;
+
+  void setHoneyTipOnScreen(bool on) {
+    if (on == honeyTipOnScreen) return;
+    honeyTipOnScreen = on;
+    notifyListeners();
+  }
 }
 
 /// 서버에서 받는 자료 세 가지(앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다)와

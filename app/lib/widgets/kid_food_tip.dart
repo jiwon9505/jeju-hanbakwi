@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
+import '../logic/explorer_logic.dart';
 import '../logic/kid_food_logic.dart';
 import '../models/kid_food.dart';
 import '../models/lang.dart';
@@ -25,10 +26,39 @@ class KidFoodTip extends StatefulWidget {
 
 class _KidFoodTipState extends State<KidFoodTip> {
   String? _pick; // null 이면 첫 갈래
+  ScrollPosition? _scroll;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 탭을 내릴 때마다 이 칸이 화면에 보이는지 셸에 알려, 떠 있는 '허니-팁!' 단추를 숨기거나 보여요
+    final next = Scrollable.maybeOf(context)?.position;
+    if (next != _scroll) {
+      _scroll?.removeListener(_report);
+      _scroll = next?..addListener(_report);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _report());
+  }
+
+  @override
+  void dispose() {
+    _scroll?.removeListener(_report);
+    super.dispose();
+  }
+
+  void _report() {
+    if (!mounted) return;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final top = box.localToGlobal(Offset.zero).dy;
+    final on = tipOnScreen(top: top, bottom: top + box.size.height, screenHeight: MediaQuery.sizeOf(context).height);
+    AppScope.of(context).shell.setHoneyTipOnScreen(on);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final c = AppScope.of(context).content;
+    final scope = AppScope.of(context);
+    final c = scope.content;
     final food = c.food;
     // 옛 content.json(허니팁 자료 없음)이면 칸을 그리지 않아요 — 화면이 죽지 않게
     if (food.isEmpty) return const SizedBox.shrink();
@@ -39,6 +69,8 @@ class _KidFoodTipState extends State<KidFoodTip> {
     final muted = KidColors.ink.withValues(alpha: 0.75);
 
     return KidBox(
+      // 떠 있는 '허니-팁!' 단추가 이 열쇠로 칸을 찾아 화면에 보여 줘요
+      key: scope.shell.honeyTipKey,
       color: KidColors.yellowLight,
       pop: true,
       padding: const EdgeInsets.all(14),
@@ -109,6 +141,53 @@ class _KidFoodTipState extends State<KidFoodTip> {
           const SizedBox(height: 8),
           Text(t['foodNote'], style: TextStyle(fontSize: 13, height: 1.35, color: KidColors.ink.withValues(alpha: 0.6))),
         ],
+      ),
+    );
+  }
+}
+
+/// 오른쪽 아래에 떠 있는 '바당이의 허니-팁!' 단추(웹 HoneyTipFab). 맨 끝까지 내리지 않는 사람도 맛집 · 혜택을 찾게 해요.
+/// 누르면 약속 · 안내 탭으로 가서 허니팁 칸을 화면 위로 올려요. 아래 글을 덜 가리게 작고 살짝 투명하게.
+class HoneyTipButton extends StatelessWidget {
+  const HoneyTipButton({super.key, required this.lang});
+  final Lang lang;
+
+  void _go(BuildContext context) {
+    final shell = AppScope.of(context).shell;
+    shell.goTab(ExplorerTab.manners);
+    // 탭이 바뀐 다음 화면에서 칸을 찾아 올려요(웹 scroll-mt-4 처럼 위에 살짝 여백)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = shell.honeyTipKey.currentContext;
+      if (target != null) Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic, alignment: 0.02);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppScope.of(context).content.ui(lang);
+    return Semantics(
+      button: true,
+      label: t['foodFab'],
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: () => _go(context),
+        child: Opacity(
+          opacity: 0.85,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(3, 3, 12, 3),
+            decoration: BoxDecoration(
+              color: KidColors.yellow,
+              borderRadius: BorderRadius.circular(KidRadius.pill),
+              border: Border.all(color: KidColors.ink, width: 2),
+              boxShadow: kidPop,
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const KidArt('honey_pot', width: 28),
+              const SizedBox(width: 4),
+              Text(t['foodFab'], style: KidType.of(context).display.copyWith(fontSize: 13)),
+            ]),
+          ),
+        ),
       ),
     );
   }
