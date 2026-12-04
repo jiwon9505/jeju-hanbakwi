@@ -8,8 +8,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ExternalLink, MapPin, RotateCcw, Sparkles, X } from "lucide-react";
 import { BadangSays } from "./BadangSays";
 import { BadangWink } from "./BadangWink";
+import { ConsentDialog } from "./ConsentDialog";
 import { useBadangDodge } from "@/hooks/useBadangDodge";
 import { useKidTrip } from "@/hooks/useKidTrip";
+import { readConsent, saveConsent } from "@/lib/consent";
 import { REF_LINKS } from "@/lib/explorer-data";
 import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { googleMapUrl } from "@/lib/kid-food";
@@ -35,6 +37,7 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
   const [days, setDays] = useState(2);
   const [companions, setCompanions] = useState<Companion | null>(null);
   const [date, setDate] = useState("");
+  const [asking, setAsking] = useState(false); // 개인정보 동의 창
   const trip = useKidTrip();
   const opener = useRef<HTMLButtonElement>(null);
   const wishBox = useRef<HTMLTextAreaElement>(null);
@@ -63,11 +66,20 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // 글을 서버로 보내기 전에 개인정보 수집·이용 동의를 확인해요(없으면 동의 창)
+    if (!readConsent(window.localStorage)) return setAsking(true);
+    trip.submit(buildTripRequest({ message, days, companions, date }));
+  }
+
+  function onAgree(guardian: boolean) {
+    saveConsent(window.localStorage, guardian);
+    setAsking(false);
     trip.submit(buildTripRequest({ message, days, companions, date }));
   }
 
   return (
     <>
+      {asking && <ConsentDialog onAgree={onAgree} onCancel={() => setAsking(false)} />}
       {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄에서, 아래에 누르는 것이 없는 칸으로만 옮겨 다녀요.
           빈 칸이 없으면 흐려지고 눌리지 않게 비켜서, 아래 단추 · 링크를 그대로 누를 수 있어요(hooks/useBadangDodge). */}
       {!open && (

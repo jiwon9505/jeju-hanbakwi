@@ -1,5 +1,6 @@
 // 맨 아래 바닥 — 필수 고지 · 참고 출처 · 주의사항을 세 칸으로 모아 한눈에 보게 합니다.
 // 참고자료(트윈쉽스 R1) 2절(학습용 결과물 표시 · 권리) · 1절(공식 링크)을 따릅니다.
+import { ConsentFooter } from "./ConsentFooter";
 import { JEJUEO_LINKS, OFFICIAL_LINKS, REF_LINKS, WORDS } from "@/lib/explorer-data";
 import type { UiText } from "@/lib/explorer-i18n";
 import type { Lang } from "@/lib/explorer-types";
@@ -52,6 +53,7 @@ export function SiteFooter({ lang, t }: { lang: Lang; t: UiText }) {
         </FootBlock>
         <FootBlock title={t.footCautionT}>
           <p>{t.footCaution}</p>
+          <ConsentFooter />
           <p>
             {t.foot2} ·{" "}
             <a href={REF_LINKS.jejueo} target="_blank" rel="noopener noreferrer" className={link}>

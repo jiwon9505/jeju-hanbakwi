@@ -63,6 +63,8 @@
 | [해녀 삼춘 영상](docs/haenyeo-video.md) | AI 생성 영상 만들기 · 지킬 것 |
 | [모든 음성 대본](docs/voice-script.md) | 화면에서 나오는 소리를 글로 모은 것 |
 | [시연 영상 대본](docs/demo-script.md) | 1인 3분 시연 시간표 |
+| [개인정보 처리방침 · 동의서](docs/privacy-policy.md) | 동의 절차 · 처리방침 초안(웹 `/privacy`) |
+| [앱 스토어 배포 튜토리얼](docs/store-publishing.md) | 구글 플레이 · 앱 스토어 가입 조건 · 비용 · 업로드 순서 |
 | [체크리스트](docs/CHECKLIST.md) | 기능마다 테스트 · 실제 실행 · 화면 확인 결과 (확인하지 못한 것은 ⏳) |
 | [일차별 진행](docs/steps.md) · [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 수업 진행과 분석 기록 |
 | [사진 출처](docs/photo-credits.md) | 사진 저작자 · 라이선스 |
@@ -78,6 +80,8 @@
 5. **AI로 만든 이미지 · 영상은 "AI 생성"이라고 밝힙니다.** 제주어 대사는 감수 전 초안이라고 함께 적습니다.
 
 ## 처음 실행하기
+
+> **빠른 시작(Windows)**: 저장소 맨 위에서 `.\start.cmd` 로 켜고 `.\stop.cmd` 로 끕니다(DB · 서버 · 웹을 한 번에, 처음엔 설치도 함). 아래 1~4는 직접 하나씩 하는 방법이에요.
 
 준비물: Node.js 22 이상, Python 3.12 이상, Flutter(앱을 돌릴 때), 폴더는 `C:\work\jeju-hanbakwi` 처럼 **영문 경로**에 두세요.
 
