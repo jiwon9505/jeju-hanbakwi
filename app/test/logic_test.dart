@@ -229,6 +229,8 @@ void main() {
     test('바당이 인사는 한국어 화면만 녹음, 낱말 · 크루 · 이모는 언제나 녹음', () {
       expect(badangClip(BadangClip.hello, Lang.ko), 'voice/badang/hello.mp3');
       expect(badangClip(BadangClip.bye, Lang.en), isNull);
+      // 마무리 인사는 제주어 글과 맞는 새 녹음이 올 때까지 한국어도 기기 음성
+      expect(badangClip(BadangClip.bye, Lang.ko), isNull);
       expect(wordClip('테왁'), 'voice/badang/word-tewak.mp3');
       expect(wordClip('없는낱말'), isNull);
       expect(crewClip('sumbi'), 'voice/crew/sumbi.mp3');
@@ -239,7 +241,8 @@ void main() {
     });
     test('녹음 파일이 앱에 모두 들어 있어요', () {
       final all = [
-        for (final c in BadangClip.values) badangClip(c, Lang.ko)!,
+        for (final c in BadangClip.values)
+          if (badangClip(c, Lang.ko) case final f?) f, // 마무리(bye)는 지금 녹음을 쓰지 않아요
         for (final w in ['불턱', '테왁', '구쟁기', '물질']) wordClip(w)!,
         for (final id in ['tewagi', 'gujaengi', 'sumbi', 'sungsungi']) crewClip(id)!,
         imoClip,

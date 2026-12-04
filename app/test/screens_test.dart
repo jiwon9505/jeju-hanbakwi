@@ -180,7 +180,8 @@ void main() {
     expect(find.textContaining('여행 정리'), findsNothing);
     await scrollTo(tester, find.byTooltip('바당이 말 듣기'));
     await tester.tap(find.byTooltip('바당이 말 듣기'));
-    expect(speaker.spoken.last, contains('또 만나'));
+    expect(speaker.spoken.last, contains('제주 바당에서 또 보게')); // 마무리 인사는 제주어
+    expect(speaker.clips, isNot(contains('voice/badang/bye.mp3'))); // 옛 표준어 녹음은 틀지 않아요
     expect(speaker.voices.last.gender, VoiceGender.male); // 바당이는 남자 어린이 목소리
     // 웹 바닥글과 같은 AI 이미지 · 영상 안내 칸
     await scrollTo(tester, find.text('AI 실사화 이미지 · 영상'));

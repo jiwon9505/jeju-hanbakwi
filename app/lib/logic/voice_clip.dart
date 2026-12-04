@@ -7,7 +7,12 @@ import '../models/lang.dart';
 enum BadangClip { hello, go, bye }
 
 /// 바당이 인사 녹음. 한국어가 아니면 null(그 언어 기기 음성으로 읽어요)
-String? badangClip(BadangClip clip, Lang lang) => lang == Lang.ko ? 'voice/badang/${clip.name}.mp3' : null;
+/// 마무리 인사(bye)는 글이 제주어로 바뀌었는데 녹음은 옛 표준어 대사라, 새 녹음이 올 때까지 기기 음성으로 읽어요
+/// (글과 소리가 달라지지 않게). 녹음 파일 voice/badang/bye.mp3 는 지우지 않고 둡니다.
+String? badangClip(BadangClip clip, Lang lang) {
+  if (lang != Lang.ko || clip == BadangClip.bye) return null;
+  return 'voice/badang/${clip.name}.mp3';
+}
 
 const _wordClips = {
   '불턱': 'voice/badang/word-bulteok.mp3',
