@@ -433,4 +433,4 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 개인정보 처리방침(`/privacy`) · 수집·이용 동의 창(플래너 일정 짜기 앞) · 푸터 동의 철회 | ✅ `consent.test.ts` 4건(저장 · 철회 · 버전 바뀜 · 저장소 막힘 · 필수 두 칸) 웹 157건 통과 | ✅ 운영 빌드: 동의 없이 [일정 짜기] → 동의 창, 체크 전 단추 비활성 → 두 칸 체크 뒤 활성, `/privacy` 200. ⏳ 동의 뒤 실제 일정이 오는 것·철회 단추는 화면으로 못 봄 · ⏳ 앱(Flutter)에는 아직 동의 창 없음 · ⏳ 운영자 이름 · 연락처 `[ ]` 비어 있음 · ⏳ 법률 확인 안 함 · 현재 가입(로그인) 화면이 없어 가입 동의는 문서로만(`docs/privacy-policy.md`) |
 | 스토어 배포 튜토리얼 `docs/store-publishing.md` · 안드로이드 릴리스 서명 설정(`key.properties` 있을 때만 사용) | — | ⏳ 실제 스토어 가입 · 업로드 안 함. 서명 설정은 키 파일 없이 빌드하는 경로만 확인(아래 빌드 결과) · ⏳ iOS 폴더 없음(Mac 필요) · ⏳ 구글 플레이 목표 API 수준 확인 못 함 |
 | 로컬 시작·종료 `start.cmd` / `stop.cmd`(`dev/*.ps1`) | — | ✅ 시작 · 종료 · 재시작 확인(API 8000 · 웹 3000 · DB) |
-| 포트폴리오 PPTX `docs/kkoma-tamheomdae.pptx`(20장, 참고 PDF 목차 구성) | — | ✅ 파일 열림 구조(zip · XML 68개) 확인 · ✅ PowerPoint 로 20장을 그림으로 내보내 눈으로 확인 · ⏳ validate.py 는 패키지 설치가 막혀 못 돌림 |
+| 포트폴리오 PPTX `docs/kkoma-tamheomdae.pptx`(20장, 참고 PDF 목차 구성) | — | ✅ 파일 열림 구조(zip · XML 68개) 확인 · ✅ PowerPoint 로 20장을 그림으로 내보내 눈으로 확인(차분한 톤 · 바당이 얼굴 가림 없음) · ✅ 글꼴을 맑은 고딕으로 통일하고 PowerPoint 로 파일에 내장(ppt/fonts 2개) · ⏳ validate.py 는 패키지 설치가 막혀 못 돌림 |
