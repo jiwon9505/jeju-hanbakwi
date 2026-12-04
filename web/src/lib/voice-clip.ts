@@ -26,8 +26,8 @@ export const WORD_CLIPS: Record<string, string> = {
 
 /** 크루 자기소개("나는 ○○야! …") — 명랑하게(1.08배 · 음높이 1.12). 크루 인사는 한국어라 어느 언어 화면에서든 */
 export const CREW_CLIPS: Record<CrewId, string> = {
-  tewagi: "/voice/crew/tewagi.mp3",
-  gujaengi: "/voice/crew/gujaengi.mp3",
+  tewagi: "/voice/crew/tewagi.wav",
+  gujaengi: "/voice/crew/gujaengi.wav",
   sumbi: "/voice/crew/sumbi.mp3",
   sungsungi: "/voice/crew/sungsungi.mp3",
 };

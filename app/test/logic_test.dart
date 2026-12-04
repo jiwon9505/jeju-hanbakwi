@@ -232,6 +232,8 @@ void main() {
       expect(wordClip('테왁'), 'voice/badang/word-tewak.mp3');
       expect(wordClip('없는낱말'), isNull);
       expect(crewClip('sumbi'), 'voice/crew/sumbi.mp3');
+      expect(crewClip('tewagi'), 'voice/crew/tewagi.wav');
+      expect(crewClip('gujaengi'), 'voice/crew/gujaengi.wav');
       expect(crewClip('nobody'), isNull);
       expect(imoClip, 'voice/imo/line.mp3');
     });

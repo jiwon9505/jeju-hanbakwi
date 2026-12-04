@@ -20,9 +20,11 @@ const _wordClips = {
 String? wordClip(String word) => _wordClips[word];
 
 const _crew = {'tewagi', 'gujaengi', 'sumbi', 'sungsungi'};
+// 순서를 다시 자른 두 개는 WAV(그 외는 MP3)
+const _crewWav = {'tewagi', 'gujaengi'};
 
 /// 크루 자기소개 녹음("나는 ○○야! …")
-String? crewClip(String id) => _crew.contains(id) ? 'voice/crew/$id.mp3' : null;
+String? crewClip(String id) => _crew.contains(id) ? 'voice/crew/$id.${_crewWav.contains(id) ? 'wav' : 'mp3'}' : null;
 
 /// 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리 녹음
 const imoClip = 'voice/imo/line.mp3';
