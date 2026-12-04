@@ -209,7 +209,7 @@ let voices = 0;
 for (const who of ["badang", "crew", "imo"]) {
   const from = join(WEB, "public", "voice", who);
   mkdirSync(join(OUT, "voice", who), { recursive: true });
-  for (const f of readdirSync(from).filter((f) => f.endsWith(".mp3"))) {
+  for (const f of readdirSync(from).filter((f) => /\.(mp3|wav)$/.test(f))) {
     copyFileSync(join(from, f), join(OUT, "voice", who, f));
     voices++;
   }

@@ -12,7 +12,7 @@ const DIR = "/voice/badang";
 export const BADANG_CLIPS = {
   hello: `${DIR}/hello.mp3`,
   go: `${DIR}/go.mp3`,
-  bye: `${DIR}/bye.mp3`,
+  bye: `${DIR}/bye.wav`, // 제주어 마무리 인사 새 녹음(WAV, 2026-12-04)
 } as const;
 export type BadangClip = keyof typeof BADANG_CLIPS;
 
@@ -59,8 +59,8 @@ export function stopClip(): void {
 }
 
 /** 글을 고쳐서 녹음이 옛 대사로 남은 인사. 새 녹음이 오기 전까지는 글과 소리가 다르지 않게 브라우저 음성으로 읽어요.
- *  bye: 마무리 인사를 제주어로 바꿈(2026-12-04) — bye.mp3 는 옛 표준어 대사라 새 녹음이 오면 여기서 빼요. */
-export const OUTDATED_CLIPS: ReadonlySet<BadangClip> = new Set<BadangClip>(["bye"]);
+ *  지금은 없음 — bye 는 제주어 새 녹음(bye.wav)으로 바꿔서 뺐어요(2026-12-04). */
+export const OUTDATED_CLIPS: ReadonlySet<BadangClip> = new Set<BadangClip>();
 
 /** 이 인사를 녹음으로 틀지: 한국어 화면이고 녹음이 지금 글과 같을 때만 */
 export function usesRecording(clip: BadangClip, lang: Lang): boolean {

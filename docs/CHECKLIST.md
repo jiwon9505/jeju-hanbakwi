@@ -475,3 +475,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 포트폴리오 `docs/kkoma-tamheomdae.pptx`(38쪽, 제출본으로 교체) · `docs/kkoma-tamheomdae.pdf`(A4 26쪽) | — | ✅ PPTX 에 돌담 B · M · L 글꼴 내장 확인, PDF 는 쪽마다 넘침 0 (크롬으로 그려 26쪽 눈으로 확인) |
 | 기능 소개 영상 `docs/media/kkoma-demo.mp4` — 실제 화면 캡처 14장 + 표지 · 마무리, PowerPoint 로 MP4(720p, 소리 없음) | — | ✅ 길이 2분 24초, 16장면 레이아웃을 그림으로 확인 / ⏳ 내레이션 없음(직접 녹화는 `docs/demo-script.md`) |
 | 배포 주소 QR `docs/qr/web.svg` · `app.svg` · `api.svg` (qrcode 8.2, 오류 정정 M) | — | ✅ 그림 모양(찾기 패턴 · 여백) 확인 / ⏳ 휴대폰으로 실제 찍어 열리는지 — 이 PC 크롬에 QR 판독기가 없어 못 함 |
+
+## 바당이 마무리 인사 새 녹음 (2026-12-04)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 마무리 인사만 사용자가 준 새 녹음으로 교체(다른 바당이 녹음은 그대로). 앞 쉼 자르기 · 1.15배 빠르게 · 1.08배 높게 · 소리 크기를 hello 에 맞춰 `bye.wav`(4.8초, WAV — ffmpeg 가 없어 MP3 못 만듦). 웹 `voice-clip.ts` 는 `bye.wav` 를 쓰고 `OUTDATED_CLIPS` 를 비움, 앱 `badangClip` 은 한국어면 `voice/badang/bye.wav`. 옛 `bye.mp3` 는 웹 · 앱에서 지움. `export_web_content.mjs` 가 `.wav` 도 복사 | ✅ 웹 vitest 158 · lint · tsc, 앱 flutter analyze(새 경고 없음) · flutter test 95 | ✅ 웹 개발 서버(3000)에서 마무리 🔊 누르면 `/voice/badang/bye.wav` 를 틂(길이 4.81초). ⏳ 귀로 듣고 다른 바당이와 목소리가 맞는지 · 앱 기기에서 재생 — 사용자 확인 필요. ⏳ 배포는 예약 작업(2026-12-05)으로 |
