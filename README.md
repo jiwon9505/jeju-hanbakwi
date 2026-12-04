@@ -6,7 +6,38 @@
 웹과 앱이 같은 서버 · 같은 DB를 쓰는 구조를 따라 만든 수업용 프로젝트이고, 한국어 · English · 日本語 · 中文 네 언어로 볼 수 있어요.
 
 - 웹: https://kkoma-tamheomdae.vercel.app
+- 앱(Flutter 웹 빌드): https://kkoma-tamheomdae-app.vercel.app
 - 서버(API 문서): https://jeju-hanbakwi-api-rho.vercel.app/docs
+
+## 목차
+
+1. [제출물 — 포트폴리오 · 소개 영상 · 배포 주소 · QR](#제출물) — 무엇을 만들었는지 한눈에
+2. [무엇을 할 수 있나](#무엇을-할-수-있나) — 기능 8가지
+3. [구조](#구조) · [폴더](#폴더) — 화면은 서버만, 서버만 DB · AI 를
+4. [다시 열었을 때 — 10분 튜토리얼](#다시-열었을-때--10분-튜토리얼) — 오랜만에 열어 다시 켜기
+5. [처음 실행하기](#처음-실행하기) — 새 PC에서 처음부터
+6. [검사](#검사) · [배포](#배포) — 고친 뒤 확인하고 올리기
+7. [문서](#문서) · [지키는 규칙](#지키는-규칙) · [내 주제로 바꾸기](#내-주제로-바꾸기) · [쓰는 외부 서비스와 자료](#쓰는-외부-서비스와-자료)
+
+## 제출물
+
+| 무엇 | 파일 · 주소 | 내용 |
+|---|---|---|
+| 포트폴리오 PPT | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) | 38쪽 — 개요 · 설계 · 기능 · 테스트 · 배포 · 한계 (학교안심 돌담체 내장) |
+| 포트폴리오 PDF | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) | 같은 내용을 A4 문서 26쪽으로 |
+| 기능 소개 영상 | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) | 2분 24초 · 소리 없음 — 실제 화면 캡처로 기능 14가지를 차례로 |
+| 시연 영상 대본 | [docs/demo-script.md](docs/demo-script.md) | 1인 3분 시연 시간표 (직접 녹화할 때) |
+
+### 배포 주소와 QR 코드
+
+휴대폰 카메라로 QR 을 비추면 바로 열립니다.
+
+| 웹 | 앱 (Flutter 웹 빌드) | 서버 API 문서 |
+|:---:|:---:|:---:|
+| <img src="docs/qr/web.svg" width="150" alt="웹 주소 QR"> | <img src="docs/qr/app.svg" width="150" alt="앱 주소 QR"> | <img src="docs/qr/api.svg" width="150" alt="서버 API 문서 QR"> |
+| [kkoma-tamheomdae.vercel.app](https://kkoma-tamheomdae.vercel.app) | [kkoma-tamheomdae-app.vercel.app](https://kkoma-tamheomdae-app.vercel.app) | [jeju-hanbakwi-api-rho.vercel.app/docs](https://jeju-hanbakwi-api-rho.vercel.app/docs) |
+
+QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지 않습니다. 주소가 바뀌면 QR 도 다시 만들어야 합니다.
 
 ## 무엇을 할 수 있나
 
@@ -42,13 +73,6 @@
 | `docs/` | 설계 · API 명세 · 디자인 기준 · 배포 · 체크리스트 등 |
 | `dev/` | 내 PC에서 연습하는 Docker 로컬 DB |
 
-## 제출물
-
-| 무엇 | 어디 |
-|---|---|
-| 기능 구현 · 소개 영상(3분 안쪽) 대본 | [docs/demo-script.md](docs/demo-script.md) |
-| 배포 주소 | 웹 https://kkoma-tamheomdae.vercel.app · 서버 https://jeju-hanbakwi-api-rho.vercel.app/docs |
-
 ## 문서
 
 | 문서 | 내용 |
@@ -78,6 +102,60 @@
 3. **일정에는 DB에 있는 장소만 넣습니다.** AI가 지어낸 장소는 버립니다.
 4. **운항 · 요금 · 개방은 추측하지 않고 공식 링크로 안내**하고, 안전 · 건강 · 법규는 일반 정보만 주며 "현장 안내와 전문가 확인이 우선"이라고 말합니다. 해녀 작업장 · 마을어장 · 보호구역은 보기만 합니다.
 5. **AI로 만든 이미지 · 영상은 "AI 생성"이라고 밝힙니다.** 제주어 대사는 감수 전 초안이라고 함께 적습니다.
+
+## 다시 열었을 때 — 10분 튜토리얼
+
+오랜만에 이 저장소를 열었을 때, 이 순서대로 하면 내 PC에서 다시 돌려 볼 수 있어요. (새 PC라서 `.venv` · `node_modules` 가 아예 없으면 아래 [처음 실행하기](#처음-실행하기)부터 하세요.)
+
+**1. 최신 코드 받기** — VS Code 터미널(PowerShell)에서
+
+```powershell
+cd C:\work\jeju\jeju-hanbakwi
+git switch my-jeju
+git pull
+```
+
+**2. 비밀 값 파일이 있는지 보기** — git 에 올리지 않는 파일이라 PC마다 따로 있어야 합니다.
+
+| 파일 | 없으면 |
+|---|---|
+| `api/.env` | `copy api\.env.example api\.env` 후 값 채우기 (키는 Supabase · Google AI Studio 화면에서 다시 복사) |
+| `web/.env.local` | `start.cmd` 가 알아서 만들어 줍니다 (서버 주소 `localhost:8000`) |
+| `app/env.json` | 앱을 돌릴 때만 — `copy app\env.example.json app\env.json` |
+
+**3. 한 번에 켜기** — Docker Desktop 이 설치되어 있어야 합니다.
+
+```powershell
+.\start.cmd
+```
+
+DB(Docker) → 서버(8000) → 웹(3000)이 차례로 켜집니다. 처음이면 `npm install` 도 함께 해요.
+
+**4. 화면 확인**
+
+| 무엇 | 주소 |
+|---|---|
+| 웹 | http://localhost:3000 |
+| 서버가 살아 있는지 | http://localhost:8000/health → `{"status":"ok"}` |
+| 서버 주소 목록 · 직접 눌러 보기 | http://localhost:8000/docs |
+
+**5. 앱도 보고 싶으면** — 서버를 켠 채로 새 터미널에서
+
+```powershell
+cd app
+flutter pub get
+flutter run -d chrome --dart-define-from-file=env.json
+```
+
+**6. 고쳤다면 검사 → 커밋** — [검사](#검사)의 명령이 모두 통과한 뒤 커밋 · 푸시하고, [docs/CHECKLIST.md](docs/CHECKLIST.md) 표를 갱신합니다.
+
+**7. 끄기**
+
+```powershell
+.\stop.cmd
+```
+
+> 막히면: 8000 · 3000 번이 이미 쓰이고 있으면 `stop.cmd` 로 끄고 다시 켭니다. Docker 가 안 켜지면 Docker Desktop 을 먼저 실행하세요. 배포 주소에 바뀐 내용이 안 보이면 [배포](#배포)를 다시 합니다(Vercel 무료 계정은 하루 배포 100회까지).
 
 ## 처음 실행하기
 
@@ -141,6 +219,16 @@ VS Code에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "웹 실행"과 "검�
 ```bash
 cd api && npx vercel deploy --prod --yes
 cd ../web && npx vercel deploy --prod --yes
+```
+
+앱(Flutter 웹 빌드)은 빌드한 폴더를 올립니다. `build/web` 안에 Vercel 연결 폴더(`.vercel`)가 없으면 먼저 `vercel link` 로 기존 프로젝트에 이어야 같은 주소(kkoma-tamheomdae-app)로 올라갑니다. 잇지 않고 올리면 이름이 `web` 인 새 프로젝트가 생겨요.
+
+```bash
+cd app
+flutter build web --release --dart-define=API_URL=https://jeju-hanbakwi-api-rho.vercel.app
+cd build/web
+npx vercel link --yes --project kkoma-tamheomdae-app   # .vercel 이 없을 때만
+npx vercel deploy --prod --yes
 ```
 
 배포 뒤에는 `https://<서버 주소>/status` 로 DB · AI 연결 상태를 확인합니다([docs/operations.md](docs/operations.md)).
