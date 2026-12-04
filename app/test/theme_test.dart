@@ -1,4 +1,4 @@
-// 글꼴: 웹 globals.css 와 같은 규칙인지(본문 Do Hyeon · 제목 Black Han Sans · 대사 Jua, 일본어 · 중국어는 바탕 글꼴 굵게),
+// 글꼴: 학교안심 돌담체 규칙인지(본문 M · 제목 B · 대사 M · 보조 L, 일본어 · 중국어는 바탕 글꼴 굵게),
 // 그리고 앱에 넣은 글꼴 파일이 빠짐없이 있는지 봅니다.
 import 'dart:io';
 
@@ -8,16 +8,26 @@ import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/theme.dart';
 
 void main() {
-  test('한국어 · 영어는 웹과 같은 세 한글 글꼴', () {
+  test('한국어 · 영어는 돌담체: 제목 B · 대사 M · 본문 M · 보조 L', () {
     for (final lang in [Lang.ko, Lang.en]) {
       final theme = buildTheme(lang);
-      expect(theme.textTheme.bodyMedium?.fontFamily, KidFonts.body, reason: '$lang 본문');
+      expect(theme.textTheme.bodyMedium?.fontFamily, KidFonts.doldam, reason: '$lang 본문');
+      expect(theme.textTheme.bodyMedium?.fontWeight, KidFonts.regular);
+      expect(theme.textTheme.bodySmall?.fontWeight, KidFonts.light);
+      expect(theme.textTheme.titleLarge?.fontWeight, KidFonts.bold);
       final type = theme.extension<KidType>()!;
-      expect(type.display.fontFamily, KidFonts.display);
-      expect(type.round.fontFamily, KidFonts.round);
-      // 굵기가 하나뿐인 글꼴이라 억지로 굵게 그리지 않아요
-      expect(type.display.fontWeight, FontWeight.normal);
+      expect(type.display.fontFamily, KidFonts.doldam);
+      expect(type.display.fontWeight, KidFonts.bold);
+      expect(type.round.fontFamily, KidFonts.doldam);
+      expect(type.round.fontWeight, KidFonts.regular);
     }
+  });
+
+  test('돌담체 자간은 크기의 -6%, 본문은 8% 크게', () {
+    final body = buildTheme(Lang.ko).textTheme.bodyMedium!;
+    expect(body.fontSize, closeTo(14 * 1.08, 0.01));
+    expect(body.letterSpacing, closeTo(-0.06 * body.fontSize!, 0.001));
+    expect(KidType.forLang(Lang.ko).display.letterSpacing, closeTo(-0.06 * 22, 0.001));
   });
 
   test('일본어 · 중국어는 한글 전용 글꼴 대신 바탕 글꼴을 굵게', () {

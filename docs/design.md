@@ -79,10 +79,13 @@ my-jeju 의 웹 · 앱은 아래 kid 색을 씁니다. 웹은 `web/src/app/globa
 
 | 쓰임 | 한국어 · 영어 | 일본어 · 중국어 |
 |---|---|---|
-| 본문 | Do Hyeon | 웹 Noto Sans JP · TC / 앱 기기 글꼴(Pretendard 다음) |
-| 큰 제목 | Black Han Sans | 위 글꼴 굵게(800) |
-| 캐릭터 대사(말풍선) | Jua | 위 글꼴 굵게(800) |
-| 작은 머리말(시작 화면 부제) | 웹 Gowun Batang / 앱 본문 글꼴 Do Hyeon(Gowun Batang 은 8 MB 라 앱에 넣지 않음) | 위 글꼴 |
+| 본문 | 웹 Do Hyeon / 앱 학교안심 돌담 M(500) | 웹 Noto Sans JP · TC / 앱 기기 글꼴(Pretendard 다음) |
+| 큰 제목 · 굵은 라벨 · 숫자 | 웹 Black Han Sans / 앱 돌담 B(700) | 위 글꼴 굵게(800) |
+| 캐릭터 대사(말풍선) | 웹 Jua / 앱 돌담 M(500) | 위 글꼴 굵게(800) |
+| 작은 보조 설명 | 앱 돌담 L(300) — 테마의 `bodySmall` | 위 글꼴 |
+| 작은 머리말(시작 화면 부제) | 웹 Gowun Batang / 앱 본문 글꼴(Gowun Batang 은 8 MB 라 앱에 넣지 않음) | 위 글꼴 |
+
+앱의 돌담체 조정(`theme.dart` 의 `KidFonts` 한 곳): 자간은 글자 크기의 -6%(테마 글자 표는 크기마다, 제목 · 대사는 자주 쓰는 22 · 18 기준 고정값), 테마 본문 글자는 1.08배.
 | 없는 글자 · 아래 탭 글자 | Pretendard | Pretendard |
 
 앱 화면은 하단 탭 다섯 개: **홈 · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내** (쓰레기 줍기 게임은 약속 · 안내 아래).

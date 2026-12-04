@@ -42,17 +42,60 @@ const List<BoxShadow> kidPop = [BoxShadow(color: KidColors.ink, offset: Offset(4
 /// 글꼴 이름. pubspec.yaml 의 fonts 와 같은 이름이어야 합니다(웹 globals.css 의 --font-* 와 같은 역할).
 abstract final class KidFonts {
   static const base = 'Pretendard'; // 바탕 글꼴: 아래 글꼴에 없는 기호, 일본어 · 중국어 화면
-  static const body = 'DoHyeon'; // 본문 (웹 font-kid)
-  static const display = 'BlackHanSans'; // 큰 제목 (웹 font-display)
-  static const round = 'Jua'; // 캐릭터 대사 (웹 font-round)
+  /// 학교안심 돌담체 한 가족(L · M · B). 본문 · 제목 · 대사 모두 이 글꼴이고 굵기로만 나눕니다.
+  static const doldam = 'HakgyoansimDoldam';
+  static const body = doldam; // 본문
+  static const display = doldam; // 큰 제목
+  static const round = doldam; // 캐릭터 대사
+
+  static const light = FontWeight.w300; // L: 부제 · 보조 설명
+  static const regular = FontWeight.w500; // M: 본문 · 대사
+  static const bold = FontWeight.w700; // B: 제목 · 굵은 라벨 · 숫자
+
+  /// 돌담체는 기본 자간이 넓어 글자 크기의 -6% 만큼 좁힙니다(발표 자료에서 자연스러웠던 값).
+  /// Flutter 자간은 픽셀 값이라, 화면마다 크기를 따로 주는 제목 · 대사는 자주 쓰는 크기(22 · 18)에 맞춘 값을 씁니다.
+  static const double tracking = -0.06;
+  static const double displaySpacing = tracking * 22;
+  static const double roundSpacing = tracking * 18;
+
+  /// 같은 크기에서 작아 보여 테마의 본문 글자만 8% 키웁니다.
+  static const double bodyScale = 1.08;
 
   /// 앱을 켤 때 미리 불러 둘 글꼴 파일(웹으로 실행할 때 늦게 내려와 글자 폭이 틀어지지 않게)
   static const files = {
     base: ['assets/fonts/Pretendard-Regular.otf', 'assets/fonts/Pretendard-Bold.otf'],
-    body: ['assets/fonts/DoHyeon-Regular.ttf'],
-    display: ['assets/fonts/BlackHanSans-Regular.ttf'],
-    round: ['assets/fonts/Jua-Regular.ttf'],
+    doldam: [
+      'assets/fonts/HakgyoansimDoldamL.ttf',
+      'assets/fonts/HakgyoansimDoldamM.ttf',
+      'assets/fonts/HakgyoansimDoldamB.ttf',
+    ],
   };
+
+  /// 글자 스타일 하나에 돌담체 굵기와 자간(크기의 -6%)을 입힙니다.
+  static TextStyle apply(TextStyle? style, FontWeight weight, {double scale = 1}) {
+    final base = style ?? const TextStyle();
+    final size = (base.fontSize ?? 14) * scale;
+    return base.copyWith(fontFamily: doldam, fontSize: size, fontWeight: weight, letterSpacing: tracking * size);
+  }
+
+  /// Material 기본 글자 표를 돌담체로: 제목 · 단추 라벨 B, 본문 M, 작은 보조 글자 L.
+  static TextTheme textTheme(TextTheme t) => t.copyWith(
+        displayLarge: apply(t.displayLarge, bold),
+        displayMedium: apply(t.displayMedium, bold),
+        displaySmall: apply(t.displaySmall, bold),
+        headlineLarge: apply(t.headlineLarge, bold),
+        headlineMedium: apply(t.headlineMedium, bold),
+        headlineSmall: apply(t.headlineSmall, bold),
+        titleLarge: apply(t.titleLarge, bold),
+        titleMedium: apply(t.titleMedium, bold),
+        titleSmall: apply(t.titleSmall, regular),
+        bodyLarge: apply(t.bodyLarge, regular, scale: bodyScale),
+        bodyMedium: apply(t.bodyMedium, regular, scale: bodyScale),
+        bodySmall: apply(t.bodySmall, light, scale: bodyScale),
+        labelLarge: apply(t.labelLarge, bold),
+        labelMedium: apply(t.labelMedium, regular),
+        labelSmall: apply(t.labelSmall, regular),
+      );
 
   /// 한글 글꼴로 쓰는 언어. 일본어 · 중국어는 한글 전용 글꼴에 글자가 없어서 바탕 글꼴을 굵게 씁니다(웹 .lang-cjk 와 같음).
   static bool korean(Lang lang) => lang == Lang.ko || lang == Lang.en;
@@ -63,10 +106,10 @@ abstract final class KidFonts {
 class KidType extends ThemeExtension<KidType> {
   const KidType({required this.display, required this.round});
 
-  /// 큰 제목 — 한국어 · 영어는 Black Han Sans, 일본어 · 중국어는 바탕 글꼴 굵게
+  /// 큰 제목 — 한국어 · 영어는 돌담체 B, 일본어 · 중국어는 바탕 글꼴 굵게
   final TextStyle display;
 
-  /// 캐릭터 대사(말풍선) — 한국어 · 영어는 Jua
+  /// 캐릭터 대사(말풍선) — 한국어 · 영어는 돌담체 M
   final TextStyle round;
 
   factory KidType.forLang(Lang lang) {
@@ -75,10 +118,12 @@ class KidType extends ThemeExtension<KidType> {
       const bold = TextStyle(fontFamily: KidFonts.base, fontWeight: FontWeight.w800, fontFamilyFallback: fallback);
       return const KidType(display: bold, round: bold);
     }
-    // 두 글꼴은 굵기가 하나뿐이라 FontWeight.normal 로 둡니다(굵게 하면 기계가 억지로 두껍게 그려 번져요).
+    // 굵기는 돌담체에 실제로 있는 B(700) · M(500)만 씁니다(없는 굵기를 고르면 기계가 억지로 두껍게 그려 번져요).
     return const KidType(
-      display: TextStyle(fontFamily: KidFonts.display, fontWeight: FontWeight.normal, fontFamilyFallback: fallback),
-      round: TextStyle(fontFamily: KidFonts.round, fontWeight: FontWeight.normal, fontFamilyFallback: fallback),
+      display: TextStyle(
+          fontFamily: KidFonts.display, fontWeight: KidFonts.bold, letterSpacing: KidFonts.displaySpacing, fontFamilyFallback: fallback),
+      round: TextStyle(
+          fontFamily: KidFonts.round, fontWeight: KidFonts.regular, letterSpacing: KidFonts.roundSpacing, fontFamilyFallback: fallback),
     );
   }
 
@@ -106,11 +151,11 @@ ThemeData buildTheme([Lang lang = Lang.ko]) {
     onSurface: KidColors.ink,
     outline: KidColors.ink,
   );
-  return ThemeData(
+  final theme = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: Colors.white,
-    // 본문은 웹처럼 Do Hyeon. 없는 글자(기호 등)는 Pretendard, 일본어 · 중국어 글자는 그다음 기기 글꼴로 그려요.
+    // 본문은 돌담체 M. 없는 글자(기호 등)는 Pretendard, 일본어 · 중국어 글자는 그다음 기기 글꼴로 그려요.
     fontFamily: bodyFont,
     fontFamilyFallback: const [KidFonts.base],
     extensions: [KidType.forLang(lang)],
@@ -126,8 +171,17 @@ ThemeData buildTheme([Lang lang = Lang.ko]) {
       indicatorColor: KidColors.yellow,
       // 일본어 · 중국어 탭 글자(海の中の友だち 일곱 글자)는 12 면 한 칸(휴대폰 폭의 1/5)에 넘쳐 두 줄로 꺾이고 그림을 밀어 올려서 11 로
       labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(fontFamily: KidFonts.base, fontSize: navLabelSize(lang), fontWeight: FontWeight.w700, color: KidColors.ink),
+        TextStyle(
+          fontFamily: KidFonts.korean(lang) ? KidFonts.doldam : KidFonts.base,
+          fontFamilyFallback: const [KidFonts.base],
+          fontSize: navLabelSize(lang),
+          fontWeight: FontWeight.w700,
+          color: KidColors.ink,
+        ),
       ),
     ),
   );
+  // 한국어 · 영어만 글자 표에 돌담체 굵기 · 자간을 입힙니다(일본어 · 중국어는 바탕 글꼴 그대로).
+  if (!KidFonts.korean(lang)) return theme;
+  return theme.copyWith(textTheme: KidFonts.textTheme(theme.textTheme));
 }

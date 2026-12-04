@@ -434,3 +434,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 스토어 배포 튜토리얼 `docs/store-publishing.md` · 안드로이드 릴리스 서명 설정(`key.properties` 있을 때만 사용) | — | ⏳ 실제 스토어 가입 · 업로드 안 함. 서명 설정은 키 파일 없이 빌드하는 경로만 확인(아래 빌드 결과) · ⏳ iOS 폴더 없음(Mac 필요) · ⏳ 구글 플레이 목표 API 수준 확인 못 함 |
 | 로컬 시작·종료 `start.cmd` / `stop.cmd`(`dev/*.ps1`) | — | ✅ 시작 · 종료 · 재시작 확인(API 8000 · 웹 3000 · DB) |
 | 포트폴리오 PPTX `docs/kkoma-tamheomdae.pptx`(20장, 참고 PDF 목차 구성) | — | ✅ 파일 열림 구조(zip · XML 68개) 확인 · ✅ PowerPoint 로 20장을 그림으로 내보내 눈으로 확인(차분한 톤 · 바당이 얼굴 가림 없음) · ✅ 글꼴을 맑은 고딕으로 통일하고 PowerPoint 로 파일에 내장(ppt/fonts 2개) · ⏳ validate.py 는 패키지 설치가 막혀 못 돌림 |
+
+## 앱 글꼴을 학교안심 돌담체로 (2026-12-04)
+
+| 무엇 | 자동 테스트 | 화면 확인 |
+|---|---|---|
+| 앱 한국어 · 영어 글꼴을 돌담체 한 가족(`HakgyoansimDoldam` L 300 · M 400/500 · B 700)으로: 본문 M · 큰 제목 B · 말풍선 M · 하단 탭 B · 테마 `bodySmall` L. 자간 -0.06em(제목 22 · 대사 18 기준), 테마 본문 1.08배. `theme.dart` 의 `KidFonts` 한 곳만 고침(화면 파일은 그대로). Do Hyeon · Black Han Sans · Jua 파일은 뺌, 일본어 · 중국어는 그대로 Pretendard | ✅ flutter test 82건(`theme_test.dart` 돌담 굵기 · 자간 · 크기 새로 확인), analyze 오류 · 경고 0(info 는 Flutter 3.50 의 `material.dart` 옛것 표시뿐) | ✅ 앱 웹 빌드 390px 폭: 시작 화면 · 홈(크루 카드) · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내(쓰레기 줍기 · 플로깅 목록)에서 글자 넘침 · 겹침 없음 / ⏳ 안드로이드 에뮬레이터 · 실제 폰(웹 빌드로만 봄), APK 크기 실측(글꼴 약 +4.5 MB 예상), 학교안심체 이용 범위(글꼴 파일에 라이선스 문구 없음 — KERIS 배포 안내 확인 필요), 일본어 · 중국어 화면(바뀐 것 없어 보지 않음) |
