@@ -489,3 +489,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | 강사 저장소 README(lsy3709/jeju-hanbakwi) 순서를 따라 고침: 맨 위 구조 그림 · 폴더 표 → 제출물(번호 1 영상 · 2 PDF · 3 배포 주소 · QR · 4 pptx) → 문서 → 브랜치(내 작업 `my-jeju`, `main` · `step-*` 은 강사 샘플) → 규칙 → 튜토리얼 → 처음 실행하기 → VS Code 에서 작업하기 → 검사 → 데이터 가져오기(`fetch_fish` · `build_sea_life`) → 배포 → 내 주제로 바꾸기 → 외부 서비스 | — (문서) | ✅ README 안 상대 링크가 가리키는 파일이 모두 있음, `origin/main` · `step-7` README 가 강사 샘플(「제주 한 바퀴」)인 것 확인 / ⏳ GitHub 화면에서 목차 링크 · QR 그림 표시 |
+
+## 로컬 한 번에 켜기 고침 (2026-12-04)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `dev/start.ps1`: Docker Desktop 이 꺼져 있을 때 `docker info` 의 오류 글이 (PowerShell 5.1 + `$ErrorActionPreference = "Stop"`) 스크립트를 멈춰 Docker 를 켜지 못하던 것 → `cmd /c "docker info >nul 2>&1"` 로 확인 | — (스크립트) | ✅ Docker 꺼진 상태에서 실행 → Docker Desktop 켜고 DB(54321) · 서버(8000) · 웹(3000) 켜짐, `/health` ok, `/coast-spots` 데이터, 웹 200. 첫 실행은 서버가 90초 기다림보다 늦게 떠서 "안 열려요" 로 나왔지만 곧 열림 |

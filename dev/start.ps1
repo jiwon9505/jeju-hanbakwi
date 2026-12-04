@@ -34,12 +34,12 @@ if (-not (Test-Path "$root\web\node_modules")) {
   Push-Location "$root\web"; npm install; Pop-Location
 }
 
-# 3) DB (Docker Desktop 이 꺼져 있으면 켜요)
-docker info *> $null
+# 3) DB — docker 확인은 cmd 로(PowerShell 5.1 + Stop 에서는 docker 의 오류 글이 스크립트를 멈춰요) (Docker Desktop 이 꺼져 있으면 켜요)
+cmd /c "docker info >nul 2>&1"
 if ($LASTEXITCODE -ne 0) {
   Write-Host "Docker Desktop 켜는 중..."
   Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
-  for ($i = 0; $i -lt 90; $i++) { docker info *> $null; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep 2 }
+  for ($i = 0; $i -lt 90; $i++) { cmd /c "docker info >nul 2>&1"; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep 2 }
   if ($LASTEXITCODE -ne 0) { throw "Docker 가 아직 안 켜졌어요. Docker Desktop 을 직접 켠 뒤 다시 실행해 주세요." }
 }
 docker compose -f "$PSScriptRoot\docker-compose.yml" up -d | Out-Null
