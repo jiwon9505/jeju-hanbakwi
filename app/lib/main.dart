@@ -5,6 +5,7 @@ import 'api/api_client.dart';
 import 'app.dart';
 import 'auth/ai_key_store.dart';
 import 'auth/auth_service.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,8 +28,9 @@ Future<void> main() async {
 }
 
 Future<void> _loadFonts() async {
-  final loader = FontLoader('Pretendard')
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Regular.otf'))
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Bold.otf'));
+  final loader = FontLoader(AppFont.family)
+    ..addFont(rootBundle.load('assets/fonts/HakgyoansimDoldamL.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/HakgyoansimDoldamM.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/HakgyoansimDoldamB.ttf'));
   await loader.load();
 }

@@ -1,7 +1,16 @@
 # 글꼴
 
-Pretendard (Regular · Bold) — Copyright (c) 2021 Kil Hyung-jin
-SIL Open Font License 1.1 로 배포되는 글꼴입니다. https://github.com/orioncactus/pretendard
+학교안심 돌담체 (L · M · B) — Copyright © KERIS(한국교육학술정보원)
+교육용으로 무료 배포되는 공공 글꼴입니다. 앱에 넣어 배포하기 전에 KERIS 의 배포 안내(이용 범위)를 꼭 확인하세요.
+(글꼴 파일 안에는 라이선스 문구가 들어 있지 않아, 이 저장소에서는 이용 범위를 확인하지 못했습니다)
+
+| 파일 | 굵기(weight) | 쓰는 곳 |
+|---|---|---|
+| HakgyoansimDoldamL.ttf | 300 | 부제 · 보조 설명 |
+| HakgyoansimDoldamM.ttf | 400 · 500 | 본문 |
+| HakgyoansimDoldamB.ttf | 700 | 제목 · 굵은 라벨 · 숫자 |
+
+파일 하나가 약 2.8MB 라, 세 개를 넣으면 앱이 약 8.5MB 커집니다(전에 쓰던 Pretendard 두 개 약 3MB 는 뺐습니다).
 
 앱에 글꼴을 함께 넣는 이유: 웹으로 실행할 때 한글 글꼴이 늦게 내려오면
 첫 화면의 칩·버튼 너비가 잘못 계산되어 글자가 잘립니다.
