@@ -58,9 +58,18 @@ export function stopClip(): void {
   current = null;
 }
 
-/** 바당이가 말해요: 한국어 화면은 녹음, 다른 언어는 그 언어 브라우저 음성 */
+/** 글을 고쳐서 녹음이 옛 대사로 남은 인사. 새 녹음이 오기 전까지는 글과 소리가 다르지 않게 브라우저 음성으로 읽어요.
+ *  bye: 마무리 인사를 제주어로 바꿈(2026-12-04) — bye.mp3 는 옛 표준어 대사라 새 녹음이 오면 여기서 빼요. */
+export const OUTDATED_CLIPS: ReadonlySet<BadangClip> = new Set<BadangClip>(["bye"]);
+
+/** 이 인사를 녹음으로 틀지: 한국어 화면이고 녹음이 지금 글과 같을 때만 */
+export function usesRecording(clip: BadangClip, lang: Lang): boolean {
+  return lang === "ko" && !OUTDATED_CLIPS.has(clip);
+}
+
+/** 바당이가 말해요: 한국어 화면은 녹음, 다른 언어(또는 녹음이 옛 대사인 인사)는 브라우저 음성 */
 export function badangSay(clip: BadangClip, text: string, lang: Lang): void {
   const tts = () => speakText(text, SPEECH_LANG[lang], BADANG_VOICE, () => {});
-  if (lang === "ko") playClip(BADANG_CLIPS[clip], () => {}, tts);
+  if (usesRecording(clip, lang)) playClip(BADANG_CLIPS[clip], () => {}, tts);
   else tts();
 }
