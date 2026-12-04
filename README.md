@@ -1,43 +1,160 @@
-# 제주 한 바퀴
+# 꼬마 탐험대 — 제주 바당 비밀 낱말
 
-> **이 브랜치는 1일차 수업이 끝난 상태입니다.** 오늘까지 만든 것: Next.js 첫 화면 한 장과 첫 배포 / 다음 날 만드는 것: 디자인 토큰을 입힌 홈·탐색·상세 화면(임시 데이터), DB 테이블, 서버 첫 API / 완성본은 main 브랜치.
+> 제주어 낱말을 풀며 떠나는 바다 탐험
 
-취향에 맞는 제주 관광지를 찾아보는 여행 서비스. 수업에서 한 걸음씩 따라 만들어 보는 샘플입니다.
+아이와 부모가 제주 해안의 포구 · 항 · 해변을 돌며 **해녀의 제주어 바다 낱말**(불턱 · 테왁 · 구쟁기 · 물질)을 만나고, 바다에서 지킬 약속을 배우고, 아이와 갈 일정까지 짜 보는 웹 · 앱입니다.
+웹과 앱이 같은 서버 · 같은 DB를 쓰는 구조를 따라 만든 수업용 프로젝트이고, 한국어 · English · 日本語 · 中文 네 언어로 볼 수 있어요.
+
+- 웹: https://kkoma-tamheomdae.vercel.app
+- 서버(API 문서): https://jeju-hanbakwi-api-rho.vercel.app/docs
+
+## 무엇을 할 수 있나
+
+| 기능 | 내용 |
+|---|---|
+| 해안 지도 · 명소 | 제주 해안 명소 22곳을 동 · 서 · 남 · 북 권역으로 나눠 보여 주고, 아이와 갈 때 지킬 것 한 줄 · 주의 · 공식 링크를 붙여요 |
+| 오늘의 바다 낱말 | 불턱 · 테왁 · 구쟁기 · 물질 카드와, 해녀 삼춘 이야기 AI 생성 영상(영어 · 일본어 · 중국어 자막) |
+| 바다 친구 달력 | 마을어장 생물 조사 · 수협 위판 기록(공공데이터)으로 권역 × 계절별 바다 친구 |
+| 쓰레기 줍기 게임 · 플로깅 | 쓰레기만 골라 줍는 게임, 어린이 플로깅 미션 체크리스트(효과음) |
+| 금어기 퀴즈 | 수산자원관리법 시행령 별표의 금어기로 만든 퀴즈 |
+| 바당이 플래너 | 하루 한 권역씩 일정을 짜 주고, 그날 가까이 아이와 들르기 좋은 곳과 공식 링크를 알려 줘요 |
+| 바당이의 허니-팁 | 아이와 가기 좋은 제주 바다 음식과 식당(구글 지도 연결) |
+| 목소리 | 바당이 · 크루 · 해녀 이모의 녹음 목소리 (대본: [docs/voice-script.md](docs/voice-script.md)) |
+
+## 구조
+
+```
+[web  Next.js] ─┐                     ┌─ Supabase (PostgreSQL · 구글 로그인)
+                ├─→ [api  FastAPI] ───┼─ Gemini (바당이 챗봇)
+[app  Flutter] ─┘                     └─ 공공데이터 요약(마을어장 · 위판) · 해안 명소 자료
+```
+
+화면(web · app)은 **서버(api)의 주소만 부르고**, DB · AI · 외부 API는 서버만 만집니다. 자세한 설명은 [docs/architecture.md](docs/architecture.md).
+
+## 폴더
 
 | 폴더 | 내용 |
 |---|---|
-| `web/` | 웹 화면 (Next.js, Tailwind) |
-| `docs/` | [화면·디자인 기준](docs/design.md) 등 문서 |
+| `web/` | 웹 화면 (Next.js 16, Tailwind) |
+| `app/` | 휴대폰 앱 (Flutter) — [app/README.md](app/README.md) |
+| `api/` | 서버 (FastAPI) — 주소(`routers/`) → 일(`services/`) → DB(`repo.py`) |
+| `supabase/` | DB 만들기(`migrations/`)와 데이터(`seed_*.sql`, `*.json`) |
+| `docs/` | 설계 · API 명세 · 디자인 기준 · 배포 · 체크리스트 등 |
+| `dev/` | 내 PC에서 연습하는 Docker 로컬 DB |
+
+## 제출물
+
+| 무엇 | 어디 |
+|---|---|
+| 기능 구현 · 소개 영상(3분 안쪽) 대본 | [docs/demo-script.md](docs/demo-script.md) |
+| 배포 주소 | 웹 https://kkoma-tamheomdae.vercel.app · 서버 https://jeju-hanbakwi-api-rho.vercel.app/docs |
+
+## 문서
+
+| 문서 | 내용 |
+|---|---|
+| [구조와 설계](docs/architecture.md) | 어디에 무엇이 있고 왜 그렇게 나눴는지 |
+| [API 명세](docs/api.md) | 서버 주소 · 요청 · 응답 모양 (바꾸면 이 문서를 먼저 고침) |
+| [화면 · 디자인 기준](docs/design.md) | 색 · 모서리 · 글꼴 토큰 |
+| [배포 안내](docs/deploy.md) | Supabase + Vercel에 올리는 순서 |
+| [운영과 수정](docs/operations.md) | 올린 뒤 살펴보기 · 데이터 바꾸기 · 사고 대응 |
+| [바당이 챗봇 기획](docs/badang-chat.md) | 챗봇 규칙 · 참고자료 3줄 |
+| [해안 명소 AI 이미지](docs/coast-ai-images.md) | AI 실사화 이미지를 어떻게 만들고 어떻게 밝히는지 |
+| [해녀 삼춘 영상](docs/haenyeo-video.md) | AI 생성 영상 만들기 · 지킬 것 |
+| [모든 음성 대본](docs/voice-script.md) | 화면에서 나오는 소리를 글로 모은 것 |
+| [시연 영상 대본](docs/demo-script.md) | 1인 3분 시연 시간표 |
+| [체크리스트](docs/CHECKLIST.md) | 기능마다 테스트 · 실제 실행 · 화면 확인 결과 (확인하지 못한 것은 ⏳) |
+| [일차별 진행](docs/steps.md) · [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 수업 진행과 분석 기록 |
+| [사진 출처](docs/photo-credits.md) | 사진 저작자 · 라이선스 |
+
+## 지키는 규칙
+
+더 자세한 규칙은 [AGENTS.md](AGENTS.md).
+
+1. **화면은 DB · AI · 외부 API를 직접 부르지 않고 서버를 거칩니다.** Supabase는 화면에서 구글 로그인에만 씁니다.
+2. **비밀 키는 `api/.env` 에만 둡니다.** `.env` · `.env.local` · `env.json` 은 git에 올리지 않고, 새 변수는 `*.example` 파일에 이름만 적습니다. `NEXT_PUBLIC_` 변수에 비밀 값을 넣지 않습니다.
+3. **일정에는 DB에 있는 장소만 넣습니다.** AI가 지어낸 장소는 버립니다.
+4. **운항 · 요금 · 개방은 추측하지 않고 공식 링크로 안내**하고, 안전 · 건강 · 법규는 일반 정보만 주며 "현장 안내와 전문가 확인이 우선"이라고 말합니다. 해녀 작업장 · 마을어장 · 보호구역은 보기만 합니다.
+5. **AI로 만든 이미지 · 영상은 "AI 생성"이라고 밝힙니다.** 제주어 대사는 감수 전 초안이라고 함께 적습니다.
 
 ## 처음 실행하기
 
-준비물: Node.js 22 이상. 폴더는 `C:\work\jeju-hanbakwi` 처럼 **영문 경로**에 두세요.
+준비물: Node.js 22 이상, Python 3.12 이상, Flutter(앱을 돌릴 때), 폴더는 `C:\work\jeju-hanbakwi` 처럼 **영문 경로**에 두세요.
+
+### 1. DB 만들기
+
+- **진짜 Supabase**: SQL Editor에서 [`supabase/migrations/`](supabase/migrations)의 파일을 **번호순(001 → 007)** 으로 실행하고, [`supabase/seed_coast_spots.sql`](supabase/seed_coast_spots.sql) · [`seed_sea_life.sql`](supabase/seed_sea_life.sql) 로 데이터를 넣습니다. 007을 빼면 해안 명소의 주의 · 공식 링크 칸이 비어요.
+- **내 PC 연습용(Docker)**: `docker compose -f dev/docker-compose.yml up -d` (구글 로그인은 진짜 Supabase가 필요합니다. 자세한 것은 [dev/docker-compose.yml](dev/docker-compose.yml) 머리말).
+
+### 2. 서버 (api)
+
+```bash
+cd api
+python -m venv .venv
+.venv/Scripts/activate        # macOS · Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+copy .env.example .env        # 값을 채웁니다 (SUPABASE_URL · SUPABASE_SERVICE_ROLE_KEY 등)
+uvicorn main:app --reload     # http://localhost:8000/docs
+```
+
+`GEMINI_API_KEY` 를 비워도 서버는 돌고, 바당이 챗봇만 AI 없이 정해진 안내를 보여 줍니다.
+
+### 3. 웹 (web)
 
 ```bash
 cd web
+copy .env.local.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:8000 등
 npm install
-npm run dev
+npm run dev                           # http://localhost:3000
 ```
 
-http://localhost:3000 에서 첫 화면을 확인합니다.
+### 4. 앱 (app)
 
-## 첫 배포 (GitHub → Vercel)
+```bash
+cd app
+copy env.example.json env.json        # API_URL 을 채웁니다 (안드로이드 에뮬레이터는 http://10.0.2.2:8000)
+flutter run --dart-define-from-file=env.json
+```
 
-1. 이 폴더를 GitHub 저장소로 올립니다(push).
-2. Vercel 에 로그인해 **Add New > Project** 에서 그 저장소를 가져옵니다(Import).
-3. **Root Directory** 를 `web` 으로 지정합니다.
-4. **Deploy** 를 누르고, 끝나면 나오는 배포 주소(`https://….vercel.app`)를 열어 확인합니다.
+앱을 켜기 전에 서버를 먼저 켜세요. 더 자세한 것은 [app/README.md](app/README.md).
 
-## VS Code 에서 작업하기
+## 검사
 
-1. VS Code 에서 **이 저장소 폴더 하나**를 엽니다. (`파일 > 폴더 열기`) 오른쪽 아래에 뜨는 "권장 확장 설치"를 누릅니다.
-2. `Ctrl+Shift+P` → `Tasks: Run Task` 에서 고릅니다.
+고친 뒤에는 아래가 모두 통과해야 합니다.
 
-| 작업 | 하는 일 |
+| 어디 | 명령 |
 |---|---|
-| 웹 실행 (web · localhost:3000) | 웹 개발 서버를 띄움 |
-| 검사: 웹 (lint · 타입 · 테스트) | 고친 뒤 깨진 곳이 없는지 확인 |
+| 서버 | `cd api && .venv/Scripts/python -m pytest -q` |
+| 웹 | `cd web && npm run lint && npx tsc --noEmit && npm test && npm run build` |
+| 앱 | `cd app && flutter analyze && flutter test` |
+
+VS Code에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "웹 실행"과 "검사: 웹"을 쓸 수 있어요.
+
+## 배포
+
+[docs/deploy.md](docs/deploy.md) 순서대로 **DB → 서버 → 웹** 으로 올립니다(앞 단계의 주소가 뒤 단계의 설정 값이 됩니다). 서버는 `api/`, 웹은 `web/` 를 Vercel 프로젝트의 Root Directory로 지정합니다.
+
+```bash
+cd api && npx vercel deploy --prod --yes
+cd ../web && npx vercel deploy --prod --yes
+```
+
+배포 뒤에는 `https://<서버 주소>/status` 로 DB · AI 연결 상태를 확인합니다([docs/operations.md](docs/operations.md)).
 
 ## 내 주제로 바꾸기
 
-`web/src/lib/brand.ts`(이름·문구)와 `web/src/app/globals.css`(색)를 고칩니다.
+| 바꾸는 것 | 고치는 파일 |
+|---|---|
+| 서비스 이름 · 문구 | `web/src/lib/brand.ts`, `app/lib/brand.dart` |
+| 색 · 모서리 · 글꼴 | `web/src/app/globals.css`, `app/lib/theme.dart` ([docs/design.md](docs/design.md)) |
+| 해안 명소 데이터 | `supabase/coast_spots.json` → `seed_coast_spots.sql` |
+| 일정 짜는 규칙 | `api/services/kid_trip.py` |
+| 챗봇 역할 · 규칙 | `api/services/badang_chat.py` 의 `SYSTEM` |
+
+## 쓰는 외부 서비스와 자료
+
+- Supabase(DB · 구글 로그인), Vercel(배포), Google Gemini(바당이 챗봇)
+- 공공데이터포털 마을어장 생태환경 조사(15110779 · 15110776), 수협 위판 기록(15059417)
+- 국가법령정보센터 수산자원관리법 시행령 별표(금어기)
+- 한국해양교통안전공단 · 기상청 · 국립해양조사원 · 제주관광공사 · 제주어왓 (공식 링크로만 안내)
+- AI 생성 이미지 · 영상(실제 촬영 아님) — 이용 범위와 출처는 화면 아래쪽 안내와 [docs/coast-ai-images.md](docs/coast-ai-images.md), [docs/haenyeo-video.md](docs/haenyeo-video.md) 참고
