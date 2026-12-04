@@ -1,5 +1,5 @@
-/* 첫 화면 제목·대사용 한글 글꼴 + 일본어·중국어 글꼴. 불러오지 못하면 아래 --font-* 의 다음 글꼴로 대체됩니다. */
-@import url("https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@700&family=Jua&family=Noto+Sans+JP:wght@500;800&family=Noto+Sans+TC:wght@500;800&display=swap");
+/* 일본어·중국어 글꼴. 한글은 모두 학교안심 돌담체(src/lib/fonts.ts)를 씁니다. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;800&family=Noto+Sans+TC:wght@500;800&display=swap");
 @import "tailwindcss";
 
 /*
@@ -19,8 +19,10 @@
   --radius-card: 16px;
   --radius-pill: 999px;
 
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
-    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 학교안심 돌담체(src/lib/fonts.ts 에서 불러옴). 못 불러오면 시스템 고딕으로 대체됩니다. */
+  --font-sans: var(--font-doldam), system-ui, -apple-system, "Segoe UI", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  --tracking-doldam: -0.06em; /* 돌담체는 기본 자간이 넓어 좁힙니다(발표 자료와 같은 값) */
 
   /* 꼬마 탐험대 첫 화면 — 원색 카드 콜라주 */
   --color-kid-ink: #141414; /* 굵은 테두리·글자 */
@@ -43,12 +45,13 @@
   --shadow-pop: 4px 4px 0 #141414;
   --shadow-pop-lg: 5px 5px 0 #141414;
 
-  --font-display: "Black Han Sans", "Pretendard Variable", sans-serif; /* 큰 제목 */
-  --font-round: "Jua", "Pretendard Variable", sans-serif; /* 캐릭터 대사 */
-  --font-kr-serif: "Gowun Batang", serif; /* 작은 머리말 */
-  --font-kid: "Do Hyeon", "Pretendard Variable", sans-serif; /* 본문 */
-  --font-jp: "Noto Sans JP", "Pretendard Variable", sans-serif;
-  --font-tc: "Noto Sans TC", "Pretendard Variable", sans-serif;
+  /* 한글 글꼴은 모두 돌담체 한 가족. 쓰임새는 굵기로 나눕니다(아래 @layer base). */
+  --font-display: var(--font-sans); /* 큰 제목 — 돌담 B */
+  --font-round: var(--font-sans); /* 캐릭터 대사 — 돌담 B */
+  --font-kr-serif: var(--font-sans); /* 머리말 · 부제 — 돌담 L */
+  --font-kid: var(--font-sans); /* 본문 — 돌담 M */
+  --font-jp: "Noto Sans JP", var(--font-sans);
+  --font-tc: "Noto Sans TC", var(--font-sans);
 }
 
 /* 일본어·중국어일 때는 한글 전용 글꼴 대신 그 언어 글꼴로 제목을 씁니다. */
@@ -63,6 +66,26 @@ body {
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500; /* 본문 = 돌담 M */
+  letter-spacing: var(--tracking-doldam);
+  /* 굵기 파일(L·M·B)이 따로 있으니 브라우저가 가짜 굵게를 덧씌우지 않게 합니다. */
+  font-synthesis-weight: none;
+}
+/* 일본어·중국어는 돌담체가 아니라 자간을 줄이지 않습니다. */
+.lang-cjk {
+  letter-spacing: normal;
+}
+
+/* 글꼴 이름 대신 굵기로 쓰임새를 나눕니다. base 층이라 font-bold 같은 유틸리티가 붙은 곳은 그쪽이 이깁니다.
+   L(300)은 작은 글씨에서 흐려 큰 부제(font-kr-serif, 18px 이상)에만 씁니다. */
+@layer base {
+  .font-display,
+  .font-round {
+    font-weight: 700;
+  }
+  .font-kr-serif {
+    font-weight: 300;
+  }
 }
 
 /* 키보드로 이동할 때 포커스가 항상 보이게 합니다(접근성). */

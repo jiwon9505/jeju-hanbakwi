@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
+import { doldam } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: { default: `${BRAND.name} - ${BRAND.tagline}`, template: `%s | ${BRAND.name}` },
@@ -11,14 +12,8 @@ export const viewport: Viewport = { themeColor: "#FF4D12" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
-      <head>
-        {/* Pretendard 글꼴. 불러오지 못하면 globals.css 의 시스템 글꼴로 대체됩니다. */}
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
-      </head>
+    // 돌담체 변수(--font-doldam)를 html 에 걸어 globals.css 의 --font-sans 가 쓰게 합니다.
+    <html lang="ko" className={doldam.variable}>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
