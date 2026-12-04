@@ -197,6 +197,28 @@ void main() {
     expect(find.text('핵심 구성 1'), findsOneWidget);
   });
 
+  testWidgets('약속 · 안내 마무리: 바당이의 허니팁 — 갈래를 고르면 메뉴 · 식당, 🎁 는 어린이 혜택', (tester) async {
+    await open(tester);
+    await goTab(tester, '약속 · 안내');
+    final t = content.ui(Lang.ko);
+    await scrollTo(tester, find.text(t['foodHoney']));
+    // 처음엔 첫 갈래(죽): 전복죽과 그 식당
+    await scrollTo(tester, find.text('전복죽'));
+    await scrollTo(tester, find.text('안녕전복'));
+    // 국 · 탕 을 고르면 갈치국이 나오고 전복죽은 사라져요
+    await scrollTo(tester, find.text('국 · 탕'));
+    await tester.tap(find.text('국 · 탕'));
+    await tester.pumpAndSettle();
+    expect(find.text('전복죽'), findsNothing);
+    await scrollTo(tester, find.text('갈치국'));
+    // 🎁 어린이 혜택: 식당 · 호텔 뷔페 두 묶음
+    await scrollTo(tester, find.text(t['foodBenefit']).first);
+    await tester.tap(find.text(t['foodBenefit']).first);
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.textContaining(t['foodGroupBuffet']));
+    expect(find.text('제주신라호텔 더 파크뷰'), findsOneWidget);
+  });
+
   testWidgets('서버가 꺼져 있어도 화면이 죽지 않고 안내를 보여요', (tester) async {
     await open(tester, down: true);
     await goTab(tester, '바닷속 친구');

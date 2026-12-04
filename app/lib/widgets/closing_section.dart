@@ -1,5 +1,6 @@
 // 맨 끝 마무리(웹 ClosingSection) — ① 바당이의 손하트 마무리 인사(🔊 듣기)
 // ② 제주에서 궁금하거나 도움이 필요할 때 연락처. 번호는 공식 누리집에서 확인한 것만(content.json 의 contacts).
+// ③ 바당이의 허니팁(아이와 갈 맛집 · 어린이 혜택)
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,6 +9,7 @@ import '../logic/voice_clip.dart';
 import '../models/lang.dart';
 import '../speech.dart';
 import '../theme.dart';
+import 'kid_food_tip.dart';
 import 'kid_ui.dart';
 
 class ClosingSection extends StatelessWidget {
@@ -98,7 +100,11 @@ class ClosingSection extends StatelessWidget {
           ),
         ),
 
-        // ③ AI 실사화 이미지 · AI 생성 영상 안내 — 웹 바닥글(SiteFooter)의 한 칸을 앱 맨 끝에 그대로 밝혀요
+        // ③ 바당이의 허니팁 — 메뉴를 고르면 아이와 가기 좋은 식당 + 구글 지도(웹과 같은 자리)
+        const SizedBox(height: 16),
+        KidFoodTip(lang: lang),
+
+        // ④ AI 실사화 이미지 · AI 생성 영상 안내 — 웹 바닥글(SiteFooter)의 한 칸을 앱 맨 끝에 그대로 밝혀요
         const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),

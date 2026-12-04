@@ -9,7 +9,7 @@
 //
 // 만드는 것
 //   app/assets/explorer/content.json   네 언어 문구, 해안 명소, 바다 낱말, 크루, 가까운 갈 곳 …
-//   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 · 플로깅 되살림 그림
+//   app/assets/explorer/art/*.svg      크루 · 바당이 · 쓰레기 줍기 · 물질 도구 · 해녀 영상 장면 · 플로깅 되살림 · 허니팁(꿀단지 · 음식) 그림
 //   app/assets/coast/*.svg             해안 명소 그림(서버가 /coast/C001.svg 처럼 알려 주는 파일)
 //   app/assets/nav/*.svg               메뉴 · 하단 탭 그림(웹 public/nav)
 //   app/assets/real_coast/*.jpg        해안 명소 AI 실사화 이미지(웹 public/real/coast, 있을 때만)
@@ -102,6 +102,16 @@ const content = {
   beachItemText: i18n.BEACH_ITEM_TEXT,
   // 바닷속 친구 이름: 서버는 한국어 이름만 주므로 웹의 번역 표를 네 언어 글로 옮깁니다.
   seaNameText: Object.fromEntries(Object.entries(seaNames.SEA_NAMES).map(([ko, [en, ja, zh]]) => [ko, { ko, en, ja, zh }])),
+  // 바당이의 허니팁(웹 KidFoodTip): 음식 갈래 · 메뉴 · 아이와 가기 좋은 식당 · 어린이 혜택
+  food: {
+    kinds: data.FOOD_KINDS,
+    kindText: i18n.FOOD_KIND_TEXT,
+    names: data.SEA_FOOD_NAMES,
+    foods: data.SEA_FOODS,
+    places: data.KID_FOOD_PLACES,
+    benefitGroups: data.BENEFIT_GROUPS,
+    benefits: data.KID_BENEFIT_PLACES,
+  },
 };
 mkdirSync(join(OUT, "explorer", "art"), { recursive: true });
 writeFileSync(join(OUT, "explorer", "content.json"), JSON.stringify(content, null, 1) + "\n");
@@ -152,6 +162,13 @@ const { WalkingCrab } = await load("components/explorer/WalkingCrab.mjs");
 art.crab = h(WalkingCrab);
 const { SeaViewPicture } = await load("components/explorer/SeaViewPicture.mjs");
 for (const view of ["benthos", "fish", "seaweed"]) art[`sea_${view}`] = h(SeaViewPicture, { view, lang: "ko" });
+// 바당이의 허니팁: 꿀단지 스티커 · 윙크하는 바당이 · 메뉴 옆 음식 그림
+const { HoneyPot } = await load("components/explorer/HoneyPot.mjs");
+const { BadangWink } = await load("components/explorer/BadangWink.mjs");
+const { SeafoodPic } = await load("components/explorer/SeafoodPic.mjs");
+art.honey_pot = h(HoneyPot);
+art.badang_wink = h(BadangWink);
+for (const pic of new Set(data.SEA_FOODS.map((f) => f.pic))) art[`food_${pic}`] = h(SeafoodPic, { pic });
 
 // 해녀 삼춘 그림 영상: 컷마다 한 장씩 (컷 수 = 자막 줄 수)
 const SCENE_FILES = { bulteok: "BulteokScene", tewak: "TewakScene", gujaengi: "GujaengiScene", muljil: "MuljilScene" };

@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'kid_food.dart';
 import 'lang.dart';
 
 const contentAsset = 'assets/explorer/content.json';
@@ -290,7 +291,8 @@ class ExplorerContent {
             },
         },
         beachItemText = _localizedMap(j['beachItemText']),
-        seaNameText = _localizedMap(j['seaNameText'] ?? const <String, dynamic>{});
+        seaNameText = _localizedMap(j['seaNameText'] ?? const <String, dynamic>{}),
+        food = FoodTip.fromJson(j['food']);
 
   /// JSON 글자에서 만듭니다(테스트는 파일을 직접 읽어 이걸 부릅니다).
   factory ExplorerContent.parse(String text) => ExplorerContent._(jsonDecode(text) as Map<String, dynamic>);
@@ -346,6 +348,9 @@ class ExplorerContent {
 
   /// 바닷속 친구 이름 번역(웹 lib/sea-names.ts). 서버는 한국어 이름만 줍니다.
   final Map<String, Localized> seaNameText;
+
+  /// 바당이의 허니팁(웹 KidFoodTip) — 음식 갈래 · 메뉴 · 식당 · 어린이 혜택
+  final FoodTip food;
 
   UiText ui(Lang lang) => _ui[lang] ?? _ui[Lang.ko]!;
 
