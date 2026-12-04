@@ -11,6 +11,8 @@ class CloudBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      // 글 상자가 구름보다 좁을 때도 구름 한가운데에 오게
+      alignment: Alignment.center,
       clipBehavior: Clip.none,
       children: [
         Positioned.fill(child: CustomPaint(painter: _CloudPainter())),

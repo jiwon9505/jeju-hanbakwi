@@ -151,7 +151,7 @@ class _CrewGridState extends State<_CrewGrid> {
                       ])),
                       Text(line.role, style: const TextStyle(fontSize: 13)),
                       const SizedBox(height: 4),
-                      Text(line.quote, style: KidType.of(context).round.copyWith(fontSize: 16)),
+                      Text(keepWords(line.quote), style: KidType.of(context).round.copyWith(fontSize: 16)), // 낱말이 "바/당!" 처럼 쪼개지지 않게
                     ],
                   ),
                 ),

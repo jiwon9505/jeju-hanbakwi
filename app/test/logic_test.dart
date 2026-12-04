@@ -58,6 +58,20 @@ void main() {
       expect(introLine('숨비', '휘이~'), '나는 숨비야! 휘이~');
       expect(introLine('바당', '출발'), '나는 바당이야! 출발');
     });
+    test('한글 낱말은 쪼개지 않고 띄어쓰기에서만 줄을 바꿔요', () {
+      const j = '⁠';
+      expect(keepWords('바당!'), '바$j당!');
+      expect(keepWords('나는 구쟁이야!'), '나$j는 구$j쟁$j이$j야!');
+      // 일본어 · 중국어 · 영어는 그대로(띄어쓰기가 없어 붙이면 줄을 못 바꿔요)
+      expect(keepWords('「○△はバダン(海)!」'), '「○△はバダン(海)!」');
+      expect(keepWords('Please look'), 'Please look');
+      // 보이지 않는 표시만 더했으니 빼면 원래 글
+      expect(keepWords('동그라미 세모는, 바당!').replaceAll(j, ''), '동그라미 세모는, 바당!');
+    });
+    test('말풍선 글은 문장마다 줄을 바꿔요', () {
+      expect(bubbleText('눈으로만 봅서예! 손은 대지 맙서~').replaceAll('⁠', ''), '눈으로만 봅서예!\n손은 대지 맙서~');
+      expect(bubbleText('하나. 둘? 셋').replaceAll('⁠', ''), '하나.\n둘?\n셋');
+    });
     test('거리 글자', () {
       expect(distanceLabel(4, Lang.ko), '직선 약 4.0km');
       expect(distanceLabel(5.64, Lang.en), 'about 5.6 km (straight line)');

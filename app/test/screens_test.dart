@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/logic/explorer_logic.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/speech.dart';
@@ -70,6 +71,17 @@ void main() {
     // 크루도 꼬마 탐험대 — 남자 어린이 목소리(높이는 웹의 캐릭터 값 그대로)
     expect(speaker.voices.last.gender, VoiceGender.male);
     expect(speaker.voices.last.pitch, content.crewSpeech['tewagi']!.voice.pitch);
+  });
+
+  testWidgets('홈: 구쟁이 카드 글과 인사 소리가 같은 순서("나는 구쟁이야!" 먼저)', (tester) async {
+    final speaker = await open(tester);
+    const line = '나는 구쟁이야! 동그라미 세모는, 바당!';
+    final card = find.text(keepWords('“$line”'));
+    await scrollTo(tester, card);
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(speaker.spoken.last, line);
+    expect(speaker.clips.last, 'voice/crew/gujaengi.wav');
   });
 
   testWidgets('해안 지도: 명소를 고르면 서버 그림과 출처가, 그림이 없으면 안내가 보여요', (tester) async {
@@ -168,7 +180,7 @@ void main() {
     // 그다음 지킬 것(핵심 구성 5): 해녀 이모의 제주어 구름 말풍선과 공식 링크
     await scrollTo(tester, find.text('바다에서 피할 것'));
     expect(find.text('핵심 구성 5'), findsOneWidget);
-    await scrollTo(tester, find.text(content.haenyeoImoLine));
+    await scrollTo(tester, find.text(bubbleText(content.haenyeoImoLine)));
     // 해녀 이모 말풍선 🔊 → 해녀 할머니 목소리(여자 음성 · 낮고 느리게)로 제주어 그대로
     await tester.tap(find.byTooltip('소리 내어 듣기'));
     expect(speaker.spoken.last, content.haenyeoImoLine);

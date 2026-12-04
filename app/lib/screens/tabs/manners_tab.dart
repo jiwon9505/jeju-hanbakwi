@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_scope.dart';
+import '../../logic/explorer_logic.dart';
 import '../../logic/voice_clip.dart';
 import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
@@ -50,24 +51,29 @@ class MannersTab extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 40),
+                // 글은 가운데 정렬, 문장마다 줄바꿈(낱말은 쪼개지 않게). 🔊 는 글 아래에 두어 글이 구름 폭을 다 쓰게 했어요
+                // (옆에 두면 일본어 · 중국어 화면에서 "봅서/예!" 처럼 낱말이 잘렸어요)
                 child: CloudBubble(
-                  child: Row(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
-                        child: Semantics(
-                          label: '${c.haenyeoImoLine} ${t['badge']}',
-                          excludeSemantics: true,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(c.haenyeoImoLine, style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
-                              const SizedBox(height: 2),
-                              Text(t['badge'], style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
-                            ],
-                          ),
+                      Semantics(
+                        label: '${c.haenyeoImoLine} ${t['badge']}',
+                        excludeSemantics: true,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(bubbleText(c.haenyeoImoLine),
+                                textAlign: TextAlign.center,
+                                style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
+                            const SizedBox(height: 2),
+                            Text(keepWords(t['badge']),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
+                          ],
                         ),
                       ),
+                      const SizedBox(height: 4),
                       IconButton.filled(
                         tooltip: t['listen'],
                         style: IconButton.styleFrom(

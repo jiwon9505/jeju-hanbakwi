@@ -45,6 +45,25 @@ String introLine(String name, String greeting) {
   return '나는 $name${hasFinal ? '이야' : '야'}! $greeting';
 }
 
+bool _hangul(int c) => c >= 0xac00 && c <= 0xd7a3;
+
+/// 한글 낱말을 가운데서 자르지 않게(웹 CSS 의 word-break: keep-all).
+/// Flutter 는 한글 글자 사이 어디서나 줄을 바꿔 "바/당!" 처럼 낱말이 쪼개져서, 붙은 한글 두 글자 사이에
+/// 보이지 않는 '붙여 쓰기' 표시(U+2060)를 넣어요. 띄어쓰기 자리에서만 줄이 바뀝니다. 일본어 · 중국어 글자는 그대로.
+String keepWords(String text) {
+  final out = StringBuffer();
+  for (var i = 0; i < text.length; i++) {
+    final c = text.codeUnitAt(i);
+    if (i > 0 && _hangul(c) && _hangul(text.codeUnitAt(i - 1))) out.write('⁠');
+    out.writeCharCode(c);
+  }
+  return out.toString();
+}
+
+/// 말풍선 글: 문장(! · ? · ~ · . 다음 띄어쓰기)마다 줄을 바꾸고, 낱말은 쪼개지 않아요
+/// "눈으로만 봅서예! 손은 대지 맙서~" → "눈으로만 봅서예!" / "손은 대지 맙서~"
+String bubbleText(String text) => keepWords(text.replaceAllMapped(RegExp(r'([!?~.]) +'), (m) => '${m[1]}\n'));
+
 /// 가까운 어린이 갈 곳까지의 직선거리 글
 String distanceLabel(double km, Lang lang) {
   final n = km.toStringAsFixed(1);
