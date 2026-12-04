@@ -17,15 +17,26 @@
   --radius-card: 16px;
   --radius-pill: 999px;
 
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
-    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 학교안심 돌담체(src/lib/fonts.ts 에서 불러옴). 못 불러오면 시스템 고딕으로 대체됩니다. */
+  --font-sans: var(--font-doldam), system-ui, -apple-system, "Segoe UI", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  --tracking-doldam: -0.06em; /* 돌담체는 기본 자간이 넓어 좁힙니다(발표 자료와 같은 값) */
 }
 
 body {
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500; /* 본문 = 돌담 M */
+  letter-spacing: var(--tracking-doldam);
+  /* 한글이 단어 중간에서 끊기지 않게 하고, 긴 주소·메일은 넘치지 않게 끊습니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  /* 굵기 파일(L·M·B)이 따로 있으니 브라우저가 가짜 굵게를 덧씌우지 않게 합니다. */
+  font-synthesis-weight: none;
 }
+/* 돌담 L(300)은 12~14px 보조 글자에서 너무 흐려 기본으로 쓰지 않습니다.
+   큰 부제처럼 가볍게 보여야 할 곳에만 font-light 를 붙이세요. */
 
 /* 키보드로 이동할 때 포커스가 항상 보이게 합니다(접근성). */
 :focus-visible {
