@@ -440,6 +440,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 무엇 | 자동 테스트 | 화면 확인 |
 |---|---|---|
 | 앱 한국어 · 영어 글꼴을 돌담체 한 가족(`HakgyoansimDoldam` L 300 · M 400/500 · B 700)으로: 본문 M · 큰 제목 B · 말풍선 M · 하단 탭 B · 테마 `bodySmall` L. 자간 -0.06em(제목 22 · 대사 18 기준), 테마 본문 1.08배. `theme.dart` 의 `KidFonts` 한 곳만 고침(화면 파일은 그대로). Do Hyeon · Black Han Sans · Jua 파일은 뺌, 일본어 · 중국어는 그대로 Pretendard | ✅ flutter test 82건(`theme_test.dart` 돌담 굵기 · 자간 · 크기 새로 확인), analyze 오류 · 경고 0(info 는 Flutter 3.50 의 `material.dart` 옛것 표시뿐) | ✅ 앱 웹 빌드 390px 폭: 시작 화면 · 홈(크루 카드) · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내(쓰레기 줍기 · 플로깅 목록)에서 글자 넘침 · 겹침 없음 / ⏳ 안드로이드 에뮬레이터 · 실제 폰(웹 빌드로만 봄), APK 크기 실측(글꼴 약 +4.5 MB 예상), 학교안심체 이용 범위(글꼴 파일에 라이선스 문구 없음 — KERIS 배포 안내 확인 필요), 일본어 · 중국어 화면(바뀐 것 없어 보지 않음) |
+| 앱 웹 빌드 첫 Vercel 배포 — 새 프로젝트 `kkoma-tamheomdae-app`, https://kkoma-tamheomdae-app.vercel.app (`flutter build web --release --dart-define=API_URL=https://jeju-hanbakwi-api-rho.vercel.app` 결과 `app/build/web` 을 `npx vercel deploy --prod`). 서버 `ALLOWED_ORIGINS` 에 이 주소를 더하고(기존 web-gold · kkoma-tamheomdae · localhost:3000 유지) 서버 다시 배포 | — | ✅ 2026-12-04 배포 주소: 첫 화면 · 해안 지도 · 바닷속 친구(서버 자료 '한눈에 보기' 표 나옴)가 돌담체로, 콘솔 오류 0. 돌담 B 파일 내려받기 200. 서버 CORS: 새 주소 · 기존 웹 주소 허용, 다른 주소 거부, /health 200. 배포 폴더의 CLI 토큰 파일(`.env.local`)은 주소로 열리지 않음(404) 확인 / ⏳ 실제 폰 브라우저 |
 
 ## 웹 글꼴을 학교안심 돌담체로 (2026-12-04)
 
@@ -453,4 +454,3 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 자동 테스트 | ✅ 웹 lint · 타입 검사 · vitest 157건 · 빌드 통과 |
 | 로컬 화면 — 웹 | ✅ `next start`(빌드본, 3200번) + 배포 서버 주소로 확인: 돌담 300 · 500 · 700 세 파일 모두 불러옴. 시작 화면(제목 · 부제 · 말풍선) · 탐험대 홈(제목 · 크루 카드) · 해안 지도(권역 칩 · 명소 목록)를 넓은 화면에서, 탐험대 홈을 휴대폰 폭(375px) 한국어 · 일본어로 — 가로 넘침 없음, 일본어는 Noto Sans JP · 자간 normal |
 | ⏳ 확인 못 한 것 | 해안 지도의 사진(배포 서버에서 사진을 못 불러옴 — 글꼴과 무관, 로컬 DB 를 켜지 않음), 바다 낱말 · 바닷속 친구 · 약속 · 안내 · 쓰레기 줍기 화면 하나하나, 배포 주소 반영 |
-| 앱 웹 빌드 첫 Vercel 배포 — 새 프로젝트 `kkoma-tamheomdae-app`, https://kkoma-tamheomdae-app.vercel.app (`flutter build web --release --dart-define=API_URL=https://jeju-hanbakwi-api-rho.vercel.app` 결과 `app/build/web` 을 `npx vercel deploy --prod`). 서버 `ALLOWED_ORIGINS` 에 이 주소를 더하고(기존 web-gold · kkoma-tamheomdae · localhost:3000 유지) 서버 다시 배포 | — | ✅ 2026-12-04 배포 주소: 첫 화면 · 해안 지도 · 바닷속 친구(서버 자료 '한눈에 보기' 표 나옴)가 돌담체로, 콘솔 오류 0. 돌담 B 파일 내려받기 200. 서버 CORS: 새 주소 · 기존 웹 주소 허용, 다른 주소 거부, /health 200. 배포 폴더의 CLI 토큰 파일(`.env.local`)은 주소로 열리지 않음(404) 확인 / ⏳ 실제 폰 브라우저 |
