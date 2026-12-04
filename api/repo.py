@@ -13,6 +13,7 @@
 
 from functools import lru_cache
 
+from postgrest.exceptions import APIError
 from supabase import Client, create_client
 
 from config import settings
@@ -51,15 +52,35 @@ class SupabaseRepo:
     # ---------- 해안 명소 (꼬마 탐험대) ----------
     # updated_at 은 화면에 필요 없어서 고르는 칸에서 뺍니다.
     COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,caution,official_url"
+    # caution · official_url 은 마이그레이션 007 에서 더한 칸. 실제 DB 에 아직 없으면(칸 없음 42703)
+    # 그 둘을 빼고 다시 묻고 빈 값(None)으로 채워요 — 해안 명소 · 플래너가 통째로 멈추지 않게.
+    COAST_LATER = ("caution", "official_url")
+
+    def _coast_rows(self, build):
+        """build(고를 칸) → 질의. 새 칸이 없는 DB 에서도 답이 나오게 한 번 더 묻는 곳 → result"""
+        try:
+            return build(self.COAST_COLUMNS).execute()
+        except APIError as exc:
+            if getattr(exc, "code", None) != "42703":
+                raise
+            base = ",".join(c for c in self.COAST_COLUMNS.split(",") if c not in self.COAST_LATER)
+            result = build(base).execute()
+            for row in result.data:
+                for column in self.COAST_LATER:
+                    row.setdefault(column, None)
+            return result
 
     def list_coast_spots(self, region=None, kind=None):
         """해안 명소를 id 순서로 돌려줍니다. 20곳 남짓이라 쪽을 나누지 않습니다. → (목록, 전체 개수)"""
-        query = self.db.table("coast_spots").select(self.COAST_COLUMNS, count="exact")
-        if region:
-            query = query.eq("region", region)
-        if kind:
-            query = query.eq("kind", kind)
-        result = query.order("id").execute()
+        def build(columns):
+            query = self.db.table("coast_spots").select(columns, count="exact")
+            if region:
+                query = query.eq("region", region)
+            if kind:
+                query = query.eq("kind", kind)
+            return query.order("id")
+
+        result = self._coast_rows(build)
         return result.data, result.count or 0
 
     # ---------- 마을어장 생물 조사 요약 ----------
@@ -75,7 +96,7 @@ class SupabaseRepo:
         return result.data, result.count or 0
 
     def get_coast_spot(self, spot_id: str):
-        result = self.db.table("coast_spots").select(self.COAST_COLUMNS).eq("id", spot_id).limit(1).execute()
+        result = self._coast_rows(lambda columns: self.db.table("coast_spots").select(columns).eq("id", spot_id).limit(1))
         return result.data[0] if result.data else None
 
 
