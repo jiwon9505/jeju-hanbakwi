@@ -1,6 +1,6 @@
 # 작업 체크리스트 — 제주 한 바퀴
 
-마지막 갱신: 2026-12-04
+마지막 갱신: 2026-12-07
 
 ## 일하는 순서 (기능 하나마다)
 
@@ -495,3 +495,18 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | `dev/start.ps1`: Docker Desktop 이 꺼져 있을 때 `docker info` 의 오류 글이 (PowerShell 5.1 + `$ErrorActionPreference = "Stop"`) 스크립트를 멈춰 Docker 를 켜지 못하던 것 → `cmd /c "docker info >nul 2>&1"` 로 확인 | — (스크립트) | ✅ Docker 꺼진 상태에서 실행 → Docker Desktop 켜고 DB(54321) · 서버(8000) · 웹(3000) 켜짐, `/health` ok, `/coast-spots` 데이터, 웹 200. 첫 실행은 서버가 90초 기다림보다 늦게 떠서 "안 열려요" 로 나왔지만 곧 열림 |
+
+## [D6-2] 목록 · 검색 커서 기반 페이지네이션 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 서버 `GET /spots` 커서 기반 페이징 · 검색 · 필터 (`services/paging.py`, `repo.py`, `routers/spots.py`, `docs/api.md` 먼저 갱신) — `cursor`(없으면 처음부터) · `next_cursor`(끝이면 `null`) · `size`(1~50 상한) · 검색어 필터 조작 문자 제거 | ✅ `pytest` 73건 통과 (새 커서 · 검색 · 필터 · `cut_page` · `clean_search_word` 9건 포함) | ✅ 로컬 uvicorn(:8019) + 로컬 Docker DB(:54321): `size=5` 3묶음(5+5+2=12건, 겹침·빠짐 0, `total` 첫 묶음만 12 · 이후 `null`), `q=폭포` 1건, `area=동부&size=2` 2묶음(2+2=4건), `size=51` → 422 / ⏳ 배포 서버 반영 전 |
+| 웹 `/explore` 관광지 탐색 · 검색 · 필터 · "더 보기" (`lib/spots.ts`, `lib/cursorList.ts`, `hooks/useCursorList.ts`, `hooks/useSpotSearch.ts`, `hooks/useMeta.ts`, `app/explore/page.tsx`) | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 172건(새 14건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: 1280px 첫 묶음 5건 → 더 보기 10건 → 빠른 두 번 누름 12건(중복 0 · `next_cursor=null` 시 단추 숨김), `area=동부&size=2` 필터 유지 2 → 4건, 없는 검색어 0건 안내, 필터 지우기 후 모바일 폭 375px 넘침 0, API 중지 시 오류 화면 + "다시 시도" 단추 확인 / ⏳ 배포 웹 반영 · 앱 화면(현재 앱은 `/spots` 미사용) |
+
+## [D6-1] 관리자 모드 — 사용자 · 여행지 직접 관리 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| DB 마이그레이션 `supabase/migrations/008_admin.sql` (`spots.hidden`, `favorites.id`, `profiles`, `handle_new_user` 트리거, `admin_users` 보기, RLS) + `dev/docker-compose.yml` 연결 | — | ✅ 로컬 Docker DB(`jeju-hanbakwi-dev-db-1`) 적용 및 `admin_users` 보기 조회 확인 / ⏳ 배포 Supabase 프로젝트 적용 전 |
+| 서버 인증 · 관리자 API (`auth.py`, `routers/me.py`, `routers/admin.py`, `ADMIN_EMAILS`, `docs/api.md` 먼저 갱신) — 비관리자 `403`, 자기 정지 차단 `400`, 숨긴 여행지 일반 목록·상세(`404`) 제외 · 관리자 목록 포함, 추가·부분 수정 검증(빈 제목 · 제주 밖 좌표 `422`) | ✅ `pytest` 82건 통과 (`test_admin.py` 9건 추가) | ✅ 로컬 uvicorn(:8020) + 로컬 Docker DB(:54321): `ADMIN_EMAILS=""` → `/me` `is_admin=false`, `/admin/users` · `/admin/spots` `403`; `ADMIN_EMAILS="local-tester@example.com"` → 자기 정지 `400`, 타 사용자 정지/해제 `200`, 빈 제목·제주 밖 위도 `422`, 추가 `201` → 숨김(일반 `404` · 관리자 보임) → 다시 보이기·부분 수정 `200` / ⏳ 배포 서버 · 진짜 구글 OAuth 토큰 확인 전 |
+| 웹 `/admin` 관리자 화면 (`lib/admin.ts`, `lib/auth.ts`, `hooks/useAdminAuth.ts`, `useAdminUsers.ts`, `useAdminSpots.ts`, `components/admin/*`, `app/admin/page.tsx`) + 고객용 사용법 한 장 (`docs/admin-guide.md`) | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 180건(새 8건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000, `ADMIN_EMAILS=local-tester@example.com`) 브라우저 확인: 토큰 로그인 → 사용자 탭 본인 보호("나") · 타 사용자 정지/해제 · 0건 안내 → 여행지 탭 5→10→12건 더 보기 · 숨김(일반 `/explore` 미노출) → 숨긴 곳 필터에서 다시 보이기 → 추가 모달 빈 제목·제주 밖 좌표(`37.55`) 오류 문구 → 모바일 375px 두 탭 모두 가로 넘침 0 / ⏳ 배포 웹 · 실제 구글 OAuth 로그인 흐름 확인 전 |
