@@ -5,26 +5,66 @@ class CoastSpot {
   const CoastSpot({
     required this.id,
     required this.name,
+    this.kind = '',
     this.imageUrl,
     this.imageCredit,
     this.imageLicense,
     this.imageSourceUrl,
+    this.officialUrl,
+    this.address,
+    this.stayMinutes,
+    this.explorePoints = const [],
+    this.imageKind,
+    this.infoSource,
+    this.infoCheckedAt,
+    this.hours,
+    this.fee,
+    this.closedDays,
+    this.infoStatus = '검증 필요',
+    this.updatedAt,
   });
 
   final String id;
   final String name;
+  final String kind; // beach · sight · port · island
   final String? imageUrl;
   final String? imageCredit;
   final String? imageLicense;
   final String? imageSourceUrl;
+  final String? officialUrl;
+  // 명소 정보 카드 칸(서버 마이그레이션 008). 옛 서버는 칸이 없어 기본값('검증 필요' · 빈 목록)이 됩니다.
+  final String? address; // 공공 자료(TourAPI)에서 가져온 주소만
+  final int? stayMinutes; // 추천 머무는 시간(분) — 사실이 아닌 어림값
+  final List<String> explorePoints; // 소개 글에서 뽑은 탐험 포인트(한국어뿐)
+  final String? imageKind; // photo · illustration · ai
+  final String? infoSource;
+  final String? infoCheckedAt; // YYYY-MM-DD
+  final String? hours;
+  final String? fee;
+  final String? closedDays;
+  final String infoStatus; // 확인됨 · 검증 필요
+  final String? updatedAt; // ISO 8601
 
   factory CoastSpot.fromJson(Map<String, dynamic> j) => CoastSpot(
         id: j['id'] as String,
         name: j['name'] as String,
+        kind: j['kind'] as String? ?? '',
         imageUrl: j['image_url'] as String?,
         imageCredit: j['image_credit'] as String?,
         imageLicense: j['image_license'] as String?,
         imageSourceUrl: j['image_source_url'] as String?,
+        officialUrl: j['official_url'] as String?,
+        address: j['address'] as String?,
+        stayMinutes: (j['stay_minutes'] as num?)?.toInt(),
+        explorePoints: ((j['explore_points'] as List?) ?? const []).whereType<String>().toList(),
+        imageKind: j['image_kind'] as String?,
+        infoSource: j['info_source'] as String?,
+        infoCheckedAt: j['info_checked_at'] as String?,
+        hours: j['hours'] as String?,
+        fee: j['fee'] as String?,
+        closedDays: j['closed_days'] as String?,
+        infoStatus: j['info_status'] as String? ?? '검증 필요',
+        updatedAt: j['updated_at'] as String?,
       );
 }
 

@@ -5,6 +5,7 @@ import '../../app_scope.dart';
 import '../../controllers/load_controller.dart';
 import '../../logic/sea_signal_logic.dart';
 import '../../logic/explorer_logic.dart';
+import '../../logic/spot_info_logic.dart';
 import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
 import '../../theme.dart';
@@ -13,6 +14,7 @@ import '../../widgets/kid_ui.dart';
 import '../../widgets/ai_spot_photo.dart';
 import '../../widgets/spot_photo.dart';
 import '../../widgets/sea_signal.dart';
+import '../../widgets/spot_info_card.dart';
 
 class CoastTab extends StatefulWidget {
   const CoastTab({super.key, required this.lang});
@@ -203,11 +205,21 @@ class _SpotDetail extends StatelessWidget {
               photo: photoFor(spot.name.ko, coast.value ?? const []),
               t: t,
               onRetry: coast.load,
+              badge: imageBadge(imageKindFor(spot.name.ko, coast.value ?? const [], aiShown: false), lang),
             );
           },
         ),
         const SizedBox(height: 10),
         Text(spot.overview.of(lang), style: const TextStyle(fontSize: 17, height: 1.5)),
+        const SizedBox(height: 10),
+        ListenableBuilder(
+          listenable: coast,
+          builder: (context, _) => SpotInfoCard(
+            status: coast.status,
+            view: spotInfoFor(spot.name.ko, coast.value ?? const []),
+            lang: lang,
+          ),
+        ),
         if (spot.word != null) ...[
           const SizedBox(height: 10),
           Container(
