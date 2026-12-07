@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app_scope.dart';
 import '../../logic/explorer_logic.dart';
 import '../../logic/voice_clip.dart';
-import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
 import '../../speech.dart';
 import '../../theme.dart';

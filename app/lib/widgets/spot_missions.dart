@@ -12,6 +12,7 @@ import '../models/lang.dart';
 import '../models/server_data.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
+import 'notebook.dart';
 import 'photo_log.dart';
 
 const _typeIcon = {'observe': Icons.visibility, 'find': Icons.search, 'quiz': Icons.help_outline, 'photo': Icons.photo_camera};
@@ -178,6 +179,13 @@ class _MissionItem extends StatelessWidget {
             color: done ? KidColors.mint : KidColors.orange,
             small: true,
           ),
+          // 스탬프를 찍었으면 바로 수첩으로 — 머리말까지 올라가지 않아도 배지 · 크루 성장을 볼 수 있게
+          if (done)
+            TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => NotebookPage(lang: lang))),
+              icon: const Text('📒'),
+              label: Text(notebookText[lang]!['open']!, style: const TextStyle(fontSize: 15, decoration: TextDecoration.underline)),
+            ),
         ],
       ),
     );

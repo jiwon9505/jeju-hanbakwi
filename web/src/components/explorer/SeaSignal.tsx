@@ -4,13 +4,14 @@
 // 불러오는 중 · 정보 없음(서버 꺼짐 포함)도 같은 자리에 보여 주고, 공식 링크를 늘 함께 둡니다.
 import { ExternalLink } from "lucide-react";
 import type { LoadStatus } from "@/hooks/useFetched";
+import { REF_LINKS } from "@/lib/explorer-data";
 import { fetchedLabel, LEVEL_DOT, linkLabel, measureLine, reasonLine, SIGNAL_TEXT, signalFor, type SeaConditions } from "@/lib/sea-signal";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
 
-// 서버를 못 불러와도 공식 링크는 보여 줘야 해서, 응답과 같은 주소를 여기에도 둡니다.
+// 서버를 못 불러와도 공식 링크는 보여 줘야 해서, 플래너 · 보호자 창과 같은 공식 링크 표(REF_LINKS)에서 꺼내 둡니다.
 const FALLBACK_LINKS = [
-  { key: "sea_weather", url: "https://www.weather.go.kr/w/ocean/forecast/sea-forecast.do" },
-  { key: "tide", url: "https://www.khoa.go.kr/oceangrid/khoa/intro.do" },
+  { key: "sea_weather", url: REF_LINKS.seaWeather },
+  { key: "tide", url: REF_LINKS.tide },
 ];
 
 export function SeaSignal({ lang, region, label, status, data }: { lang: Lang; region: RegionKey; label: string; status: LoadStatus; data: SeaConditions | null }) {

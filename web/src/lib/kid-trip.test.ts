@@ -5,15 +5,15 @@ import { REF_LINKS } from "./explorer-data";
 
 describe("바당이 플래너 계산", () => {
   it("요청 만들기: 글 다듬기 · 날 1~3 · 틀린 날짜는 빼기", () => {
-    expect(buildTripRequest({ message: "  협재 가요  ", days: 2, companions: "baby", date: "2027-07-20" })).toEqual({
-      message: "협재 가요", days: 2, companions: "baby", start_date: "2027-07-20", rainy: false,
+    expect(buildTripRequest({ message: "  협재 가요  ", days: 2, companions: "preschool", date: "2027-07-20" })).toEqual({
+      message: "협재 가요", days: 2, companions: "preschool", start_date: "2027-07-20", rainy: false,
     });
     expect(buildTripRequest({ message: "가".repeat(400), days: 9, companions: null, date: "" })).toMatchObject({ days: 3, start_date: null });
     expect(buildTripRequest({ message: "가".repeat(400), days: 0, companions: null, date: "내일" }).message).toHaveLength(300);
     expect(buildTripRequest({ message: "", days: 0, companions: null, date: "" }).days).toBe(1);
-    // 나이대(아기부터 학생까지)를 고르면 그 값 그대로 서버에 보내요
+    // 나이대(유치원생부터 학생까지)를 고르면 그 값 그대로 서버에 보내요. 0~3세(baby)는 화면에서 뺐어요
     expect(buildTripRequest({ message: "", days: 2, companions: "teen", date: "" }).companions).toBe("teen");
-    expect(COMPANIONS).toEqual(["baby", "preschool", "elementary", "teen"]);
+    expect(COMPANIONS).toEqual(["preschool", "elementary", "teen"]);
   });
 
   it("명소 이름은 고른 언어로, 모르는 이름은 그대로", () => {

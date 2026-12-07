@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/app_scope.dart';
 import 'package:jeju_hanbakwi/controllers/age_controller.dart';
 import 'package:jeju_hanbakwi/logic/explorer_logic.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
@@ -78,8 +79,9 @@ void main() {
 
   testWidgets('홈: 구쟁이 카드 글과 인사 소리가 같은 순서("나는 구쟁이야!" 먼저)', (tester) async {
     final speaker = await open(tester);
+    // 카드 글은 기호 '○△', 읽어 주는 소리는 '동그라미 세모'(기호는 음성이 못 읽어서)
     const line = '나는 구쟁이야! 동그라미 세모는, 바당!';
-    final card = find.text(keepWords('“$line”'));
+    final card = find.text(keepWords('“나는 구쟁이야! ○△는, 바당!”'));
     await scrollTo(tester, card);
     await tester.tap(card);
     await tester.pumpAndSettle();
@@ -323,13 +325,18 @@ void main() {
       await openPlanner(tester);
       await tester.enterText(find.byType(TextField), '협재에서 모래놀이');
       await tester.tap(find.text('3일'));
-      await tester.tap(find.text(p.companion('baby')));
+      // 나이대 칩은 머리말 나이대와 같은 것(0~3세 없음). 유아를 고르면 머리말 나이대도 유아로 바뀌어요
+      expect(find.textContaining('0~3'), findsNothing);
+      await tester.tap(find.text('유아 (4~6세)'));
       await tester.pumpAndSettle();
       await sheetScrollTo(tester, find.text(p['go']));
       await tester.tap(find.text(p['go']));
       await tester.pumpAndSettle();
       // 내가 한 말 · 바당이의 답(글에 운항 질문 → 공식 링크 안내가 일정보다 먼저)
       expect(find.text('협재에서 모래놀이'), findsOneWidget);
+      expect(find.textContaining(p.companion('preschool')), findsOneWidget);
+      final age = AppScope.of(tester.element(find.byType(BadangPlannerSheet))).data.age.age;
+      expect(age, 'preschool');
       expect(find.textContaining(p.note('ask_official')), findsOneWidget);
       // 오전 → 점심(허니팁 식당) → 이동 어림 + 길찾기 → 오후 → 비 오는 날 코스(P2-2)
       await sheetScrollTo(tester, find.textContaining('애월연어 · 초밥'));
@@ -355,6 +362,20 @@ void main() {
       await tester.tap(find.text(p['again']));
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsOneWidget);
+    });
+
+    testWidgets('점심 안내를 누르면 대화창을 닫고 약속 · 안내 탭의 허니팁 칸으로 가요(웹과 같음)', (tester) async {
+      await open(tester);
+      await openPlanner(tester);
+      await sheetScrollTo(tester, find.text(p['go']));
+      await tester.tap(find.text(p['go']));
+      await tester.pumpAndSettle();
+      final link = find.text('${p['lunch']} →').first;
+      await sheetScrollTo(tester, link);
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(find.byType(BadangPlannerSheet), findsNothing);
+      expect(find.text(content.ui(Lang.ko)['foodHoney']).hitTestable(), findsOneWidget);
     });
 
     testWidgets('서버가 꺼져 있으면 안내와 다시 해 보기', (tester) async {

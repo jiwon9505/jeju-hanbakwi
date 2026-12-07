@@ -49,7 +49,7 @@ const CARD_LIGHT: Record<RegionKey, string> = {
   west: "bg-kid-lime-light",
 };
 
-export function CoastExplorer({ lang, t, age, onPickAge }: { lang: Lang; t: UiText; age: AgeKey | null; onPickAge: () => void }) {
+export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lang: Lang; t: UiText; age: AgeKey | null; onPickAge: () => void; onOpenNotebook: () => void }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [kindFilter, setKindFilter] = useState<SpotKind | "">("");
   const [spotIndex, setSpotIndex] = useState(0);
@@ -265,6 +265,8 @@ export function CoastExplorer({ lang, t, age, onPickAge }: { lang: Lang; t: UiTe
                 seaLoading={sea.status === "loading"}
                 region={region}
                 spotName={sel.name.ko}
+                onRetry={coast.status === "ok" ? missions.retry : undefined}
+                onOpenNotebook={onOpenNotebook}
               />
               {/* AI 실사화 이미지가 있는 명소는 차분한 액자 카드로, 없으면 원래 사진 · 그림 */}
               {aiPhoto ? (

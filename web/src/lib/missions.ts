@@ -49,6 +49,7 @@ type MissionText = {
   loading: string;
   empty: string;
   error: string;
+  retry: string;
   koOnly: string;
 };
 
@@ -66,6 +67,7 @@ export const MISSION_TEXT: Record<Lang, MissionText> = {
     loading: "미션을 불러오는 중…",
     empty: "이 명소에는 아직 미션이 없어요.",
     error: "미션을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.",
+    retry: "다시 불러오기",
     koOnly: "미션 글은 한국어로만 있어요",
   },
   en: {
@@ -81,6 +83,7 @@ export const MISSION_TEXT: Record<Lang, MissionText> = {
     loading: "Loading missions…",
     empty: "No missions for this spot yet.",
     error: "Couldn't load missions. Please try again later.",
+    retry: "Try again",
     koOnly: "Mission text is in Korean only",
   },
   ja: {
@@ -96,6 +99,7 @@ export const MISSION_TEXT: Record<Lang, MissionText> = {
     loading: "ミッションを読みこみ中…",
     empty: "この名所にはまだミッションがありません。",
     error: "ミッションを読みこめませんでした。しばらくしてからもう一度開いてね。",
+    retry: "もう一度読みこむ",
     koOnly: "ミッションの文は韓国語のみです",
   },
   zh: {
@@ -111,6 +115,7 @@ export const MISSION_TEXT: Record<Lang, MissionText> = {
     loading: "正在讀取任務…",
     empty: "這個景點還沒有任務。",
     error: "無法讀取任務，請稍後再試。",
+    retry: "重新讀取",
     koOnly: "任務內容只有韓文",
   },
 };
