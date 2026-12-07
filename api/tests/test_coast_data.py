@@ -13,10 +13,12 @@ SPOTS = json.loads((ROOT / "supabase" / "coast_spots.json").read_text(encoding="
 SEED = (ROOT / "supabase" / "seed_coast_spots.sql").read_text(encoding="utf-8")
 
 
-def test_twenty_two_spots_with_unique_ids():
-    # 웹 화면(explorer-data.ts)의 22곳과 같은 수. 웹 쪽 이름 대조는 web/src/lib/coast-spots.test.ts
-    assert len(SPOTS) == 22
-    assert len({s["id"] for s in SPOTS}) == 22
+def test_twenty_six_spots_with_unique_ids():
+    # 웹 화면(explorer-data.ts)의 26곳(기존 22곳 + 권역별 대표 포구 4곳)과 같은 수.
+    assert len(SPOTS) == 26
+    assert len({s["id"] for s in SPOTS}) == 26
+    # 모든 권역에 포구·항(port)이 최소 1곳씩 있는지 확인
+    assert {s["region"] for s in SPOTS if s["kind"] == "port"} == {"north", "east", "south", "west"}
 
 
 def test_every_spot_is_in_seed_sql():
@@ -46,7 +48,10 @@ def test_every_spot_has_a_picture():
     assert all(s["image_url"] for s in SPOTS)
 
 # 트윈쉽스 참고자료(R1) 3절과 정확히 같은 곳만. 바꾸면 docs/api.md 의 대응표도 함께 고칩니다.
-REFERENCE_MATCHES = {"C001", "C005", "C006", "C009", "C011", "C014", "C018", "C019", "C020", "C022"}
+REFERENCE_MATCHES = {
+    "C001", "C005", "C006", "C009", "C011", "C014", "C018", "C019", "C020", "C022",
+    "C023", "C024", "C025", "C026",
+}
 
 
 def test_reference_caution_and_link_only_for_matched_spots():
