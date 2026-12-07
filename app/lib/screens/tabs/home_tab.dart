@@ -33,6 +33,19 @@ class HomeTab extends StatelessWidget {
           children: [
             KidButton(label: t['btnMap'], onPressed: () => scope.shell.goTab(1)),
             KidButton(label: t['btnWords'], color: Colors.white, onPressed: () => scope.shell.goTab(2)),
+            if (scope.bgm != null)
+              ListenableBuilder(
+                listenable: scope.bgm!,
+                builder: (context, _) {
+                  final on = scope.bgm!.playing;
+                  return KidButton(
+                    label: on ? t['musicOff'] : t['musicOn'],
+                    icon: on ? Icons.music_note : Icons.music_off,
+                    color: on ? KidColors.yellow : Colors.white,
+                    onPressed: () => scope.bgm!.toggle(),
+                  );
+                },
+              ),
           ],
         ),
         const SizedBox(height: 18),

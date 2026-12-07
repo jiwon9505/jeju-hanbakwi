@@ -21,8 +21,9 @@ class IntroScreen extends StatelessWidget {
         final lang = shell.lang;
         final t = scope.content.ui(lang);
         void start() {
-          // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 합니다
+          // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 하고, 은은한 제주 밤바다 배경음악을 켭니다
           scope.speaker.say(t['introGo'], lang: lang, voice: scope.content.badangVoice, clip: badangClip(BadangClip.go, lang));
+          scope.bgm?.playIfWanted();
           shell.startExploring();
         }
 

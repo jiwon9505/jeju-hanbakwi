@@ -102,6 +102,7 @@ flutter:
     - assets/voice/badang/
     - assets/voice/crew/
     - assets/voice/imo/
+    - assets/audio/
     - assets/haenyeo_video/
 
   # An image asset can refer to one or more resolution-specific "variants", see

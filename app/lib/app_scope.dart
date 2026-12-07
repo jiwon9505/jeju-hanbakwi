@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
 import 'controllers/age_controller.dart';
+import 'controllers/bgm_controller.dart';
 import 'controllers/kid_trip_controller.dart';
 import 'controllers/load_controller.dart';
 import 'controllers/photo_controller.dart';
@@ -116,6 +117,7 @@ class AppScope extends InheritedWidget {
     required this.data,
     required this.speaker,
     required this.shell,
+    this.bgm,
     required super.child,
   });
 
@@ -123,6 +125,7 @@ class AppScope extends InheritedWidget {
   final ExplorerData data;
   final Speaker speaker;
   final ShellController shell;
+  final BgmController? bgm;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -132,5 +135,5 @@ class AppScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(AppScope old) =>
-      content != old.content || data != old.data || speaker != old.speaker || shell != old.shell;
+      content != old.content || data != old.data || speaker != old.speaker || shell != old.shell || bgm != old.bgm;
 }
