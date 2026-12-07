@@ -102,7 +102,8 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
               dodge.hidden ? "pointer-events-none translate-y-6 opacity-20" : "pointer-events-auto"
             }`}
           >
-            <span className="badang-bubble mb-1 whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-3 py-1 font-display text-[15px] shadow-pop">
+            {/* 말풍선은 단추(120px)보다 양옆 8px 까지만 — 걷는 칸의 화면 여백(12px) 안. 일본어처럼 길면 두 줄로 */}
+            <span className="badang-bubble mb-1 w-max max-w-[136px] text-center rounded-[18px] border-2 border-kid-ink bg-white px-3 py-1 font-display text-[15px] shadow-pop">
               {p.bubble}
             </span>
             <span className="badang-walk flex h-16 w-16 items-center justify-center rounded-full border-[2.5px] border-kid-ink bg-kid-sky shadow-pop">

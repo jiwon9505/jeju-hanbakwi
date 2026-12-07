@@ -14,10 +14,11 @@ export function AgeButton({ age, lang, onClick }: { age: AgeKey | null; lang: La
       type="button"
       onClick={onClick}
       aria-label={`${a.button}: ${age ? `${a.label[age]} ${a.range[age]}` : "-"}`}
-      className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-lime-light px-3 text-[15px]"
+      className="flex min-h-12 min-w-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-lime-light px-3 text-[15px]"
     >
-      <Baby size={20} aria-hidden="true" />
-      <span className="whitespace-nowrap">{age ? a.range[age] : a.button}</span>
+      <Baby size={20} aria-hidden="true" className="shrink-0" />
+      {/* 휴대폰 머리줄에서 영어('Change age group')처럼 자리가 모자랄 때만 두 줄로 — 글자는 줄이지 않아요 */}
+      <span className="text-left leading-tight [text-wrap:balance]">{age ? a.range[age] : a.button}</span>
     </button>
   );
 }
