@@ -13,19 +13,23 @@ import '../theme.dart';
 import 'sea_signal.dart';
 
 class GuardianButton extends StatelessWidget {
-  const GuardianButton({super.key, required this.lang});
+  const GuardianButton({super.key, required this.lang, this.compact = false});
   final Lang lang;
+
+  /// 좁은 휴대폰에서는 나이대 · 언어 단추와 한 줄에 들어가도록 그림만 (읽어 주기 이름은 그대로)
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(right: 6),
         child: Semantics(
           button: true,
+          label: compact ? guardText(lang, 'button') : null,
           child: InkWell(
             borderRadius: BorderRadius.circular(KidRadius.pill),
             onTap: () => showGuardianSheet(context, lang),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                 color: KidColors.mintLight,
@@ -35,9 +39,11 @@ class GuardianButton extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.verified_user_outlined, size: 18),
-                  const SizedBox(width: 4),
-                  Text(guardText(lang, 'button'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  Icon(Icons.verified_user_outlined, size: compact ? 22 : 18),
+                  if (!compact) ...[
+                    const SizedBox(width: 4),
+                    Text(guardText(lang, 'button'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  ],
                 ],
               ),
             ),

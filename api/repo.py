@@ -12,6 +12,7 @@
   get_coast_spot(spot_id, include_hidden) → 해안 명소 한 곳 또는 None
   add_coast_spot(row) / update_coast_spot(spot_id, changes) → 한 곳 또는 None
   list_sea_life(taxon, region, season) → (마을어장 생물 요약 목록, 전체 개수)
+  list_missions(spot_id, age) → 탐험 미션 목록 (순서는 services/missions.py 가 정함)
 """
 
 import re
@@ -138,6 +139,12 @@ class SupabaseRepo:
         result = self.db.table("admin_users").select("*").eq("id", user_id).limit(1).execute()
         return result.data[0] if result.data else None
 
+    def list_indoor_spots(self):
+        """실내(indoor=true)이고 위치가 있는 관광지. 플래너의 '비 오는 날 코스'용 → 목록"""
+        columns = "id,title,category,lat,lng,indoor"
+        result = self.db.table("spots").select(columns).eq("indoor", True).not_.is_("lat", "null").order("id").execute()
+        return result.data
+
     # ---------- 해안 명소 (꼬마 탐험대) ----------
     COAST_COLUMNS = (
         "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,"
@@ -151,7 +158,7 @@ class SupabaseRepo:
         {"hidden": False},                                     # 009 (관리자 숨김)
         {"address": None, "stay_minutes": None, "explore_points": [], "image_kind": None, "info_source": None,
          "info_checked_at": None, "hours": None, "fee": None, "closed_days": None, "info_status": "검증 필요",
-         "updated_at": None},                                  # 008_coast_spots_info (updated_at 은 003 에도 있지만 008 과 함께 내보내기 시작)
+         "updated_at": None},                                  # 010_coast_spots_info (updated_at 은 003 에도 있지만 010 과 함께 내보내기 시작)
         {"caution": None, "official_url": None},              # 007
     )
 
@@ -251,6 +258,24 @@ class SupabaseRepo:
                 query = query.eq(column, value)
         result = query.execute()
         return result.data, result.count or 0
+
+    # ---------- 탐험 미션 ----------
+    MISSION_COLUMNS = "id,spot_id,age,type,prompt,hint,answer,near_water,sort_order"
+
+    def list_missions(self, spot_id=None, age=None):
+        """명소 · 나이대로 거른 미션. 130개 남짓이라 쪽을 나누지 않습니다. → 목록"""
+        query = self.db.table("missions").select(self.MISSION_COLUMNS)
+        if spot_id:
+            query = query.eq("spot_id", spot_id)
+        if age:
+            query = query.eq("age", age)
+        try:
+            return query.execute().data
+        except APIError as exc:
+            # 011 을 아직 넣지 않은 DB(표 없음)에서는 빈 목록 — 명소 카드가 통째로 멈추지 않게
+            if getattr(exc, "code", None) in ("42P01", "PGRST205"):
+                return []
+            raise
 
 
 def get_repo() -> SupabaseRepo:

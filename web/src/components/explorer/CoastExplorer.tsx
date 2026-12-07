@@ -11,6 +11,10 @@ import { AiSpotPhoto } from "./AiSpotPhoto";
 import { SpotPhoto } from "./SpotPhoto";
 import { SeaSignal } from "./SeaSignal";
 import { SpotInfoCard } from "./SpotInfoCard";
+import { SpotMissions } from "./SpotMissions";
+import { useMissions } from "@/hooks/useMissions";
+import { spotIdFor } from "@/lib/missions";
+import type { AgeKey } from "@/lib/age";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
 import { useSeaConditions } from "@/hooks/useSeaConditions";
 import { LEVEL_DOT, signalFor } from "@/lib/sea-signal";
@@ -35,11 +39,12 @@ const CARD_LIGHT: Record<RegionKey, string> = {
   west: "bg-kid-lime-light",
 };
 
-export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
+export function CoastExplorer({ lang, t, age, onPickAge }: { lang: Lang; t: UiText; age: AgeKey | null; onPickAge: () => void }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [spotIndex, setSpotIndex] = useState(0);
   const coast = useCoastSpots(); // 사진·출처는 서버(DB)에서
   const sea = useSeaConditions(); // 오늘의 바다 신호등(서버 → Open-Meteo)
+  const missions = useMissions(age); // 고른 나이대의 탐험 미션(서버 → DB)
 
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
@@ -155,6 +160,17 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
                 </span>
               </div>
+              {/* 고른 나이대 미션을 카드 맨 위에. 명소 id 는 서버 목록에서 찾으므로 그 목록을 기다려요 */}
+              <SpotMissions
+                lang={lang}
+                age={age}
+                onPickAge={onPickAge}
+                status={coast.status === "ok" ? missions.status : coast.status}
+                missions={missions.items}
+                spotId={spotIdFor(sel.name.ko, coast.spots)}
+                level={signalFor(sea.data, region).level}
+                seaLoading={sea.status === "loading"}
+              />
               {/* AI 실사화 이미지가 있는 명소는 차분한 액자 카드로, 없으면 원래 사진 · 그림 */}
               {aiPhoto ? (
                 <AiSpotPhoto photo={aiPhoto} alt={sel.name[lang]} t={t} />

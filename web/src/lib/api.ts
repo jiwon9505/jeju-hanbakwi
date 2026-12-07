@@ -24,6 +24,8 @@ import {
 import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
 import type { KidTripPlan, KidTripRequest } from "./kid-trip";
+import type { AgeKey } from "./age";
+import type { Mission } from "./missions";
 import type { SeaLifeStat } from "./sea-life";
 import type { SeaConditions } from "./sea-signal";
 import { spotsQuery, type Meta, type SpotList, type SpotsParams } from "./spots";
@@ -74,6 +76,12 @@ export async function fetchMeta(): Promise<Meta> {
 /** 관광지 목록(검색 · 필터 · 커서 기반 페이지네이션) */
 export async function fetchSpots(params: SpotsParams = {}): Promise<SpotList> {
   return getJson<SpotList>(`/spots${spotsQuery(params)}`);
+}
+
+/** 고른 나이대의 탐험 미션 전체 (22곳 × 2~3개라 한 번에 받고, 명소별로는 화면에서 고릅니다) */
+export async function fetchMissions(age: AgeKey): Promise<Mission[]> {
+  const body = await getJson<{ items: Mission[]; total: number }>(`/missions?age=${age}`);
+  return body.items;
 }
 
 /** 바당이 플래너: 해안 명소로 아이와 다닐 1~3일 일정 (POST /kid-trip/plan, 규칙 방식) */

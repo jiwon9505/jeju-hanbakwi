@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, spotName, tripDate } from "./kid-trip";
+import { answerNotes, buildTripRequest, COMPANIONS, directionsUrl, hasRainyCourse, knownNotes, lunchText, spotName, travelText, tripDate, type KidTripDay } from "./kid-trip";
 import { PLAN_TEXT, withN } from "./planner-i18n";
 import { REF_LINKS } from "./explorer-data";
 
 describe("바당이 플래너 계산", () => {
   it("요청 만들기: 글 다듬기 · 날 1~3 · 틀린 날짜는 빼기", () => {
     expect(buildTripRequest({ message: "  협재 가요  ", days: 2, companions: "baby", date: "2027-07-20" })).toEqual({
-      message: "협재 가요", days: 2, companions: "baby", start_date: "2027-07-20",
+      message: "협재 가요", days: 2, companions: "baby", start_date: "2027-07-20", rainy: false,
     });
     expect(buildTripRequest({ message: "가".repeat(400), days: 9, companions: null, date: "" })).toMatchObject({ days: 3, start_date: null });
     expect(buildTripRequest({ message: "가".repeat(400), days: 0, companions: null, date: "내일" }).message).toHaveLength(300);
@@ -78,5 +78,57 @@ describe("answerNotes — 참고자료(R1) 챗봇 3줄 답", () => {
     }
     expect(PLAN_TEXT.ko.notes.ask_official).toContain("추측");
     expect(PLAN_TEXT.ko.notes.look_only).toContain("보기만");
+  });
+});
+
+describe("플래너 보강(P2-2) — 이동 어림 · 점심 · 비 오는 날 · 알림", () => {
+  it("비 오는 날 단추를 누르면 요청에 rainy: true", () => {
+    expect(buildTripRequest({ message: "", days: 1, companions: null, date: "", rainy: true }).rainy).toBe(true);
+    expect(buildTripRequest({ message: "", days: 1, companions: null, date: "" }).rainy).toBe(false);
+  });
+
+  it("이동 어림 글: '약 N분 (어림)', 값이 없거나 이상하면 null", () => {
+    const t = { km: 9.1, road_km: 12.7, minutes: 20, approx: true as const };
+    expect(travelText(t, PLAN_TEXT.ko.travel)).toBe("약 20분 (어림)");
+    expect(travelText(t, PLAN_TEXT.en.travel)).toBe("about 20 min (estimate)");
+    expect(travelText(null, PLAN_TEXT.ko.travel)).toBeNull();
+    expect(travelText(undefined, PLAN_TEXT.ko.travel)).toBeNull();
+    expect(travelText({ minutes: Number.NaN }, PLAN_TEXT.ko.travel)).toBeNull();
+    expect(travelText({ minutes: 0 }, PLAN_TEXT.ko.travel)).toBeNull();
+  });
+
+  it("길찾기 링크는 구글 지도 자동차 길찾기, 이름은 주소에 맞게 바꿔요", () => {
+    const url = directionsUrl("섭지코지", "월정리해변");
+    expect(url.startsWith("https://www.google.com/maps/dir/?api=1&")).toBe(true);
+    expect(url).toContain(`origin=${encodeURIComponent("제주 섭지코지")}`);
+    expect(url).toContain(`destination=${encodeURIComponent("제주 월정리해변")}`);
+    expect(url).toContain("travelmode=driving");
+  });
+
+  it("점심 식당: 한국어는 서버 글 그대로, 다른 언어는 허니팁 목록의 뜻 · 동네로, 모르면 한국어", () => {
+    const f = { name: "섭지해녀의집", dish: "전복죽", query: "섭지해녀의집 성산", area: "서귀포 성산읍 · 섭지코지", match: "town" as const };
+    expect(lunchText(f, "ko")).toEqual({ dish: "전복죽", area: "서귀포 성산읍 · 섭지코지" });
+    expect(lunchText(f, "en")).toEqual({ dish: "Abalone porridge", area: "Seongsan, Seogwipo (Seopjikoji)" });
+    expect(lunchText({ ...f, name: "모르는집", dish: "모르는밥" }, "ja")).toEqual({ dish: "모르는밥", area: "서귀포 성산읍 · 섭지코지" });
+  });
+
+  it("비 오는 날 코스: 서버가 목록(빈 것 포함)을 줬을 때만, null · 없음은 맑은 날", () => {
+    const day: KidTripDay = { day: 1, date: null, region: "east", items: [] };
+    expect(hasRainyCourse(day)).toBe(false);
+    expect(hasRainyCourse({ ...day, rainy_course: null })).toBe(false);
+    expect(hasRainyCourse({ ...day, rainy_course: [] })).toBe(true);
+  });
+
+  it("새 알림(쉬는 시간 · 바다 빨강 · 정보 없음 · 실내 없음)은 바다 신호가 맨 앞, 네 언어 모두 글이 있어요", () => {
+    expect(knownNotes(["easy_walk", "rest", "sea_unknown", "no_indoor", "sea_red"])).toEqual(["sea_red", "sea_unknown", "rest", "easy_walk", "no_indoor"]);
+    for (const lang of ["ko", "en", "ja", "zh"] as const) {
+      const p = PLAN_TEXT[lang];
+      for (const n of ["rest", "sea_red", "sea_unknown", "no_indoor"] as const) expect(p.notes[n].length).toBeGreaterThan(10);
+      for (const k of ["rainy", "directions", "lunchTitle", "lunchTown", "lunchRegion", "rainyTitle", "rainyNone"] as const) expect(p[k].length).toBeGreaterThan(1);
+      expect(p.travel).toContain("{n}");
+    }
+    // 정보 없음은 '안전'으로 넘겨짚지 않는다고 말하고, 이동은 어림이라고 말해요
+    expect(PLAN_TEXT.ko.notes.sea_unknown).toContain("안전하다는 뜻이 아니니");
+    expect(PLAN_TEXT.ko.travel).toContain("어림");
   });
 });

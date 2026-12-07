@@ -178,3 +178,175 @@ def test_plan_endpoint_keeps_working_when_kid_places_fail(client, repo):
     repo.list_kid_spots = broken
     res = client.post("/kid-trip/plan", json={})
     assert res.status_code == 200 and all(d["nearby"] == [] for d in res.json()["days"])
+
+
+# ---------- P2-2 플래너 보강: 이동 어림 · 가까운 차례 · 점심 · 비 오는 날 · 나이대 ----------
+from kid_food import KID_FOOD_PLACES  # noqa: E402
+from services import kid_trip  # noqa: E402
+from services.kid_trip import lunch_places, order_nearest, rainy_course, sea_levels_for_today, travel  # noqa: E402
+
+# 실제 DB 좌표(소수 네 자리 어림)와 동네
+REAL = {
+    "C006": (33.4581, 126.9426, "서귀포시 성산읍"), "C007": (33.4240, 126.9310, "서귀포시 성산읍"),
+    "C004": (33.5560, 126.7960, "제주시 구좌읍"), "C008": (33.3260, 126.8410, "서귀포시 표선면"),
+    "C017": (33.3940, 126.2397, "제주시 한림읍"), "C015": (33.4620, 126.3100, "제주시 애월읍"),
+    "C016": (33.4500, 126.3050, "제주시 애월읍"), "C018": (33.2160, 126.2510, "서귀포시 대정읍"),
+    "C019": (33.2010, 126.2900, "서귀포시 대정읍"), "C020": (33.1170, 126.2670, "서귀포시 대정읍"),
+    "C022": (33.2950, 126.1630, "제주시 한경면"), "C005": (33.5060, 126.9530, "제주시 우도면"),
+    "C009": (33.2320, 126.3146, "서귀포시 안덕면"), "C010": (33.2449, 126.4115, "서귀포시 색달동"),
+    "C011": (33.2378, 126.4253, "서귀포시 중문동"), "C012": (33.2398, 126.5450, "서귀포시 서홍동"),
+    "C013": (33.2448, 126.5717, "서귀포시 동홍동"), "C014": (33.2522, 126.6235, "서귀포시 하효동"),
+    "C001": (33.4980, 126.4530, "제주시 이호일동"), "C002": (33.5160, 126.5120, "제주시 용담이동"),
+    "C003": (33.5430, 126.6690, "제주시 조천읍"), "C021": (33.5070, 126.4660, "제주시 도두일동"),
+}
+
+
+def placed(spots=SPOTS):
+    out = []
+    for s in spots:
+        lat, lng, area = REAL.get(s["id"], (None, None, ""))
+        out.append({**s, "lat": lat, "lng": lng, "area": area} if lat else dict(s))
+    return out
+
+
+def _at(spot_id):
+    lat, lng, _ = REAL[spot_id]
+    return {"lat": lat, "lng": lng}
+
+
+def test_travel_estimate_uses_road_factor_and_average_speed():
+    a, b = {"lat": 33.0, "lng": 126.5}, {"lat": 33.1, "lng": 126.5}  # 위도 0.1도 ≈ 11.1km
+    move = travel(a, b)
+    assert move["km"] == 11.1 and move["road_km"] == 15.6 and move["approx"] is True
+    assert move["minutes"] == 25  # 15.6km ÷ 35km/h ≈ 26.7분 → 5분 단위 25분
+    assert kid_trip.ROAD_FACTOR == 1.4 and kid_trip.AVG_KMH == 35
+    assert travel(a, a)["minutes"] == 5  # 아주 가까워도 '0분'은 없어요
+    assert travel(a, {"lat": None, "lng": None}) is None  # 좌표가 없으면 지어내지 않아요
+
+
+def test_order_nearest_from_previous_day_end():
+    def p(i, lat):
+        return {"id": i, "lat": lat, "lng": 126.5}
+
+    far, mid, near = p("A", 33.9), p("B", 33.5), p("C", 33.1)
+    assert [s["id"] for s in order_nearest([far, near, mid])] == ["A", "B", "C"]  # 첫 곳 그대로, 나머지는 가까운 차례
+    assert [s["id"] for s in order_nearest([far, near, mid], start=p("S", 33.0))] == ["C", "B", "A"]
+    nopos = {"id": "X", "lat": None, "lng": None}
+    assert order_nearest([far, nopos], start=p("S", 33.0)) == [far, nopos]  # 좌표가 빠지면 원래 순서
+
+
+def test_plan_items_carry_travel_and_follow_nearest_order():
+    plan = plan_kid_trip(placed(), days=2)
+    for d in plan["days"]:
+        first, second = d["items"]
+        assert first["travel"] is None
+        assert second["travel"]["approx"] is True and second["travel"]["minutes"] >= 5
+    # 둘째 날(동쪽) 첫 곳은 첫날(북쪽) 마지막 곳에서 더 가까운 곳
+    last = plan["days"][0]["items"][-1]["spot_id"]
+    a, b = [it["spot_id"] for it in plan["days"][1]["items"]]
+    assert kid_trip._km(_at(last), _at(a)) <= kid_trip._km(_at(last), _at(b))
+    assert plan_kid_trip(SPOTS, days=1)["days"][0]["items"][1]["travel"] is None  # 좌표 없는 목록
+
+
+def test_lunch_honey_tip_places_between_morning_and_afternoon():
+    plan = plan_kid_trip(placed(), "섭지코지 가요", days=2)
+    east = next(d for d in plan["days"] if d["region"] == "east")
+    assert 1 <= len(east["lunch"]) <= 2
+    assert east["lunch"][0]["name"] == "섭지해녀의집" and east["lunch"][0]["match"] == "town"  # 성산 · 섭지코지 동네
+    names = [f["name"] for d in plan["days"] for f in d["lunch"]]
+    assert len(names) == len(set(names))  # 같은 식당은 하루만
+    assert set(names) <= {f["name"] for f in KID_FOOD_PLACES}  # 지어낸 식당 없음
+
+
+def test_lunch_prefers_same_town_and_stays_in_region():
+    west = [s for s in placed() if s["id"] in ("C018", "C019")]  # 모슬포 · 대정
+    out = lunch_places(west, "west", set())
+    assert [f["name"] for f in out] == ["옥돔식당", "수눌음"] and {f["match"] for f in out} == {"town"}
+    out = lunch_places(west, "west", {"옥돔식당", "수눌음"})
+    assert [f["match"] for f in out] == ["region", "region"]  # 같은 동네가 다 쓰였으면 같은 권역에서
+    assert lunch_places(west, "nowhere", set()) == []
+
+
+def indoor(i, title, lat, lng, is_indoor=True):
+    return {"id": i, "title": title, "category": "문화시설", "lat": lat, "lng": lng, "indoor": is_indoor}
+
+
+INDOOR = [indoor(6, "아쿠아플라넷 제주", 33.4329, 126.9279), indoor(2, "만장굴", 33.5284, 126.7716),
+          indoor(7, "국립제주박물관", 33.5136, 126.549), indoor(5, "오설록 티뮤지엄", 33.3059, 126.2895),
+          indoor(9, "바깥 오름", 33.43, 126.93, is_indoor=False)]
+
+
+def test_rainy_course_only_indoor_db_places_near_the_day():
+    east = [s for s in placed() if s["id"] in ("C006", "C007")]
+    course = rainy_course(east, INDOOR)
+    assert [c["spot_id"] for c in course] == [6, 2]  # 가까운 순서, 실내만, 20km 안
+    assert all(c["approx"] and c["minutes"] >= 5 for c in course)
+    assert rainy_course(east, []) == []
+
+
+def test_rainy_request_adds_course_and_note_when_none_near():
+    plan = plan_kid_trip(placed(), days=2, rainy=True, indoor_places=INDOOR)
+    assert all(d["rainy_course"] is not None for d in plan["days"])
+    assert {c["spot_id"] for d in plan["days"] for c in d["rainy_course"]} <= {2, 5, 6, 7}
+    assert plan_kid_trip(placed(), days=2)["days"][0]["rainy_course"] is None  # 맑은 날엔 없음
+    lonely = plan_kid_trip(placed(), days=1, rainy=True, indoor_places=[])
+    assert lonely["days"][0]["rainy_course"] == [] and "no_indoor" in lonely["notes"]
+
+
+def test_red_sea_today_adds_rainy_course_and_unknown_is_never_safe():
+    today = kid_trip.today_kst()
+    red = plan_kid_trip(placed(), days=2, start_date=today, indoor_places=INDOOR,
+                        sea_levels={"north": "red", "east": "green", "south": "green", "west": "green"})
+    assert red["days"][0]["sea_level"] == "red" and red["days"][0]["rainy_course"] is not None
+    assert red["days"][1]["sea_level"] is None and red["days"][1]["rainy_course"] is None  # 내일은 신호등을 몰라요
+    assert "sea_red" in red["notes"]
+    unknown = plan_kid_trip(placed(), days=1, start_date=today, sea_levels={"north": "unknown"})
+    assert unknown["days"][0]["sea_level"] == "unknown" and "sea_unknown" in unknown["notes"]
+    assert unknown["days"][0]["rainy_course"] is None
+
+
+def test_sea_levels_only_when_trip_includes_today():
+    today = date(2027, 7, 1)
+
+    def ok():
+        return {"items": [{"region": "east", "level": "red"}]}
+
+    def broken():
+        raise RuntimeError("바깥 꺼짐")
+
+    assert sea_levels_for_today(None, 2, ok, today) is None
+    assert sea_levels_for_today(date(2027, 7, 2), 2, ok, today) is None
+    levels = sea_levels_for_today(date(2027, 6, 30), 2, ok, today)
+    assert levels["east"] == "red" and levels["north"] == "unknown"  # 받지 못한 권역은 unknown
+    assert set(sea_levels_for_today(today, 1, broken, today).values()) == {"unknown"}
+
+
+def test_little_kids_get_one_or_two_places_and_rest_note():
+    baby = plan_kid_trip(placed(), days=3, companions="baby")
+    assert all(len(d["items"]) == 1 for d in baby["days"]) and "rest" in baby["notes"]
+    pre = plan_kid_trip(placed(), days=3, companions="preschool")
+    for d in pre["days"]:
+        assert 1 <= len(d["items"]) <= 2
+        if len(d["items"]) == 2:
+            assert d["items"][1]["travel"]["minutes"] <= kid_trip.LITTLE_MAX_MINUTES
+    assert "rest" in pre["notes"]
+    for age in ("elementary", "teen"):
+        older = plan_kid_trip(placed(), days=3, companions=age)
+        assert all(len(d["items"]) == 2 for d in older["days"]) and "rest" not in older["notes"]
+
+
+def test_plan_endpoint_rainy_course_from_indoor_spots(client):
+    res = client.post("/kid-trip/plan", json={"days": 1, "rainy": True})
+    assert res.status_code == 200
+    day = res.json()["days"][0]
+    assert day["rainy_course"] is not None and "lunch" in day and day["sea_level"] is None
+    assert client.post("/kid-trip/plan", json={"rainy": "비"}).status_code == 422
+
+
+def test_plan_endpoint_today_checks_sea_signal(client, monkeypatch):
+    from routers import kid_trip as router
+
+    monkeypatch.setattr(router, "get_conditions", lambda: {"items": []})  # 바깥 정보 없음
+    res = client.post("/kid-trip/plan", json={"days": 1, "start_date": kid_trip.today_kst().isoformat()})
+    assert res.status_code == 200
+    assert res.json()["days"][0]["sea_level"] == "unknown" and "sea_unknown" in res.json()["notes"]

@@ -172,7 +172,7 @@ flutter run -d chrome --dart-define-from-file=env.json
 
 ### 1. DB 만들기
 
-- **진짜 Supabase**: SQL Editor에서 [`supabase/migrations/`](supabase/migrations)의 파일을 **번호순(001 → 007)** 으로 실행하고, [`supabase/seed_coast_spots.sql`](supabase/seed_coast_spots.sql) · [`seed_sea_life.sql`](supabase/seed_sea_life.sql) 로 데이터를 넣습니다. 007을 빼면 해안 명소의 주의 · 공식 링크 칸이 비어요.
+- **진짜 Supabase**: SQL Editor에서 [`supabase/migrations/`](supabase/migrations)의 파일을 **번호순(001 → 011)** 으로 실행하고, [`supabase/seed_coast_spots.sql`](supabase/seed_coast_spots.sql) · [`seed_missions.sql`](supabase/seed_missions.sql) · [`seed_sea_life.sql`](supabase/seed_sea_life.sql) 로 데이터를 넣습니다. 007 · 010 을 빼면 해안 명소의 주의 · 공식 링크 · 정보 카드 칸이 비어요.
 - **내 PC 연습용(Docker)**: `docker compose -f dev/docker-compose.yml up -d` (구글 로그인은 진짜 Supabase가 필요합니다. 자세한 것은 [dev/docker-compose.yml](dev/docker-compose.yml) 머리말).
 
 ### 2. 서버 (api)
