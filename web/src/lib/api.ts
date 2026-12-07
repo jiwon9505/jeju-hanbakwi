@@ -13,6 +13,7 @@ import {
   type SpotCreate,
   type SpotPatch,
 } from "./admin";
+import type { AdminAiPlanReply, AdminAiTarget } from "./adminAi";
 import {
   adminCoastSpotsQuery,
   type AdminCoastSpot,
@@ -190,6 +191,23 @@ export async function patchAdminCoastSpot(
 ): Promise<AdminCoastSpot> {
   return authRequest<AdminCoastSpot>(`/admin/coast-spots/${spotId}`, token, {
     method: "PATCH",
+    body: JSON.stringify(body),
+  });
+}
+
+/** 관리자 AI 비서: 자연어 명령 → 추가 · 수정 · 숨김 초안 생성 (POST /admin/ai/plan) */
+export async function requestAdminAiPlan(
+  token: string,
+  body: { instruction: string; target: AdminAiTarget },
+  geminiKey?: string,
+): Promise<AdminAiPlanReply> {
+  const headers: Record<string, string> = {};
+  if (geminiKey?.trim()) {
+    headers["X-Gemini-Key"] = geminiKey.trim();
+  }
+  return authRequest<AdminAiPlanReply>("/admin/ai/plan", token, {
+    method: "POST",
+    headers,
     body: JSON.stringify(body),
   });
 }

@@ -9,6 +9,7 @@ import { ArrowLeft, LogOut, Plus, ShieldAlert } from "lucide-react";
 import { MoreButton } from "@/components/MoreButton";
 import { SearchBar } from "@/components/SearchBar";
 import { Empty, ErrorBox, Loading } from "@/components/StateViews";
+import { AdminAiPanel } from "@/components/admin/AdminAiPanel";
 import { AdminCoastTable } from "@/components/admin/AdminCoastTable";
 import { AdminSpotTable } from "@/components/admin/AdminSpotTable";
 import { AdminUserTable } from "@/components/admin/AdminUserTable";
@@ -346,6 +347,8 @@ function AdminContent() {
   const size = parsePageSize(searchParams.get("size"));
   const auth = useAdminAuth();
   const [tab, setTab] = useState<"coast" | "spots" | "users">("coast");
+  // AI 초안을 적용하면 아래 목록 탭이 즉시 최신 DB 상태로 다시 불러와지게 합니다.
+  const [refreshTick, setRefreshTick] = useState(0);
 
   if (!auth.ready || auth.meLoading) {
     return (
@@ -409,6 +412,8 @@ function AdminContent() {
         </button>
       </header>
 
+      <AdminAiPanel token={auth.token} onApplied={() => setRefreshTick((n) => n + 1)} />
+
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="관리자 탭">
         <button
           type="button"
@@ -440,11 +445,11 @@ function AdminContent() {
       </div>
 
       {tab === "coast" ? (
-        <CoastSpotsTab token={auth.token} size={size} />
+        <CoastSpotsTab key={`coast-${refreshTick}`} token={auth.token} size={size} />
       ) : tab === "spots" ? (
-        <SpotsTab token={auth.token} size={size} />
+        <SpotsTab key={`spots-${refreshTick}`} token={auth.token} size={size} />
       ) : (
-        <UsersTab token={auth.token} myId={auth.me.id} size={size} />
+        <UsersTab key={`users-${refreshTick}`} token={auth.token} myId={auth.me.id} size={size} />
       )}
     </AdminShell>
   );
