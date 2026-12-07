@@ -308,10 +308,21 @@ void main() {
       // 내가 한 말 · 바당이의 답(글에 운항 질문 → 공식 링크 안내가 일정보다 먼저)
       expect(find.text('협재에서 모래놀이'), findsOneWidget);
       expect(find.textContaining(p.note('ask_official')), findsOneWidget);
+      // 오전 → 점심(허니팁 식당) → 이동 어림 + 길찾기 → 오후 → 비 오는 날 코스(P2-2)
+      await sheetScrollTo(tester, find.textContaining('애월연어 · 초밥'));
+      expect(find.textContaining('애월연어 · 초밥 · ${p['lunchTown']}'), findsOneWidget);
+      expect(find.text('🍽️ ${p['lunchTitle']}'), findsOneWidget);
+      await sheetScrollTo(tester, find.text('→ 🚗 약 20분 (어림)'));
+      expect(find.text(p['directions']), findsOneWidget);
+      await sheetScrollTo(tester, find.textContaining('오설록 티뮤지엄'));
+      expect(find.textContaining('오설록 티뮤지엄 · 약 20분 (어림)'), findsOneWidget);
+      expect(find.text(p['rainyTitle']), findsNWidgets(2));
       await sheetScrollTo(tester, find.textContaining('아쿠아플라넷 제주'));
       expect(find.textContaining('1.8km · ${p['indoor']}'), findsOneWidget);
       expect(find.text('🧒 ${p['nearby']}'), findsOneWidget); // nearby 없는 둘째 날은 제목도 없어요
       await sheetScrollTo(tester, find.textContaining(p['empty']));
+      await sheetScrollTo(tester, find.text(p['rainyNone'])); // 둘째 날: 가까운 실내 없음
+      await sheetScrollTo(tester, find.textContaining(p.note('rest')));
       await sheetScrollTo(tester, find.textContaining(p['safeHealth']));
       await sheetScrollTo(tester, find.text(p['linkTide']));
       for (final k in ['linkFerry', 'linkSea', 'linkVisit', 'linkTide']) {

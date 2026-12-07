@@ -6,17 +6,19 @@ import '../models/lang.dart';
 final _isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 /// 고른 값으로 요청 만들기. 글은 앞뒤 빈칸을 지우고 300자까지, 일수는 1~3, 날짜는 YYYY-MM-DD 일 때만
-KidTripRequest buildTripRequest({required String message, required int days, String? companions, String date = ''}) {
+KidTripRequest buildTripRequest({required String message, required int days, String? companions, String date = '', bool rainy = false}) {
   final text = message.trim();
   return KidTripRequest(
     message: text.length > messageMax ? text.substring(0, messageMax) : text,
     days: days.clamp(1, 3),
     companions: companions,
     startDate: _isoDate.hasMatch(date) ? date : null,
+    rainy: rainy,
   );
 }
 
-const _tripNotes = ['easy_walk', 'boat', 'cold_sea', 'missing'];
+// 바다 신호(빨강 · 정보 없음)가 먼저 눈에 띄게 앞에 둬요(웹과 같은 순서)
+const _tripNotes = ['sea_red', 'sea_unknown', 'rest', 'easy_walk', 'boat', 'cold_sea', 'missing', 'no_indoor'];
 const _answerNotes = ['ask_official', 'safety_first', 'look_only'];
 
 /// 화면이 아는 일정 알림만(서버가 새 코드를 보내도 화면이 죽지 않게)
@@ -30,6 +32,24 @@ String withN(String template, int n) => template.replaceAll('{n}', '$n');
 
 /// 구글 지도 찾기 주소(웹 googleMapUrl) — 외국인도 쓰게
 String googleMapUrl(String query) => 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(query)}';
+
+/// 이동 어림 글: '약 {n}분 (어림)' 틀에 분을 넣어요. 값이 없으면 null(웹 travelText)
+String? travelText(KidTripTravel? travel, String template) =>
+    travel == null || travel.minutes <= 0 ? null : withN(template, travel.minutes);
+
+/// 길찾기는 지도 앱에서 — 구글 지도 자동차 길찾기(웹 directionsUrl). 이름으로 찾아 번호가 바뀌어도 살아 있어요
+String directionsUrl(String fromName, String toName) {
+  String q(String s) => Uri.encodeComponent('제주 $s');
+  return 'https://www.google.com/maps/dir/?api=1&origin=${q(fromName)}&destination=${q(toName)}&travelmode=driving';
+}
+
+/// 점심 식당의 메뉴 · 동네를 고른 언어로(앱 허니팁 목록에서 찾아요). 모르면 서버가 준 한국어 그대로(웹 lunchText)
+({String dish, String area}) lunchText(ExplorerContent c, KidTripLunch place, Lang lang) {
+  if (lang == Lang.ko) return (dish: place.dish, area: place.area);
+  final known = c.food.places.where((f) => f.name == place.name).firstOrNull;
+  final dish = c.food.names[place.dish]?.of(lang);
+  return (dish: (dish == null || dish.isEmpty) ? place.dish : dish, area: known?.area.of(lang) ?? place.area);
+}
 
 /// 서버가 준 한국어 명소 이름을 고른 언어로(앱 문구의 해안 명소에서 찾아요). 모르는 이름이면 그대로
 String spotName(ExplorerContent c, String nameKo, String region, Lang lang) {
