@@ -507,3 +507,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | `GET /sea-conditions` (`routers/sea_conditions.py` → `services/sea_conditions.py` → `services/open_meteo.py`): 권역 4곳 파고 · 풍속 · 6시간 강수확률 → `green`/`yellow`/`red`/`unknown`, 30분 저장, 실패 결과는 저장 안 함. `docs/api.md` 먼저 고침 | ✅ pytest 84개 통과 (새로 17개: 기준 경계값, 값 없으면 unknown, 외부 실패, 캐시, 주소 모양 · 422) | ✅ 실제 Open-Meteo 로 호출 → 200, 네 권역 모두 `yellow`(파고 0.82~1.48m, 강수 100%), `fetched_at` 한국 시간. ⏳ 웹 · 앱 화면은 다음 작업 |
+
+## P1-1 오늘의 바다 신호등 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 해안 지도 권역 탭 아래 `SeaSignal` 칸(색 · 까닭 · 할 일 한 줄 · 파도/바람/비 · 받은 시각 · 기상청 바다날씨/바다누리 물때 링크 · '참고용' 문구), 탭마다 신호등 점. `lib/sea-signal.ts`(4개 언어 글 · 순수 함수) → `hooks/useSeaConditions.ts` → `lib/api.ts` | ✅ vitest 167개 통과 (새 `sea-signal.test.ts` 9개: 정보 없음 대체, 값 줄 · 까닭 · 시각, 어느 언어에도 '안전' 없음, fetch 성공/503), lint · tsc · build 통과 | ✅ 이 브랜치 서버(8001) + 웹(3001): 동쪽 '주의 (파도 높음 · 비 올 수 있음)', 파도 1.5m · 바람 7.3m/s · 비 100% · 09:35 기준, 휴대폰 폭에서 탭 점 · 칸 확인. ✅ 서버를 끄고 새로 고침 → '정보 없음 — 공식 안내 확인' + 링크, 페이지 정상. ⏳ 영어 · 일본어 · 중국어 화면은 눈으로 보지 않음(글은 테스트로만 확인). ⏳ 앱은 다음 작업 |

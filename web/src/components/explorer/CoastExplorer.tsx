@@ -9,7 +9,10 @@ import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
 import { AiSpotPhoto } from "./AiSpotPhoto";
 import { SpotPhoto } from "./SpotPhoto";
+import { SeaSignal } from "./SeaSignal";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
+import { useSeaConditions } from "@/hooks/useSeaConditions";
+import { LEVEL_DOT, signalFor } from "@/lib/sea-signal";
 import { aiPhotoFor, photoFor, referenceFor } from "@/lib/coast-spots";
 import { COAST_REF_TEXT } from "@/lib/coast-ref-i18n";
 import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
@@ -34,6 +37,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [spotIndex, setSpotIndex] = useState(0);
   const coast = useCoastSpots(); // 사진·출처는 서버(DB)에서
+  const sea = useSeaConditions(); // 오늘의 바다 신호등(서버 → Open-Meteo)
 
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
@@ -91,10 +95,13 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   }`}
                 >
                   {REGION_TEXT[key][lang][0]}
+                  {/* 권역마다 신호등 점 — 색만으로 알리지 않게 글은 아래 신호등 칸에 있어요 */}
+                  {sea.status !== "loading" && <span aria-hidden className={`ml-1.5 inline-block size-2.5 rounded-full border border-kid-ink align-middle ${LEVEL_DOT[signalFor(sea.data, key).level]}`} />}
                 </button>
               );
             })}
           </div>
+          <SeaSignal lang={lang} region={region} label={REGION_TEXT[region][lang][0]} status={sea.status} data={sea.data} />
         </div>
 
         {/* 지도와 명소 목록을 너무 양 끝으로 벌리지 않게 폭을 줄여 페이지 가운데로 모읍니다 */}
