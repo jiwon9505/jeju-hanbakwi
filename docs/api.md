@@ -137,6 +137,7 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
 | POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
+| GET | `/closed-seasons` | - | 금어기(포획 · 채취 금지 기간) — 금어기 퀴즈 |
 | GET | `/sea-conditions` | - | 오늘의 바다 신호등 — 권역별 파도 · 바람 · 비 (Open-Meteo, 참고용) |
 | GET | `/missions` | - | 명소별 · 나이대별 탐험 미션 (꼬마 탐험대) |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -150,7 +151,7 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | PATCH | `/admin/coast-spots/{id}` | 관리자 | 해안 명소 수정(주의 · 공식 링크 · 아이 팁) · 숨김 / 다시 보이기 |
 | POST | `/admin/ai/plan` | 관리자 | AI 관리자 비서 — 자연어 명령으로 추가 · 수정 · 숨김 초안 생성 (Gemini, 키 없으면 규칙 초안) |
 
-**계획 — 아직 코드(`api/routers`)에 없는 주소.** 예전 '제주 한 바퀴' 설계에서 적어 둔 것으로, 지금 서버는 이 주소에 404 를 돌려줍니다. 바다 날씨는 `/sea-conditions` 가 대신합니다. 아래 설명 칸에도 제목에 '(계획)'을 붙였습니다. 만들게 되면 이 표에서 위 표로 옮깁니다.
+**계획 — 아직 코드(`api/routers`)에 없는 주소.** 예전 '제주 한 바퀴' 설계에서 적어 둔 것으로, 지금 서버는 이 주소에 404 를 돌려줍니다. 바다 날씨는 `/sea-conditions` 가 대신합니다. 로그인해서 쓰는 기능(찜 · 일정 저장 · AI 일정 짜기)은 아직 만들지 않았고, 지금 로그인 주소는 `GET /me` 하나뿐입니다. `/status` 대신 `/health` 와 `/coast-spots`(DB 가 닿으면 26곳)로 확인합니다. 웹(`lib/api.ts`) · 앱(`api_client.dart`)도 이 주소들을 부르지 않습니다. 아래 설명 칸에도 제목에 '(계획)'을 붙였습니다. 만들게 되면 이 표에서 위 표로 옮깁니다.
 
 | 방법 | 주소 | 로그인 | 설명 |
 |---|---|---|---|
@@ -163,6 +164,14 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+
+### GET /health
+
+서버가 켜져 있는지만 봅니다(DB 는 보지 않음). 배포 서비스가 주기적으로 부르는 용도입니다.
+
+```json
+{ "status": "ok" }
+```
 
 ### GET /status (계획 — 아직 없음)
 
@@ -215,6 +224,10 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 - 번호(`id`)가 작은 순으로 옵니다. `next_cursor` 가 `null` 이면 끝입니다.
 - `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
 - 관리자가 숨긴 곳(`hidden: true`)은 일반 목록(`/spots`)과 상세(`/spots/{id}` → `404`)에서 보이지 않습니다.
+
+### GET /spots/{id}
+
+관광지 한 곳 → `Spot`. 없는 번호이거나 관리자가 숨긴 곳이면 `404` `{ "detail": "관광지를 찾을 수 없습니다." }`.
 
 ### GET /coast-spots
 

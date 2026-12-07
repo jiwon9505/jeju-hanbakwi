@@ -283,7 +283,7 @@ npx vercel link --yes --project kkoma-tamheomdae-app   # .vercel 이 없을 때�
 npx vercel deploy --prod --yes
 ```
 
-배포 뒤에는 `https://<서버 주소>/status` 로 DB · AI 연결 상태를 확인합니다([docs/operations.md](docs/operations.md)).
+배포 뒤에는 `https://<서버 주소>/health`(`{"status":"ok"}`)와 `/coast-spots`(26곳이 오면 DB 도 연결됨)로 확인합니다. `/status` 는 아직 없는 주소입니다([docs/api.md](docs/api.md) '계획' 표, [docs/operations.md](docs/operations.md)).
 
 ## 내 주제로 바꾸기
 
