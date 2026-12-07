@@ -139,6 +139,9 @@ class FakeRepo:
     def list_kid_spots(self, themes):
         return [s for s in self.spots if set(themes) & set(s["theme_tags"]) and s["lat"] is not None]
 
+    def list_indoor_spots(self):
+        return [s for s in self.spots if s["indoor"] and s["lat"] is not None]
+
     def list_coast_spots(self, region=None, kind=None):
         items = [s for s in self.coast_spots if (not region or s["region"] == region) and (not kind or s["kind"] == kind)]
         return items, len(items)

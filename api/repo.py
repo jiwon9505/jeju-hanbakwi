@@ -46,6 +46,12 @@ class SupabaseRepo:
         result = self.db.table("spots").select(columns).overlaps("theme_tags", list(themes)).not_.is_("lat", "null").order("id").execute()
         return result.data
 
+    def list_indoor_spots(self):
+        """실내(indoor=true)이고 위치가 있는 관광지. 플래너의 '비 오는 날 코스'용 → 목록"""
+        columns = "id,title,category,lat,lng,indoor"
+        result = self.db.table("spots").select(columns).eq("indoor", True).not_.is_("lat", "null").order("id").execute()
+        return result.data
+
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None

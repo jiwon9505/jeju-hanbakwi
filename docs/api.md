@@ -210,11 +210,11 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 요청:
 
 ```json
-{ "message": "아기랑 해수욕장 가고 싶어요, 서쪽 숙소", "days": 2, "companions": "baby", "start_date": "2027-07-20" }
+{ "message": "아기랑 해수욕장 가고 싶어요, 서쪽 숙소", "days": 2, "companions": "baby", "start_date": "2027-07-20", "rainy": false }
 ```
 
 - `message` 선택(0~300자). 글에서 알아듣는 것: 명소 이름(먼저 넣음), 권역(동쪽 · 서쪽 · 남쪽 · 북쪽, 애월 · 성산 · 중문 · 공항 같은 동네), 해수욕장 · 물놀이(해변 먼저), 배 · 섬(섬 먼저), 걷기 싫음 · 유모차(계단 많은 곳 빼기).
-- `days` 1~3(기본 2). `companions` 선택(나이대): `baby`(아기 0~3세) · `preschool`(유치원생 4~6세) · `elementary`(초등학생 7~12세) · `teen`(중 · 고등학생 13~18세). 예전 값 `kid` · `grandparents` · `friends` 도 받아요. `baby` · `grandparents` 는 걷기 쉬운 곳 위주. `start_date` 선택(`YYYY-MM-DD`).
+- `days` 1~3(기본 2). `companions` 선택(나이대): `baby`(아기 0~3세) · `preschool`(유치원생 4~6세) · `elementary`(초등학생 7~12세) · `teen`(중 · 고등학생 13~18세). 예전 값 `kid` · `grandparents` · `friends` 도 받아요. `baby` · `grandparents` 는 걷기 쉬운 곳 위주. `start_date` 선택(`YYYY-MM-DD`). `rainy` 선택(기본 `false`) — `true` 면 날마다 '비 오는 날 코스'(`rainy_course`)도 함께 돌려줘요.
 
 응답:
 
@@ -226,12 +226,18 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
       "date": "2027-07-20",
       "region": "west",
       "items": [
-        { "slot": "morning", "spot_id": "C017", "name": "협재해수욕장", "kind": "beach", "region": "west", "kid_tip": "해파리가 보이면 …" },
-        { "slot": "afternoon", "spot_id": "C015", "name": "한담해안산책로", "kind": "sight", "region": "west", "kid_tip": "…" }
+        { "slot": "morning", "spot_id": "C017", "name": "협재해수욕장", "kind": "beach", "region": "west", "kid_tip": "해파리가 보이면 …", "travel": null },
+        { "slot": "afternoon", "spot_id": "C015", "name": "한담해안산책로", "kind": "sight", "region": "west", "kid_tip": "…",
+          "travel": { "km": 9.1, "road_km": 12.7, "minutes": 20, "approx": true } }
+      ],
+      "lunch": [
+        { "name": "애월연어", "dish": "초밥", "query": "애월연어 애월", "area": "제주시 애월읍 유수암리", "match": "town" }
       ],
       "nearby": [
         { "spot_id": 6, "title": "아쿠아플라넷 제주", "category": "문화시설", "indoor": true, "km": 1.8 }
-      ]
+      ],
+      "sea_level": null,
+      "rainy_course": null
     }
   ],
   "notes": ["easy_walk"],
@@ -247,9 +253,14 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 
 - `nearby`: 그날 간 해안 명소 가까이(12km 안)에 있는 **어린이와 갈 만한 곳** 최대 2곳, 가까운 순서. 관광지(`/spots`) 중 테마가 `아이와` 또는 `체험` 이고 위치가 있는 곳만(DB 에 있는 곳만, 그날 해안 명소와 이름이 같은 곳은 뺌). `km` 는 그날 명소 중 가장 가까운 곳까지 곧은 거리(소수 한 자리). 관광지를 못 불러오면 빈 목록(일정은 그대로 나옴).
 - 하루는 한 권역만 돕니다(차 타는 시간을 줄이려고). 첫날은 글에서 말한 권역(없으면 북쪽 — 공항이 있는 곳), 다음 날부터는 섬을 시계 방향으로(북 → 동 → 남 → 서).
-- 하루 두 곳: `slot` 은 `morning`(오전) · `afternoon`(오후). 점심은 화면이 '허니팁' 식당으로 이어 줍니다.
+- 하루 두 곳: `slot` 은 `morning`(오전) · `afternoon`(오후). 하루 안 순서는 **가까운 차례**(둘째 날부터는 전날 마지막 곳에서 가까운 곳이 먼저).
+- `travel`(이동 어림): 앞 곳에서 이 곳까지. `km` 곧은 거리(DB 좌표로 하버사인), `road_km` = `km` × 도로 계수 1.4, `minutes` = 평균 시속 35km 로 나눈 값을 5분 단위로(최소 5분). `approx` 는 늘 `true` — 화면은 "약 20분 (어림)" 과 "길찾기는 지도 앱에서" 링크를 함께 씁니다. 그날 첫 곳이거나 좌표가 없으면 `null`. (계수 · 속도는 `services/kid_trip.py` 의 `ROAD_FACTOR` · `AVG_KMH` 한 곳에만)
+- `lunch`(점심, 오전과 오후 사이): 허니팁 식당(마무리 Tip 목록의 서버 사본 `api/kid_food.py`) 중 그날 권역의 곳 최대 2곳, 같은 식당은 하루만. 식당 좌표가 없어서 거리 대신 `match` 로 알려요 — `town`(그날 명소와 동네 이름이 겹침) 먼저, `region`(같은 권역). 그 권역에 식당이 없으면 빈 목록.
+- 나이대: `baby` 는 하루 1곳, `preschool` 은 두 곳 사이 이동 어림이 30분을 넘으면 1곳. 둘 다 `notes` 에 `rest`(낮잠 · 쉬는 시간 넣기). `elementary` · `teen` 은 하루 2곳 그대로.
+- 바다 신호등(`sea_level`): 그날이 **오늘(한국 시간)** 일 때만 `/sea-conditions` 의 그 권역 색(`green` · `yellow` · `red` · `unknown`), 다른 날은 `null`. 값을 못 받으면 `unknown` — 안전으로 넘겨짚지 않고 `notes` 에 `sea_unknown`(공식 바다 정보 확인)을 붙여요. `red` 면 `sea_red` 알림과 함께 비 오는 날 코스를 줘요.
+- `rainy_course`(비 오는 날 코스): `rainy: true` 이거나 오늘 신호등이 `red` 인 날만. 관광지(`/spots`) 중 `indoor=true` 이고 위치가 있는 곳, 그날 명소에서 곧은 거리 20km 안, 가까운 순서로 최대 2곳(DB 에 있는 곳만). `km` · `minutes` 는 그날 가장 가까운 명소에서의 어림(`approx: true`). 가까운 실내가 없으면 빈 목록 + `notes` 에 `no_indoor`. 필요 없는 날은 `null`.
 - 같은 명소는 두 번 넣지 않습니다. 하루 안에서는 해변과 다른 종류를 섞습니다.
-- `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음).
+- `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음), `rest`(아기 · 유치원생 — 쉬는 시간), `sea_red`(오늘 바다 신호등 빨강 — 바다 대신 실내), `sea_unknown`(오늘 바다 정보 없음 — 공식 정보 확인), `no_indoor`(비 오는 날 코스에 넣을 가까운 실내가 DB 에 없음).
 - `mentioned` 는 글에서 알아들은 명소 이름입니다.
 - `date` 는 `start_date` 가 없으면 `null`. `start_date` 모양이 틀리면 `422`. DB 가 응답하지 않으면 `503`.
 
