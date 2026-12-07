@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
-from routers import badang_chat, closed_seasons, coast, kid_trip, sea_life, spots, system
+from routers import badang_chat, closed_seasons, coast, kid_trip, sea_conditions, sea_life, spots, system
 
 app = FastAPI(title="제주 한 바퀴 API", version="1.1.0")
 
@@ -32,6 +32,7 @@ app.include_router(system.router)   # /health
 app.include_router(spots.router)    # /meta, /spots
 app.include_router(coast.router)    # /coast-spots (꼬마 탐험대 해안 명소)
 app.include_router(sea_life.router) # /sea-life (마을어장 생물 조사 요약)
+app.include_router(sea_conditions.router)  # /sea-conditions (오늘의 바다 신호등 — Open-Meteo)
 app.include_router(closed_seasons.router)  # /closed-seasons (금어기 퀴즈)
 app.include_router(kid_trip.router)  # /kid-trip/plan (바당이 플래너 — 해안 명소로 일정 짜기)
 app.include_router(badang_chat.router)  # /kid-trip/chat (바당이 챗봇 — Gemini)

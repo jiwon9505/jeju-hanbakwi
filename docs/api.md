@@ -100,6 +100,7 @@
 | POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
 | POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
+| GET | `/sea-conditions` | - | 오늘의 바다 신호등 — 권역별 파도 · 바람 · 비 (Open-Meteo, 참고용) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -341,6 +342,38 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 - `exception_*`: 같은 제주 안에서도 기간이 다른 곳(소라: 추자도 7.1~8.31). 없으면 셋 다 `null`.
 - `may_change`: 시·도지사가 따로 고시하면 기간이 달라질 수 있음(참문어 · 넓미역). 화면에 "고시로 달라질 수 있어요"를 함께 보여 줍니다.
 - 법령이 바뀌면 `closed_seasons.py` 의 표와 `LAW_NAME` 을 함께 고칩니다.
+
+### GET /sea-conditions
+
+오늘의 바다 신호등. 권역 4곳의 지금 파고 · 풍속과 앞으로 6시간 강수확률을 Open-Meteo(무료 · 키 없음)에서 가져와 신호등 색으로 바꿉니다. 결과는 서버에 30분 동안 저장해 두고 다시 씁니다.
+
+쿼리: `region` (선택, `east` · `west` · `south` · `north`) — 주면 그 권역 하나만 돌려줍니다.
+
+```json
+{
+  "items": [
+    { "region": "east", "level": "yellow", "wave_m": 0.9, "wind_ms": 6.1, "rain_prob": 30, "reasons": ["wave"] }
+  ],
+  "fetched_at": "2026-12-07T09:30:00+09:00",
+  "source": "Open-Meteo",
+  "source_url": "https://open-meteo.com/",
+  "official_links": [
+    { "key": "sea_weather", "url": "https://www.weather.go.kr/w/ocean/forecast/sea-forecast.do" },
+    { "key": "tide", "url": "https://www.khoa.go.kr/oceangrid/khoa/intro.do" }
+  ]
+}
+```
+
+- `level`:
+  - `red`: 파고 1.5m 이상 또는 풍속 14m/s 이상.
+  - `yellow`: 파고 0.8m 이상, 풍속 9m/s 이상, 강수확률 60% 이상 가운데 하나라도 해당.
+  - `green`: 그 밖. 화면에는 '안전'이 아니라 '주의해서 가능'으로 씁니다.
+  - `unknown`: 불러오지 못함. 화면에는 '정보 없음 — 출발 전 공식 안내 확인'으로 씁니다. 임의로 안전하다고 하지 않습니다.
+- `reasons`: 색을 정한 까닭. `wave` · `wind` · `rain` 가운데 몇 개, `green` · `unknown` 은 빈 목록.
+- `wave_m` · `wind_ms` · `rain_prob`: 받지 못한 값은 `null`. 하나라도 `null` 이고 다른 값으로 `red`/`yellow` 가 아니면 `unknown` 입니다.
+- `fetched_at`: 외부에서 받아 온 시각(한국 시간). 모두 실패하면 `null`.
+- 기준값은 `services/sea_conditions.py` 의 `LIMITS` 한 곳에만 둡니다. 참고용이며 기상특보 · 현장 출입 통제가 우선입니다.
+- 물때는 무료 · 키 없는 실시간 자료가 없어 계산하지 않고, `official_links` 의 `tide`(바다누리)로 안내합니다.
 
 ### GET /weather
 

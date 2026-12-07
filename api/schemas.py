@@ -79,6 +79,28 @@ class SeaLifeList(BaseModel):
     total: int
 
 
+class SeaCondition(BaseModel):
+    region: str
+    level: Literal["green", "yellow", "red", "unknown"]  # green 도 '안전'이 아니라 '주의해서 가능'
+    wave_m: float | None
+    wind_ms: float | None
+    rain_prob: int | None
+    reasons: list[str]                    # wave · wind · rain
+
+
+class OfficialLink(BaseModel):
+    key: str                              # sea_weather · tide (화면이 그 언어 이름으로 보여 줌)
+    url: str
+
+
+class SeaConditions(BaseModel):
+    items: list[SeaCondition]
+    fetched_at: str | None                # 모두 실패하면 null
+    source: str
+    source_url: str
+    official_links: list[OfficialLink]
+
+
 class ClosedSeason(BaseModel):
     """금어기 한 줄 (수산자원관리법 시행령 별표 1)"""
 
