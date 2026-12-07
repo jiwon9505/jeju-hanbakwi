@@ -26,9 +26,11 @@ export type Meta = {
   kinds: string[];
 };
 
-export type CursorPage<T> = {
+export type CursorValue = number | string;
+
+export type CursorPage<T, C extends CursorValue = number> = {
   items: T[];
-  next_cursor: number | null;
+  next_cursor: C | null;
   size: number;
 };
 

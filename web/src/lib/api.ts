@@ -13,6 +13,13 @@ import {
   type SpotCreate,
   type SpotPatch,
 } from "./admin";
+import {
+  adminCoastSpotsQuery,
+  type AdminCoastSpot,
+  type AdminCoastSpotPage,
+  type CoastSpotCreate,
+  type CoastSpotPatch,
+} from "./adminCoast";
 import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
 import type { KidTripPlan, KidTripRequest } from "./kid-trip";
@@ -150,6 +157,38 @@ export async function createAdminSpot(token: string, body: SpotCreate): Promise<
 /** 관리자: 여행지 부분 수정 · 숨김 / 다시 보이기 */
 export async function patchAdminSpot(token: string, spotId: number, body: SpotPatch): Promise<AdminSpot> {
   return authRequest<AdminSpot>(`/admin/spots/${spotId}`, token, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+  });
+}
+
+/** 관리자: 꼬마 탐험대 해안 명소 목록(숨긴 곳 포함 · 검색 · 커서 페이징) */
+export async function fetchAdminCoastSpots(
+  token: string,
+  params: { q?: string; region?: string; kind?: string; hidden?: HiddenFilter; cursor?: string | null; size?: number } = {},
+): Promise<AdminCoastSpotPage> {
+  const page = await authRequest<{ items: AdminCoastSpot[]; next_cursor: string | null; total: number | null }>(
+    `/admin/coast-spots${adminCoastSpotsQuery(params)}`,
+    token,
+  );
+  return { ...page, size: params.size ?? 20 };
+}
+
+/** 관리자: 새 해안 명소 추가 */
+export async function createAdminCoastSpot(token: string, body: CoastSpotCreate): Promise<AdminCoastSpot> {
+  return authRequest<AdminCoastSpot>("/admin/coast-spots", token, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+/** 관리자: 해안 명소 부분 수정 · 숨김 / 다시 보이기 */
+export async function patchAdminCoastSpot(
+  token: string,
+  spotId: string,
+  body: CoastSpotPatch,
+): Promise<AdminCoastSpot> {
+  return authRequest<AdminCoastSpot>(`/admin/coast-spots/${spotId}`, token, {
     method: "PATCH",
     body: JSON.stringify(body),
   });

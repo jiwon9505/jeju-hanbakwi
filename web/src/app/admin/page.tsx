@@ -9,15 +9,19 @@ import { ArrowLeft, LogOut, Plus, ShieldAlert } from "lucide-react";
 import { MoreButton } from "@/components/MoreButton";
 import { SearchBar } from "@/components/SearchBar";
 import { Empty, ErrorBox, Loading } from "@/components/StateViews";
+import { AdminCoastTable } from "@/components/admin/AdminCoastTable";
 import { AdminSpotTable } from "@/components/admin/AdminSpotTable";
 import { AdminUserTable } from "@/components/admin/AdminUserTable";
+import { CoastSpotForm } from "@/components/admin/CoastSpotForm";
 import { SpotForm } from "@/components/admin/SpotForm";
 import { btnOutline, btnPrimary, chip } from "@/components/ui";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
+import { useAdminCoastSpots } from "@/hooks/useAdminCoastSpots";
 import { useAdminSpots } from "@/hooks/useAdminSpots";
 import { useAdminUsers } from "@/hooks/useAdminUsers";
 import { useMeta } from "@/hooks/useMeta";
 import type { AdminSpot, HiddenFilter } from "@/lib/admin";
+import { COAST_REGION_LABELS, type AdminCoastSpot } from "@/lib/adminCoast";
 import { BRAND } from "@/lib/brand";
 import { parsePageSize } from "@/lib/spots";
 
@@ -229,13 +233,119 @@ function SpotsTab({ token, size }: { token: string; size: number }) {
   );
 }
 
+// ---------------------------------------------------------------- 해안 명소 탭 (꼬마 탐험대)
+
+function CoastSpotsTab({ token, size }: { token: string; size: number }) {
+  const [q, setQ] = useState("");
+  const [region, setRegion] = useState("");
+  const [hidden, setHidden] = useState<HiddenFilter>("");
+  const [editing, setEditing] = useState<AdminCoastSpot | "new" | null>(null);
+  const spots = useAdminCoastSpots(token, q, region, hidden, size);
+  const meta = useMeta();
+  const list = spots.list;
+
+  return (
+    <section className="space-y-4" aria-label="해안 명소 관리">
+      <SearchBar
+        key={q}
+        defaultValue={q}
+        onSearch={setQ}
+        placeholder="해안 명소 이름 · 동네 · 소개로 찾기"
+        label="해안 명소 검색"
+      />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="숨김 상태 보기">
+          {HIDDEN_OPTIONS.map((option) => (
+            <button
+              key={option.label}
+              type="button"
+              aria-pressed={hidden === option.value}
+              onClick={() => setHidden(option.value)}
+              className={chip(hidden === option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+
+        <select
+          value={region}
+          onChange={(event) => setRegion(event.target.value)}
+          aria-label="해안 권역"
+          className="rounded-pill border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary"
+        >
+          <option value="">전체 권역</option>
+          {(meta?.regions ?? ["east", "west", "south", "north"]).map((item) => (
+            <option key={item} value={item}>
+              {COAST_REGION_LABELS[item] ?? item}
+            </option>
+          ))}
+        </select>
+
+        <button
+          type="button"
+          disabled={!meta}
+          onClick={() => setEditing("new")}
+          className={`${btnPrimary} ml-auto gap-1.5`}
+        >
+          <Plus size={16} aria-hidden="true" />
+          해안 명소 추가
+        </button>
+      </div>
+
+      {list === null ? (
+        <Loading label="해안 명소 목록을 불러오는 중이에요..." />
+      ) : list.error && list.items.length === 0 ? (
+        <ErrorBox message={list.error} onRetry={spots.reload} />
+      ) : list.items.length === 0 ? (
+        <Empty title="조건에 맞는 해안 명소가 없어요" hint="검색어나 권역 · 보기 필터를 바꿔 보세요." />
+      ) : (
+        <>
+          {list.total !== null && (
+            <p className="text-sm text-muted">
+              전체 {list.total}곳 중 {list.items.length}곳을 보여 드려요 (숨긴 곳 포함)
+            </p>
+          )}
+          {spots.actionError && (
+            <p
+              role="alert"
+              className="rounded-xl border border-primary/40 bg-kid-coral-light px-3.5 py-2.5 text-sm font-semibold text-primary-dark"
+            >
+              {spots.actionError}
+            </p>
+          )}
+          <AdminCoastTable
+            spots={list.items}
+            busyId={spots.busyId}
+            onEdit={(spot) => setEditing(spot)}
+            onSetHidden={spots.setHidden}
+          />
+          {list.error && <ErrorBox message={list.error} onRetry={spots.loadMore} />}
+          <MoreButton hasMore={spots.hasMore} busy={spots.moreBusy} onMore={spots.loadMore} />
+        </>
+      )}
+
+      {editing !== null && meta && (
+        <CoastSpotForm
+          key={editing === "new" ? "new" : editing.id}
+          meta={meta}
+          spot={editing === "new" ? null : editing}
+          onSubmit={(values) => spots.saveCoastSpot(editing === "new" ? null : editing, values)}
+          onClose={() => setEditing(null)}
+        />
+      )}
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- 전체 조립
 
 function AdminContent() {
   const searchParams = useSearchParams();
   const size = parsePageSize(searchParams.get("size"));
   const auth = useAdminAuth();
-  const [tab, setTab] = useState<"users" | "spots">("users");
+  const [tab, setTab] = useState<"coast" | "spots" | "users">("coast");
 
   if (!auth.ready || auth.meLoading) {
     return (
@@ -299,7 +409,25 @@ function AdminContent() {
         </button>
       </header>
 
-      <div className="flex gap-2" role="tablist" aria-label="관리자 탭">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="관리자 탭">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "coast"}
+          onClick={() => setTab("coast")}
+          className={chip(tab === "coast")}
+        >
+          해안 명소
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "spots"}
+          onClick={() => setTab("spots")}
+          className={chip(tab === "spots")}
+        >
+          일반 관광지
+        </button>
         <button
           type="button"
           role="tab"
@@ -309,21 +437,14 @@ function AdminContent() {
         >
           사용자
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "spots"}
-          onClick={() => setTab("spots")}
-          className={chip(tab === "spots")}
-        >
-          여행지
-        </button>
       </div>
 
-      {tab === "users" ? (
-        <UsersTab token={auth.token} myId={auth.me.id} size={size} />
-      ) : (
+      {tab === "coast" ? (
+        <CoastSpotsTab token={auth.token} size={size} />
+      ) : tab === "spots" ? (
         <SpotsTab token={auth.token} size={size} />
+      ) : (
+        <UsersTab token={auth.token} myId={auth.me.id} size={size} />
       )}
     </AdminShell>
   );

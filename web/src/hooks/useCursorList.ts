@@ -14,7 +14,7 @@ import {
   withError,
   type CursorList,
 } from "@/lib/cursorList";
-import type { CursorPage } from "@/lib/spots";
+import type { CursorPage, CursorValue } from "@/lib/spots";
 
 type WithId = { id: number | string };
 
@@ -22,11 +22,11 @@ type WithId = { id: number | string };
  * filterKey: 필터를 글자로 만든 값. 바뀌면 커서를 버리고 처음부터 다시 받습니다.
  * fetchPage: cursor(처음에는 null)를 받아 한 묶음을 돌려주는 함수. useCallback 으로 감싸서 넘겨 주세요.
  */
-export function useCursorList<T extends WithId>(
+export function useCursorList<T extends WithId, C extends CursorValue = number>(
   filterKey: string,
-  fetchPage: (cursor: number | null) => Promise<CursorPage<T> & { total?: number | null }>,
+  fetchPage: (cursor: C | null) => Promise<CursorPage<T, C> & { total?: number | null }>,
 ) {
-  const [list, setList] = useState<CursorList<T> | null>(null);
+  const [list, setList] = useState<CursorList<T, C> | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
   const [moreBusy, setMoreBusy] = useState(false);
   // 빠른 두 번 누름이 같은 프레임 안에 들어와도 두 번째 요청이 나가지 않게 즉시 막습니다.
@@ -38,7 +38,7 @@ export function useCursorList<T extends WithId>(
     let cancelled = false;
     fetchPage(null).then(
       (page) => !cancelled && setList(firstPage(key, page)),
-      (e) => !cancelled && setList(failedFirstPage<T>(key, errorMessage(e))),
+      (e) => !cancelled && setList(failedFirstPage<T, C>(key, errorMessage(e))),
     );
     return () => {
       cancelled = true;

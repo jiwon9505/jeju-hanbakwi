@@ -50,6 +50,23 @@ describe("appendPage", () => {
     const after = appendPage(current, "q=바다", { items: [row(1), row(3)], next_cursor: 3, size: 2, total: null });
     expect(after).toBe(current);
   });
+  it("문자 커서(C005 같은 해안 명소 ID)도 동일하게 이어 붙인다", () => {
+    const first = firstPage<{ id: string; name: string }, string>("region=east", {
+      items: [{ id: "C001", name: "이호" }, { id: "C002", name: "용두암" }],
+      next_cursor: "C002",
+      size: 2,
+      total: 3,
+    });
+    const next = appendPage(first, "region=east", {
+      items: [{ id: "C004", name: "월정리" }],
+      next_cursor: null,
+      size: 2,
+      total: null,
+    });
+    expect(next?.items.map((r) => r.id)).toEqual(["C001", "C002", "C004"]);
+    expect(next?.nextCursor).toBeNull();
+    expect(next?.total).toBe(3);
+  });
 });
 
 describe("withError & 단건 갱신 도우미", () => {
