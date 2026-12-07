@@ -78,7 +78,7 @@ class _GuardianSheet extends StatelessWidget {
     final content = scope.content;
     final t = content.ui(lang);
     final sea = scope.data.seaConditions;
-    final h3 = KidType.of(context).display.copyWith(fontSize: 20);
+    final h3 = KidType.of(context).displayAt(20);
     const body = TextStyle(fontSize: 16, height: 1.45);
     final muted = TextStyle(fontSize: 16, color: KidColors.muted);
 
@@ -94,7 +94,7 @@ class _GuardianSheet extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Expanded(child: Semantics(header: true, child: Text(guardText(lang, 'title'), style: KidType.of(context).display.copyWith(fontSize: 22)))),
+              Expanded(child: Semantics(header: true, child: Text(guardText(lang, 'title'), style: KidType.of(context).displayAt(22)))),
               IconButton(
                 tooltip: guardText(lang, 'close'),
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
@@ -204,7 +204,7 @@ class _GuardianSheet extends StatelessWidget {
                           children: [
                             const Icon(Icons.phone, size: 18),
                             const SizedBox(width: 10),
-                            Text(c.number, style: KidType.of(context).display.copyWith(fontSize: 20)),
+                            Text(c.number, style: KidType.of(context).displayAt(20)),
                             const SizedBox(width: 10),
                             Expanded(child: Text(c.name, style: body)),
                           ],

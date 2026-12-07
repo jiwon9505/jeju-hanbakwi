@@ -95,7 +95,7 @@ class _WordsTabState extends State<WordsTab> {
             duration: const Duration(milliseconds: 420),
             curve: Curves.elasticOut,
             builder: (context, s, child) => Transform.scale(scale: s, alignment: Alignment.centerLeft, child: child),
-            child: Text(w.word, style: KidType.of(context).display.copyWith(fontSize: 60, height: 1)),
+            child: Text(w.word, style: KidType.of(context).displayAt(60).copyWith(height: 1)),
           ),
           const SizedBox(height: 8),
           Row(
@@ -222,7 +222,7 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(right: 70),
-                child: Text(t['storyLabel'], style: KidType.of(context).display.copyWith(fontSize: 26)),
+                child: Text(t['storyLabel'], style: KidType.of(context).displayAt(26)),
               ),
               const SizedBox(height: 14),
               Row(
@@ -257,7 +257,7 @@ class _HaenyeoStoriesState extends State<_HaenyeoStories> {
                 ],
               ),
               const SizedBox(height: 16),
-              Text(w.word, style: KidType.of(context).display.copyWith(fontSize: 34)),
+              Text(w.word, style: KidType.of(context).displayAt(34)),
               const SizedBox(height: 6),
               Text(w.story.of(lang), style: const TextStyle(fontSize: 17, height: 1.5)),
               const SizedBox(height: 14),

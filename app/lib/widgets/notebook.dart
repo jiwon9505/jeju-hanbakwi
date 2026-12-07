@@ -45,7 +45,7 @@ class NotebookCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(n['title']!, style: KidType.of(context).display.copyWith(fontSize: 22)),
+                    Text(n['title']!, style: KidType.of(context).displayAt(22)),
                     Text(n['lead']!, style: TextStyle(fontSize: 14, color: KidColors.muted)),
                   ]),
                 ),
@@ -97,7 +97,7 @@ class NotebookPage extends StatelessWidget {
   }
 }
 
-TextStyle _h3(BuildContext context) => KidType.of(context).display.copyWith(fontSize: 21);
+TextStyle _h3(BuildContext context) => KidType.of(context).displayAt(21);
 final _muted = TextStyle(fontSize: 14, color: KidColors.muted);
 
 class _NextStory extends StatelessWidget {
@@ -259,7 +259,7 @@ class _CrewGrowthState extends State<_CrewGrowth> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(line.name, style: KidType.of(context).display.copyWith(fontSize: 18)),
+              Text(line.name, style: KidType.of(context).displayAt(18)),
               KidPill('${badge[level]} ${n['level.$level']}', dark: true, fontSize: 13),
               Text(c.regionText(Region.values.byName(region), widget.lang, 1), style: TextStyle(fontSize: 13, color: KidColors.muted)),
             ]),

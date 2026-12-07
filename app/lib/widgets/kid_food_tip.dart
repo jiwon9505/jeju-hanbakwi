@@ -81,12 +81,12 @@ class _KidFoodTipState extends State<KidFoodTip> {
           Row(children: [
             const KidArt('honey_pot', width: 44),
             const SizedBox(width: 8),
-            Flexible(child: Text(t['foodHoney'], style: type.display.copyWith(fontSize: 26, height: 1.15))),
+            Flexible(child: Text(t['foodHoney'], style: type.displayAt(26).copyWith(height: 1.15))),
             const SizedBox(width: 8),
             const KidArt('badang_wink', width: 44),
           ]),
           const SizedBox(height: 6),
-          Text(t['foodTitle'], style: type.display.copyWith(fontSize: 19, height: 1.3)),
+          Text(t['foodTitle'], style: type.displayAt(19).copyWith(height: 1.3)),
           const SizedBox(height: 8),
           Text(t['foodLead'], style: TextStyle(fontSize: 16, height: 1.4, color: KidColors.ink.withValues(alpha: 0.8))),
           const SizedBox(height: 4),
@@ -107,7 +107,7 @@ class _KidFoodTipState extends State<KidFoodTip> {
               Row(children: [
                 const Text('🎁', style: TextStyle(fontSize: 32)),
                 const SizedBox(width: 8),
-                Flexible(child: Text(t['foodBenefit'], style: type.display.copyWith(fontSize: 22))),
+                Flexible(child: Text(t['foodBenefit'], style: type.displayAt(22))),
               ]),
               const SizedBox(height: 4),
               Text(t['foodBenefitLead'], style: TextStyle(fontSize: 15, height: 1.35, color: KidColors.ink.withValues(alpha: 0.8))),
@@ -124,7 +124,7 @@ class _KidFoodTipState extends State<KidFoodTip> {
               _Card(children: [
                 Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   KidArt('food_${f.pic}', width: 52),
-                  Text(f.name, style: type.display.copyWith(fontSize: 22)),
+                  Text(f.name, style: type.displayAt(22)),
                   // 다른 언어 화면에선 그 언어 이름을 옆에 함께
                   if (lang != Lang.ko && food.names[f.name] != null) Text(food.names[f.name]!.of(lang), style: TextStyle(fontSize: 15, color: muted)),
                   if (f.seven) KidPill(t['foodSeven'], color: KidColors.yellow, fontSize: 12),
@@ -184,7 +184,7 @@ class HoneyTipButton extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const KidArt('honey_pot', width: 28),
               const SizedBox(width: 4),
-              Text(t['foodFab'], style: KidType.of(context).display.copyWith(fontSize: 13)),
+              Text(t['foodFab'], style: KidType.of(context).displayAt(13)),
             ]),
           ),
         ),
@@ -225,7 +225,7 @@ class _KindChip extends StatelessWidget {
               child: Text(icon, style: const TextStyle(fontSize: 17)),
             ),
             const SizedBox(width: 6),
-            Text(label, style: KidType.of(context).display.copyWith(fontSize: 17, color: on ? Colors.white : KidColors.ink)),
+            Text(label, style: KidType.of(context).displayAt(17).copyWith(color: on ? Colors.white : KidColors.ink)),
           ]),
         ),
       ),
@@ -261,7 +261,7 @@ class _PlaceList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 14),
-        Text(title, style: KidType.of(context).display.copyWith(fontSize: 18)),
+        Text(title, style: KidType.of(context).displayAt(18)),
         const SizedBox(height: 8),
         for (final p in places) ...[
           Semantics(

@@ -47,7 +47,7 @@ class ExplorerShell extends StatelessWidget {
             // 일본어 · 중국어는 띄어쓰기가 없어 두 줄로 꺾으면 낱말 중간이 잘려('ちびっ/こ探…') 예전처럼 별 · 이름을 함께 작게.
             // 두 줄로도 안 들어갈 만큼 자리가 아주 좁을 때(아주 작은 폰 · 글자 확대)도 마찬가지.
             title: LayoutBuilder(builder: (context, box) {
-              final name = Text(t['brand'], maxLines: 2, style: KidType.of(context).display.copyWith(fontSize: 22, height: 1.05));
+              final name = Text(t['brand'], maxLines: 2, style: KidType.of(context).displayAt(22).copyWith(height: 1.05));
               const star = [_BrandStar(), SizedBox(width: 8)];
               if (KidFonts.korean(lang) && box.maxWidth >= 110) return Row(children: [...star, Flexible(child: name)]);
               return FittedBox(
