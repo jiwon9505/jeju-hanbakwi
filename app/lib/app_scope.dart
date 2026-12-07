@@ -4,6 +4,7 @@ import 'api/api_client.dart';
 import 'controllers/age_controller.dart';
 import 'controllers/kid_trip_controller.dart';
 import 'controllers/load_controller.dart';
+import 'controllers/progress_controller.dart';
 import 'models/explorer_content.dart';
 import 'models/lang.dart';
 import 'logic/mission_logic.dart';
@@ -49,12 +50,13 @@ class ShellController extends ChangeNotifier {
 /// 서버에서 받는 자료 세 가지(앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다)와
 /// 누를 때만 부르는 바당이 플래너.
 class ExplorerData {
-  ExplorerData(ApiClient api, {AgeStore? ageStore})
+  ExplorerData(ApiClient api, {AgeStore? ageStore, ProgressStore? progressStore})
       : coastSpots = LoadController(api.getCoastSpots),
         seaLife = LoadController(api.getSeaLife),
         closedSeasons = LoadController(api.getClosedSeasons),
         seaConditions = LoadController(api.getSeaConditions),
-        kidTrip = KidTripController(api.planKidTrip) {
+        kidTrip = KidTripController(api.planKidTrip),
+        progress = ProgressController(progressStore ?? PrefsProgressStore()) {
     // 미션은 고른 나이대가 있을 때만, 나이대가 바뀔 때마다 다시 불러옵니다
     missions = LoadController(() => api.getMissions(age.age ?? ageGroups.first));
     age = AgeController(ageStore ?? PrefsAgeStore(), onChanged: (_) => missions.load());
@@ -73,6 +75,9 @@ class ExplorerData {
   /// 고른 나이대의 탐험 미션 (명소 카드 맨 위)
   late final LoadController<List<Mission>> missions;
 
+  /// 탐험 수첩(스탬프 · 배지 · 도감) — 기기에만 저장
+  final ProgressController progress;
+
   /// 바당이 플래너 — 대화창을 닫았다 열어도 짜 둔 일정이 남게 여기 둡니다
   final KidTripController kidTrip;
 
@@ -82,6 +87,7 @@ class ExplorerData {
     closedSeasons.load();
     seaConditions.load();
     age.restore(); // 저장된 나이대가 있으면 미션도 불러와요
+    progress.restore();
   }
 
   void dispose() {
@@ -92,6 +98,7 @@ class ExplorerData {
     age.dispose();
     missions.dispose();
     kidTrip.dispose();
+    progress.dispose();
   }
 }
 
