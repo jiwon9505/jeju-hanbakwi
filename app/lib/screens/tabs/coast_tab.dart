@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
+import '../../controllers/load_controller.dart';
+import '../../logic/sea_signal_logic.dart';
 import '../../logic/explorer_logic.dart';
 import '../../models/explorer_content.dart';
 import '../../models/lang.dart';
@@ -10,6 +12,7 @@ import '../../widgets/jeju_map.dart';
 import '../../widgets/kid_ui.dart';
 import '../../widgets/ai_spot_photo.dart';
 import '../../widgets/spot_photo.dart';
+import '../../widgets/sea_signal.dart';
 
 class CoastTab extends StatefulWidget {
   const CoastTab({super.key, required this.lang});
@@ -34,6 +37,7 @@ class _CoastTabState extends State<CoastTab> {
     if (spots.isEmpty) return TabPage(children: [StatusPanel(emoji: '🫧', text: t['seaNoData'])]);
     final selected = clampIndex(_spotIndex, spots.length);
     final sel = spots[selected];
+    final sea = scope.data.seaConditions; // 오늘의 바다 신호등(서버 → Open-Meteo)
 
     return TabPage(
       color: KidColors.sky,
@@ -43,8 +47,10 @@ class _CoastTabState extends State<CoastTab> {
         const SizedBox(height: 8),
         Text(t['sec1Note'], style: TextStyle(fontSize: 13, color: KidColors.muted)),
         const SizedBox(height: 16),
-        // 동 · 서 · 남 · 북 고르기 — 네 칸 한 줄
-        Row(
+        // 동 · 서 · 남 · 북 고르기 — 네 칸 한 줄. 칸마다 오늘의 바다 신호등 점(글은 아래 신호등 칸에)
+        ListenableBuilder(
+          listenable: sea,
+          builder: (context, _) => Row(
           children: [
             for (final r in c.regionOrder)
               Expanded(
@@ -67,13 +73,28 @@ class _CoastTabState extends State<CoastTab> {
                           border: Border.all(color: KidColors.ink, width: kidBorder),
                           boxShadow: r == region ? const [BoxShadow(color: KidColors.ink, offset: Offset(3, 3))] : null,
                         ),
-                        child: Text(c.regionText(r, lang, 0), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(child: Text(c.regionText(r, lang, 0), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+                            if (sea.status != LoadStatus.loading) ...[
+                              const SizedBox(width: 5),
+                              SeaSignalDot(level: signalFor(sea.status == LoadStatus.ok ? sea.value : null, r.name).level),
+                            ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
           ],
+        ),
+        ),
+        const SizedBox(height: 12),
+        ListenableBuilder(
+          listenable: sea,
+          builder: (context, _) => SeaSignalCard(lang: lang, region: region.name, regionLabel: c.regionText(region, lang, 0), load: sea),
         ),
         const SizedBox(height: 20),
 

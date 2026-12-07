@@ -258,8 +258,24 @@ void main() {
     await scrollTo(tester, find.textContaining('퀴즈를 못 불러왔어요'));
     expect(find.textContaining('퀴즈를 못 불러왔어요'), findsOneWidget);
     await goTab(tester, '해안 지도');
+    // 바다 신호등: 안전하다고 넘겨짚지 않고 '정보 없음'과 공식 링크
+    expect(find.text('정보 없음'), findsOneWidget);
+    expect(find.textContaining('출발 전에 공식 안내를 꼭 확인해요'), findsOneWidget);
+    expect(find.textContaining('바다누리 물때'), findsOneWidget);
     await scrollTo(tester, find.textContaining('사진을 못 불러왔어요'));
     expect(find.textContaining('사진을 못 불러왔어요'), findsOneWidget);
+  });
+
+  testWidgets('해안 지도: 권역마다 오늘의 바다 신호등 — 동쪽 주의, 서쪽은 "안전"이 아니라 "주의해서 가능"', (tester) async {
+    await open(tester);
+    await goTab(tester, '해안 지도');
+    expect(find.text('주의'), findsOneWidget);
+    expect(find.textContaining('파도 높음 · 비 올 수 있음'), findsOneWidget);
+    expect(find.textContaining('파도 1.5m · 바람 7.2m/s · 비 올 확률 100% · 09:32 기준'), findsOneWidget);
+    await tester.tap(find.text(content.regionText(Region.west, Lang.ko, 0)).first);
+    await tester.pumpAndSettle();
+    expect(find.text('주의해서 가능'), findsOneWidget);
+    expect(find.textContaining('안전'), findsNothing);
   });
 
   group('바당이 플래너', () {

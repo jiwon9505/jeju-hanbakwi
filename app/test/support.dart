@@ -47,6 +47,20 @@ final sampleSeaLife = {
   'total': 32,
 };
 
+final sampleSea = {
+  'items': [
+    {'region': 'east', 'level': 'yellow', 'wave_m': 1.48, 'wind_ms': 7.19, 'rain_prob': 100, 'reasons': ['wave', 'rain']},
+    {'region': 'west', 'level': 'green', 'wave_m': 0.3, 'wind_ms': 2.0, 'rain_prob': 10, 'reasons': []},
+  ],
+  'fetched_at': '2026-12-07T09:32:57+09:00',
+  'source': 'Open-Meteo',
+  'source_url': 'https://open-meteo.com/',
+  'official_links': [
+    {'key': 'sea_weather', 'url': 'https://www.weather.go.kr/'},
+    {'key': 'tide', 'url': 'https://www.khoa.go.kr/'},
+  ],
+};
+
 final sampleClosed = {
   'items': [
     closedRow('sora', '소라', '06-01', '08-31', localName: '구쟁기', exWhere: '추자도', exStart: '07-01', exEnd: '08-31'),
@@ -87,6 +101,7 @@ ApiClient fakeApi({bool down = false}) {
       '/coast-spots' => sampleCoast,
       '/sea-life' => sampleSeaLife,
       '/closed-seasons' => sampleClosed,
+      '/sea-conditions' => sampleSea,
       '/kid-trip/plan' => sampleTrip,
       _ => null,
     };

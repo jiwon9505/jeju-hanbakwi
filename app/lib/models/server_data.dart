@@ -132,3 +132,43 @@ class ClosedSeasonList {
         sourceUrl: j['source_url'] as String? ?? '',
       );
 }
+
+/// 오늘의 바다 신호등 — 권역 하나 (GET /sea-conditions). level: green · yellow · red · unknown
+class SeaCondition {
+  const SeaCondition({required this.region, required this.level, this.waveM, this.windMs, this.rainProb, this.reasons = const []});
+
+  final String region;
+  final String level;
+  final double? waveM;
+  final double? windMs;
+  final int? rainProb;
+  final List<String> reasons; // wave · wind · rain
+
+  factory SeaCondition.fromJson(Map<String, dynamic> j) => SeaCondition(
+        region: j['region'] as String,
+        level: j['level'] as String,
+        waveM: (j['wave_m'] as num?)?.toDouble(),
+        windMs: (j['wind_ms'] as num?)?.toDouble(),
+        rainProb: (j['rain_prob'] as num?)?.toInt(),
+        reasons: (j['reasons'] as List? ?? const []).cast<String>(),
+      );
+}
+
+/// 권역 4곳 신호와 받은 시각 · 출처 · 공식 링크. 모두 실패하면 fetchedAt 이 null.
+class SeaConditions {
+  const SeaConditions({required this.items, this.fetchedAt, this.source = '', this.links = const []});
+
+  final List<SeaCondition> items;
+  final String? fetchedAt;
+  final String source;
+  final List<({String key, String url})> links;
+
+  factory SeaConditions.fromJson(Map<String, dynamic> j) => SeaConditions(
+        items: [for (final i in (j['items'] as List).cast<Map<String, dynamic>>()) SeaCondition.fromJson(i)],
+        fetchedAt: j['fetched_at'] as String?,
+        source: j['source'] as String? ?? '',
+        links: [
+          for (final l in (j['official_links'] as List? ?? const []).cast<Map<String, dynamic>>()) (key: l['key'] as String, url: l['url'] as String),
+        ],
+      );
+}

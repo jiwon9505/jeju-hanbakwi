@@ -513,3 +513,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | 해안 지도 권역 탭 아래 `SeaSignal` 칸(색 · 까닭 · 할 일 한 줄 · 파도/바람/비 · 받은 시각 · 기상청 바다날씨/바다누리 물때 링크 · '참고용' 문구), 탭마다 신호등 점. `lib/sea-signal.ts`(4개 언어 글 · 순수 함수) → `hooks/useSeaConditions.ts` → `lib/api.ts` | ✅ vitest 167개 통과 (새 `sea-signal.test.ts` 9개: 정보 없음 대체, 값 줄 · 까닭 · 시각, 어느 언어에도 '안전' 없음, fetch 성공/503), lint · tsc · build 통과 | ✅ 이 브랜치 서버(8001) + 웹(3001): 동쪽 '주의 (파도 높음 · 비 올 수 있음)', 파도 1.5m · 바람 7.3m/s · 비 100% · 09:35 기준, 휴대폰 폭에서 탭 점 · 칸 확인. ✅ 서버를 끄고 새로 고침 → '정보 없음 — 공식 안내 확인' + 링크, 페이지 정상. ⏳ 영어 · 일본어 · 중국어 화면은 눈으로 보지 않음(글은 테스트로만 확인). ⏳ 앱은 다음 작업 |
+
+## P1-1 오늘의 바다 신호등 — 앱 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 해안 지도 탭: 권역 칸마다 신호등 점 + 아래 `SeaSignalCard`(색 · 까닭 · 할 일 · 파도/바람/비 · 받은 시각 · 공식 링크 · '참고용'). `models/server_data.dart`(SeaConditions) → `api_client.getSeaConditions` → `ExplorerData.seaConditions`(LoadController) → `logic/sea_signal_logic.dart`(웹과 같은 4개 언어 글 · 순수 함수) → `widgets/sea_signal.dart` | ✅ flutter test 101개 통과 (새 `sea_signal_test.dart` 5개 + 화면 시험 1개, 서버 꺼짐 시험에 신호등 확인 추가). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 안 쓰는 import 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=이 브랜치 서버 8001)를 375×812 에서 열어 해안 지도 탭 확인: 동쪽 '주의 (파도 높음 · 비 올 수 있음)', 파도 1.5m · 바람 7.3m/s · 비 100% · 09:40 기준, 탭 점. 서버 꺼짐은 화면 시험으로만 확인(⏳ 실기기 · 안드로이드 에뮬레이터는 안 봄) |
