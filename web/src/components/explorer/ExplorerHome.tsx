@@ -3,7 +3,7 @@
 // 첫 화면 조립. 고른 언어를 여기서 들고 있다가 각 구역에 넘깁니다.
 // 처음에는 시작 화면(ExplorerIntro)이 위를 덮고, 걷히면 아래의 전체 화면을 씁니다.
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
 import { AgeButton, AgeDialog } from "./AgePicker";
 import { BadangPlanner } from "./BadangPlanner";
@@ -17,6 +17,7 @@ import { ExplorerIntro } from "./ExplorerIntro";
 import { GuardianButton } from "./GuardianSheet";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
+import { NotebookButton, NotebookDialog } from "./Notebook";
 import { SiteFooter } from "./SiteFooter";
 import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
@@ -45,6 +46,10 @@ export function ExplorerHome() {
   useEffect(() => warmUpVoices(), []);
   const music = useExplorerMusic();
   const age = useAge(); // 나이대: 처음 한 번 묻고 기기에 저장, 머리말 단추로 바꾸기
+  const [notebook, setNotebook] = useState(false); // 탐험 수첩 창
+
+  // 창의 Esc · 초점 효과가 그릴 때마다 다시 돌지 않게 한 번만 만듭니다
+  const closeNotebook = useCallback(() => setNotebook(false), []);
 
   function startExploring() {
     music.playIfWanted(); // 누르는 순간이어야 브라우저가 소리를 허락합니다
@@ -67,8 +72,9 @@ export function ExplorerHome() {
               </svg>
               <span className="font-display text-2xl">{t.brand}</span>
             </a>
-            {/* 휴대폰: 언어 줄이 좁아 나이대 · 보호자 단추는 이름 줄 오른쪽에 */}
+            {/* 휴대폰: 언어 줄이 좁아 탐험 수첩 · 나이대 · 보호자 단추는 이름 줄 오른쪽에 */}
             <div className="flex items-center gap-2 sm:hidden">
+              <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
               <AgeButton age={age.age} lang={lang} onClick={age.open} />
               <GuardianButton lang={lang} className="flex" />
             </div>
@@ -94,7 +100,8 @@ export function ExplorerHome() {
               >
                 {music.playing ? <Music size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
               </button>
-              <div className="hidden sm:block">
+              <div className="hidden gap-3 sm:flex">
+                <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
                 <AgeButton age={age.age} lang={lang} onClick={age.open} />
               </div>
               </div>
@@ -162,6 +169,7 @@ export function ExplorerHome() {
       </div>
       {/* 시작 화면이 걷힌 뒤에 한 번: 나이대 고르기(저장된 값이 있으면 뜨지 않아요) */}
       {intro.phase === "done" && age.asking && <AgeDialog age={age.age} lang={lang} onChoose={age.choose} onClose={age.close} />}
+      {notebook && <NotebookDialog lang={lang} onClose={closeNotebook} />}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../controllers/load_controller.dart';
 import '../logic/mission_logic.dart';
+import '../logic/progress_logic.dart';
 import '../logic/sea_signal_logic.dart';
 import '../models/lang.dart';
 import '../models/server_data.dart';
@@ -25,7 +26,7 @@ class SpotMissions extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = AppScope.of(context).data;
     return ListenableBuilder(
-      listenable: Listenable.merge([data.age, data.missions, data.coastSpots, data.seaConditions]),
+      listenable: Listenable.merge([data.age, data.missions, data.coastSpots, data.seaConditions, data.progress]),
       builder: (context, _) {
         final m = missionText[lang]!;
         final a = ageText[lang]!;
@@ -73,7 +74,17 @@ class SpotMissions extends StatelessWidget {
                 const SizedBox(height: 8),
               ],
               if (picked.shown.isEmpty) Text(m['empty']!, style: const TextStyle(fontSize: 16)),
-              for (final x in picked.shown) ...[_MissionItem(key: ValueKey(x.id), mission: x, lang: lang), const SizedBox(height: 8)],
+              for (final x in picked.shown) ...[
+                _MissionItem(
+                  key: ValueKey(x.id),
+                  mission: x,
+                  lang: lang,
+                  done: data.progress.progress.stamps.containsKey(x.id),
+                  // 스탬프에 권역 · 한국어 이름을 함께 적어 둬요(서버가 꺼져도 수첩을 그리려고)
+                  onDone: () => data.progress.stamp(x.id, Stamp(spot: x.spotId, region: region, name: spotKo)),
+                ),
+                const SizedBox(height: 8),
+              ],
               if (lang != Lang.ko) Text('(${m['koOnly']})', style: TextStyle(fontSize: 13, color: KidColors.muted)),
             ],
           );
@@ -108,9 +119,11 @@ class SpotMissions extends StatelessWidget {
 }
 
 class _MissionItem extends StatelessWidget {
-  const _MissionItem({super.key, required this.mission, required this.lang});
+  const _MissionItem({super.key, required this.mission, required this.lang, required this.done, required this.onDone});
   final Mission mission;
   final Lang lang;
+  final bool done;
+  final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +157,15 @@ class _MissionItem extends StatelessWidget {
             Text('${m['hint']} · ${mission.hint}', style: TextStyle(fontSize: 15, color: KidColors.muted)),
           ],
           if (mission.answer != null) _Answer(label: m['showAnswer']!, answerLabel: m['answer']!, answer: mission.answer!),
+          const SizedBox(height: 6),
+          // 한 번 찍은 스탬프는 그대로 — 지우기는 수첩의 '처음부터' 단추로만
+          KidButton(
+            label: notebookText[lang]![done ? 'doneAlready' : 'done']!,
+            icon: done ? Icons.verified : Icons.check,
+            onPressed: done ? null : onDone,
+            color: done ? KidColors.mint : KidColors.orange,
+            small: true,
+          ),
         ],
       ),
     );

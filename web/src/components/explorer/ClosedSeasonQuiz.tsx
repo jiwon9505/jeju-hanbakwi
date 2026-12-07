@@ -5,6 +5,8 @@
 // 문제 만들기 · 날짜 계산은 lib/closed-season.ts 의 순수 함수가 맡습니다.
 import { useState } from "react";
 import { useClosedSeasons } from "@/hooks/useClosedSeasons";
+import { updateProgress } from "@/hooks/useProgress";
+import { seeFriend } from "@/lib/progress";
 import { playBoing, playChime } from "@/lib/chime";
 import { buildQuiz, formatPeriod, isClosedOn } from "@/lib/closed-season";
 import { TAXON_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -81,6 +83,8 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
               aria-pressed={i === picked}
               onClick={() => {
                 setStep({ view, n: cur.n, picked: i });
+                // 답한 바다 친구는 탐험 수첩 도감에 채워져요(맞든 틀리든 — 만난 것이니까)
+                updateProgress((p) => seeFriend(p, item.id, closedSeasonName(item.name, item.local_name, "ko")));
                 // 맞히면 딩동댕, 틀리면 띠용 (누르는 순간이라 브라우저가 소리를 허락해요)
                 if (isAnswer) playChime();
                 else playBoing();
