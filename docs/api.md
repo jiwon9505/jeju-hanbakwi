@@ -136,6 +136,7 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | GET | `/admin/coast-spots` | 관리자 | 꼬마 탐험대 해안 명소 목록(숨긴 곳 포함 · 검색 · 커서 페이징) |
 | POST | `/admin/coast-spots` | 관리자 | 해안 명소 추가 |
 | PATCH | `/admin/coast-spots/{id}` | 관리자 | 해안 명소 수정(주의 · 공식 링크 · 아이 팁) · 숨김 / 다시 보이기 |
+| POST | `/admin/ai/plan` | 관리자 | AI 관리자 비서 — 자연어 명령으로 추가 · 수정 · 숨김 초안 생성 (Gemini, 키 없으면 규칙 초안) |
 
 ### GET /status
 
@@ -549,6 +550,51 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 - `caution` · `official_url` 은 빈 글자(`""`)로 보내면 `null`(지움)로 저장됩니다.
 - 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
 - 고칠 내용이 없으면 **`400`**, 잘못된 값이면 **`422`**, 없는 번호면 **`404`**.
+
+#### POST /admin/ai/plan
+
+관리자가 자연어로 물품(해안 명소 · 일반 관광지) **추가 · 문구 정리(수정) · 숨김 / 다시 보이기**를 시키면, Gemini AI 가 바로 DB 를 고치지 않고 **검증된 변경 초안 목록**을 돌려줍니다. 화면은 초안을 보여 주고, 관리자가 **[적용]**을 눌렀을 때 기존 `POST/PATCH /admin/*` 주소로 실제 반영합니다.
+
+- 선택 헤더 `X-Gemini-Key`: 서버의 `GEMINI_API_KEY` 가 비어 있을 때 관리자가 입력한 Gemini 키(영문·숫자·`_`·`-`·`.` 20~200자, 잘못되면 `422`). 서버는 이 요청에만 쓰고 저장·로그하지 않습니다.
+
+요청:
+
+```json
+{ "instruction": "김녕해수욕장 동쪽 해변으로 새로 추가해 줘. 바람 센 날 주의 문구도 넣어 줘.", "target": "coast" }
+```
+
+- `instruction`: 필수(1~500자). `target`: `"coast"`(해안 명소) · `"spot"`(일반 관광지) · `"auto"`(자동 판별, 기본 `"auto"`).
+
+응답:
+
+```json
+{
+  "source": "ai",
+  "summary": "김녕해수욕장을 동쪽 해변으로 추가하는 초안 1건을 만들었어요.",
+  "actions": [
+    {
+      "target": "coast",
+      "op": "create",
+      "spot_id": null,
+      "label": "김녕해수욕장 (새 해안 명소)",
+      "reason": "동쪽 해변으로 추가하고 아이 팁과 주의 문구를 정리했습니다.",
+      "payload": {
+        "name": "김녕해수욕장",
+        "region": "east",
+        "kind": "beach",
+        "area": "제주시 구좌읍",
+        "kid_tip": "모래가 고와서 아이와 걷기 좋아요.",
+        "caution": "바람이 강한 날에는 파도를 조심해요."
+      }
+    }
+  ]
+}
+```
+
+- `source`: `"ai"`(Gemini 가 만든 초안) 또는 `"rule"`(키가 없거나 AI 실패 시 규칙으로 만든 초안/안내).
+- `op`: `"create"` · `"update"` · `"hide"` · `"unhide"` (영구 삭제는 만들지 않음).
+- `update` · `hide` · `unhide` 는 **실제 DB 에 존재하는 `spot_id` 만** 남기고 AI 가 지어낸 번호는 서버가 버립니다.
+- 모든 `payload` 는 `CoastSpotCreate`/`CoastSpotPatch`/`SpotCreate`/`SpotPatch` 규칙(선택지 · 제주 범위 좌표 · `https://` 링크)을 통과한 값만 돌려줍니다.
 
 ### 찜
 

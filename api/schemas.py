@@ -337,3 +337,34 @@ class CoastSpotPatch(BaseModel):
     @classmethod
     def check_name(cls, value: str | None) -> str | None:
         return _clean_title(value)
+
+
+# ---------------------------------------------------------------- 관리자 AI 비서
+
+
+class AdminAiPlanRequest(BaseModel):
+    instruction: str = Field(min_length=1, max_length=500)
+    target: Literal["coast", "spot", "auto"] = "auto"
+
+    @field_validator("instruction")
+    @classmethod
+    def check_instruction(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("요청 내용을 입력해 주세요.")
+        return cleaned
+
+
+class AdminAiAction(BaseModel):
+    target: Literal["coast", "spot"]
+    op: Literal["create", "update", "hide", "unhide"]
+    spot_id: str | int | None = None
+    label: str
+    reason: str = ""
+    payload: dict
+
+
+class AdminAiPlanReply(BaseModel):
+    source: Literal["ai", "rule"]
+    summary: str
+    actions: list[AdminAiAction] = Field(default_factory=list)

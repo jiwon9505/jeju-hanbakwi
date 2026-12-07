@@ -7,12 +7,16 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 
 from auth import get_admin_user
+from config import settings
 from constants import AREAS, CATEGORIES, KINDS, REGIONS, THEMES
+from deps import get_admin_ai_asker
 from repo import get_repo
 from schemas import (
+    AdminAiPlanReply,
+    AdminAiPlanRequest,
     AdminCoastSpot,
     AdminCoastSpotPage,
     AdminSpot,
@@ -26,6 +30,7 @@ from schemas import (
     SpotPatch,
     User,
 )
+from services.admin_ai import GEMINI_KEY_PATTERN, plan_admin_actions
 from services.paging import cut_page
 
 router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(get_admin_user)])
@@ -169,3 +174,25 @@ def update_coast_spot(spot_id: str, body: CoastSpotPatch, repo=Depends(get_repo)
     if row is None:
         raise HTTPException(status_code=404, detail="해안 명소를 찾을 수 없습니다.")
     return row
+
+
+# ---------------------------------------------------------------- 관리자 AI 비서
+
+
+@router.post("/ai/plan", response_model=AdminAiPlanReply)
+def ai_plan(
+    body: AdminAiPlanRequest,
+    x_gemini_key: str | None = Header(default=None, alias="X-Gemini-Key"),
+    repo=Depends(get_repo),
+    ask_json=Depends(get_admin_ai_asker),
+):
+    """관리자 자연어 명령 → Gemini 로 추가 · 수정 · 숨김 초안을 만듭니다(실제 DB 반영은 관리자가 확인 후 호출)."""
+    key = (x_gemini_key or "").strip()
+    if key and not GEMINI_KEY_PATTERN.fullmatch(key):
+        raise HTTPException(status_code=422, detail="Gemini 키 형식이 올바르지 않습니다.")
+    effective_key = key or settings.gemini_api_key
+    asker = (lambda system, prompt: ask_json(system, prompt, effective_key)) if effective_key else None
+
+    coast_spots, _ = repo.list_coast_spots(include_hidden=True, size=50)
+    spots, _ = repo.list_spots(include_hidden=True, size=50)
+    return plan_admin_actions(body.instruction, body.target, coast_spots, spots, asker)

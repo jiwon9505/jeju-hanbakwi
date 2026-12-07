@@ -37,3 +37,32 @@ def ask_gemini(system: str, turns: list[dict]) -> str:
     if not text:
         raise ValueError("Gemini 가 빈 답을 줬어요")
     return text
+
+
+def ask_gemini_json(system: str, user_text: str, api_key: str | None = None) -> str:
+    """관리자 AI 비서용 JSON 응답 호출. api_key 가 있으면 그 키를 이번 요청에만 씁니다(저장 안 함)."""
+    key = (api_key or settings.gemini_api_key).strip()
+    if not key:
+        raise ValueError("Gemini API 키가 비어 있어요")
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 1024,
+            "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
+    }
+    res = httpx.post(
+        URL.format(model=settings.gemini_model),
+        headers={"x-goog-api-key": key},
+        json=body,
+        timeout=TIMEOUT_SECONDS,
+    )
+    res.raise_for_status()
+    parts = res.json()["candidates"][0]["content"]["parts"]
+    text = "".join(p.get("text", "") for p in parts).strip()
+    if not text:
+        raise ValueError("Gemini 가 빈 JSON 답을 줬어요")
+    return text
