@@ -6,6 +6,7 @@
 - 직접 눌러 보기: `http://localhost:8000/docs`
 - 모든 응답은 JSON, 오류는 `{ "detail": "설명" }`
 - 로그인이 필요한 주소는 `Authorization: Bearer <Supabase 액세스 토큰>` 헤더가 있어야 하고, 없거나 틀리면 `401`
+- 목록을 나눠 주는 주소(`/spots`, `/admin/users`, `/admin/spots`)는 **커서 방식**을 씁니다 → 아래 "목록을 나눠 받기"
 
 ## 자료 모양
 
@@ -86,6 +87,24 @@
 - `time`: 오전 · 점심 · 오후 · 저녁
 - `date`, `weather` 는 `null` 일 수 있습니다.
 
+## 목록을 나눠 받기 — 커서 페이징
+
+관광지처럼 건수가 늘어나는 목록 주소(`/spots`)는 커서 방식으로 나눠 줍니다.
+
+| 쿼리 | 뜻 |
+|---|---|
+| `size` | 한 번에 받을 개수(1~50, 기본 20) |
+| `cursor` | 앞 응답의 `next_cursor`. 처음에는 보내지 않습니다 |
+
+응답에는 `items` 와 `next_cursor` 가 있습니다. `next_cursor` 가 `null` 이면 끝입니다. 숫자면 그 값을 `cursor` 에 넣어 다시 부르면 이어지는 묶음이 옵니다. `total` 은 첫 묶음(`cursor` 없음)에서만 내려오고, 이어지는 묶음에서는 `null` 입니다.
+
+```text
+GET /spots?size=20            → { "items": [1번 ~ 20번], "next_cursor": 20, "total": 68, "size": 20 }
+GET /spots?size=20&cursor=20  → { "items": [21번 ~ 40번], "next_cursor": 40, "total": null, "size": 20 }
+...
+GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": null, "total": null, "size": 20 }
+```
+
 ## 주소 목록
 
 | 방법 | 주소 | 로그인 | 설명 |
@@ -109,6 +128,11 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/users` | 관리자 | 사용자 목록(찜 수 · 일정 수, 커서 페이징) |
+| PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 / 해제 |
+| GET | `/admin/spots` | 관리자 | 여행지 목록(숨긴 곳 포함, 커서 페이징) |
+| POST | `/admin/spots` | 관리자 | 여행지 추가 |
+| PATCH | `/admin/spots/{id}` | 관리자 | 여행지 수정 · 숨김 / 다시 보이기 |
 
 ### GET /status
 
@@ -149,14 +173,18 @@
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
 | `indoor` | `true` / `false` | 실내 / 실외 |
-| `page` | `1` | 쪽 번호(1부터) |
-| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+| `cursor` | `20` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `20` | 한 번에 받을 개수(1~50, 기본 20) |
 
 응답:
 
 ```json
-{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+{ "items": [ Spot, ... ], "next_cursor": 20, "total": 42, "size": 20 }
 ```
+
+- 번호(`id`)가 작은 순으로 옵니다. `next_cursor` 가 `null` 이면 끝입니다.
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
+- 관리자가 숨긴 곳(`hidden: true`)은 일반 목록(`/spots`)과 상세(`/spots/{id}` → `404`)에서 보이지 않습니다.
 
 ### GET /coast-spots
 
@@ -392,8 +420,84 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 ### GET /me
 
 ```json
-{ "id": "사용자 UUID", "email": "user@example.com" }
+{ "id": "사용자 UUID", "email": "user@example.com", "is_admin": false, "suspended": false }
 ```
+
+- `is_admin` 은 서버 환경변수 `ADMIN_EMAILS` 에 적힌 이메일인지로 서버가 판단합니다.
+- `suspended` 가 `true` 면 이용이 정지된 계정입니다.
+
+### 관리자 주소 (`/admin/*`)
+
+모든 `/admin/*` 주소는 로그인이 필요하고(`401`), `ADMIN_EMAILS` 에 없는 계정이 부르면 **`403`** 을 돌려줍니다. (메뉴를 숨기는 것만으로 막지 않고 서버가 직접 막습니다.)
+
+#### GET /admin/users
+
+쿼리(모두 선택): `q`(이메일 일부, 최대 50자) · `cursor`(앞 응답의 `next_cursor`) · `size`(1~50, 기본 20)
+
+응답(최근 가입한 순):
+
+```json
+{
+  "items": [
+    {
+      "id": "사용자 UUID",
+      "email": "user@example.com",
+      "suspended": false,
+      "created_at": "2026-12-01T03:00:00+00:00",
+      "favorite_count": 2,
+      "trip_count": 1
+    }
+  ],
+  "next_cursor": 10
+}
+```
+
+#### PATCH /admin/users/{id}
+
+요청: `{ "suspended": true }` (또는 `false`)
+
+- 응답: 고쳐진 `AdminUser` 한 줄.
+- 관리자가 자기 자신을 정지하려고 하면 **`400`**(`"자기 자신은 정지할 수 없습니다."`).
+- 없는 사용자면 **`404`**.
+
+#### GET /admin/spots
+
+쿼리(모두 선택): `q`(이름 · 한 줄 소개) · `hidden`(`true` 숨긴 곳만 / `false` 보이는 곳만 / 생략 전체) · `cursor` · `size`(1~50, 기본 20)
+
+응답(`Spot` 에 `hidden`, `source` 포함):
+
+```json
+{ "items": [ { "id": 1, "title": "성산일출봉", "...", "hidden": false, "source": "sample" } ], "next_cursor": 20, "total": 12 }
+```
+
+#### POST /admin/spots
+
+요청(`title`, `category`, `area` 필수):
+
+```json
+{
+  "title": "새 여행지",
+  "category": "관광지",
+  "area": "동부",
+  "address": "제주특별자치도 제주시 ...",
+  "one_liner": "한 줄 소개",
+  "overview": "긴 소개",
+  "theme_tags": ["바다"],
+  "indoor": false,
+  "lat": 33.45,
+  "lng": 126.94
+}
+```
+
+- 응답: **`201`** 추가된 `AdminSpot` (`source` 는 `"admin"`).
+- 검사 실패 시 **`422`**: 빈 제목(공백만 포함), 목록에 없는 분류·지역·테마, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), 잘못된 사진 주소.
+
+#### PATCH /admin/spots/{id}
+
+보낸 칸만 고칩니다(`title`, `category`, `area`, `address`, `one_liner`, `overview`, `theme_tags`, `indoor`, `hidden`, `lat`, `lng`, `image_url`, `image_credit`, `image_source_url`).
+
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 비어 있으면 **`400`**, `null` 로 고치려 하거나 값이 규칙에 어긋나면(빈 제목, 제주 밖 좌표 등) **`422`**, 없는 번호면 **`404`**.
 
 ### 찜
 

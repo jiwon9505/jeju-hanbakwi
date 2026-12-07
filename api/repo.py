@@ -4,13 +4,16 @@
 => DB 가 바뀌어도 이 파일만 고치면 되고, 테스트에서는 가짜(tests/fakes.py)로 바꿔 끼울 수 있습니다.
 
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
-  list_spots(page, size) → (목록, 전체 개수)
-  get_spot(spot_id) → 한 곳 또는 None
+  list_spots(q, theme, area, category, indoor, after_id, size, include_hidden, hidden) → (목록, 전체 개수 또는 None)
+  get_spot(spot_id, include_hidden) → 한 곳 또는 None
+  add_spot(row) / update_spot(spot_id, changes) → 한 곳 또는 None
+  is_suspended(user_id) / list_users(q, before_no, size) / set_suspended(user_id, suspended)
   list_coast_spots(region, kind) → (해안 명소 목록, 전체 개수)
   get_coast_spot(spot_id) → 해안 명소 한 곳 또는 None
   list_sea_life(taxon, region, season) → (마을어장 생물 요약 목록, 전체 개수)
 """
 
+import re
 from functools import lru_cache
 
 from postgrest.exceptions import APIError
@@ -27,26 +30,111 @@ def get_client() -> Client:
     return create_client(settings.supabase_url, settings.supabase_service_role_key)
 
 
+def clean_email_word(q: str) -> str:
+    """이메일 검색어에는 @ . _ - 까지만 더 허용합니다."""
+    return re.sub(r"[^0-9A-Za-z@._\-]", "", q).strip()[:50]
+
+
+def clean_search_word(q: str) -> str:
+    """검색어에서 필터 문법에 쓰이는 기호를 지웁니다. (검색어로 필터를 조작하지 못하게)"""
+    return re.sub(r"[^0-9A-Za-z가-힣ㄱ-ㅎ·\- ]", "", q).strip()[:30]
+
+
 class SupabaseRepo:
     def __init__(self, client: Client):
         self.db = client
 
     # ---------- 관광지 ----------
-    def list_spots(self, page=1, size=20):
-        """관광지를 id 순서로 쪽을 나눠 돌려줍니다. → (목록, 전체 개수)"""
-        query = self.db.table("spots").select("*", count="exact")
-        start = (page - 1) * size
-        result = query.order("id").range(start, start + size - 1).execute()
-        return result.data, result.count or 0
+    def list_spots(
+        self,
+        q=None,
+        theme=None,
+        area=None,
+        category=None,
+        indoor=None,
+        after_id=None,
+        size=20,
+        include_hidden=False,
+        hidden=None,
+    ):
+        """조건에 맞는 관광지를 번호(id) 작은 순으로 돌려줍니다. → (목록, 전체 개수 또는 None)
+
+        after_id 는 커서입니다. 주면 "그 번호 다음부터" size 개를 가져옵니다.
+        전체 개수는 첫 묶음(after_id 없음)에서만 셉니다. 이어지는 묶음에서는 None 입니다.
+        """
+        first = after_id is None
+        query = self.db.table("spots").select("*", count="exact" if first else None)
+        word = clean_search_word(q) if q else ""
+        if word:
+            # 이름 또는 한 줄 소개에 검색어가 들어 있는 것 (* 는 "아무 글자")
+            query = query.or_(f"title.ilike.*{word}*,one_liner.ilike.*{word}*")
+        if theme:
+            query = query.contains("theme_tags", [theme])
+        if area:
+            query = query.eq("area", area)
+        if category:
+            query = query.eq("category", category)
+        if indoor is not None:
+            query = query.eq("indoor", indoor)
+        if not include_hidden:
+            query = query.eq("hidden", False)  # 일반 목록에서는 숨긴 여행지를 뺍니다
+        elif hidden is not None:
+            query = query.eq("hidden", hidden)
+        if not first:
+            query = query.gt("id", after_id)
+        result = query.order("id").limit(size).execute()
+        return result.data, (result.count or 0) if first else None
 
     def list_kid_spots(self, themes):
-        """테마(theme_tags)가 하나라도 겹치고 위치가 있는 관광지. 플래너의 '가까운 어린이 갈 곳'용 → 목록"""
+        """테마(theme_tags)가 하나라도 겹치고 위치가 있는 관광지(숨긴 곳 제외). 플래너의 '가까운 어린이 갈 곳'용 → 목록"""
         columns = "id,title,category,lat,lng,indoor,theme_tags"
-        result = self.db.table("spots").select(columns).overlaps("theme_tags", list(themes)).not_.is_("lat", "null").order("id").execute()
+        result = (
+            self.db.table("spots")
+            .select(columns)
+            .eq("hidden", False)
+            .overlaps("theme_tags", list(themes))
+            .not_.is_("lat", "null")
+            .order("id")
+            .execute()
+        )
         return result.data
 
-    def get_spot(self, spot_id: int):
-        result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+    def get_spot(self, spot_id: int, include_hidden=False):
+        query = self.db.table("spots").select("*").eq("id", spot_id)
+        if not include_hidden:
+            query = query.eq("hidden", False)
+        result = query.limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def add_spot(self, row: dict):
+        return self.db.table("spots").insert(row).execute().data[0]
+
+    def update_spot(self, spot_id: int, changes: dict):
+        """고친 뒤의 한 줄을 돌려줍니다. 없는 번호면 None."""
+        result = self.db.table("spots").update(changes).eq("id", spot_id).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 사용자 (이용 정지 · 관리자 화면) ----------
+    def is_suspended(self, user_id: str) -> bool:
+        result = self.db.table("profiles").select("suspended").eq("id", user_id).limit(1).execute()
+        return bool(result.data and result.data[0]["suspended"])
+
+    def list_users(self, q=None, before_no=None, size=20):
+        """최근에 가입한 순. 찜 수 · 일정 수는 admin_users 보기(view)가 한 번에 세어 줍니다."""
+        query = self.db.table("admin_users").select("*")
+        word = clean_email_word(q) if q else ""
+        if word:
+            query = query.ilike("email", f"*{word}*")
+        if before_no is not None:
+            query = query.lt("no", before_no)
+        return query.order("no", desc=True).limit(size).execute().data
+
+    def set_suspended(self, user_id: str, suspended: bool):
+        """고친 뒤의 한 줄을 돌려줍니다. 없는 사용자면 None."""
+        changed = self.db.table("profiles").update({"suspended": suspended}).eq("id", user_id).execute()
+        if not changed.data:
+            return None
+        result = self.db.table("admin_users").select("*").eq("id", user_id).limit(1).execute()
         return result.data[0] if result.data else None
 
     # ---------- 해안 명소 (꼬마 탐험대) ----------

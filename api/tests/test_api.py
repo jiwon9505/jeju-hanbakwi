@@ -13,26 +13,65 @@ def test_health_and_meta(client):
 
 # ---------------------------------------------------------------- 관광지
 
-def test_spots_default_page(client):
+def test_spots_default_first_page(client):
     body = client.get("/spots").json()
-    assert body["page"] == 1 and body["size"] == 20
+    assert body["size"] == 20
+    assert body["next_cursor"] is None
     assert len(body["items"]) == 12
     assert body["total"] == 12
     first = body["items"][0]
     assert set(first) == {"id", "title", "category", "area", "address", "lat", "lng", "image_url", "image_credit", "image_source_url", "overview", "one_liner", "theme_tags", "indoor"}
 
 
-def test_spots_paging(client):
-    last = client.get("/spots", params={"page": 3, "size": 5}).json()
+def test_spots_cursor_paging_end_to_end(client):
+    # size=5 로 끝까지 넘기면 5 + 5 + 2 = 12건, 겹침 · 빠짐 없음
+    first = client.get("/spots", params={"size": 5}).json()
+    assert [s["id"] for s in first["items"]] == [1, 2, 3, 4, 5]
+    assert first["next_cursor"] == 5 and first["total"] == 12
+
+    second = client.get("/spots", params={"size": 5, "cursor": first["next_cursor"]}).json()
+    assert [s["id"] for s in second["items"]] == [6, 7, 8, 9, 10]
+    assert second["next_cursor"] == 10 and second["total"] is None
+
+    last = client.get("/spots", params={"size": 5, "cursor": second["next_cursor"]}).json()
     assert [s["id"] for s in last["items"]] == [11, 12]
-    assert last["total"] == 12
-    assert client.get("/spots", params={"page": 4, "size": 5}).json()["items"] == []
+    assert last["next_cursor"] is None and last["total"] is None
+
+    collected = [s["id"] for page in (first, second, last) for s in page["items"]]
+    assert collected == list(range(1, 13))
+
+
+def test_spots_cursor_exact_multiple_ends_cleanly(client):
+    # 전체 12건을 6개씩 받으면 두 번째 묶음이 딱 6개이고 next_cursor 는 None
+    first = client.get("/spots", params={"size": 6}).json()
+    assert first["next_cursor"] == 6
+    second = client.get("/spots", params={"size": 6, "cursor": first["next_cursor"]}).json()
+    assert [s["id"] for s in second["items"]] == [7, 8, 9, 10, 11, 12]
+    assert second["next_cursor"] is None
+
+
+def test_spots_search_and_filters_with_cursor(client):
+    # 테마 · 실내 · 지역 · 분류 · 검색어 + 커서 이어 받기
+    east_p1 = client.get("/spots", params={"area": "동부", "size": 2}).json()
+    assert [s["id"] for s in east_p1["items"]] == [1, 2]
+    assert east_p1["total"] == 4 and east_p1["next_cursor"] == 2
+
+    east_p2 = client.get("/spots", params={"area": "동부", "size": 2, "cursor": east_p1["next_cursor"]}).json()
+    assert [s["id"] for s in east_p2["items"]] == [6, 8]
+    assert east_p2["next_cursor"] is None and east_p2["total"] is None
+
+    assert [s["id"] for s in client.get("/spots", params={"q": "폭포"}).json()["items"]] == [4]
+    assert [s["id"] for s in client.get("/spots", params={"theme": "아이와", "indoor": True}).json()["items"]] == [6, 7]
+    assert [s["id"] for s in client.get("/spots", params={"category": "음식점"}).json()["items"]] == [12]
+    # 검색어에 PostgREST 필터 기호를 섞어도 안전하게 제거됨
+    assert [s["id"] for s in client.get("/spots", params={"q": "폭포,id.eq.1"}).json()["items"]] == []
 
 
 def test_spots_bad_query_is_rejected(client):
     assert client.get("/spots", params={"size": 0}).status_code == 422
     assert client.get("/spots", params={"size": 51}).status_code == 422
-    assert client.get("/spots", params={"page": 0}).status_code == 422
+    assert client.get("/spots", params={"cursor": -1}).status_code == 422
+    assert client.get("/spots", params={"q": "가" * 51}).status_code == 422
 
 
 def test_spot_detail_and_404(client):

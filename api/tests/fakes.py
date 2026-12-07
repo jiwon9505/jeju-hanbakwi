@@ -1,8 +1,19 @@
 """테스트용 가짜 DB. repo.SupabaseRepo 와 같은 함수를 메모리 안에서 흉내 냅니다."""
 
+from repo import clean_email_word, clean_search_word
 
-def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: list[str], indoor: bool) -> dict:
-    """필드는 schemas.Spot 과 같습니다."""
+
+def make_spot(
+    spot_id: int,
+    title: str,
+    category: str,
+    area: str,
+    theme_tags: list[str],
+    indoor: bool,
+    hidden: bool = False,
+    source: str = "sample",
+) -> dict:
+    """필드는 schemas.AdminSpot 과 같습니다."""
     return {
         "id": spot_id,
         "title": title,
@@ -18,6 +29,8 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "one_liner": f"{title} 한 줄 소개입니다.",
         "theme_tags": theme_tags,
         "indoor": indoor,
+        "hidden": hidden,
+        "source": source,
     }
 
 
@@ -90,21 +103,129 @@ SEA_LIFE = [
 ]
 
 
+USERS = [
+    {
+        "no": 1,
+        "id": "00000000-0000-0000-0000-000000000001",
+        "email": "admin@example.com",
+        "suspended": False,
+        "created_at": "2026-12-01T00:00:00+00:00",
+        "favorite_count": 2,
+        "trip_count": 1,
+    },
+    {
+        "no": 2,
+        "id": "00000000-0000-0000-0000-000000000002",
+        "email": "user1@example.com",
+        "suspended": False,
+        "created_at": "2026-12-02T00:00:00+00:00",
+        "favorite_count": 1,
+        "trip_count": 0,
+    },
+    {
+        "no": 3,
+        "id": "00000000-0000-0000-0000-000000000003",
+        "email": "user2@jeju.kr",
+        "suspended": True,
+        "created_at": "2026-12-03T00:00:00+00:00",
+        "favorite_count": 0,
+        "trip_count": 3,
+    },
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.coast_spots = [dict(spot) for spot in COAST_SPOTS]
         self.sea_life = [dict(cell) for cell in SEA_LIFE]
+        self.users = [dict(user) for user in USERS]
 
-    def list_spots(self, page=1, size=20):
-        start = (page - 1) * size
-        return self.spots[start : start + size], len(self.spots)
+    def list_spots(
+        self,
+        q=None,
+        theme=None,
+        area=None,
+        category=None,
+        indoor=None,
+        after_id=None,
+        size=20,
+        include_hidden=False,
+        hidden=None,
+    ):
+        rows = sorted(self.spots, key=lambda s: s["id"])
+        word = clean_search_word(q).lower() if q else ""
+        if word:
+            rows = [s for s in rows if word in s["title"].lower() or word in s["one_liner"].lower()]
+        if theme:
+            rows = [s for s in rows if theme in s["theme_tags"]]
+        if area:
+            rows = [s for s in rows if s["area"] == area]
+        if category:
+            rows = [s for s in rows if s["category"] == category]
+        if indoor is not None:
+            rows = [s for s in rows if s["indoor"] is indoor]
+        if not include_hidden:
+            rows = [s for s in rows if not s.get("hidden", False)]
+        elif hidden is not None:
+            rows = [s for s in rows if bool(s.get("hidden", False)) is hidden]
+        total = len(rows) if after_id is None else None
+        if after_id is not None:
+            rows = [s for s in rows if s["id"] > after_id]
+        return rows[:size], total
 
-    def get_spot(self, spot_id):
-        return next((s for s in self.spots if s["id"] == spot_id), None)
+    def get_spot(self, spot_id, include_hidden=False):
+        spot = next((s for s in self.spots if s["id"] == spot_id), None)
+        if spot is None or (not include_hidden and spot.get("hidden", False)):
+            return None
+        return spot
+
+    def add_spot(self, row: dict):
+        next_id = max((s["id"] for s in self.spots), default=0) + 1
+        created = {
+            "id": next_id,
+            "hidden": False,
+            "image_url": None,
+            "image_credit": None,
+            "image_source_url": None,
+            **row,
+        }
+        self.spots.append(created)
+        return created
+
+    def update_spot(self, spot_id: int, changes: dict):
+        spot = next((s for s in self.spots if s["id"] == spot_id), None)
+        if spot is None:
+            return None
+        spot.update(changes)
+        return spot
 
     def list_kid_spots(self, themes):
-        return [s for s in self.spots if set(themes) & set(s["theme_tags"]) and s["lat"] is not None]
+        return [
+            s
+            for s in self.spots
+            if not s.get("hidden", False) and (set(themes) & set(s["theme_tags"])) and s["lat"] is not None
+        ]
+
+    def is_suspended(self, user_id: str) -> bool:
+        user = next((u for u in self.users if u["id"] == user_id), None)
+        return bool(user and user["suspended"])
+
+    def list_users(self, q=None, before_no=None, size=20):
+        rows = sorted(self.users, key=lambda u: u["no"], reverse=True)
+        word = clean_email_word(q).lower() if q else ""
+        if word:
+            rows = [u for u in rows if word in (u["email"] or "").lower()]
+        if before_no is not None:
+            rows = [u for u in rows if u["no"] < before_no]
+        return rows[:size]
+
+    def set_suspended(self, user_id: str, suspended: bool):
+        user = next((u for u in self.users if u["id"] == user_id), None)
+        if user is None:
+            return None
+        user["suspended"] = suspended
+        return user
 
     def list_coast_spots(self, region=None, kind=None):
         items = [s for s in self.coast_spots if (not region or s["region"] == region) and (not kind or s["kind"] == kind)]
