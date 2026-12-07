@@ -20,3 +20,9 @@ KINDS = ["beach", "sight", "port", "island"]
 TAXA = ["benthos", "seaweed"]
 
 SEASONS = ["spring", "summer", "autumn", "winter"]
+
+# ---------- 탐험 미션(/missions) ----------
+# 나이대: 유아(4~6) · 초등 저학년(7~9) · 초등 고학년(10~12). DB 의 check 조건(009_missions.sql)과 같아야 합니다.
+AGES = ["preschool", "lower", "upper"]
+
+MISSION_TYPES = ["observe", "find", "quiz", "photo"]

@@ -24,6 +24,8 @@ services:
       - ../supabase/migrations/007_coast_spots_reference.sql:/docker-entrypoint-initdb.d/03b_coast_spots_reference.sql:ro
       - ../supabase/migrations/008_coast_spots_info.sql:/docker-entrypoint-initdb.d/03c_coast_spots_info.sql:ro
       - ../supabase/seed_coast_spots.sql:/docker-entrypoint-initdb.d/04_seed_coast_spots.sql:ro
+      - ../supabase/migrations/009_missions.sql:/docker-entrypoint-initdb.d/04b_missions.sql:ro
+      - ../supabase/seed_missions.sql:/docker-entrypoint-initdb.d/04c_seed_missions.sql:ro
       - ../supabase/migrations/004_sea_life.sql:/docker-entrypoint-initdb.d/05_sea_life.sql:ro
       - ../supabase/migrations/005_sea_life_catch.sql:/docker-entrypoint-initdb.d/05b_sea_life_catch.sql:ro
       - ../supabase/migrations/006_sea_life_fish.sql:/docker-entrypoint-initdb.d/05c_sea_life_fish.sql:ro

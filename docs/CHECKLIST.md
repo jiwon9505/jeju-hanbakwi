@@ -539,3 +539,11 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | 해안 지도 탭 자세히 보기에 `SpotInfoCard`(웹과 같은 칸 · 규칙: 주소 · 추천 시간 · 탐험 포인트 · 상시 개방 · 검증 필요 + 공식 안내 · 출처 줄, 불러오는 중 · 오류 · 자료 없음), `SpotPhotoView` 위 `실제 사진`/`그림`/`AI 이미지` 배지. `models/server_data.dart`(CoastSpot 새 칸, 옛 서버면 기본값) → `logic/spot_info_logic.dart`(4개 언어 글 · 순수 함수) → `widgets/spot_info_card.dart` | ✅ flutter test 108개 통과 (새 `spot_info_test.dart` 7개). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 안 쓰는 import 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=이 브랜치 서버 8001)를 375×812 에서 열어 해안 지도 탭 월정리해변: '추천 1시간 30분 · 밝은 물빛/해안도로 · 상시 개방 — 출입 통제는 공식 안내 확인 · 검증 필요 · 주소 · 출처: 직접 정리한 소개 글 · 자료 갱신: 2026-12-07'. ⏳ 서버 꺼짐 · 다른 언어 · 새 '그림' 배지(앱도 22곳 모두 AI 이미지)는 화면으로 안 보고 테스트로만. ⏳ 실기기 · 에뮬레이터 안 봄 |
+
+## P1-3 나이대 + 탐험 미션 — 서버 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `GET /missions?spot_id=&age=` (`docs/api.md` 먼저 고침). 나이대 `preschool`(4~6) · `lower`(7~9) · `upper`(10~12), 종류 `observe` · `find` · `quiz` · `photo`, `near_water`(물가 미션). `routers/missions.py` → `services/missions.py`(명소 → 나이대 → 순서 정렬) → `repo.list_missions`(009 가 없는 DB 는 빈 목록) | ✅ pytest 107개 통과 (새 11개: 정렬 · 거르기 · 응답 칸 · 없는 명소 빈 목록 · 나쁜 나이대 422 · 표 없는 DB) | ✅ 이 브랜치 서버(8001) `/missions` → 132개, `?spot_id=C005&age=upper` → 2개(성산항 · 소라 금어기), `?age=baby` → 422 |
+| 데이터: `supabase/missions.json` 132개(22곳 × 3 나이대 × 2개) → `tools/build_missions_seed.py` → `seed_missions.sql`. 마이그레이션 `009_missions.sql`(서버만 읽기, coast_spots 와 같은 보안). `dev/docker-compose.yml` 에 009 · seed 추가 | ✅ 자료 시험: id 겹침 없음, spot_id 가 모두 해안 명소에 있음, 나이대 · 종류 값, 명소 · 나이대마다 2~3개, 멀리서 하는 미션 1개 이상, **각 미션의 근거 말(basis)이 overview · kid_tip · caution · 낱말 카드 · 금어기 표 안에 그대로 있고 정답도 그 안의 말**, seed 가 json 과 같음 | ✅ 로컬 Docker DB 에 009 · seed 를 두 번 넣어도 오류 없음, 나이대별 44개 |
+| 문구 범위 | - | ⏳ 미션 글은 한국어만(명소 소개 글과 같음). 화면 문구만 4개 언어. 물가 미션 판단(`near_water`)은 글 내용으로 정한 것이라 현장 확인은 안 함 |

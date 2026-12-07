@@ -120,6 +120,7 @@
 | POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
 | GET | `/sea-conditions` | - | 오늘의 바다 신호등 — 권역별 파도 · 바람 · 비 (Open-Meteo, 참고용) |
+| GET | `/missions` | - | 명소별 · 나이대별 탐험 미션 (꼬마 탐험대) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -393,6 +394,39 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 - `fetched_at`: 외부에서 받아 온 시각(한국 시간). 모두 실패하면 `null`.
 - 기준값은 `services/sea_conditions.py` 의 `LIMITS` 한 곳에만 둡니다. 참고용이며 기상특보 · 현장 출입 통제가 우선입니다.
 - 물때는 무료 · 키 없는 실시간 자료가 없어 계산하지 않고, `official_links` 의 `tide`(바다누리)로 안내합니다.
+
+### GET /missions
+
+명소 카드 위에 나오는 **나이대별 탐험 미션**입니다. 누구나 볼 수 있습니다.
+미션 글은 새 사실을 지어내지 않고 이미 있는 자료에서만 만듭니다: 해안 명소의 `overview` · `kid_tip` · `caution`, 낱말 카드(불턱 · 테왁 · 구쟁기 · 물질), 금어기 표(`/closed-seasons`).
+원본은 `supabase/missions.json`, DB 는 `missions` 표(`009_missions.sql`), seed 는 `python -m tools.build_missions_seed` 로 만듭니다.
+
+쿼리(둘 다 선택, `age` 가 목록에 없으면 `422`):
+
+| 이름 | 값 |
+|---|---|
+| `spot_id` | 해안 명소 id (`C001` …). 없는 id 면 빈 목록 |
+| `age` | `preschool`(유아 4~6세) · `lower`(초등 저학년 7~9세) · `upper`(초등 고학년 10~12세) |
+
+응답 (명소 → 나이대 → 순서대로):
+
+```json
+{
+  "items": [
+    {
+      "id": "C001-lower-1", "spot_id": "C001", "age": "lower", "type": "quiz",
+      "prompt": "이호테우 등대는 어떤 동물 모양일까요?", "hint": "빨간색과 흰색 등대를 봐요.", "answer": "말",
+      "near_water": false
+    }
+  ],
+  "total": 2
+}
+```
+
+- `type`: `observe`(관찰) · `find`(찾기) · `quiz`(퀴즈) · `photo`(사진).
+- `hint` · `answer`: 없으면 `null`. 관찰 · 사진 미션은 정답이 없습니다.
+- `near_water`: 물가(모래밭 · 물가 바위 · 바다 바로 옆 길 · 용천수)에 가야 하는 미션. 화면은 그 권역의 `/sea-conditions` 가 `red` 나 `unknown` 이면 이 미션을 숨기고 까닭을 알려 줍니다. 명소 · 나이대마다 멀리서 하는 미션(`false`)이 하나 이상 있습니다.
+- 나이대 ↔ 플래너 `companions`: `preschool` → `preschool`, `lower` · `upper` → `elementary`. 화면이 고른 나이대를 플래너에 그대로 이어 줍니다.
 
 ### GET /weather
 

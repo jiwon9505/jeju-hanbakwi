@@ -113,6 +113,24 @@ class SeaConditions(BaseModel):
     official_links: list[OfficialLink]
 
 
+class Mission(BaseModel):
+    """명소별 · 나이대별 탐험 미션 한 개 (009_missions.sql)"""
+
+    id: str
+    spot_id: str
+    age: Literal["preschool", "lower", "upper"]
+    type: Literal["observe", "find", "quiz", "photo"]
+    prompt: str
+    hint: str | None
+    answer: str | None                    # 관찰 · 사진 미션은 null
+    near_water: bool                      # 물가에 가야 함 → 신호등 빨강 · 정보 없음이면 화면이 숨김
+
+
+class MissionList(BaseModel):
+    items: list[Mission]
+    total: int
+
+
 class ClosedSeason(BaseModel):
     """금어기 한 줄 (수산자원관리법 시행령 별표 1)"""
 

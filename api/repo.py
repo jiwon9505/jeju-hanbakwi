@@ -9,6 +9,7 @@
   list_coast_spots(region, kind) → (해안 명소 목록, 전체 개수)
   get_coast_spot(spot_id) → 해안 명소 한 곳 또는 None
   list_sea_life(taxon, region, season) → (마을어장 생물 요약 목록, 전체 개수)
+  list_missions(spot_id, age) → 탐험 미션 목록 (순서는 services/missions.py 가 정함)
 """
 
 from functools import lru_cache
@@ -112,6 +113,24 @@ class SupabaseRepo:
                 query = query.eq(column, value)
         result = query.execute()
         return result.data, result.count or 0
+
+    # ---------- 탐험 미션 ----------
+    MISSION_COLUMNS = "id,spot_id,age,type,prompt,hint,answer,near_water,sort_order"
+
+    def list_missions(self, spot_id=None, age=None):
+        """명소 · 나이대로 거른 미션. 130개 남짓이라 쪽을 나누지 않습니다. → 목록"""
+        query = self.db.table("missions").select(self.MISSION_COLUMNS)
+        if spot_id:
+            query = query.eq("spot_id", spot_id)
+        if age:
+            query = query.eq("age", age)
+        try:
+            return query.execute().data
+        except APIError as exc:
+            # 009 를 아직 넣지 않은 DB(표 없음)에서는 빈 목록 — 명소 카드가 통째로 멈추지 않게
+            if getattr(exc, "code", None) in ("42P01", "PGRST205"):
+                return []
+            raise
 
     def get_coast_spot(self, spot_id: str):
         result = self._coast_rows(lambda columns: self.db.table("coast_spots").select(columns).eq("id", spot_id).limit(1))

@@ -102,11 +102,32 @@ SEA_LIFE = [
 ]
 
 
+def make_mission(spot_id: str, age: str, n: int, type_: str, near_water: bool) -> dict:
+    """필드는 schemas.Mission 과 같습니다(+ DB 의 sort_order)."""
+    return {
+        "id": f"{spot_id}-{age}-{n}", "spot_id": spot_id, "age": age, "type": type_,
+        "prompt": f"{spot_id} {age} 미션 {n}", "hint": None, "answer": "말" if type_ == "quiz" else None,
+        "near_water": near_water, "sort_order": n,
+    }
+
+
+# 테스트 안에 직접 적은 미션 6개 (일부러 순서를 섞어 둡니다 — 순서는 서비스가 정함)
+MISSIONS = [
+    make_mission("C001", "upper", 1, "photo", False),
+    make_mission("C001", "lower", 2, "observe", True),
+    make_mission("C001", "lower", 1, "quiz", False),
+    make_mission("C001", "preschool", 1, "find", False),
+    make_mission("C004", "lower", 1, "observe", True),
+    make_mission("C004", "lower", 2, "quiz", False),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.coast_spots = [dict(spot) for spot in COAST_SPOTS]
         self.sea_life = [dict(cell) for cell in SEA_LIFE]
+        self.missions = [dict(m) for m in MISSIONS]
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -129,3 +150,6 @@ class FakeRepo:
         want = {"taxon": taxon, "region": region, "season": season}
         items = [c for c in self.sea_life if all(not v or c[k] == v for k, v in want.items())]
         return items, len(items)
+
+    def list_missions(self, spot_id=None, age=None):
+        return [m for m in self.missions if (not spot_id or m["spot_id"] == spot_id) and (not age or m["age"] == age)]
