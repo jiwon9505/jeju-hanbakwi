@@ -170,6 +170,8 @@ export function CoastExplorer({ lang, t, age, onPickAge }: { lang: Lang; t: UiTe
                 spotId={spotIdFor(sel.name.ko, coast.spots)}
                 level={signalFor(sea.data, region).level}
                 seaLoading={sea.status === "loading"}
+                region={region}
+                spotName={sel.name.ko}
               />
               {/* AI 실사화 이미지가 있는 명소는 차분한 액자 카드로, 없으면 원래 사진 · 그림 */}
               {aiPhoto ? (

@@ -2,10 +2,14 @@
 
 // 명소 카드 위쪽의 '탐험 미션' — 고른 나이대 미션을 보여 주고, 신호등이 빨강 · 정보 없음이면
 // 물가 미션을 숨긴 까닭을 한 줄로 알려 줍니다. 퀴즈 정답은 눌러야 보여요(먼저 생각해 보게).
-import { Camera, Eye, HelpCircle, Search, Waves } from "lucide-react";
+// '완료'를 누르면 탐험 수첩에 스탬프가 찍혀요(기기에만 저장, hooks/useProgress).
+import { Camera, Check, Eye, HelpCircle, Search, Stamp, Waves } from "lucide-react";
+import { updateProgress, useProgress } from "@/hooks/useProgress";
 import type { LoadStatus } from "@/hooks/useFetched";
 import { AGE_TEXT, type AgeKey } from "@/lib/age";
 import { hiddenNote, MISSION_TEXT, missionsForSpot, type Mission, type MissionType } from "@/lib/missions";
+import { NOTEBOOK_TEXT, stampMission } from "@/lib/progress";
+import type { RegionKey } from "@/lib/explorer-types";
 import type { SeaLevel } from "@/lib/sea-signal";
 import type { Lang } from "@/lib/explorer-types";
 
@@ -20,9 +24,13 @@ type Props = {
   spotId: string | null;
   level: SeaLevel;
   seaLoading: boolean;
+  /** 스탬프에 함께 적어 둘 권역 · 한국어 이름 (서버가 꺼져도 수첩을 그리려고) */
+  region: RegionKey;
+  spotName: string;
 };
 
-export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, level, seaLoading }: Props) {
+export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, level, seaLoading, region, spotName }: Props) {
+  const progress = useProgress();
   const m = MISSION_TEXT[lang];
   const a = AGE_TEXT[lang];
   // 신호등을 불러오는 동안에는 물가 미션을 잠깐 숨겨 둡니다(정보 없음과 같이 — 안전하다고 넘겨짚지 않게)
@@ -62,7 +70,13 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
           ) : (
             <ol className="mt-2 flex flex-col gap-2">
               {shown.map((x) => (
-                <MissionItem key={x.id} mission={x} lang={lang} />
+                <MissionItem
+                  key={x.id}
+                  mission={x}
+                  lang={lang}
+                  done={!!progress.stamps[x.id]}
+                  onDone={() => updateProgress((p) => stampMission(p, x.id, { spot: x.spot_id, region, name: spotName }))}
+                />
               ))}
             </ol>
           )}
@@ -73,8 +87,9 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
   );
 }
 
-function MissionItem({ mission, lang }: { mission: Mission; lang: Lang }) {
+function MissionItem({ mission, lang, done, onDone }: { mission: Mission; lang: Lang; done: boolean; onDone: () => void }) {
   const m = MISSION_TEXT[lang];
+  const n = NOTEBOOK_TEXT[lang];
   const Icon = TYPE_ICON[mission.type];
   return (
     <li className="rounded-xl border-2 border-kid-ink bg-white px-3 py-2.5">
@@ -99,6 +114,19 @@ function MissionItem({ mission, lang }: { mission: Mission; lang: Lang }) {
           </p>
         </details>
       )}
+      {/* 한 번 찍은 스탬프는 그대로 — 지우기는 수첩의 '처음부터' 단추로만 */}
+      <button
+        type="button"
+        onClick={onDone}
+        disabled={done}
+        aria-pressed={done}
+        className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-4 text-[15px] ${
+          done ? "bg-kid-mint" : "bg-kid-orange text-white shadow-pop"
+        }`}
+      >
+        {done ? <Stamp size={18} aria-hidden="true" /> : <Check size={18} aria-hidden="true" />}
+        {done ? n.doneAlready : n.done}
+      </button>
     </li>
   );
 }

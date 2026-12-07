@@ -6,6 +6,8 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, Volume2 } from "lucide-react";
 import { HaenyeoStories } from "./HaenyeoStories";
+import { updateProgress } from "@/hooks/useProgress";
+import { seeWord } from "@/lib/progress";
 import { ToolStickerRow } from "./HaenyeoToolStickers";
 import { WORD_TONE } from "./wordTone";
 import { JEJUEO_LINKS, WORD_VOICE, WORDS } from "@/lib/explorer-data";
@@ -26,6 +28,7 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
   }, []);
 
   function say(word: string) {
+    updateProgress((p) => seeWord(p, word)); // 🔊 로 들어 본 낱말은 탐험 수첩 도감에 채워져요
     setPump((p) => ({ word, n: (p?.n ?? 0) + 1 }));
     const done = () => setSpeaking(null);
     const tts = () => setSpeaking(speakKorean(word, WORD_VOICE, done) ? word : null);
