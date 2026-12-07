@@ -22,7 +22,7 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
               type="button"
               onClick={() => badangSay("bye", t.byeHello, lang)}
               aria-label={t.introListen}
-              className="ml-2 inline-flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
+              className="ml-2 inline-flex h-12 w-12 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
             >
               <Volume2 size={18} strokeWidth={2.4} aria-hidden="true" />
             </button>
@@ -40,12 +40,12 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
               <li key={c.id} className={`rounded-[14px] border-2 border-kid-ink px-4 py-3 ${c.urgent ? "bg-kid-coral-light" : "bg-kid-sky"}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="text-lg">{t[c.name]}</span>
-                  <a href={`tel:${c.tel}`} className="flex items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 font-display text-xl no-underline">
+                  <a href={`tel:${c.tel}`} className="flex min-h-12 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 font-display text-xl no-underline">
                     <Phone size={16} aria-hidden="true" />
                     {c.number}
                   </a>
                 </div>
-                <p className="mt-1 text-[14px] leading-snug text-kid-ink/75">{t[c.desc]}</p>
+                <p className="mt-1 text-base leading-snug text-kid-ink/75">{t[c.desc]}</p>
               </li>
             ))}
           </ul>

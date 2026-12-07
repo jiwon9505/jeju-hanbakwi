@@ -292,7 +292,7 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
                 <p className="text-[13px] font-display">🧒 {p.nearby}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {d.nearby!.map((n) => (
-                    <a key={n.spot_id} href={googleMapUrl(`제주 ${n.title}`)} target="_blank" rel="noreferrer" className="flex min-h-9 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
+                    <a key={n.spot_id} href={googleMapUrl(`제주 ${n.title}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
                       {n.title}
                       <span className="text-kid-ink/70">· {n.km}km{n.indoor ? ` · ${p.indoor}` : ""}</span>
                       <ExternalLink size={12} aria-hidden="true" />
@@ -407,7 +407,7 @@ function RainyCourse({ day, p }: { day: KidTripDay; p: PlanText }) {
       ) : (
         <div className="mt-1 flex flex-wrap gap-1.5">
           {course.map((c) => (
-            <a key={c.spot_id} href={googleMapUrl(`제주 ${c.title}`)} target="_blank" rel="noreferrer" className="flex min-h-9 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
+            <a key={c.spot_id} href={googleMapUrl(`제주 ${c.title}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
               {c.title}
               <span className="text-kid-ink/70">· {travelText(c, p.travel)}</span>
               <ExternalLink size={12} aria-hidden="true" />

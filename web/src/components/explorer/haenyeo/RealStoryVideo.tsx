@@ -22,7 +22,7 @@ export function RealStoryVideo({ src, word, lang, t, onClose }: Props) {
     <div role="group" aria-label={`${word} — ${t.videoLabel}`} className="flex flex-col gap-2.5 rounded-[16px] border-2 border-kid-ink bg-white p-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm text-kid-ink/70">{t.videoLabel}</span>
-        <button type="button" onClick={onClose} aria-label={t.videoClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-white">
+        <button type="button" onClick={onClose} aria-label={t.videoClose} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-white">
           <X size={18} strokeWidth={2.6} aria-hidden="true" />
         </button>
       </div>

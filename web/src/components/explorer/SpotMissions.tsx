@@ -44,7 +44,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="font-display text-xl">{m.title}</h4>
         {age && (
-          <button type="button" onClick={onPickAge} className="min-h-9 rounded-pill border-2 border-kid-ink bg-white px-3 text-[14px]">
+          <button type="button" onClick={onPickAge} className="min-h-12 rounded-pill border-2 border-kid-ink bg-white px-3 text-[14px]">
             {a.label[age]} · {a.range[age]}
           </button>
         )}
@@ -62,7 +62,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
       ) : (
         <>
           {note && (
-            <p role="status" className="mt-2 flex items-start gap-1.5 rounded-xl border-2 border-kid-ink bg-white px-3 py-2 text-[15px]">
+            <p role="status" className="mt-2 flex items-start gap-1.5 rounded-xl border-2 border-kid-ink bg-white px-3 py-2 text-base">
               <Waves size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
               {note}
             </p>
@@ -110,13 +110,13 @@ function MissionItem({ mission, lang, done, onDone, photo }: ItemProps) {
       </div>
       <p lang="ko" className="mt-1.5 text-[17px] leading-snug">{mission.prompt}</p>
       {mission.hint && (
-        <p className="mt-1 text-[15px] text-kid-ink/75">
+        <p className="mt-1 text-base text-kid-ink/75">
           {m.hint} · <span lang="ko">{mission.hint}</span>
         </p>
       )}
       {mission.answer && (
-        <details className="mt-1.5 text-[15px]">
-          <summary className="min-h-9 cursor-pointer py-1 underline underline-offset-2">{m.showAnswer}</summary>
+        <details className="mt-1.5 text-base">
+          <summary className="flex min-h-12 cursor-pointer items-center py-1 underline underline-offset-2">{m.showAnswer}</summary>
           <p>
             {m.answer}: <b lang="ko">{mission.answer}</b>
           </p>
