@@ -690,3 +690,22 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 권역별 대표 포구 4곳 추가 (`C023 김녕항` 동 · `C024 위미항` 남 · `C025 도두항` 북 · `C026 사계항` 서, 직접 그린 SVG 4장, R1 3절 주의·공식링크 14곳, 근처 어린이 장소 4곳, `app/assets` 동기화) | ✅ PR #2·#3 병합 후 전체 테스트 통과 | ✅ 로컬 Docker DB `seed_coast_spots.sql` 26건 적재, 4개 권역 모두 `포구 · 항` 1곳 이상 확인 / ⏳ 배포 Supabase 에 `seed_coast_spots.sql` 재적재 전 |
 | 첫 화면 `CoastExplorer` DB(`/coast-spots`) 완전 연동(`mergeCoastSpots`: 관리자 숨김 · 수정 · 신규 추가 즉시 반영) + 종류 필터(`전체 · 해변 · 포구 · 항 · 명소 · 섬`) + `자동으로 한 바퀴` + `아이와 지킬 것(kid_tip)` + `지도에서 위치 보기` + 제목 다듬기 + 푸터 `/explore`·`/admin` 링크 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` · `flutter test` 통과 | ✅ 로컬 프로덕션(:3000) + 로컬 서버(:8000) 브라우저 확인: 1280px · 375px(가로 넘침 0), `포구 · 항` 필터로 동 `김녕항`·북 `도두항`·남 `위미항`·서 `모슬포항·사계항` 확인, SVG 그림·`아이와 지킬 것`·구글 지도 링크·R1 주의/공식 링크 표시, `자동으로 한 바퀴` 재생/멈춤, 푸터 `/explore`·`/admin` 링크, 콘솔/네트워크 오류 0 / ⏳ 배포 웹 · 배포 DB 반영 전 |
 | 캐릭터 이미지별 맞춤 목소리 12개 교체 (`web/public/voice/` · `app/assets/voice/` 동기화, `docs/voice-script.md` 갱신): 바당이(명랑한 꼬마) · 테왁이(씩씩한 대장) · 구쟁이(앙증맞은 소라) · 숨비(경쾌한 물방울, `~` "물결표" 발음 버그 수정) · 숭숭이(듬직한 현무암) · 해녀 이모(차분한 할머니) | ✅ `vitest` 272건(`voice-clip.test.ts` 포함) · `flutter test` 164건(`logic_test.dart` 포함) 통과 | ✅ 생성된 MP3/WAV 클립 직접 청취 검증(발음·음색·길이 확인), 로컬 웹(:3000) `/voice/*` 즉시 서빙 확인 / ⏳ 실기기(폰) 스피커 청취 전 |
+
+
+## 합친 뒤 점검 · 0~3세 빼기 (2026-12-07)
+
+점검 목록은 `docs/upgrade-plan.md` 의 '합친 뒤 점검'.
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 서버: `/kid-trip/plan` 은 `baby` 를 계속 받음(예전 화면용), 규칙 그대로. `docs/api.md` 에 화면이 `baby` 를 안 보낸다고 적고, 코드에 없는 `/status` · `/weather` · `/agent/plan` · 찜 · 저장 일정을 '계획' 표로 | ✅ pytest 143 | ✅ 이 브랜치 API(8021)로 웹에서 `preschool` 일정 200 · `rest` 알림 |
+| 웹 플래너 나이대: 0~3세 삭제, 머리말 나이대와 하나(기본값 = 저장 값, 플래너에서 바꾸면 머리말도) + 중고등학생 | ✅ vitest 273 (PLANNER_AGES · teen · COMPANIONS 0~3 없음), lint · tsc · build | ✅ 웹 프로덕션(3021) 375×812: 칩 4개, 저장 '초등 저학년'이 눌려 있음, '유아' → 머리말 4~6세 · 저장 `preschool`, 중고등학생 → 머리말 그대로, 화면에 '0~3' 0건, 가로 넘침 0 |
+| 웹 미션 → 수첩: 완료한 미션에 '탐험 수첩 열기', 미션만 못 불러오면 '다시 불러오기' | ✅ tsc · lint (화면 테스트 없음) | ✅ 월정리해변 미션 완료 → 단추(44px) → 수첩 창(스탬프 1개). ⏳ '다시 불러오기'는 미션 주소만 실패하는 경우를 만들지 못해 화면으로 못 봄(서버 전체를 끄면 일부러 단추를 숨기고 오류 글만 — 확인함) |
+| 웹 점심 → 허니팁 | - | ✅ 일정 받은 뒤 점심 안내 누름 → 대화창 닫힘 · 허니팁 칸이 맨 위(top 16px) |
+| 웹 SeaSignal 공식 링크 사본 → REF_LINKS | ✅ vitest | ✅ 보호자 창 · 신호등 링크 그대로 보임 |
+| 앱 플래너 나이대: 웹과 같은 규칙 | ✅ flutter test 166 (플래너 '유아' → 저장 나이대 `preschool`, '0~3' 없음, plannerAges · teen) | ✅ Flutter 웹 빌드(API_URL=8021) 375×812: 처음 나이대 창 → 초등 저학년, 플래너 칩 기본 초등 저학년 → 초등 고학년 누르면 머리말 10~12세 |
+| 앱 점심 → 허니팁, 미션 → 수첩 | ✅ 위젯 테스트 2개 새로(점심 → 대화창 닫힘 · 허니팁 칸 보임, 미션 완료 → NotebookPage) | ⏳ Flutter 웹 화면에서 직접 눌러 보지는 않음(위젯 테스트로만) |
+| `docs/api.md` ↔ 코드 주소 맞추기(P0): 주소 표 · 설명 칸을 `api/main.py` include_router 11개 + `api/routers/*.py` 의 22개 주소와 하나씩 대조. 코드에 있는데 표에 없던 `/closed-seasons` 추가, `/health` · `/spots/{id}` 설명 칸 추가. 코드에 없는 `/status` · `/weather` · `/agent/plan` · `/me/favorites*` · `/me/trips*` 는 '계획' 표(로그인 기능은 아직 안 만듦 한 줄). `/status` 는 `/health` + `/coast-spots` 로 충분해 만들지 않음. README 배포 뒤 확인도 `/health` · `/coast-spots` 로 | ✅ 웹 `lib/api.ts` · 앱 `api_client.dart` 에 계획 주소를 부르는 곳 0 | ✅ 이 브랜치 API(8021) + 로컬 DB 에 README 실측 명령 4개(`/health` · `/coast-spots?region=east` · `/sea-life?region=south` · `/sea-conditions`)와 `/closed-seasons` · `/spots/1` 모두 200, `/status` · `/weather` · `/me/favorites` 는 404(문서의 '계획'과 같음) |
+| 문서: README 기능 · 문서 표, 명소 26곳, 시연 대본, 운영 안내 `/status` → `/health`, 챗봇 기획 예시 질문 | - | ✅ 글 확인 |
+| 구쟁이 카드 글 '동그라미 세모는, 바당!' → '○△는, 바당!'(웹 · 앱, 다른 언어는 원래 ○△). 읽어 주는 소리 · 녹음은 '동그라미 세모는' 그대로(음성은 기호를 못 읽어서) | ✅ vitest 273 · tsc, flutter test 166(카드는 ○△, 소리는 동그라미 세모) | ✅ 웹 프로덕션(3021) 375×812 크루 카드에 “나는 구쟁이야! ○△는, 바당!”, 화면에 '동그라미 세모' 0건, 가로 넘침 0. ⏳ 앱은 화면으로는 안 봄(위젯 테스트만) |
+| ⏳ 남긴 것 | - | 안전 문구 · '기기에만 저장' 글 두세 벌, 앱 공식 링크 두 벌, `tools.check_live` 없음, 앱 동의 창 브랜치(`claude/app-consent-5b0844`) 아직 안 합침, 실제 휴대폰 · 영어/일본어/중국어 화면 전체는 이번에 안 봄, `flutter analyze` 의 material 사용 중단 안내 39건은 원래 있던 것 |

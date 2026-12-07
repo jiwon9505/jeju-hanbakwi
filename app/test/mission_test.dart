@@ -4,10 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/controllers/age_controller.dart';
 import 'package:jeju_hanbakwi/logic/mission_logic.dart';
+import 'package:jeju_hanbakwi/logic/progress_logic.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/models/server_data.dart';
 import 'package:jeju_hanbakwi/speech.dart';
 import 'package:jeju_hanbakwi/widgets/badang_planner.dart';
+import 'package:jeju_hanbakwi/widgets/notebook.dart';
 
 import 'support.dart';
 
@@ -44,6 +46,8 @@ void main() {
       expect(ageToCompanion('lower'), 'elementary');
       expect(ageToCompanion('upper'), 'elementary');
       expect(ageToCompanion(null), isNull);
+      expect(ageToCompanion('teen'), 'teen');
+      expect(plannerAges, ['preschool', 'lower', 'upper', 'teen']); // 0~3세는 없어요
       expect(parseAge('upper'), 'upper');
       expect(parseAge('baby'), isNull);
     });
@@ -144,6 +148,22 @@ void main() {
       await tester.tap(find.text('▸ 정답 보기'));
       await tester.pumpAndSettle();
       expect(find.textContaining('가짜 정답'), findsOneWidget);
+    });
+
+    testWidgets('미션을 마치면 그 자리에서 탐험 수첩을 열 수 있어요', (tester) async {
+      await open(tester);
+      await openUdo(tester);
+      final n = notebookText[Lang.ko]!;
+      expect(find.text(n['open']!), findsNothing);
+      final done = find.text(n['done']!).first;
+      await tester.ensureVisible(done);
+      await tester.tap(done);
+      await tester.pumpAndSettle();
+      final go = find.text(n['open']!).first;
+      await tester.ensureVisible(go);
+      await tester.tap(go);
+      await tester.pumpAndSettle();
+      expect(find.byType(NotebookPage), findsOneWidget);
     });
 
     testWidgets('빨강이면 물가 미션을 숨기고 까닭을 알려요', (tester) async {

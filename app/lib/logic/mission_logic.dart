@@ -9,8 +9,16 @@ const ageGroups = ['preschool', 'lower', 'upper'];
 /// 저장된 글자를 나이대로. 모르는 값이면 null (→ 처음 한 번 묻기)
 String? parseAge(String? raw) => ageGroups.contains(raw) ? raw : null;
 
-/// 플래너 companions 값으로. 플래너에는 초등을 나누는 값이 없어 저학년 · 고학년 모두 elementary
-String? ageToCompanion(String? age) => age == null ? null : (age == 'preschool' ? 'preschool' : 'elementary');
+/// 플래너 칩: 나이대 세 개 + 중고등학생(미션은 12세까지라 이 값은 기기에 저장하지 않아요). 웹 lib/age.ts PLANNER_AGES
+const plannerAges = [...ageGroups, 'teen'];
+
+/// 플래너 companions 값으로. 서버에는 초등을 나누는 값이 없어 저학년 · 고학년 모두 elementary
+String? ageToCompanion(String? age) => switch (age) {
+      null => null,
+      'teen' => 'teen',
+      'preschool' => 'preschool',
+      _ => 'elementary',
+    };
 
 const Map<Lang, Map<String, String>> ageText = {
   Lang.ko: {

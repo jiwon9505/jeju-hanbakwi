@@ -17,10 +17,10 @@ import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { googleMapUrl } from "@/lib/kid-food";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
-import { ageToCompanion, type AgeKey } from "@/lib/age";
+import { AGE_TEXT, ageToCompanion, PLANNER_AGES, type AgeKey, type PlannerAge } from "@/lib/age";
 import {
-  answerNotes, buildTripRequest, COMPANIONS, directionsUrl, hasRainyCourse, knownNotes, lunchText, MESSAGE_MAX, spotName, travelText, TRIP_DAYS, tripDate,
-  type Companion, type KidTripDay, type KidTripItem, type KidTripPlan,
+  answerNotes, buildTripRequest, directionsUrl, hasRainyCourse, knownNotes, lunchText, MESSAGE_MAX, spotName, travelText, TRIP_DAYS, tripDate,
+  type KidTripDay, type KidTripItem, type KidTripPlan,
 } from "@/lib/kid-trip";
 import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
 
@@ -34,14 +34,22 @@ const REGION_BG: Record<RegionKey, string> = {
 const chip = (on: boolean) =>
   `min-h-11 rounded-pill border-2 border-kid-ink px-4 py-1.5 text-[15px] ${on ? "bg-kid-orange text-white shadow-pop" : "bg-white"}`;
 
-export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null }) {
+/** 나이대는 머리말 단추와 같은 하나의 값: 플래너에서 유아 · 초등을 고르면 머리말(과 미션)도 바뀌어요 */
+export function BadangPlanner({ lang, age, onAge }: { lang: Lang; age: AgeKey | null; onAge: (a: AgeKey) => void }) {
   const p = PLAN_TEXT[lang];
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [days, setDays] = useState(2);
-  // 직접 고르기 전에는 머리말에서 고른 나이대를 그대로 씁니다(유아 → 유치원생, 초등 저 · 고학년 → 초등학생)
-  const [picked, setCompanions] = useState<Companion | null | undefined>(undefined);
-  const companions = picked === undefined ? ageToCompanion(age) : picked;
+  // 기본은 머리말에서 고른 나이대. 중고등학생(미션 없음)과 '안 고름'만 이 창에서 따로 기억해요
+  const [picked, setPicked] = useState<"teen" | null | undefined>(undefined);
+  const ageChoice: PlannerAge | null = picked === undefined ? age : picked;
+  const companions = ageToCompanion(ageChoice);
+  function pickAge(k: PlannerAge) {
+    if (ageChoice === k) return setPicked(null); // 한 번 더 누르면 고르지 않음
+    if (k === "teen") return setPicked("teen");
+    setPicked(undefined);
+    onAge(k); // 머리말 나이대 · 미션도 함께 바뀌어요
+  }
   const [date, setDate] = useState("");
   const [rainy, setRainy] = useState(false); // 비 오는 날 코스도 받기
   const [asking, setAsking] = useState(false); // 개인정보 동의 창
@@ -160,15 +168,9 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
                 <fieldset>
                   <legend className="font-display text-lg">{p.who}</legend>
                   <div className="mt-1.5 flex flex-wrap gap-2">
-                    {COMPANIONS.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        aria-pressed={companions === c}
-                        onClick={() => setCompanions(companions === c ? null : c)}
-                        className={chip(companions === c)}
-                      >
-                        {p.companions[c]}
+                    {PLANNER_AGES.map((k) => (
+                      <button key={k} type="button" aria-pressed={ageChoice === k} onClick={() => pickAge(k)} className={chip(ageChoice === k)}>
+                        {k === "teen" ? p.companions.teen : `${AGE_TEXT[lang].label[k]} (${AGE_TEXT[lang].range[k]})`}
                       </button>
                     ))}
                   </div>

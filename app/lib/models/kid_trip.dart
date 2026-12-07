@@ -1,8 +1,9 @@
 // 바당이 플래너 — 서버(POST /kid-trip/plan)와 주고받는 모양(웹 lib/kid-trip.ts 와 같음, docs/api.md).
 // 서버가 새 값을 보내거나 예전 답에 칸이 빠져 있어도 화면이 죽지 않게 기본값으로 읽어요.
 
-/// 함께 가는 아이의 나이대: 아기(0~3) · 유치원생(4~6) · 초등학생(7~12) · 중고등학생(13~18)
-const tripCompanions = ['baby', 'preschool', 'elementary', 'teen'];
+/// 서버로 보내는 아이 나이대: 유치원생(4~6) · 초등학생(7~12) · 중고등학생(13~18).
+/// 화면의 칩은 고른 나이대와 같은 것을 써요(logic/mission_logic.dart 의 plannerAges → ageToCompanion)
+const tripCompanions = ['preschool', 'elementary', 'teen'];
 const tripDays = [1, 2, 3];
 const messageMax = 300;
 
