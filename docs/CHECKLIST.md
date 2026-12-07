@@ -524,7 +524,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
-| 마이그레이션 `008_coast_spots_info.sql`: `coast_spots` 에 `address` · `stay_minutes` · `explore_points` · `image_kind` · `info_source` · `info_checked_at` · `hours` · `fee` · `closed_days` · `info_status`(기본 `검증 필요`) 칸. `docs/api.md` 먼저 고침 → `schemas.CoastSpot`(+`updated_at`) → `repo.py`(007/008 이 없는 DB 는 묶음별로 빼고 기본값) | ✅ pytest 96개 통과 (새로 12개: 응답 칸 · 기본 '검증 필요', 008 없는 DB · null 배열, seed 가 json 과 같음, 탐험 포인트가 overview 안의 말인지, 출처 없으면 주소 · 운영시간 · 요금 · 쉬는 날 null) | ✅ 로컬 Docker DB 에 007 · 008(두 번 실행해도 안전) · seed 를 넣고 이 브랜치 서버(8001) `/coast-spots` → 22곳, 새 칸 · `updated_at` 내려옴 |
+| 마이그레이션 `010_coast_spots_info.sql`: `coast_spots` 에 `address` · `stay_minutes` · `explore_points` · `image_kind` · `info_source` · `info_checked_at` · `hours` · `fee` · `closed_days` · `info_status`(기본 `검증 필요`) 칸. `docs/api.md` 먼저 고침 → `schemas.CoastSpot`(+`updated_at`) → `repo.py`(007/008 이 없는 DB 는 묶음별로 빼고 기본값) | ✅ pytest 96개 통과 (새로 12개: 응답 칸 · 기본 '검증 필요', 008 없는 DB · null 배열, seed 가 json 과 같음, 탐험 포인트가 overview 안의 말인지, 출처 없으면 주소 · 운영시간 · 요금 · 쉬는 날 null) | ✅ 로컬 Docker DB 에 007 · 008(두 번 실행해도 안전) · seed 를 넣고 이 브랜치 서버(8001) `/coast-spots` → 22곳, 새 칸 · `updated_at` 내려옴 |
 | 데이터: `stay_minutes` 는 종류별 **추천**(해변 90 · 명소 60 · 포구 40 · 섬 120분), `explore_points` 는 각 명소 `overview` 글에서 그대로 뽑음, `image_kind` 는 `image_credit`('직접 그린 그림') → 22곳 모두 `illustration`. `api/tools/build_coast_seed.py` 로 json → seed SQL. `dev/docker-compose.yml` 에 007 · 008 을 seed 앞에 추가 | ✅ 위 테스트 | ⏳ **주소 · 운영시간 · 요금 · 쉬는 날은 22곳 모두 비어 있음(`검증 필요`)**: `api/.env` 에 `TOUR_API_KEY` 가 없어 TourAPI 를 부를 수 없었음. 주소 도구 `api/tools/fetch_coast_address.py` 는 이름 · 거리 고르기만 테스트했고 실제 TourAPI 호출은 ⏳ (키 넣은 뒤 `python -m tools.fetch_coast_address` → `python -m tools.build_coast_seed`) |
 | `transform.py` 의 `CORRECTIONS` | - | 이 저장소에 `transform.py` 가 없음(해안 명소는 손으로 만든 `coast_spots.json`). 고칠 값은 json 에서 고침 |
 
@@ -596,10 +596,87 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 |---|---|---|
 | 서버 `POST /admin/ai/plan` (`services/admin_ai.py`, `services/gemini.py` `ask_gemini_json`, `routers/admin.py`, `docs/api.md` 먼저 갱신) — `GEMINI_API_KEY` 또는 요청 헤더 `X-Gemini-Key`(미저장), 지어낸 ID · `delete` · 제주 밖 좌표 차단, 키 없음/실패 시 규칙 초안 | ✅ `pytest` 88건 통과 (`test_admin_ai.py` 3건 추가) | ✅ 로컬 서버(:8000) + 로컬 Docker DB(:54321) 실측: 키 없는 상태에서 `"우도 해안 명소 임시 숨김"` · `"우도 다시 보이기"` · `"'김녕해수욕장' 동쪽 해변 추가"` 초안 `200` 확인 / ⏳ 실제 Gemini 키로 자연어 문구 다듬기 실측은 `GEMINI_API_KEY` 또는 `X-Gemini-Key` 입력 후 확인 |
 | 웹 `/admin` **"AI에게 시키기 (Gemini)"** 패널 (`lib/adminAi.ts`, `hooks/useAdminAi.ts`, `components/admin/AdminAiPanel.tsx`, `app/admin/page.tsx`) + `docs/admin-guide.md` · `docs/store-publishing.md`(7-4 Aside 절차) 갱신 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 189건(새 3건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: `예시 3`(우도 숨김) → 초안 미리보기 → `[적용]` → 표 `C005 우도` 즉시 `숨김` 반영 → `"우도 다시 보이기"` `[적용]` → `보임` 복구 → `예시 1`(김녕해수욕장 추가) 초안 미리보기 → 모바일 375px 가로 넘침 0, 콘솔/네트워크 오류 0 / ⏳ 실제 Gemini 키 응답 · 배포 웹 반영 전 |
+## P1-3 나이대 + 탐험 미션 — 서버 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `GET /missions?spot_id=&age=` (`docs/api.md` 먼저 고침). 나이대 `preschool`(4~6) · `lower`(7~9) · `upper`(10~12), 종류 `observe` · `find` · `quiz` · `photo`, `near_water`(물가 미션). `routers/missions.py` → `services/missions.py`(명소 → 나이대 → 순서 정렬) → `repo.list_missions`(009 가 없는 DB 는 빈 목록) | ✅ pytest 107개 통과 (새 11개: 정렬 · 거르기 · 응답 칸 · 없는 명소 빈 목록 · 나쁜 나이대 422 · 표 없는 DB) | ✅ 이 브랜치 서버(8001) `/missions` → 132개, `?spot_id=C005&age=upper` → 2개(성산항 · 소라 금어기), `?age=baby` → 422 |
+| 데이터: `supabase/missions.json` 132개(22곳 × 3 나이대 × 2개) → `tools/build_missions_seed.py` → `seed_missions.sql`. 마이그레이션 `011_missions.sql`(서버만 읽기, coast_spots 와 같은 보안). `dev/docker-compose.yml` 에 009 · seed 추가 | ✅ 자료 시험: id 겹침 없음, spot_id 가 모두 해안 명소에 있음, 나이대 · 종류 값, 명소 · 나이대마다 2~3개, 멀리서 하는 미션 1개 이상, **각 미션의 근거 말(basis)이 overview · kid_tip · caution · 낱말 카드 · 금어기 표 안에 그대로 있고 정답도 그 안의 말**, seed 가 json 과 같음 | ✅ 로컬 Docker DB 에 009 · seed 를 두 번 넣어도 오류 없음, 나이대별 44개 |
+| 문구 범위 | - | ⏳ 미션 글은 한국어만(명소 소개 글과 같음). 화면 문구만 4개 언어. 물가 미션 판단(`near_water`)은 글 내용으로 정한 것이라 현장 확인은 안 함 |
+
+## P1-3 나이대 + 탐험 미션 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 나이대 고르기: `lib/age.ts`(기기 저장 · 읽기 try/catch, 플래너 companions 잇기, 4개 언어) → `hooks/useAge.ts` → `AgePicker.tsx`(머리말 단추 + 처음 한 번 뜨는 창). 휴대폰은 이름 옆, 넓은 화면은 음악 단추 옆. 플래너는 직접 고르기 전까지 나이대를 그대로 씀(유아 → 유치원생, 초등 저 · 고학년 → 초등학생) | ✅ vitest 189개 통과 (새 `age.test.ts` 5개: 저장 · 읽기, 모르는 값 · 막힌 저장소, companions 잇기, 4개 언어 글). lint · tsc · build 통과 | ✅ 이 브랜치 웹(3001, API 8001) 375px: 시작 화면이 걷힌 뒤 창이 뜸 → 저학년 고름 → `kkoma-age=lower` 저장, 새로고침 뒤 다시 안 뜸, 머리말 단추로 유아로 바꿈, 언어 줄(日本語 · 中文)이 잘리지 않음(795px · 375px 가로 넘침 없음), 플래너 열면 'Preschooler (4–6)' 눌려 있음 |
+| 명소 카드 맨 위 '탐험 미션': `lib/missions.ts`(빨강 · 정보 없음이면 물가 미션 숨김, 숨긴 까닭 한 줄, 서버 명소 id 찾기, 4개 언어) → `hooks/useMissions.ts`(`/missions?age=`) → `SpotMissions.tsx`(불러오는 중 · 없음 · 오류 · 나이대 안 고름, 퀴즈 정답은 눌러서 보기) | ✅ 새 `missions.test.ts` 6개: 초록 · 노랑은 모두, 빨강 · 정보 없음은 물가 숨김 + 숨긴 수, 서버 꺼짐 빈 목록, 까닭 글, id 찾기, 4개 언어 글 | ✅ 월정리 · 저학년: 찾기 + 물가 관찰 2개. 브라우저에서 `/sea-conditions` 응답을 빨강으로 바꿔 다시 그림 → 물가 1개 숨김 + "바다 신호등이 빨강이라…", 500 으로 바꿈 → "바다 정보를 못 불러와서…", `/missions` 500 → 오류 글. 영어 화면 · 정답 보기 확인. API 를 끄고 새로고침 → 화면이 죽지 않고 미션 오류 글 · 신호등 '정보 없음' |
+| 남은 것 | - | ⏳ 진짜 빨강 날씨(Open-Meteo)로는 못 봄 — 응답을 바꿔 확인. 일본어 · 중국어 화면은 글이 있는지만 테스트(화면으로는 영어만 봄). 미션 글은 한국어만 |
+
+## P1-3 나이대 + 탐험 미션 — 앱 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 나이대: `logic/mission_logic.dart`(웹과 같은 4개 언어 글 · 규칙, companions 잇기) → `controllers/age_controller.dart`(`AgeStore` — 기기는 `shared_preferences ^2.5.6`, 테스트는 메모리; 읽기 · 쓰기 try/catch) → `widgets/age_picker.dart`(머리말 단추 + 시작 화면 뒤 한 번 뜨는 창, 창이 떠 있으면 떠 있는 단추를 숨김). 플래너는 직접 고르기 전까지 나이대를 씀. 패키지는 사용자 승인("넣어도 돼요") 뒤 pubspec 한 줄 + lock 만 | ✅ flutter test 119개 통과 (새 `mission_test.dart` 10개: 고르기 규칙 · 까닭 글 · companions · 저장 값 풀기 · 4개 언어 같은 칸, 컨트롤러 처음 묻기 · 저장 · 같은 값 다시 안 부름, api 풀기, 화면: 첫 창 → 고르기 → 머리말 '10~12세'). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=8001)를 375×812 에서: 시작 화면 뒤 나이대 창이 뜸 → 고학년 고름 → `flutter.kkoma-age="upper"` 저장, 머리말 단추에 나이. 처음 본 화면에서 떠 있는 단추가 창의 '나중에'를 가려서 고침 |
+| 해안 지도 탭 자세히 보기 맨 위 `widgets/spot_missions.dart`(+ `models/server_data.dart` Mission, `api_client.getMissions`, `ExplorerData.missions`): 불러오는 중 · 없음 · 오류(다시 불러오기) · 나이대 안 고름, 빨강 · 정보 없음이면 물가 미션 숨김 + 까닭, 정답은 눌러서 보기 | ✅ 화면 시험: 노랑 → 물가 미션까지 2개 · 정답 누르면 보임, 빨강 → 물가 숨김 + "빨강이라 물가 미션 1개를 숨겼어요", `/missions` 500 → 오류 글 | ✅ 월정리해변 · 저학년: 실제 서버 미션 2개(찾기 + 물가 관찰, 동쪽 노랑). ⏳ 빨강 · 정보 없음 · 서버 꺼짐은 화면 시험으로만 확인(Flutter 웹은 응답을 브라우저에서 바꾸기 어려움), 실기기 · 안드로이드 에뮬레이터는 안 봄 |
+
+## P2-2 플래너 보강 — 서버 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `POST /kid-trip/plan` 보강 (`docs/api.md` 먼저 고침). **이동:** 그날 앞 곳 → 다음 곳 `travel`(곧은 거리 하버사인 × 도로 계수 1.4, 평균 35km/h, 5분 단위, `approx: true`). 계수 · 속도는 `services/kid_trip.py` 의 `ROAD_FACTOR` · `AVG_KMH` 한 곳. 하루 안 순서는 가까운 차례(둘째 날부터 전날 마지막 곳에서 가까운 곳 먼저) | ✅ pytest 122개 통과 (새 15개 중: 거리 · 분 계산, 좌표 없으면 null, 가까운 차례 · 좌표 빠지면 원래 순서, 일정 안 travel) | ✅ 이 브랜치 서버(8002 — 8001 은 다른 세션이 쓰는 중) + 로컬 Docker DB: 섭지코지 → 월정리해변 '19.3km · 도로 27.0km · 45분 (approx)', 중문색달 → 용머리 20분 |
+| **점심:** 허니팁 식당은 웹 `explorer-data.ts` · 앱 `content.json` 에만 있어서 서버 사본 `api/kid_food.py`(메뉴 · 이름 · 검색어 · 동네 그대로 + 동네 글로 정한 권역)를 만듦. **좌표가 없어** 거리 대신 그날 권역 + 동네 이름 겹침(`match: town` 먼저, 아니면 `region`)으로 최대 2곳, 같은 식당은 하루만 | ✅ 점심 테스트 2개 + `test_kid_food.py`(서버 사본이 웹 · 앱 목록과 이름 · 검색어 · 메뉴 · 동네까지 같은지 — 한쪽만 고치면 실패) | ✅ 실제 호출: 동쪽(섭지코지) → 섭지해녀의집(town) · 광어다(region), 남쪽(중문) → 중문고등어쌈밥 · 중문 수두리 보말칼국수(town). ⏳ 식당 위치는 동네 글뿐이라 '가까운 순'은 아님(화면에 '같은 동네 · 같은 권역'으로만 씀) |
+| **비 · 위험한 날:** 요청 `rainy`. `rainy=true` 이거나 그날이 오늘(한국 시간)이고 `/sea-conditions` 그 권역이 빨강이면 `rainy_course`(관광지 `indoor=true` · 위치 있음 · 그날 명소에서 20km 안 · 2곳, `repo.list_indoor_spots`). 오늘 신호가 `unknown`(또는 못 받음)이면 `sea_unknown` 알림, 안전으로 보지 않음. 가까운 실내가 없으면 빈 코스 + `no_indoor` | ✅ 비 오는 날 코스 · 빨강 · 정보 없음 · 오늘이 아닌 날 · 바깥 실패 · 주소(rainy 422, 오늘 신호 unknown) 테스트 | ✅ 실제 호출 `rainy:true`: 동쪽 아쿠아플라넷 제주(1.0km · 5분) · 만장굴, 남쪽 오설록 티뮤지엄(8.5km · 20분) — DB 실내 4곳 중에서만. 오늘(2026-12-07) 요청 → 실제 신호등 북쪽 `yellow` 가 `sea_level` 로 내려옴. ⏳ 진짜 빨강 · 정보 없음은 오늘 날씨로 못 봐서 테스트로만 |
+| **나이대:** `baby` 하루 1곳, `preschool` 은 두 곳 사이 어림 30분 넘으면 1곳, 둘 다 `rest` 알림. `elementary` · `teen` 은 그대로 2곳 | ✅ 나이대 테스트 | ✅ 실제 호출 `preschool`: 북쪽 2곳(15분), 동쪽 월정리해변 1곳(성산까지 40분이라 뺌) + `rest` |
+
+## P2-2 플래너 보강 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `BadangPlanner.tsx`: 두 곳 사이 `→ 🚗 약 N분 (어림)` + `길찾기는 지도 앱에서`(구글 지도 자동차 길찾기), 오전 뒤 점심 칸(서버가 고른 허니팁 식당 · 메뉴 · '같은 동네/같은 쪽 바다', 누르면 지도 검색 + 허니팁 목록 링크. 예전 서버면 링크만), `☔ 비 오는 날 코스도 보기` 단추(요청 `rainy`), 날마다 `☔ 비 오는 날 코스 (실내)`(빈 목록이면 '가까운 실내 장소가 자료에 없어요'), 새 알림 `rest` · `sea_red` · `sea_unknown` · `no_indoor`(바다 신호가 맨 앞). `lib/kid-trip.ts`(`travelText` · `directionsUrl` · `lunchText` · `hasRainyCourse`, 응답 새 칸은 모두 선택 — 예전 서버에도 안 죽음), `lib/planner-i18n.ts` 4개 언어 | ✅ vitest 195개 통과 (새 6개: rainy 요청, 어림 글 · 이상한 값 null, 길찾기 주소, 점심 메뉴 · 동네 번역 · 모르면 한국어, 비 코스 표시 조건, 새 알림 순서 · 4개 언어 글 · '안전하다는 뜻이 아니니'). lint · tsc · build 통과 | ✅ 이 브랜치 서버(8002) + 웹(3002), 375×812: '섭지코지 가요 · 2일 · 초등학생 · ☔' → 1일째 섭지코지 → 점심(섭지해녀의집 · 전복죽 · 같은 동네, 광어다) → '→ 약 45분 (어림) · 길찾기는 지도 앱에서' → 월정리해변 → 비 오는 날 코스(아쿠아플라넷 제주 약 5분 · 만장굴 약 10분), 2일째 중문 식당 2곳 · 20분 · 오설록. 유치원생 → 1일째 1곳 + '어린아이와 함께라 하루 1~2곳만…' 알림. 영어 화면(Lunch — Honey-Tip places · Abalone porridge · about 20 min (estimate)) 확인. 서버 끄고 보내기 → '앗, 서버에 닿지 않았어요' 오류 글, 화면 정상 |
+| 남은 것 | - | ⏳ 오늘 신호등 빨강 · 정보 없음 알림은 진짜 날씨로 못 봐서 테스트로만(오늘은 노랑). 일본어 · 중국어는 글이 있는지만 테스트. 식당 이름은 가게 이름이라 번역하지 않음 |
+
+## P2-2 플래너 보강 — 앱 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `widgets/badang_planner.dart`: 두 곳 사이 `→ 🚗 약 N분 (어림)` + `길찾기는 지도 앱에서`(구글 지도 길찾기), 오전 뒤 점심 칸(허니팁 식당 · 메뉴 · 같은 동네/같은 쪽 바다, 누르면 지도), `☔ 비 오는 날 코스도 보기` 고르기(요청 `rainy`), 날마다 비 오는 날 코스(빈 목록이면 안내 글), 새 알림 4개(바다 신호 먼저). `models/kid_trip.dart`(travel · lunch · sea_level · rainy_course, 예전 서버 답 · 이상한 값은 기본값/null) → `logic/kid_trip_logic.dart`(`travelText` · `directionsUrl` · `lunchText`). 문구는 웹을 고친 뒤 `node app/tool/export_web_content.mjs` 로 `content.json` 다시 만듦(그림 파일은 줄바꿈만 바뀌어 되돌림) | ✅ flutter test 124개 통과 (새 5개 + 화면 시험 보강: 점심 · 어림 · 길찾기 · 비 코스 · 실내 없음 · 쉬는 시간 알림). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=이 브랜치 서버 8002)를 5002 에서 375×812 로: '섭지코지 가요 · 초등학생 · ☔' → 2일째 중문색달 → 점심(중문고등어쌈밥 · 옥돔구이 · 같은 동네, 중문 수두리 보말칼국수) → '→ 약 20분 (어림) · 길찾기는 지도 앱에서' → 용머리해안 → 비 오는 날 코스(오설록 티뮤지엄 약 20분), 1일째 만장굴 약 10분 |
+| 남은 것 | - | ⏳ 서버 꺼짐 · 유치원생 · 다른 언어는 앱 화면으로 안 보고 테스트로만(웹 화면에서는 확인). 실기기 · 에뮬레이터 안 봄. 길찾기 링크가 실제 지도 앱으로 열리는지는 기기에서 못 봄 |
+
+## P2-1 탐험 수첩 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `lib/progress.ts`(순수 함수 · 4개 언어): 스탬프(미션 id → 명소 · 권역 · 한국어 이름), 명소 배지(한 명소 2개), 권역 배지 4개(그 권역 명소 배지 1개 이상), 크루 단계(그 권역 명소 배지 0 새싹 · 1 탐험가 · 2 이상 대장, 테왁이 동 · 구쟁이 서 · 숨비 남 · 숭숭이 북), 다음 이야기(스탬프 없는 첫 권역), 도감(낱말 4 · 바다 친구), 저장 · 읽기 try/catch(깨진 칸만 버림). `hooks/useProgress.ts` 가 기기 저장소를 한 곳에서 읽고 쓰며 여러 화면에 알림. 서버 저장은 하지 않음(로그인 뒤 옮기기는 다음 단계) | ✅ vitest 202개 통과 (새 `progress.test.ts` 13개). lint · tsc · build 통과 | ✅ 이 브랜치 웹(3001, API 8001) 375px: 빈 수첩 "아직 스탬프가 없어요…" · "테왁이가 동쪽 바다에서 기다려!" → 월정리해변 미션 '완료' 2번 → '스탬프 쾅!' · `kkoma-progress` 저장 → 수첩에 🏅 · 동쪽 해안 권역 배지 · 테왁이 탐험가 · 다음 "구쟁이가 서쪽 바다에서 기다려!" |
+| 미션 '완료' 단추(`SpotMissions`), 낱말 카드 🔊 → 도감 낱말, 금어기 퀴즈 답하기 → 도감 바다 친구(맞든 틀리든). 머리말 '탐험 수첩' 단추(휴대폰은 그림 + 모서리 숫자, 넓은 화면은 이름까지) → 창(Esc · 닫기, 처음부터 → 한 번 더 묻기) | - | ✅ 불턱 🔊 → 낱말 1/4, 퀴즈 답 → '구쟁기(소라)' 1/11. '수첩 처음부터' → 묻는 글 → '네' → 빈 수첩. 동쪽 명소 둘을 저장해 두고 영어로: 테왁이 Captain · "New line coming soon", "Sumbi is waiting by the south sea!". `/closed-seasons` 를 브라우저에서 막음 → "목록을 불러오지 못했어요" + 만난 친구 이름만. 800px 머리말 한 줄 |
+| 크루 한마디 | - | ⏳ 크루마다 녹음한 인사가 하나뿐이라 탐험가에서 그 인사(🔊)만 열리고, 대장은 단계 이름 + "새 한마디는 준비 중이에요". 새 제주어 말은 지어내지 않음 — 녹음 · 검수한 말이 더 생기면 단계마다 하나씩 열기 |
+| 남은 것 | - | ⏳ 375px 영어 화면은 브랜드 이름이 길어 수첩 · 나이 단추가 이름 아래 줄로 내려감(겹치거나 잘리지는 않음). 일본어 · 중국어는 글이 있는지만 테스트. 낱말 카드는 '여는' 동작이 없어 🔊 를 눌렀을 때만 '봄'으로 셈. 저장소가 막힌 브라우저는 단위 테스트로만 확인 |
+
+## P2-1 탐험 수첩 — 앱 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `logic/progress_logic.dart`(웹 `lib/progress.ts` 와 같은 규칙 · 같은 JSON 모양 · 4개 언어 글) → `controllers/progress_controller.dart`(`ProgressStore` — 기기는 이미 있는 `shared_preferences` 의 `kkoma-progress`, 테스트는 메모리; 읽기 · 쓰기 try/catch) → `ExplorerData.progress`. 새 패키지 없음 | ✅ flutter test 131개 통과 (새 `progress_test.dart` 12개: 저장 모양 · 깨진 칸 버리기 · 한 번만, 명소 · 권역 배지, 새싹 → 탐험가 → 대장, 한마디 수, 다음 권역, 4개 언어 같은 칸 · 예고 글, 컨트롤러 저장 · 처음부터, 화면: 빈 수첩 · 우도 미션 2개 완료 → 🏅 · 🏆 동쪽 해안 · 🧭 탐험가 · 구쟁이 예고, 처음부터 → 묻기 → 빈 수첩, 서버 꺼짐 → 만난 친구만). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=8001)를 375×812 에서: 홈 탭 '탐험 수첩' 카드(여섯째 아래 탭 없이) → 해안 지도 월정리해변 미션 '완료' 2번 → '스탬프 쾅!', `flutter.kkoma-progress` 저장 → 수첩에 🏅 · 동쪽 권역 배지 · 테왁이 탐험가 "혼저 옵서예!" · "구쟁이가 서쪽 바다에서 기다려!". 바다 낱말 탭 불턱 🔊 → 낱말, 금어기 퀴즈 답 → 구쟁기(소라). 새로고침 뒤에도 그대로 |
+| 크루 한마디 · 남은 것 | - | ⏳ 웹과 같음: 녹음한 인사가 하나뿐이라 대장은 단계 이름 + "새 한마디는 준비 중이에요". 5001 은 다른 작업 트리 서버가 쓰고 있어 이 빌드는 5002 로 띄움. 영어 · 일본어 · 중국어 화면과 처음부터 · 서버 꺼짐은 화면 시험으로만 확인. 실기기 · 에뮬레이터는 안 봄 |
+
+## P2-3 관찰 사진 기록 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| `lib/photo-log.ts`(순수 함수 · 4개 언어): 긴 변 1024px 크기 계산, 스탬프에 사진 붙이기(스탬프가 없으면 함께 찍힘) · 떼기 · 모두 떼기(스탬프는 남음), 최근 순 사진 목록, 수첩 표시와 기기 사진 맞추기. `lib/progress.ts` 의 `Stamp` 에 `photo`(붙인 시각)만 더함 — 사진 자체는 수첩(localStorage)에 넣지 않음. `lib/photo-store.ts`: IndexedDB(`kkoma-photos`) 저장 · 읽기 · 지우기, 캔버스로 1024px JPEG 로 다시 그림(위치 같은 메타데이터도 떨어짐). `hooks/usePhotos.ts`: 모두 try/catch, 실패는 결과로만 | ✅ vitest 220개 통과 (새 `photo-log.test.ts` 18개). lint · tsc · build 통과 | ✅ 이 브랜치 웹(3001, API 8011 — 8001 은 다른 작업 트리 서버가 쓰는 중) 고학년: 월정리해변 사진 미션에 "얼굴이 나오지 않게 찍어요" · "사진은 이 기기에만 저장돼요 (서버로 보내지 않아요)" + '사진 찍기 / 고르기'(`accept="image/*" capture="environment"`). 3000×2000 PNG(772KB)를 파일 입력으로 넣음 → IndexedDB 에 1024×683 JPEG 13KB, 스탬프에 사진 표시 · 미리보기 · '다시 찍기'. 그동안 네트워크는 GET 과 기기 안 `blob:` 뿐(올리는 요청 없음) |
+| 미션 안 `PhotoMission` · 수첩 안 `PhotoAlbum`(`components/explorer/PhotoLog.tsx`): 한 장 지우기 · 모두 지우기(한 번 더 묻기), 없음 · 저장 중 · 저장 실패 · 그림 아님 · 불러오기 실패 · 기기에서 사라짐. '수첩 처음부터' 는 사진도 함께 지움(묻는 글에 '관찰 사진' 더함) | - | ✅ 수첩 '관찰 사진 1장' → 지우기 → 묻는 글 → '네' → IndexedDB 비고 스탬프는 남음 · "아직 사진이 없어요…". 두 명소에서 2장(가로 · 세로) → '사진 모두 지우기' → "사진 2장을 모두 지울까요?…" → '네' → 0장, 스탬프 7개 그대로. 글 파일 → "사진 파일만 고를 수 있어요." IndexedDB 를 막음 → "사진을 저장하지 못했어요…" · 화면 그대로 · 수첩에 표시 안 남음, 막힌 채 수첩 → "사진을 불러오지 못했어요." 사진 없이 표시만 남긴 수첩 → 열 때 표시가 떨어짐. 영어 화면 안내 확인 |
+| 개인정보 | - | ✅ 사진은 서버로 보내지 않으므로(올리는 코드 · 주소 없음) 개인정보 동의 항목 · `privacy` 문구는 바꾸지 않음 |
+| 남은 것 | - | ⏳ 진짜 휴대폰 카메라(capture)로는 못 찍어 봄 — 데스크톱 브라우저에서 파일 입력에 만든 그림을 넣어 확인. 사생활 보호 창 같은 실제 막힌 브라우저 대신 IndexedDB 를 스크립트로 막아 확인. 일본어 · 중국어 화면은 글이 있는지만 테스트 |
+
+## 고도화 브랜치 모두 합치기 · 모바일 점검 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| P3(+my-jeju 관리자) · README · P2-2(+P1-3) · P2-3(+P2-1) 를 `claude/p1-2-place-cards-105180` 에 합침. 충돌(서버 라우터 · repo · 가짜 DB · 웹/앱 머리말 · api.ts) 정리, 마이그레이션 `010_coast_spots_info` · `011_missions` 로 번호 바꿈 | ✅ pytest 143 · vitest 269 · lint · tsc · build · flutter test 143, analyze 새 문제 없음 | ✅ 로컬 Docker DB 에 007~011 · seed 적용, 서버(8001) `/coast-spots` · `/missions` · `/sea-conditions` · `/kid-trip/plan` 200 |
+| 모바일: 작은 단추 14곳 48px(플래너 지도 링크 · 신호등 링크 · 나이대 · 정답 보기 · 명소 번호 칩 · 긴급 전화 · 듣기 단추 · 허니팁 · 동의 철회 등), 꼭 읽을 글(긴급 전화 설명 · 미션 힌트 · 정보 카드) 16px, 앱 머리말 넘침 고침 | ✅ 위와 같음(앱 화면 시험이 넘침을 잡았고 고친 뒤 통과) | ✅ 웹 375px: 가로 넘침 0, 44px 미만 단추 0, 보호자 창 · 미션 · 사진 기록 · 정보 카드가 한 화면에, 서버 끄면 '정보 없음' · 오류 글. ✅ 앱(Flutter 웹 빌드) 375px 머리말 한 줄. ⏳ 실기기 · 다른 언어 전체 · 출처 글(13~15px)은 그대로 |
 
 ## 트윈쉽스 R1 · 강사 샘플(`/topics/coast`) 대비 보완 일괄 반영 (2026-12-07)
 
 | 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
-| 권역별 대표 포구 4곳 추가 (`C023 김녕항` 동 · `C024 위미항` 남 · `C025 도두항` 북 · `C026 사계항` 서, 직접 그린 SVG 4장, R1 3절 주의·공식링크 14곳, 근처 어린이 장소 4곳, `app/assets` 동기화) | ✅ `pytest` 88건 · `vitest` 192건 · `flutter test` 95건 통과 | ✅ 로컬 Docker DB `seed_coast_spots.sql` 26건 적재, 4개 권역 모두 `포구 · 항` 1곳 이상 확인 / ⏳ 배포 Supabase 에 `seed_coast_spots.sql` 재적재 전 |
-| 첫 화면 `CoastExplorer` DB(`/coast-spots`) 완전 연동(`mergeCoastSpots`: 관리자 숨김 · 수정 · 신규 추가 즉시 반영) + 종류 필터(`전체 · 해변 · 포구 · 항 · 명소 · 섬`) + `자동으로 한 바퀴` + `아이와 지킬 것(kid_tip)` + `지도에서 위치 보기` + 제목 다듬기 + 푸터 `/explore`·`/admin` 링크 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 192건(새 3건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3000) + 로컬 서버(:8000) 브라우저 확인: 1280px · 375px(가로 넘침 0), `포구 · 항` 필터로 동 `김녕항`·북 `도두항`·남 `위미항`·서 `모슬포항·사계항` 확인, SVG 그림·`아이와 지킬 것`·구글 지도 링크·R1 주의/공식 링크 표시, `자동으로 한 바퀴` 재생/멈춤, 푸터 `/explore`·`/admin` 링크, 콘솔/네트워크 오류 0 / ⏳ 배포 웹 · 배포 DB 반영 전 |
+| 권역별 대표 포구 4곳 추가 (`C023 김녕항` 동 · `C024 위미항` 남 · `C025 도두항` 북 · `C026 사계항` 서, 직접 그린 SVG 4장, R1 3절 주의·공식링크 14곳, 근처 어린이 장소 4곳, `app/assets` 동기화) | ✅ PR #2·#3 병합 후 전체 테스트 통과 | ✅ 로컬 Docker DB `seed_coast_spots.sql` 26건 적재, 4개 권역 모두 `포구 · 항` 1곳 이상 확인 / ⏳ 배포 Supabase 에 `seed_coast_spots.sql` 재적재 전 |
+| 첫 화면 `CoastExplorer` DB(`/coast-spots`) 완전 연동(`mergeCoastSpots`: 관리자 숨김 · 수정 · 신규 추가 즉시 반영) + 종류 필터(`전체 · 해변 · 포구 · 항 · 명소 · 섬`) + `자동으로 한 바퀴` + `아이와 지킬 것(kid_tip)` + `지도에서 위치 보기` + 제목 다듬기 + 푸터 `/explore`·`/admin` 링크 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` · `flutter test` 통과 | ✅ 로컬 프로덕션(:3000) + 로컬 서버(:8000) 브라우저 확인: 1280px · 375px(가로 넘침 0), `포구 · 항` 필터로 동 `김녕항`·북 `도두항`·남 `위미항`·서 `모슬포항·사계항` 확인, SVG 그림·`아이와 지킬 것`·구글 지도 링크·R1 주의/공식 링크 표시, `자동으로 한 바퀴` 재생/멈춤, 푸터 `/explore`·`/admin` 링크, 콘솔/네트워크 오류 0 / ⏳ 배포 웹 · 배포 DB 반영 전 |

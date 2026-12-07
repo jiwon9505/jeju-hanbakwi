@@ -32,7 +32,7 @@ class CoastSpot {
   final String? imageLicense;
   final String? imageSourceUrl;
   final String? officialUrl;
-  // 명소 정보 카드 칸(서버 마이그레이션 008). 옛 서버는 칸이 없어 기본값('검증 필요' · 빈 목록)이 됩니다.
+  // 명소 정보 카드 칸(서버 마이그레이션 010). 옛 서버는 칸이 없어 기본값('검증 필요' · 빈 목록)이 됩니다.
   final String? address; // 공공 자료(TourAPI)에서 가져온 주소만
   final int? stayMinutes; // 추천 머무는 시간(분) — 사실이 아닌 어림값
   final List<String> explorePoints; // 소개 글에서 뽑은 탐험 포인트(한국어뿐)
@@ -210,5 +210,31 @@ class SeaConditions {
         links: [
           for (final l in (j['official_links'] as List? ?? const []).cast<Map<String, dynamic>>()) (key: l['key'] as String, url: l['url'] as String),
         ],
+      );
+}
+
+/// 명소별 · 나이대별 탐험 미션 하나 (GET /missions). 글(prompt · hint · answer)은 한국어로만 옵니다.
+/// type: observe(관찰) · find(찾기) · quiz(퀴즈) · photo(사진). nearWater: 물가에 가야 하는 미션
+class Mission {
+  const Mission({required this.id, required this.spotId, required this.age, required this.type, required this.prompt, this.hint, this.answer, this.nearWater = false});
+
+  final String id;
+  final String spotId;
+  final String age;
+  final String type;
+  final String prompt;
+  final String? hint;
+  final String? answer;
+  final bool nearWater;
+
+  factory Mission.fromJson(Map<String, dynamic> j) => Mission(
+        id: j['id'] as String,
+        spotId: j['spot_id'] as String,
+        age: j['age'] as String,
+        type: j['type'] as String,
+        prompt: j['prompt'] as String,
+        hint: j['hint'] as String?,
+        answer: j['answer'] as String?,
+        nearWater: j['near_water'] as bool? ?? false,
       );
 }

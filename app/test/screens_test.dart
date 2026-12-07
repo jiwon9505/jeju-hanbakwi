@@ -2,11 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/controllers/age_controller.dart';
 import 'package:jeju_hanbakwi/logic/explorer_logic.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
 import 'package:jeju_hanbakwi/speech.dart';
 import 'package:jeju_hanbakwi/widgets/badang_planner.dart';
+import 'package:jeju_hanbakwi/widgets/guardian_sheet.dart';
 
 import 'support.dart';
 
@@ -22,7 +24,8 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final speaker = SilentSpeaker();
-    await tester.pumpWidget(JejuApp(api: fakeApi(down: down), content: content, speaker: speaker, skipIntro: skipIntro));
+    // 나이대는 이미 고른 것으로(처음 한 번 뜨는 창은 mission_test.dart 에서 따로 봐요)
+    await tester.pumpWidget(JejuApp(api: fakeApi(down: down), content: content, speaker: speaker, skipIntro: skipIntro, ageStore: MemoryAgeStore('lower')));
     await tester.pumpAndSettle();
     return speaker;
   }
@@ -268,7 +271,7 @@ void main() {
 
   testWidgets('보호자 단추: 네 권역 신호등 · 안전수칙 · 긴급 전화 · 공식 링크, 서버가 꺼지면 넷 다 정보 없음', (tester) async {
     await open(tester);
-    await tester.tap(find.text('보호자'));
+    await tester.tap(find.byType(GuardianButton)); // 휴대폰 폭에서는 그림만 보이는 단추
     await tester.pumpAndSettle();
     expect(find.text('보호자 한눈 보기'), findsOneWidget);
     expect(find.text('주의'), findsOneWidget); // 동쪽(가짜 서버)
@@ -283,7 +286,7 @@ void main() {
 
   testWidgets('보호자 창: 서버가 꺼지면 네 권역 모두 정보 없음', (tester) async {
     await open(tester, down: true);
-    await tester.tap(find.text('보호자'));
+    await tester.tap(find.byType(GuardianButton)); // 휴대폰 폭에서는 그림만 보이는 단추
     await tester.pumpAndSettle();
     expect(find.text('정보 없음 — 공식 안내 확인'), findsNWidgets(4));
   });
@@ -328,10 +331,21 @@ void main() {
       // 내가 한 말 · 바당이의 답(글에 운항 질문 → 공식 링크 안내가 일정보다 먼저)
       expect(find.text('협재에서 모래놀이'), findsOneWidget);
       expect(find.textContaining(p.note('ask_official')), findsOneWidget);
+      // 오전 → 점심(허니팁 식당) → 이동 어림 + 길찾기 → 오후 → 비 오는 날 코스(P2-2)
+      await sheetScrollTo(tester, find.textContaining('애월연어 · 초밥'));
+      expect(find.textContaining('애월연어 · 초밥 · ${p['lunchTown']}'), findsOneWidget);
+      expect(find.text('🍽️ ${p['lunchTitle']}'), findsOneWidget);
+      await sheetScrollTo(tester, find.text('→ 🚗 약 20분 (어림)'));
+      expect(find.text(p['directions']), findsOneWidget);
+      await sheetScrollTo(tester, find.textContaining('오설록 티뮤지엄'));
+      expect(find.textContaining('오설록 티뮤지엄 · 약 20분 (어림)'), findsOneWidget);
+      expect(find.text(p['rainyTitle']), findsNWidgets(2));
       await sheetScrollTo(tester, find.textContaining('아쿠아플라넷 제주'));
       expect(find.textContaining('1.8km · ${p['indoor']}'), findsOneWidget);
       expect(find.text('🧒 ${p['nearby']}'), findsOneWidget); // nearby 없는 둘째 날은 제목도 없어요
       await sheetScrollTo(tester, find.textContaining(p['empty']));
+      await sheetScrollTo(tester, find.text(p['rainyNone'])); // 둘째 날: 가까운 실내 없음
+      await sheetScrollTo(tester, find.textContaining(p.note('rest')));
       await sheetScrollTo(tester, find.textContaining(p['safeHealth']));
       await sheetScrollTo(tester, find.text(p['linkTide']));
       for (final k in ['linkFerry', 'linkSea', 'linkVisit', 'linkTide']) {

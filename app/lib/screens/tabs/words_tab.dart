@@ -26,6 +26,7 @@ class _WordsTabState extends State<WordsTab> {
 
   Future<void> _say(String word) async {
     final scope = AppScope.of(context);
+    scope.data.progress.seeWord(word); // 🔊 로 들어 본 낱말은 탐험 수첩 도감에 채워져요
     setState(() {
       _pump = (word: word, n: (_pump?.n ?? 0) + 1);
       _speaking = word;

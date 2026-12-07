@@ -49,7 +49,7 @@ class CoastSpot(BaseModel):
     # 트윈쉽스 참고자료 3절의 '주의' · '공식 링크'. 같은 곳이 자료에 있을 때만 있고, 없으면 None (지어내지 않기)
     caution: str | None = None
     official_url: str | None = None
-    # 명소 정보 카드(마이그레이션 008). 확인하지 못한 값은 None — 화면이 '검증 필요'와 공식 링크를 보여 줍니다
+    # 명소 정보 카드(마이그레이션 010). 확인하지 못한 값은 None — 화면이 '검증 필요'와 공식 링크를 보여 줍니다
     address: str | None = None            # 공공 자료(TourAPI)에서 가져온 주소만
     stay_minutes: int | None = None       # 추천 머무는 시간(분). 사실이 아닌 종류별 어림값
     explore_points: list[str] = []        # overview 글에서 뽑은 탐험 포인트
@@ -115,6 +115,24 @@ class SeaConditions(BaseModel):
     official_links: list[OfficialLink]
 
 
+class Mission(BaseModel):
+    """명소별 · 나이대별 탐험 미션 한 개 (011_missions.sql)"""
+
+    id: str
+    spot_id: str
+    age: Literal["preschool", "lower", "upper"]
+    type: Literal["observe", "find", "quiz", "photo"]
+    prompt: str
+    hint: str | None
+    answer: str | None                    # 관찰 · 사진 미션은 null
+    near_water: bool                      # 물가에 가야 함 → 신호등 빨강 · 정보 없음이면 화면이 숨김
+
+
+class MissionList(BaseModel):
+    items: list[Mission]
+    total: int
+
+
 class ClosedSeason(BaseModel):
     """금어기 한 줄 (수산자원관리법 시행령 별표 1)"""
 
@@ -154,6 +172,7 @@ class KidTripRequest(BaseModel):
     # 나이대: baby(0~3) · preschool(4~6) · elementary(7~12) · teen(13~18). kid · grandparents · friends 는 예전 화면용
     companions: Literal["baby", "preschool", "elementary", "teen", "kid", "grandparents", "friends"] | None = None
     start_date: date | None = None
+    rainy: bool = False                   # 비 오는 날 코스도 함께 받기 (오늘 바다 신호등이 빨강이면 묻지 않아도 줌)
 
 
 class ChatTurn(BaseModel):
@@ -185,6 +204,15 @@ class BadangChatReply(BaseModel):
     spots: list[ChatSpot]                 # 질문 · 답에 나온 해안 명소(DB 에 있는 것만)
 
 
+class KidTripTravel(BaseModel):
+    """앞 곳에서 이 곳까지 이동 어림. 곧은 거리 × 도로 계수 1.4, 평균 시속 35km. 늘 approx(어림)"""
+
+    km: float                             # 곧은 거리
+    road_km: float                        # 도로 거리 어림
+    minutes: int                          # 5분 단위
+    approx: Literal[True] = True
+
+
 class KidTripItem(BaseModel):
     slot: Literal["morning", "afternoon"]
     spot_id: str
@@ -192,6 +220,28 @@ class KidTripItem(BaseModel):
     kind: str
     region: str
     kid_tip: str = ""
+    travel: KidTripTravel | None = None   # 그날 첫 곳이거나 좌표가 없으면 null
+
+
+class KidTripLunch(BaseModel):
+    """오전 · 오후 사이 점심 — 허니팁 식당(서버 사본 kid_food.py). match: town(같은 동네) · region(같은 권역)"""
+
+    name: str
+    dish: str
+    query: str                            # 지도 검색어
+    area: str
+    match: Literal["town", "region"]
+
+
+class KidTripIndoor(BaseModel):
+    """비 · 위험한 날 대신 갈 실내 관광지(/spots 의 id, indoor=true)"""
+
+    spot_id: int
+    title: str
+    category: str = ""
+    km: float
+    minutes: int
+    approx: Literal[True] = True
 
 
 class KidTripNearby(BaseModel):
@@ -209,12 +259,15 @@ class KidTripDay(BaseModel):
     date: str | None = None
     region: str
     items: list[KidTripItem]
+    lunch: list[KidTripLunch] = []
     nearby: list[KidTripNearby] = []
+    sea_level: Literal["green", "yellow", "red", "unknown"] | None = None   # 오늘인 날만
+    rainy_course: list[KidTripIndoor] | None = None                          # 비 · 빨강일 때만(빈 목록 = 가까운 실내 없음)
 
 
 class KidTripPlan(BaseModel):
     days: list[KidTripDay]
-    notes: list[str]                      # easy_walk · boat · cold_sea · missing · ask_official · safety_first · look_only (화면이 그 언어로 바꿔 보여 줌)
+    notes: list[str]                      # easy_walk · boat · cold_sea · missing · rest · sea_red · sea_unknown · no_indoor · ask_official · safety_first · look_only (화면이 그 언어로 바꿔 보여 줌)
     mentioned: list[str]                  # 글에서 알아들은 명소 이름
 
 

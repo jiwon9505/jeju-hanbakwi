@@ -155,7 +155,7 @@ def test_coast_spot_reference_caution_and_link(client):
 
 
 def test_coast_spot_info_card_fields(client):
-    # 정보 카드 칸(008)과 updated_at 이 내려갑니다. 확인한 곳만 출처 · 확인한 날이 있고, 나머지는 '검증 필요' + 빈 값.
+    # 정보 카드 칸(010)과 updated_at 이 내려갑니다. 확인한 곳만 출처 · 확인한 날이 있고, 나머지는 '검증 필요' + 빈 값.
     checked = client.get("/coast-spots/C010").json()
     assert checked["info_status"] == "확인됨"
     assert checked["address"] and checked["info_source"] and checked["info_checked_at"] == "2026-12-07"

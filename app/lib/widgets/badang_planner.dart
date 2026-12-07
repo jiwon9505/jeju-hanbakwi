@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_scope.dart';
 import '../controllers/kid_trip_controller.dart';
 import '../logic/kid_trip_logic.dart';
+import '../logic/mission_logic.dart';
 import '../models/explorer_content.dart';
 import '../models/kid_trip.dart';
 import '../models/lang.dart';
@@ -82,8 +83,12 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
   // 고른 값은 대화창을 닫으면 사라져요(일정 답은 컨트롤러에 남아요)
   final _message = TextEditingController();
   int _days = 2;
-  String? _companions;
+  // 직접 고르기 전에는 고른 나이대를 그대로 써요(유아 → 유치원생, 초등 저 · 고학년 → 초등학생)
+  String? _picked;
+  bool _pickedByHand = false;
+  String? get _companions => _pickedByHand ? _picked : ageToCompanion(AppScope.of(context).data.age.age);
   String _date = '';
+  bool _rainy = false; // 비 오는 날 코스도 받기
 
   @override
   void dispose() {
@@ -204,7 +209,10 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final c in tripCompanions)
-              _Chip(label: p.companion(c), on: _companions == c, onTap: () => setState(() => _companions = _companions == c ? null : c)),
+              _Chip(label: p.companion(c), on: _companions == c, onTap: () => setState(() {
+                    _picked = _companions == c ? null : c;
+                    _pickedByHand = true;
+                  })),
           ]),
           const SizedBox(height: 12),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 6, children: [
@@ -212,6 +220,8 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
             _Chip(label: _date.isEmpty ? '📅' : (tripDate(_date, widget.lang) ?? _date), on: false, onTap: _pickDate),
             if (_date.isNotEmpty) IconButton(tooltip: p['close'], onPressed: () => setState(() => _date = ''), icon: const Icon(Icons.close, size: 18)),
           ]),
+          const SizedBox(height: 12),
+          _Chip(label: p['rainy'], on: _rainy, onTap: () => setState(() => _rainy = !_rainy)),
           if (trip.status == TripStatus.error) ...[
             const SizedBox(height: 10),
             Semantics(
@@ -228,7 +238,7 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
           KidButton(
             label: trip.status == TripStatus.error ? p['retry'] : p['go'],
             icon: Icons.auto_awesome,
-            onPressed: () => trip.submit(buildTripRequest(message: _message.text, days: _days, companions: _companions, date: _date)),
+            onPressed: () => trip.submit(buildTripRequest(message: _message.text, days: _days, companions: _companions, date: _date, rainy: _rainy)),
           ),
         ],
       ),
@@ -241,6 +251,7 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
       withN(p['dayN'], asked?.days ?? 2),
       if (asked?.companions != null) p.companion(asked!.companions!),
       ?tripDate(asked?.startDate, lang),
+      if (asked?.rainy ?? false) '☔',
     ].join(' · ');
     return Align(
       alignment: Alignment.centerRight,
@@ -314,6 +325,8 @@ class PlanReply extends StatelessWidget {
     );
   }
 
+  Widget _spotRow(BuildContext context, ExplorerContent c, PlanText p, KidTripItem it) => _spotRowImpl(context, c, p, it, lang);
+
   Widget _day(BuildContext context, ExplorerContent c, PlanText p, KidTripDay d) {
     final region = Region.values.where((r) => r.name == d.region).firstOrNull;
     final date = tripDate(d.date, lang);
@@ -332,43 +345,12 @@ class PlanReply extends StatelessWidget {
           const SizedBox(height: 6),
           if (d.items.isEmpty) Text(p['empty'], style: const TextStyle(fontSize: 14)),
           for (final (i, it) in d.items.indexed) ...[
-            // 점심은 오전과 오후 사이에
-            if (i == 1)
-              Container(
-                margin: const EdgeInsets.only(bottom: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: KidColors.ink.withValues(alpha: 0.5), width: 1.5),
-                ),
-                child: Text('🍽️ ${p['lunch']}', style: const TextStyle(fontSize: 14)),
-              ),
-            Container(
-              margin: const EdgeInsets.only(bottom: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: KidColors.ink, width: 2),
-              ),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                KidPill(it.slot == 'morning' ? p['morning'] : p['afternoon'], dark: true, fontSize: 12),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
-                      Text('📍 ${spotName(c, it.name, it.region, lang)}', style: KidType.of(context).display.copyWith(fontSize: 16)),
-                      Text(c.kindText[it.kind]?.of(lang) ?? '', style: TextStyle(fontSize: 12, color: KidColors.ink.withValues(alpha: 0.7))),
-                    ]),
-                    // 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만
-                    if (lang == Lang.ko && it.kidTip.isNotEmpty)
-                      Text('🛟 ${it.kidTip}', style: TextStyle(fontSize: 13, height: 1.35, color: KidColors.ink.withValues(alpha: 0.8))),
-                  ]),
-                ),
-              ]),
-            ),
+            if (i > 0) _TravelLine(from: d.items[i - 1], to: it, p: p),
+            _spotRow(context, c, p, it),
+            // 점심은 오전 곳 바로 뒤(하루 1곳이면 그 뒤)
+            if (i == 0) _LunchBlock(day: d, lang: lang),
           ],
+          if (d.rainyCourse != null) _RainyCourse(course: d.rainyCourse!, p: p),
           // 그날 해안 명소 가까이 어린이와 들르기 좋은 곳 — 서버가 DB 관광지에서만 골라 줘요. 누르면 구글 지도
           if (d.nearby.isNotEmpty) ...[
             Text('🧒 ${p['nearby']}', style: KidType.of(context).display.copyWith(fontSize: 13)),
@@ -382,6 +364,132 @@ class PlanReply extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 오전 · 오후 한 곳
+Widget _spotRowImpl(BuildContext context, ExplorerContent c, PlanText p, KidTripItem it, Lang lang) => Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: KidColors.ink, width: 2),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        KidPill(it.slot == 'morning' ? p['morning'] : p['afternoon'], dark: true, fontSize: 12),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
+              Text('📍 ${spotName(c, it.name, it.region, lang)}', style: KidType.of(context).display.copyWith(fontSize: 16)),
+              Text(c.kindText[it.kind]?.of(lang) ?? '', style: TextStyle(fontSize: 12, color: KidColors.ink.withValues(alpha: 0.7))),
+            ]),
+            // 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만
+            if (lang == Lang.ko && it.kidTip.isNotEmpty)
+              Text('🛟 ${it.kidTip}', style: TextStyle(fontSize: 13, height: 1.35, color: KidColors.ink.withValues(alpha: 0.8))),
+          ]),
+        ),
+      ]),
+    );
+
+/// 두 곳 사이 '→ 약 25분 (어림)' + 길찾기는 지도 앱에서. 이동 어림이 없으면(예전 서버 · 좌표 없음) 그리지 않아요
+class _TravelLine extends StatelessWidget {
+  const _TravelLine({required this.from, required this.to, required this.p});
+  final KidTripItem from;
+  final KidTripItem to;
+  final PlanText p;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = travelText(to.travel, p['travel']);
+    if (label == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, bottom: 6),
+      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+        Text('→ 🚗 $label', style: const TextStyle(fontSize: 13)),
+        Semantics(
+          link: true,
+          child: InkWell(
+            onTap: () => launchUrl(Uri.parse(directionsUrl(from.name, to.name)), mode: LaunchMode.externalApplication),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.near_me, size: 13),
+                const SizedBox(width: 3),
+                Text(p['directions'], style: const TextStyle(fontSize: 13, decoration: TextDecoration.underline)),
+              ]),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+/// 점심 — 서버가 고른 허니팁 식당(같은 동네 · 같은 쪽 바다). 없으면(예전 서버 · 식당 없는 권역) 허니팁 안내 한 줄만
+class _LunchBlock extends StatelessWidget {
+  const _LunchBlock({required this.day, required this.lang});
+  final KidTripDay day;
+  final Lang lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context).content;
+    final p = c.planText(lang);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: KidColors.ink.withValues(alpha: 0.5), width: 1.5),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (day.lunch.isNotEmpty) ...[
+          Text('🍽️ ${p['lunchTitle']}', style: KidType.of(context).display.copyWith(fontSize: 14)),
+          const SizedBox(height: 4),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final f in day.lunch)
+              _LinkPill(
+                label: '${f.name} · ${lunchText(c, f, lang).dish} · ${f.match == 'town' ? p['lunchTown'] : p['lunchRegion']}',
+                href: googleMapUrl(f.query),
+              ),
+          ]),
+          const SizedBox(height: 4),
+        ],
+        Text('${day.lunch.isEmpty ? '🍽️ ' : ''}${p['lunch']}', style: TextStyle(fontSize: day.lunch.isEmpty ? 14 : 12)),
+      ]),
+    );
+  }
+}
+
+/// 비 오는 날 코스 — DB 의 실내 관광지만. 빈 목록이면 '가까운 실내가 자료에 없어요'
+class _RainyCourse extends StatelessWidget {
+  const _RainyCourse({required this.course, required this.p});
+  final List<KidTripIndoor> course;
+  final PlanText p;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        decoration: BoxDecoration(
+          color: KidColors.sky,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: KidColors.ink, width: 2),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(p['rainyTitle'], style: KidType.of(context).display.copyWith(fontSize: 14)),
+          const SizedBox(height: 4),
+          if (course.isEmpty)
+            Text(p['rainyNone'], style: const TextStyle(fontSize: 13))
+          else
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final r in course)
+                _LinkPill(label: [r.title, ?travelText(r.travel, p['travel'])].join(' · '), href: googleMapUrl('제주 ${r.title}')),
+            ]),
+        ]),
+      );
 }
 
 /// 바당이가 하는 말(왼쪽 말풍선)

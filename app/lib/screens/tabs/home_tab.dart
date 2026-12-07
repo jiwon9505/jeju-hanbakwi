@@ -8,6 +8,7 @@ import '../../models/lang.dart';
 import '../../speech.dart';
 import '../../theme.dart';
 import '../../widgets/kid_ui.dart';
+import '../../widgets/notebook.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key, required this.lang});
@@ -34,6 +35,9 @@ class HomeTab extends StatelessWidget {
             KidButton(label: t['btnWords'], color: Colors.white, onPressed: () => scope.shell.goTab(2)),
           ],
         ),
+        const SizedBox(height: 18),
+        // 탐험 수첩 입구 — 여섯째 아래 탭 대신 첫 화면 안에(스탬프 · 배지 · 도감 · 크루 성장)
+        NotebookCard(lang: lang),
         if (lang != Lang.ko && t['koOnlyNote'].isNotEmpty) ...[
           const SizedBox(height: 18),
           KidBox(

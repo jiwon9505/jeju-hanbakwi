@@ -30,7 +30,7 @@ export function HaenyeoImoListen({ label }: { label: string }) {
       onClick={say}
       aria-label={label}
       title={label}
-      className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink ${
+      className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink ${
         speaking ? "bg-kid-ink text-white" : "bg-kid-yellow text-kid-ink"
       }`}
     >

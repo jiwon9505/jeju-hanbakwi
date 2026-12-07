@@ -42,14 +42,14 @@ export function SpotInfoCard({ status, view, lang }: { status: LoadStatus; view:
           </ul>
         </div>
       )}
-      {view.alwaysOpen && <p className="text-[15px]">🕘 {t.alwaysOpen}</p>}
+      {view.alwaysOpen && <p className="text-base">🕘 {t.alwaysOpen}</p>}
       {view.facts.map((f) => (
-        <p key={f.key} className="text-[15px]">
+        <p key={f.key} className="text-base">
           <b>{factName[f.key]}</b> <span lang="ko">{f.value}</span>
         </p>
       ))}
       {verify && (
-        <p className="flex flex-wrap items-center gap-2 text-[15px]">
+        <p className="flex flex-wrap items-center gap-2 text-base">
           <span className="rounded-pill border-2 border-kid-ink bg-kid-yellow-light px-2.5 py-0.5">⚠️ {verify}</span>
           {view.officialUrl && (
             <a href={view.officialUrl} target="_blank" rel="noopener noreferrer" className="underline">

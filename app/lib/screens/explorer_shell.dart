@@ -11,6 +11,7 @@ import 'tabs/sea_life_tab.dart';
 import 'tabs/words_tab.dart';
 import '../logic/explorer_logic.dart';
 import '../logic/kid_food_logic.dart';
+import '../widgets/age_picker.dart';
 import '../widgets/badang_planner.dart';
 import '../widgets/guardian_sheet.dart';
 import '../widgets/kid_food_tip.dart';
@@ -26,7 +27,7 @@ class ExplorerShell extends StatelessWidget {
     final scope = AppScope.of(context);
     final shell = scope.shell;
     return ListenableBuilder(
-      listenable: shell,
+      listenable: Listenable.merge([shell, scope.data.age]),
       builder: (context, _) {
         final lang = shell.lang;
         final t = scope.content.ui(lang);
@@ -41,37 +42,52 @@ class ExplorerShell extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             titleSpacing: 16,
-            title: Row(
-              children: [
-                const _BrandStar(),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(t['brand'],
-                      overflow: TextOverflow.ellipsis, style: KidType.of(context).display.copyWith(fontSize: 22)),
-                ),
-              ],
+            // 오른쪽 단추(나이대 · 보호자 · 언어)가 길어지는 언어에서도 넘치지 않게, 자리가 모자라면 별 · 이름을 함께 작게
+            title: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const _BrandStar(),
+                  const SizedBox(width: 8),
+                  Text(t['brand'], style: KidType.of(context).display.copyWith(fontSize: 22)),
+                ],
+              ),
             ),
-            // 오른쪽 위: 보호자 한눈 보기(오늘 신호등 · 안전수칙 · 긴급 전화) + 언어
-            actions: [GuardianButton(lang: lang), LangMenu()],
+            // 오른쪽 위: 나이대 · 보호자 한눈 보기(오늘 신호등 · 안전수칙 · 긴급 전화) + 언어
+            // 휴대폰 폭(480 미만)에서는 보호자 단추를 그림만 — 세 단추가 한 줄에 들어가게
+            actions: [
+              AgeButton(lang: lang),
+              GuardianButton(lang: lang, compact: MediaQuery.sizeOf(context).width < 480),
+              LangMenu(),
+            ],
           ),
           // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 권역, 퀴즈 번호, 게임 판)를 유지합니다.
-          body: IndexedStack(
-            index: shell.tab,
+          body: Stack(
             children: [
-              // 보이지 않는 탭의 움직임(배 · 꽃게 같은 꾸밈)은 멈춰 둡니다(배터리 아끼기)
-              for (final (i, tab) in [
-                HomeTab(lang: lang),
-                CoastTab(lang: lang),
-                WordsTab(lang: lang),
-                SeaLifeTab(lang: lang),
-                MannersTab(lang: lang),
-              ].indexed)
-                TickerMode(enabled: i == shell.tab, child: tab),
+              IndexedStack(
+                index: shell.tab,
+                children: [
+                  // 보이지 않는 탭의 움직임(배 · 꽃게 같은 꾸밈)은 멈춰 둡니다(배터리 아끼기)
+                  for (final (i, tab) in [
+                    HomeTab(lang: lang),
+                    CoastTab(lang: lang),
+                    WordsTab(lang: lang),
+                    SeaLifeTab(lang: lang),
+                    MannersTab(lang: lang),
+                  ].indexed)
+                    TickerMode(enabled: i == shell.tab, child: tab),
+                ],
+              ),
+              // 나이대 고르기 창: 저장된 값이 없으면 시작 화면이 걷힌 뒤 한 번, 그 뒤로는 머리말 단추로
+              if (scope.data.age.asking) AgeSheet(lang: lang),
             ],
           ),
           // 오른쪽 아래: 바당이의 허니-팁!(허니팁 칸으로 데려가기) + 바당이 플래너(웹의 걸어 다니는 바당이)
           // 위아래로 쌓아요: 옆으로 나란히 두면 영어 · 일본어 문구가 휴대폰 폭을 넘어요
-          floatingActionButton: Column(
+          // 나이대 창이 떠 있는 동안에는 숨겨요(창의 단추를 가리지 않게)
+          floatingActionButton: scope.data.age.asking ? null : Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [

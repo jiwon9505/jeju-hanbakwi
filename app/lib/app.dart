@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'api/api_client.dart';
 import 'app_scope.dart';
+import 'controllers/age_controller.dart';
+import 'controllers/progress_controller.dart';
 import 'brand.dart';
 import 'models/explorer_content.dart';
 import 'models/lang.dart';
@@ -12,7 +14,7 @@ import 'theme.dart';
 
 /// 앱의 뿌리. api · 문구 · 음성을 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class JejuApp extends StatefulWidget {
-  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false});
+  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false, this.ageStore, this.progressStore});
 
   final ApiClient api;
   final ExplorerContent content;
@@ -21,13 +23,19 @@ class JejuApp extends StatefulWidget {
   /// 시작 화면을 건너뛸지(테스트에서 탭 화면을 바로 보려고)
   final bool skipIntro;
 
+  /// 나이대를 둘 곳(없으면 기기 저장소). 테스트에서 메모리 저장소를 넣습니다
+  final AgeStore? ageStore;
+
+  /// 탐험 수첩을 둘 곳(없으면 기기 저장소). 테스트에서 메모리 저장소를 넣습니다
+  final ProgressStore? progressStore;
+
   @override
   State<JejuApp> createState() => _JejuAppState();
 }
 
 class _JejuAppState extends State<JejuApp> {
   late final ShellController _shell = ShellController(introDone: widget.skipIntro);
-  late final ExplorerData _data = ExplorerData(widget.api)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
+  late final ExplorerData _data = ExplorerData(widget.api, ageStore: widget.ageStore, progressStore: widget.progressStore)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
 
   // 언어마다 글꼴이 달라 테마도 언어마다 하나씩. 탭을 바꿀 때마다 새로 만들지 않게 모아 둡니다.
   final Map<Lang, ThemeData> _themes = {};

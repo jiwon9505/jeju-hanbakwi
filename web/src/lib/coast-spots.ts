@@ -24,7 +24,7 @@ export interface CoastSpot {
   caution?: string | null;
   /** 참고자료의 '공식 링크'. 바뀌는 정보(운항 · 개방)는 여기서 확인하라고 보냅니다 */
   official_url?: string | null;
-  // 아래는 명소 정보 카드 칸(서버 마이그레이션 008). 옛 서버는 칸이 없을 수 있어 모두 선택입니다 — lib/spot-info.ts 가 다룹니다
+  // 아래는 명소 정보 카드 칸(서버 마이그레이션 010). 옛 서버는 칸이 없을 수 있어 모두 선택입니다 — lib/spot-info.ts 가 다룹니다
   /** 공공 자료(TourAPI)에서 가져온 주소. 확인 못 했으면 null */
   address?: string | null;
   /** 추천 머무는 시간(분) — 사실이 아닌 종류별 어림값 */

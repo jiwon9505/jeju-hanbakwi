@@ -31,7 +31,7 @@ const SHOTS: Record<StoryId, number[]> = {
 };
 
 const STORY_VOICE = { pitch: 1.0, rate: 0.9 };
-const BTN = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink";
+const BTN = "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink";
 
 interface Props {
   id: StoryId;

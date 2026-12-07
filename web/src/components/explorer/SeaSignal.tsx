@@ -49,7 +49,7 @@ export function SeaSignal({ lang, region, label, status, data }: { lang: Lang; r
       )}
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[14px]">
         {links.map((l) => (
-          <a key={l.key} href={l.url} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky px-3">
+          <a key={l.key} href={l.url} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky px-3">
             {linkLabel(l.key, lang)}
             <ExternalLink aria-hidden className="size-3.5" />
           </a>
