@@ -79,8 +79,9 @@ void main() {
 
   testWidgets('홈: 구쟁이 카드 글과 인사 소리가 같은 순서("나는 구쟁이야!" 먼저)', (tester) async {
     final speaker = await open(tester);
+    // 카드 글은 기호 '○△', 읽어 주는 소리는 '동그라미 세모'(기호는 음성이 못 읽어서)
     const line = '나는 구쟁이야! 동그라미 세모는, 바당!';
-    final card = find.text(keepWords('“$line”'));
+    final card = find.text(keepWords('“나는 구쟁이야! ○△는, 바당!”'));
     await scrollTo(tester, card);
     await tester.tap(card);
     await tester.pumpAndSettle();
