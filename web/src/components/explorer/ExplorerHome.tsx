@@ -3,8 +3,9 @@
 // 첫 화면 조립. 고른 언어를 여기서 들고 있다가 각 구역에 넘깁니다.
 // 처음에는 시작 화면(ExplorerIntro)이 위를 덮고, 걷히면 아래의 전체 화면을 씁니다.
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
+import { AgeButton, AgeDialog } from "./AgePicker";
 import { BadangPlanner } from "./BadangPlanner";
 import { BottomTabBar } from "./BottomTabBar";
 import { BeachCleanupGame } from "./BeachCleanupGame";
@@ -16,11 +17,13 @@ import { ExplorerIntro } from "./ExplorerIntro";
 import { GuardianButton } from "./GuardianSheet";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
+import { NotebookButton, NotebookDialog } from "./Notebook";
 import { SiteFooter } from "./SiteFooter";
 import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
+import { useAge } from "@/hooks/useAge";
 import { NavIcon } from "./NavIcon";
 import { htmlLang } from "@/lib/explorer";
 import { warmUpVoices } from "@/lib/speech";
@@ -42,6 +45,11 @@ export function ExplorerHome() {
   // 음성 목록을 미리 불러 둬서, 처음 누를 때부터 바당이 · 크루가 고른 목소리로 말하게 합니다.
   useEffect(() => warmUpVoices(), []);
   const music = useExplorerMusic();
+  const age = useAge(); // 나이대: 처음 한 번 묻고 기기에 저장, 머리말 단추로 바꾸기
+  const [notebook, setNotebook] = useState(false); // 탐험 수첩 창
+
+  // 창의 Esc · 초점 효과가 그릴 때마다 다시 돌지 않게 한 번만 만듭니다
+  const closeNotebook = useCallback(() => setNotebook(false), []);
 
   function startExploring() {
     music.playIfWanted(); // 누르는 순간이어야 브라우저가 소리를 허락합니다
@@ -64,9 +72,13 @@ export function ExplorerHome() {
               </svg>
               <span className="font-display text-2xl">{t.brand}</span>
             </a>
-            {/* 휴대폰: 언어 줄이 좁아 보호자 단추는 이름 줄 오른쪽 위에 */}
-            <GuardianButton lang={lang} className="flex sm:hidden" />
-            {/* 휴대폰(768 미만): 메뉴는 화면 아래 탭(BottomTabBar)으로, 여기엔 언어 · 보호자 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
+            {/* 휴대폰: 언어 줄이 좁아 탐험 수첩 · 나이대 · 보호자 단추는 이름 줄 오른쪽에 */}
+            <div className="flex items-center gap-2 sm:hidden">
+              <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
+              <AgeButton age={age.age} lang={lang} onClick={age.open} />
+              <GuardianButton lang={lang} className="flex" />
+            </div>
+            {/* 휴대폰(768 미만): 메뉴는 화면 아래 탭(BottomTabBar)으로, 여기엔 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <nav aria-label={t.navLabel} className="hidden md:flex md:w-auto md:gap-1.5">
                 <a href="#coast" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="map" />{t.navCoast}</a>
@@ -88,6 +100,10 @@ export function ExplorerHome() {
               >
                 {music.playing ? <Music size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
               </button>
+              <div className="hidden gap-3 sm:flex">
+                <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
+                <AgeButton age={age.age} lang={lang} onClick={age.open} />
+              </div>
               </div>
             </div>
           </div>
@@ -100,7 +116,7 @@ export function ExplorerHome() {
               {/* 참고자료(트윈쉽스 R1): 결과물 맨 위에서 '학습용 결과물(공식 안내 아님)'임을 작고 분명하게 밝혀요. 누르면 공식 링크로 */}
               <a
                 href="#official"
-                className="mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 text-sm text-kid-ink no-underline"
+                className="mb-4 inline-flex min-h-12 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 text-sm text-kid-ink no-underline"
                 title={t.learnBadgeNote}
               >
                 <Info size={16} aria-hidden="true" />
@@ -132,7 +148,7 @@ export function ExplorerHome() {
             </div>
           )}
 
-          <CoastExplorer lang={lang} t={t} />
+          <CoastExplorer lang={lang} t={t} age={age.age} onPickAge={age.open} />
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
           <BeachCleanupGame lang={lang} t={t} />
@@ -144,13 +160,16 @@ export function ExplorerHome() {
         {/* 끝까지 내리지 않아도 보이게: 화면 오른쪽 아래에 늘 떠 있는 '바당이의 허니-팁!' */}
         <HoneyTipFab t={t} />
         {/* 화면 아래를 걸어 다니는 바당이 — 누르면 일정 짜 주는 대화창(바당이 플래너) */}
-        <BadangPlanner lang={lang} />
+        <BadangPlanner lang={lang} age={age.age} />
 
         {/* 바닥: 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 한곳에 */}
         <SiteFooter lang={lang} t={t} />
         {/* 휴대폰: 앱처럼 아래 탭 다섯 개 */}
         <BottomTabBar lang={lang} t={t} />
       </div>
+      {/* 시작 화면이 걷힌 뒤에 한 번: 나이대 고르기(저장된 값이 있으면 뜨지 않아요) */}
+      {intro.phase === "done" && age.asking && <AgeDialog age={age.age} lang={lang} onChoose={age.choose} onClose={age.close} />}
+      {notebook && <NotebookDialog lang={lang} onClose={closeNotebook} />}
     </div>
   );
 }

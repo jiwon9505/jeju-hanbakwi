@@ -50,6 +50,12 @@ class ApiClient {
   Future<ClosedSeasonList> getClosedSeasons() async =>
       ClosedSeasonList.fromJson(await _get('/closed-seasons') as Map<String, dynamic>);
 
+  /// 고른 나이대의 탐험 미션 전체 (22곳 × 2~3개라 한 번에 받고, 명소별로는 화면에서 고릅니다)
+  Future<List<Mission>> getMissions(String age) async {
+    final json = await _get('/missions?age=$age') as Map<String, dynamic>;
+    return [for (final i in (json['items'] as List).cast<Map<String, dynamic>>()) Mission.fromJson(i)];
+  }
+
   /// 바당이 플래너: 해안 명소로 아이와 다닐 1~3일 일정 (POST /kid-trip/plan, 규칙 방식)
   Future<KidTripPlan> planKidTrip(KidTripRequest req) async =>
       KidTripPlan.fromJson(await _send('/kid-trip/plan', body: req.toJson()) as Map<String, dynamic>);

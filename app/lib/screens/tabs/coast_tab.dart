@@ -15,6 +15,7 @@ import '../../widgets/ai_spot_photo.dart';
 import '../../widgets/spot_photo.dart';
 import '../../widgets/sea_signal.dart';
 import '../../widgets/spot_info_card.dart';
+import '../../widgets/spot_missions.dart';
 
 class CoastTab extends StatefulWidget {
   const CoastTab({super.key, required this.lang});
@@ -117,7 +118,7 @@ class _CoastTabState extends State<CoastTab> {
                 ],
               ),
               const Divider(height: 28, thickness: 2, color: KidColors.ink),
-              _SpotDetail(spot: sel, number: selected + 1, lang: lang),
+              _SpotDetail(spot: sel, number: selected + 1, region: region.name, lang: lang),
             ],
           ),
         ),
@@ -152,10 +153,11 @@ class _CoastTabState extends State<CoastTab> {
 }
 
 class _SpotDetail extends StatelessWidget {
-  const _SpotDetail({required this.spot, required this.number, required this.lang});
+  const _SpotDetail({required this.spot, required this.number, required this.region, required this.lang});
 
   final CoastPlace spot;
   final int number;
+  final String region; // 바다 신호등을 찾을 권역(east · west · south · north)
   final Lang lang;
 
   @override
@@ -193,6 +195,9 @@ class _SpotDetail extends StatelessWidget {
             Text(spot.area.of(lang), style: TextStyle(fontSize: 15, color: KidColors.muted)),
           ],
         ),
+        const SizedBox(height: 10),
+        // 고른 나이대 미션을 카드 맨 위에(신호등이 빨강 · 정보 없음이면 물가 미션은 숨김)
+        SpotMissions(spotKo: spot.name.ko, region: region, lang: lang),
         const SizedBox(height: 10),
         ListenableBuilder(
           listenable: coast,

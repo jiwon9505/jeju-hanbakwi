@@ -160,7 +160,14 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
         button: true,
         selected: i == picked,
         child: GestureDetector(
-          onTap: done ? null : () => setState(() => _step = (view: widget.view, n: _currentN, picked: i)),
+          onTap: done
+              ? null
+              : () {
+                  setState(() => _step = (view: widget.view, n: _currentN, picked: i));
+                  // 답한 바다 친구는 탐험 수첩 도감에 채워져요(맞든 틀리든 — 만난 것이니까)
+                  final scope = AppScope.of(context);
+                  scope.data.progress.seeFriend(quiz.item.id, scope.content.closedSeasonName(quiz.item.name, quiz.item.localName, Lang.ko));
+                },
           child: Container(
             constraints: const BoxConstraints(minHeight: 50),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

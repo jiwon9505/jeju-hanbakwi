@@ -62,7 +62,7 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
             type="button"
             onClick={() => badangSay("hello", t.introHello, lang)}
             aria-label={t.introListen}
-            className="ml-2 inline-flex h-9 w-9 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
+            className="ml-2 inline-flex h-12 w-12 translate-y-1 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-yellow align-baseline shadow-pop"
           >
             <Volume2 size={18} strokeWidth={2.4} aria-hidden="true" />
           </button>

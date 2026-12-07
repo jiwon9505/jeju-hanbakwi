@@ -71,7 +71,7 @@ def make_coast(spot_id: str, name: str, kind: str, region: str, photo: bool = Fa
         "image_source_url": "https://example.com/a" if photo else None,
         "caution": "방파제 위 파도 주의" if spot_id == "C001" else None,
         "official_url": "https://www.visitjeju.net/" if spot_id == "C001" else None,
-        # 정보 카드(008): 포구 C010 만 출처 · 확인한 날이 있는 '확인됨', 나머지는 비워 둔 '검증 필요'
+        # 정보 카드(010): 포구 C010 만 출처 · 확인한 날이 있는 '확인됨', 나머지는 비워 둔 '검증 필요'
         "address": "제주특별자치도 서귀포시 대정읍" if spot_id == "C010" else None,
         "stay_minutes": {"beach": 90, "sight": 60, "port": 40, "island": 120}[kind],
         "explore_points": [f"{name} 풍경"],
@@ -149,12 +149,33 @@ USERS = [
 ]
 
 
+def make_mission(spot_id: str, age: str, n: int, type_: str, near_water: bool) -> dict:
+    """필드는 schemas.Mission 과 같습니다(+ DB 의 sort_order)."""
+    return {
+        "id": f"{spot_id}-{age}-{n}", "spot_id": spot_id, "age": age, "type": type_,
+        "prompt": f"{spot_id} {age} 미션 {n}", "hint": None, "answer": "말" if type_ == "quiz" else None,
+        "near_water": near_water, "sort_order": n,
+    }
+
+
+# 테스트 안에 직접 적은 미션 6개 (일부러 순서를 섞어 둡니다 — 순서는 서비스가 정함)
+MISSIONS = [
+    make_mission("C001", "upper", 1, "photo", False),
+    make_mission("C001", "lower", 2, "observe", True),
+    make_mission("C001", "lower", 1, "quiz", False),
+    make_mission("C001", "preschool", 1, "find", False),
+    make_mission("C004", "lower", 1, "observe", True),
+    make_mission("C004", "lower", 2, "quiz", False),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.coast_spots = [dict(spot) for spot in COAST_SPOTS]
         self.sea_life = [dict(cell) for cell in SEA_LIFE]
         self.users = [dict(user) for user in USERS]
+        self.missions = [dict(m) for m in MISSIONS]
 
     def list_spots(
         self,
@@ -225,6 +246,9 @@ class FakeRepo:
     def is_suspended(self, user_id: str) -> bool:
         user = next((u for u in self.users if u["id"] == user_id), None)
         return bool(user and user["suspended"])
+
+    def list_indoor_spots(self):
+        return [s for s in self.spots if s["indoor"] and s["lat"] is not None]
 
     def list_users(self, q=None, before_no=None, size=20):
         rows = sorted(self.users, key=lambda u: u["no"], reverse=True)
@@ -308,3 +332,6 @@ class FakeRepo:
         want = {"taxon": taxon, "region": region, "season": season}
         items = [c for c in self.sea_life if all(not v or c[k] == v for k, v in want.items())]
         return items, len(items)
+
+    def list_missions(self, spot_id=None, age=None):
+        return [m for m in self.missions if (not spot_id or m["spot_id"] == spot_id) and (not age or m["age"] == age)]

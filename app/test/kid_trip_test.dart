@@ -17,7 +17,7 @@ void main() {
       expect(r.days, 3);
       expect(r.startDate, isNull);
       expect(buildTripRequest(message: '', days: 0, date: '2027-07-20').toJson(),
-          {'message': '', 'days': 1, 'companions': null, 'start_date': '2027-07-20'});
+          {'message': '', 'days': 1, 'companions': null, 'start_date': '2027-07-20', 'rainy': false});
     });
     test('아는 알림과 바당이의 답을 나눠 고르고, 모르는 코드는 버려요', () {
       const notes = ['look_only', 'boat', 'new_code', 'ask_official'];
@@ -74,6 +74,61 @@ void main() {
       await a;
       expect(c.asked!.message, '나중');
       expect(c.plan!.days, isEmpty);
+    });
+  });
+
+  group('플래너 보강(P2-2): 이동 어림 · 점심 · 비 오는 날 · 알림', () {
+    test('비 오는 날 단추 → 요청에 rainy: true', () {
+      expect(buildTripRequest(message: '', days: 1, rainy: true).toJson()['rainy'], isTrue);
+    });
+    test('서버 답 읽기: 이동 어림 · 점심 · 비 오는 날 코스(빈 목록과 null 은 달라요)', () async {
+      final plan = await fakeApi().planKidTrip(buildTripRequest(message: '협재', days: 2));
+      final day1 = plan.days.first;
+      expect(day1.items.first.travel, isNull);
+      expect(day1.items.last.travel!.minutes, 20);
+      expect(day1.lunch.single.name, '애월연어');
+      expect(day1.lunch.single.match, 'town');
+      expect(day1.rainyCourse!.single.title, '오설록 티뮤지엄');
+      expect(day1.rainyCourse!.single.travel!.minutes, 20);
+      expect(plan.days.last.rainyCourse, isEmpty);
+      final old = KidTripDay.fromJson({'day': 1, 'region': 'east', 'items': []});
+      expect(old.lunch, isEmpty);
+      expect(old.rainyCourse, isNull);
+      expect(old.seaLevel, isNull);
+      expect(KidTripTravel.fromJson({'minutes': 0}), isNull); // 이상한 값은 지어내지 않고 버려요
+      expect(KidTripTravel.fromJson(null), isNull);
+    });
+    test('이동 어림 글 · 길찾기 주소', () {
+      final p = loadContent().planText(Lang.ko);
+      expect(travelText(const KidTripTravel(km: 9.1, roadKm: 12.7, minutes: 20), p['travel']), '약 20분 (어림)');
+      expect(travelText(null, p['travel']), isNull);
+      final url = directionsUrl('섭지코지', '월정리해변');
+      expect(url, startsWith('https://www.google.com/maps/dir/?api=1&'));
+      expect(url, contains('origin=${Uri.encodeComponent('제주 섭지코지')}'));
+      expect(url, contains('destination=${Uri.encodeComponent('제주 월정리해변')}'));
+      expect(url, contains('travelmode=driving'));
+    });
+    test('점심 식당 메뉴 · 동네를 고른 언어로, 모르면 한국어', () {
+      final c = loadContent();
+      const f = KidTripLunch(name: '섭지해녀의집', dish: '전복죽', query: '섭지해녀의집 성산', area: '서귀포 성산읍 · 섭지코지', match: 'town');
+      expect(lunchText(c, f, Lang.ko), (dish: '전복죽', area: '서귀포 성산읍 · 섭지코지'));
+      expect(lunchText(c, f, Lang.en), (dish: 'Abalone porridge', area: 'Seongsan, Seogwipo (Seopjikoji)'));
+      const unknown = KidTripLunch(name: '모르는집', dish: '모르는밥', query: '', area: '어딘가', match: 'region');
+      expect(lunchText(c, unknown, Lang.ja), (dish: '모르는밥', area: '어딘가'));
+    });
+    test('새 알림은 바다 신호가 맨 앞, 네 언어 모두 글이 있어요(웹과 같은 문구)', () {
+      expect(knownNotes(['easy_walk', 'rest', 'sea_unknown', 'no_indoor', 'sea_red']), ['sea_red', 'sea_unknown', 'rest', 'easy_walk', 'no_indoor']);
+      final c = loadContent();
+      for (final lang in Lang.values) {
+        final p = c.planText(lang);
+        for (final n in ['rest', 'sea_red', 'sea_unknown', 'no_indoor']) {
+          expect(p.note(n), isNot(n));
+        }
+        for (final k in ['rainy', 'travel', 'directions', 'lunchTitle', 'lunchTown', 'lunchRegion', 'rainyTitle', 'rainyNone']) {
+          expect(p[k], isNot(k));
+        }
+      }
+      expect(c.planText(Lang.ko).note('sea_unknown'), contains('안전하다는 뜻이 아니니'));
     });
   });
 }
