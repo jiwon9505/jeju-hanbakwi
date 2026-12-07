@@ -315,7 +315,7 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 요청:
 
 ```json
-{ "message": "아기랑 갈 해변 알려 줘", "lang": "ko", "history": [{ "role": "user", "text": "안녕" }, { "role": "model", "text": "안녕! 나는 바당이야." }] }
+{ "message": "유치원생이랑 갈 해변 알려 줘", "lang": "ko", "history": [{ "role": "user", "text": "안녕" }, { "role": "model", "text": "안녕! 나는 바당이야." }] }
 ```
 
 - `message` 1~300자. `lang` `ko` · `en` · `ja` · `zh`(기본 `ko`, 답 언어). `history` 앞 대화 6개까지, 한 개 600자까지, `role` 은 `user` · `model` 만. 서버는 대화를 저장하지 않습니다.
@@ -324,7 +324,7 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 
 ```json
 {
-  "reply": "협재해수욕장은 물이 얕아서 아기랑 놀기 좋아! …",
+  "reply": "협재해수욕장은 물이 얕아서 동생들이랑 놀기 좋아! …",
   "source": "ai",
   "notes": [],
   "spots": [{ "id": "C017", "name": "협재해수욕장", "region": "west", "kind": "beach" }]

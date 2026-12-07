@@ -6,14 +6,14 @@
 
 | 무엇을 | 어디서 |
 |---|---|
-| 서버가 살아 있고 무엇이 연결됐는지 | `https://<서버 주소>/status` |
+| 서버가 살아 있는지 · DB 가 닿는지 | `https://<서버 주소>/health`(`{"status":"ok"}`) · `/coast-spots`(26곳이 오면 DB 도 정상) |
 | 주소별로 실제 응답이 맞는지 | `python -m tools.check_live --api https://<서버 주소>` |
 | 서버 오류와 경고 (AI 실패 사유 등) | Vercel → 서버 프로젝트 → Logs |
 | DB 내용 | Supabase → Table Editor |
 | 로그인한 사용자 | Supabase → Authentication → Users |
 | 사용량 (무료 한도) | 각 서비스 대시보드의 Usage |
 
-`/status` 읽는 법:
+`/status` 읽는 법 (계획 — 아직 코드에 없는 주소입니다. `docs/api.md` '계획' 표 참고. 만들기 전까지는 위의 `/health` · `/coast-spots` 로 확인):
 
 | 값 | 뜻 | 조치 |
 |---|---|---|
@@ -61,7 +61,7 @@
 3. 고친다. 검사를 돌린다. (VS Code 의 "검사: …" 작업)
 4. 로컬에서 실제로 켜서 본다. ("서버 + 웹 함께 실행", 실측 점검)
 5. 커밋 메시지에 무엇을 확인했는지 적고 푸시한다.
-6. `main` 에 합치면 Vercel 이 자동으로 다시 배포한다. `/status` 와 실측 점검으로 확인한다.
+6. `main` 에 합치면 Vercel 이 자동으로 다시 배포한다. `/health` · `/coast-spots` 와 실측 점검으로 확인한다.
 
 DB 구조를 바꾸는 변경은 **SQL 을 먼저 실행**하고 그다음 코드를 배포합니다. 순서가 바뀌면 새 코드가 없는 칸을 찾다가 오류를 냅니다.
 
@@ -77,7 +77,7 @@ DB 구조를 바꾸는 변경은 **SQL 을 먼저 실행**하고 그다음 코�
 
 1. 해당 서비스에서 키를 폐기하고 새로 만든다. (Supabase: Project Settings → API / Google AI Studio / 공공데이터포털)
 2. `api/.env` 와 Vercel 환경변수를 새 값으로 바꾸고 서버를 다시 배포한다.
-3. `/status` 와 실측 점검으로 확인한다.
+3. `/health` · `/coast-spots` 와 실측 점검으로 확인한다.
 
 예방: `.env`, `.env.local`, `env.json` 은 `.gitignore` 로 막혀 있습니다. GitHub 저장소 Settings 의 Secret scanning push protection 을 켜 두면 올리는 순간 막아 줍니다.
 
@@ -102,7 +102,7 @@ DB 구조를 바꾸는 변경은 **SQL 을 먼저 실행**하고 그다음 코�
 
 | 주기 | 할 일 |
 |---|---|
-| 배포할 때마다 | `/status`, 실측 점검 |
+| 배포할 때마다 | `/health` · `/coast-spots`, 실측 점검 |
 | 주 1회 | Supabase 가 정지되지 않았는지, 각 서비스 사용량 |
 | 월 1회 | TourAPI 데이터 다시 받기, AI 모델 이름이 아직 유효한지(`GEMINI_MODEL`) |
 | 키를 바꿨을 때 | Vercel 환경변수 → 다시 배포 → 확인 |
