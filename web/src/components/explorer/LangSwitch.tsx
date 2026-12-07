@@ -24,7 +24,7 @@ export function LangSwitch({ lang, label, onChange }: { lang: Lang; label: strin
           lang={htmlLang(o.code)}
           aria-pressed={o.code === lang}
           onClick={() => onChange(o.code)}
-          className={`min-h-10 min-w-10 whitespace-nowrap rounded-pill px-2 text-[15px] sm:min-w-11 sm:px-3 ${BUTTON_FONT[o.code]} ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
+          className={`min-h-12 min-w-10 whitespace-nowrap rounded-pill px-2 text-base sm:min-w-11 sm:px-3 ${BUTTON_FONT[o.code]} ${o.code === lang ? "bg-kid-ink text-white" : "text-kid-ink"}`}
         >
           {o.label}
         </button>

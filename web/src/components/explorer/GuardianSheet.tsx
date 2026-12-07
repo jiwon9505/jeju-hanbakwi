@@ -11,7 +11,7 @@ import type { Lang } from "@/lib/explorer-types";
 import { GUARDIAN_LINKS, GUARDIAN_TEXT, guardianContacts, guardianLevelLabel, guardianRules, guardianSignals } from "@/lib/guardian";
 import { fetchedLabel, LEVEL_DOT, linkLabel, SIGNAL_TEXT } from "@/lib/sea-signal";
 
-export function GuardianButton({ lang }: { lang: Lang }) {
+export function GuardianButton({ lang, className = "" }: { lang: Lang; className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -19,7 +19,7 @@ export function GuardianButton({ lang }: { lang: Lang }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-mint-light px-3.5 text-base"
+        className={`min-h-12 shrink-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-mint-light px-3.5 text-base ${className || "flex"}`}
       >
         <ShieldCheck size={20} aria-hidden="true" />
         {GUARDIAN_TEXT[lang].button}

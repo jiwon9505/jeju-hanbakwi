@@ -83,7 +83,7 @@ export function BadangPlanner({ lang }: { lang: Lang }) {
       {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄에서, 아래에 누르는 것이 없는 칸으로만 옮겨 다녀요.
           빈 칸이 없으면 흐려지고 눌리지 않게 비켜서, 아래 단추 · 링크를 그대로 누를 수 있어요(hooks/useBadangDodge). */}
       {!open && (
-        <div ref={lane} className="pointer-events-none fixed inset-x-0 bottom-[88px] z-40 h-0">
+        <div ref={lane} className="pointer-events-none fixed inset-x-0 bottom-[calc(152px+env(safe-area-inset-bottom))] z-40 h-0 md:bottom-[88px]">
           <button
             ref={opener}
             type="button"
