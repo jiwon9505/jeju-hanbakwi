@@ -11,6 +11,7 @@ import 'tabs/sea_life_tab.dart';
 import 'tabs/words_tab.dart';
 import '../logic/explorer_logic.dart';
 import '../logic/kid_food_logic.dart';
+import '../widgets/age_picker.dart';
 import '../widgets/badang_planner.dart';
 import '../widgets/kid_food_tip.dart';
 import '../widgets/lang_switch.dart';
@@ -25,7 +26,7 @@ class ExplorerShell extends StatelessWidget {
     final scope = AppScope.of(context);
     final shell = scope.shell;
     return ListenableBuilder(
-      listenable: shell,
+      listenable: Listenable.merge([shell, scope.data.age]),
       builder: (context, _) {
         final lang = shell.lang;
         final t = scope.content.ui(lang);
@@ -50,26 +51,33 @@ class ExplorerShell extends StatelessWidget {
                 ),
               ],
             ),
-            actions: [LangMenu()],
+            actions: [AgeButton(lang: lang), LangMenu()],
           ),
           // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 권역, 퀴즈 번호, 게임 판)를 유지합니다.
-          body: IndexedStack(
-            index: shell.tab,
+          body: Stack(
             children: [
-              // 보이지 않는 탭의 움직임(배 · 꽃게 같은 꾸밈)은 멈춰 둡니다(배터리 아끼기)
-              for (final (i, tab) in [
-                HomeTab(lang: lang),
-                CoastTab(lang: lang),
-                WordsTab(lang: lang),
-                SeaLifeTab(lang: lang),
-                MannersTab(lang: lang),
-              ].indexed)
-                TickerMode(enabled: i == shell.tab, child: tab),
+              IndexedStack(
+                index: shell.tab,
+                children: [
+                  // 보이지 않는 탭의 움직임(배 · 꽃게 같은 꾸밈)은 멈춰 둡니다(배터리 아끼기)
+                  for (final (i, tab) in [
+                    HomeTab(lang: lang),
+                    CoastTab(lang: lang),
+                    WordsTab(lang: lang),
+                    SeaLifeTab(lang: lang),
+                    MannersTab(lang: lang),
+                  ].indexed)
+                    TickerMode(enabled: i == shell.tab, child: tab),
+                ],
+              ),
+              // 나이대 고르기 창: 저장된 값이 없으면 시작 화면이 걷힌 뒤 한 번, 그 뒤로는 머리말 단추로
+              if (scope.data.age.asking) AgeSheet(lang: lang),
             ],
           ),
           // 오른쪽 아래: 바당이의 허니-팁!(허니팁 칸으로 데려가기) + 바당이 플래너(웹의 걸어 다니는 바당이)
           // 위아래로 쌓아요: 옆으로 나란히 두면 영어 · 일본어 문구가 휴대폰 폭을 넘어요
-          floatingActionButton: Column(
+          // 나이대 창이 떠 있는 동안에는 숨겨요(창의 단추를 가리지 않게)
+          floatingActionButton: scope.data.age.asking ? null : Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [

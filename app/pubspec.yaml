@@ -43,6 +43,8 @@ dependencies:
   audioplayers: ^6.8.1
   # 해녀 삼춘 이야기 AI 실사 영상(mp4)을 틉니다. 못 틀면 그림 영상(StoryPlayer)으로 대신 보여 줘요.
   video_player: ^2.14.1
+  # 고른 나이대(유아 · 초등 저학년 · 고학년)를 기기에 기억합니다. 서버로 보내지 않아요.
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:

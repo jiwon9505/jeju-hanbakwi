@@ -212,3 +212,29 @@ class SeaConditions {
         ],
       );
 }
+
+/// 명소별 · 나이대별 탐험 미션 하나 (GET /missions). 글(prompt · hint · answer)은 한국어로만 옵니다.
+/// type: observe(관찰) · find(찾기) · quiz(퀴즈) · photo(사진). nearWater: 물가에 가야 하는 미션
+class Mission {
+  const Mission({required this.id, required this.spotId, required this.age, required this.type, required this.prompt, this.hint, this.answer, this.nearWater = false});
+
+  final String id;
+  final String spotId;
+  final String age;
+  final String type;
+  final String prompt;
+  final String? hint;
+  final String? answer;
+  final bool nearWater;
+
+  factory Mission.fromJson(Map<String, dynamic> j) => Mission(
+        id: j['id'] as String,
+        spotId: j['spot_id'] as String,
+        age: j['age'] as String,
+        type: j['type'] as String,
+        prompt: j['prompt'] as String,
+        hint: j['hint'] as String?,
+        answer: j['answer'] as String?,
+        nearWater: j['near_water'] as bool? ?? false,
+      );
+}

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
+import 'package:jeju_hanbakwi/controllers/age_controller.dart';
 import 'package:jeju_hanbakwi/logic/explorer_logic.dart';
 import 'package:jeju_hanbakwi/models/explorer_content.dart';
 import 'package:jeju_hanbakwi/models/lang.dart';
@@ -22,7 +23,8 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final speaker = SilentSpeaker();
-    await tester.pumpWidget(JejuApp(api: fakeApi(down: down), content: content, speaker: speaker, skipIntro: skipIntro));
+    // 나이대는 이미 고른 것으로(처음 한 번 뜨는 창은 mission_test.dart 에서 따로 봐요)
+    await tester.pumpWidget(JejuApp(api: fakeApi(down: down), content: content, speaker: speaker, skipIntro: skipIntro, ageStore: MemoryAgeStore('lower')));
     await tester.pumpAndSettle();
     return speaker;
   }

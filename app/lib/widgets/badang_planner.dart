@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_scope.dart';
 import '../controllers/kid_trip_controller.dart';
 import '../logic/kid_trip_logic.dart';
+import '../logic/mission_logic.dart';
 import '../models/explorer_content.dart';
 import '../models/kid_trip.dart';
 import '../models/lang.dart';
@@ -82,7 +83,10 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
   // 고른 값은 대화창을 닫으면 사라져요(일정 답은 컨트롤러에 남아요)
   final _message = TextEditingController();
   int _days = 2;
-  String? _companions;
+  // 직접 고르기 전에는 고른 나이대를 그대로 써요(유아 → 유치원생, 초등 저 · 고학년 → 초등학생)
+  String? _picked;
+  bool _pickedByHand = false;
+  String? get _companions => _pickedByHand ? _picked : ageToCompanion(AppScope.of(context).data.age.age);
   String _date = '';
 
   @override
@@ -204,7 +208,10 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final c in tripCompanions)
-              _Chip(label: p.companion(c), on: _companions == c, onTap: () => setState(() => _companions = _companions == c ? null : c)),
+              _Chip(label: p.companion(c), on: _companions == c, onTap: () => setState(() {
+                    _picked = _companions == c ? null : c;
+                    _pickedByHand = true;
+                  })),
           ]),
           const SizedBox(height: 12),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 6, children: [

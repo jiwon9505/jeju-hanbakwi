@@ -93,15 +93,29 @@ final sampleTrip = {
   'mentioned': ['협재해수욕장'],
 };
 
+/// 탐험 미션(가짜 서버의 우도 C010, 나이대별): 멀리서 하는 퀴즈 하나 + 물가 관찰 하나
+Map<String, dynamic> missionRow(String age, int n, String type, bool nearWater, {String? answer}) => {
+      'id': 'C010-$age-$n', 'spot_id': 'C010', 'age': age, 'type': type,
+      'prompt': '$age 미션 $n', 'hint': n == 1 ? '힌트 $n' : null, 'answer': answer, 'near_water': nearWater,
+    };
+
+Map<String, dynamic> sampleMissions(String age) => {
+      'items': [missionRow(age, 1, 'quiz', false, answer: '가짜 정답'), missionRow(age, 2, 'observe', true)],
+      'total': 2,
+    };
+
 /// 주소마다 정해 둔 응답을 주는 가짜 서버. [down] 이면 서버가 꺼진 것처럼 연결 오류를 냅니다.
-ApiClient fakeApi({bool down = false}) {
+/// [sea] 로 신호등 응답을 바꾸고, [missionsDown] 이면 /missions 만 500 을 돌려줍니다.
+ApiClient fakeApi({bool down = false, Map<String, dynamic>? sea, bool missionsDown = false}) {
   final client = MockClient((req) async {
     if (down) throw http.ClientException('서버 꺼짐');
+    if (missionsDown && req.url.path == '/missions') return http.Response('{"detail":"오류"}', 500);
     final body = switch (req.url.path) {
       '/coast-spots' => sampleCoast,
       '/sea-life' => sampleSeaLife,
       '/closed-seasons' => sampleClosed,
-      '/sea-conditions' => sampleSea,
+      '/sea-conditions' => sea ?? sampleSea,
+      '/missions' => sampleMissions(req.url.queryParameters['age'] ?? 'lower'),
       '/kid-trip/plan' => sampleTrip,
       _ => null,
     };
