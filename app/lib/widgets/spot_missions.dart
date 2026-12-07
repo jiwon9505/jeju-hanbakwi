@@ -12,6 +12,7 @@ import '../models/lang.dart';
 import '../models/server_data.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
+import 'photo_log.dart';
 
 const _typeIcon = {'observe': Icons.visibility, 'find': Icons.search, 'quiz': Icons.help_outline, 'photo': Icons.photo_camera};
 
@@ -82,6 +83,15 @@ class SpotMissions extends StatelessWidget {
                   done: data.progress.progress.stamps.containsKey(x.id),
                   // 스탬프에 권역 · 한국어 이름을 함께 적어 둬요(서버가 꺼져도 수첩을 그리려고)
                   onDone: () => data.progress.stamp(x.id, Stamp(spot: x.spotId, region: region, name: spotKo)),
+                  // 사진 미션: 사진을 붙이면 스탬프도 함께 찍혀요(기기에만 저장)
+                  photo: x.type == 'photo'
+                      ? PhotoMission(
+                          lang: lang,
+                          missionId: x.id,
+                          stamp: Stamp(spot: x.spotId, region: region, name: spotKo),
+                          savedAt: data.progress.progress.stamps[x.id]?.photo,
+                        )
+                      : null,
                 ),
                 const SizedBox(height: 8),
               ],
@@ -119,8 +129,9 @@ class SpotMissions extends StatelessWidget {
 }
 
 class _MissionItem extends StatelessWidget {
-  const _MissionItem({super.key, required this.mission, required this.lang, required this.done, required this.onDone});
+  const _MissionItem({super.key, required this.mission, required this.lang, required this.done, required this.onDone, this.photo});
   final Mission mission;
+  final Widget? photo;
   final Lang lang;
   final bool done;
   final VoidCallback onDone;
@@ -157,6 +168,7 @@ class _MissionItem extends StatelessWidget {
             Text('${m['hint']} · ${mission.hint}', style: TextStyle(fontSize: 15, color: KidColors.muted)),
           ],
           if (mission.answer != null) _Answer(label: m['showAnswer']!, answerLabel: m['answer']!, answer: mission.answer!),
+          ?photo,
           const SizedBox(height: 6),
           // 한 번 찍은 스탬프는 그대로 — 지우기는 수첩의 '처음부터' 단추로만
           KidButton(

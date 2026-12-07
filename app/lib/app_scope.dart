@@ -4,6 +4,7 @@ import 'api/api_client.dart';
 import 'controllers/age_controller.dart';
 import 'controllers/kid_trip_controller.dart';
 import 'controllers/load_controller.dart';
+import 'controllers/photo_controller.dart';
 import 'controllers/progress_controller.dart';
 import 'models/explorer_content.dart';
 import 'models/lang.dart';
@@ -50,7 +51,7 @@ class ShellController extends ChangeNotifier {
 /// 서버에서 받는 자료 세 가지(앱을 켤 때 한 번 부르고, 오류면 화면의 '다시 불러오기'로 다시 부릅니다)와
 /// 누를 때만 부르는 바당이 플래너.
 class ExplorerData {
-  ExplorerData(ApiClient api, {AgeStore? ageStore, ProgressStore? progressStore})
+  ExplorerData(ApiClient api, {AgeStore? ageStore, ProgressStore? progressStore, PhotoStore? photoStore, PhotoPicker? photoPicker})
       : coastSpots = LoadController(api.getCoastSpots),
         seaLife = LoadController(api.getSeaLife),
         closedSeasons = LoadController(api.getClosedSeasons),
@@ -60,6 +61,7 @@ class ExplorerData {
     // 미션은 고른 나이대가 있을 때만, 나이대가 바뀔 때마다 다시 불러옵니다
     missions = LoadController(() => api.getMissions(age.age ?? ageGroups.first));
     age = AgeController(ageStore ?? PrefsAgeStore(), onChanged: (_) => missions.load());
+    photos = PhotoController(photoStore ?? defaultPhotoStore(), photoPicker ?? ImagePickerPhotoPicker(), progress);
   }
 
   final LoadController<List<CoastSpot>> coastSpots;
@@ -77,6 +79,9 @@ class ExplorerData {
 
   /// 탐험 수첩(스탬프 · 배지 · 도감) — 기기에만 저장
   final ProgressController progress;
+
+  /// 관찰 사진 — 기기에만 저장하고, 수첩 스탬프에는 붙인 시각만
+  late final PhotoController photos;
 
   /// 바당이 플래너 — 대화창을 닫았다 열어도 짜 둔 일정이 남게 여기 둡니다
   final KidTripController kidTrip;
@@ -98,6 +103,7 @@ class ExplorerData {
     age.dispose();
     missions.dispose();
     kidTrip.dispose();
+    photos.dispose();
     progress.dispose();
   }
 }

@@ -73,6 +73,9 @@ class ProgressController extends ChangeNotifier {
   void seeFriend(String id, String name) => _update(logic.seeFriend(progress, id, name));
   void reset() => _update(Progress.empty);
 
+  /// 다른 순수 함수로 바꿀 때(관찰 사진 붙이기 · 떼기 — logic/photo_log_logic.dart)
+  void apply(Progress Function(Progress) change) => _update(change(progress));
+
   @override
   void dispose() {
     _disposed = true;
