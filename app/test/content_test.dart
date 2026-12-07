@@ -21,9 +21,9 @@ void main() {
     expect(c.ui(Lang.en)['brand'], 'Little Explorers');
   });
 
-  test('네 권역 해안 명소 22곳, 낱말 4개, 크루 4명', () {
+  test('네 권역 해안 명소 26곳, 낱말 4개, 크루 4명', () {
     expect(c.regionOrder, [Region.east, Region.west, Region.south, Region.north]);
-    expect(c.spots.values.fold<int>(0, (n, l) => n + l.length), 22);
+    expect(c.spots.values.fold<int>(0, (n, l) => n + l.length), 26);
     expect(c.words.map((w) => w.word), ['불턱', '테왁', '구쟁기', '물질']);
     expect(c.crewOrder, hasLength(4));
     for (final id in c.crewOrder) {

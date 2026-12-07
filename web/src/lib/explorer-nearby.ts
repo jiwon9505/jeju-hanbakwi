@@ -10,7 +10,8 @@ import type { Lang, Localized } from "./explorer-types";
 export type KidPlaceId =
   | "nexon" | "samseong" | "mokgwana" | "manjanggul" | "maze" | "railbike" | "bunker" | "aqua"
   | "folk" | "sanbang" | "teddy" | "cheonjeyeon" | "cheonjiyeon" | "jungseop" | "hueree" | "park981"
-  | "saebyeol" | "hallim" | "modernArt" | "osulloc" | "aero" | "yeomiji";
+  | "saebyeol" | "hallim" | "modernArt" | "osulloc" | "aero" | "yeomiji"
+  | "nationalMuseum" | "haenyeoMuseum" | "citrusMuseum" | "camelliaHill";
 
 export interface KidPlace {
   name: Localized;
@@ -137,6 +138,26 @@ export const KID_PLACES: Record<KidPlaceId, KidPlace> = {
     area: sound("서귀포시 색달동", "Saekdal-dong, Seogwipo-si", "ソギポ市 セクタル洞"),
     desc: { ko: "큰 유리 온실 안에 열대 식물이 가득한 식물원이라 비 오는 날에도 좋아요.", en: "A botanical garden with tropical plants in a big glass greenhouse — fine on rainy days too.", ja: "大きなガラスの温室に熱帯植物がいっぱいの植物園で、雨の日にも楽しめます。", zh: "大型玻璃溫室裡滿是熱帶植物的植物園，下雨天也能去。" },
   },
+  nationalMuseum: {
+    name: sound("국립제주박물관", "Jeju National Museum", "国立済州博物館"), kind: "museum",
+    area: sound("제주시 건입동", "Geonip-dong, Jeju-si", "チェジュ市 コニプ洞"),
+    desc: { ko: "제주의 역사와 문화를 한눈에 보고 어린이박물관 체험도 즐길 수 있는 실내 박물관이에요.", en: "An indoor museum showcasing Jeju's history and culture with a hands-on children's hall.", ja: "済州の歴史と文化をひと目で見られ、子ども博物館の体験も楽しめる屋内博物館です。", zh: "能一覽濟州歷史與文化、還有兒童互動體驗館的室內博物館。" },
+  },
+  haenyeoMuseum: {
+    name: sound("제주해녀박물관", "Jeju Haenyeo Museum", "済州海女博物館"), kind: "museum",
+    area: sound("제주시 구좌읍", "Gujwa-eup, Jeju-si", "チェジュ市 クジャ邑"),
+    desc: { ko: "테왁과 빗창 같은 물질 도구와 생활 유물로 제주 해녀의 일과 삶을 만나는 박물관이에요.", en: "A museum introducing the life and diving tools of Jeju haenyeo women divers.", ja: "テワクやビッチャンなど海女の道具とくらしの展示に出会える博物館です。", zh: "透過浮球與採集工具等生活文物，認識濟州海女工作與生活的博物館。" },
+  },
+  citrusMuseum: {
+    name: sound("서귀포감귤박물관", "Seogwipo Citrus Museum", "西帰浦みかん博物館"), kind: "museum",
+    area: sound("서귀포시 신효동", "Sinhyo-dong, Seogwipo-si", "ソギポ市 シンヒョ洞"),
+    desc: { ko: "제주 감귤의 역사와 여러 감귤 나무를 보고 체험도 할 수 있는 박물관이에요.", en: "A museum about Jeju's citrus history with tropical fruit trees and family exhibits.", ja: "済州みかんの歴史やさまざまな柑橘の木を見て体験もできる博物館です。", zh: "介紹濟州柑橘歷史，並能觀賞多樣柑橘樹與體驗活動的博物館。" },
+  },
+  camelliaHill: {
+    name: sound("카멜리아힐", "Camellia Hill", "カメリアヒル"), kind: "play",
+    area: sound("서귀포시 안덕면", "Andeok-myeon, Seogwipo-si", "ソギポ市 アンドク面"),
+    desc: { ko: "사계절 꽃길과 넓은 동백 숲을 아이와 천천히 걸으며 사진 찍기 좋은 수목원이에요.", en: "A scenic camellia arboretum with flower paths ideal for a gentle family stroll.", ja: "四季の花道と広い椿の森を子どもとゆっくり歩ける植物園です。", zh: "四季皆有花徑與寬廣山茶花林、適合親子悠閒散步拍照的植物園。" },
+  },
 };
 
 /** 해안 명소(한국어 이름) → 겹치지 않게 배정한 가장 가까운 체험장·박물관 한 곳과 직선거리(km) */
@@ -145,17 +166,20 @@ export const NEARBY: Record<string, { id: KidPlaceId; km: number }> = {
   도두봉: { id: "samseong", km: 5.6 },
   용두암: { id: "mokgwana", km: 0.9 },
   함덕해수욕장: { id: "manjanggul", km: 9.6 },
+  도두항: { id: "nationalMuseum", km: 7.1 },
   월정리해변: { id: "maze", km: 3.1 },
   우도: { id: "railbike", km: 14.0 },
   성산일출봉: { id: "bunker", km: 4.5 },
   섭지코지: { id: "aqua", km: 1.0 },
   표선해수욕장: { id: "folk", km: 0.7 },
+  김녕항: { id: "haenyeoMuseum", km: 8.6 },
   용머리해안: { id: "sanbang", km: 1.0 },
   중문색달해수욕장: { id: "teddy", km: 0.7 },
   "대포 주상절리대": { id: "cheonjeyeon", km: 1.7 },
   외돌개: { id: "cheonjiyeon", km: 1.2 },
   정방폭포: { id: "jungseop", km: 0.6 },
   쇠소깍: { id: "hueree", km: 6.3 },
+  위미항: { id: "citrusMuseum", km: 4.8 },
   한담해안산책로: { id: "park981", km: 9.4 },
   곽지해수욕장: { id: "saebyeol", km: 10.6 },
   협재해수욕장: { id: "hallim", km: 0.5 },
@@ -163,6 +187,7 @@ export const NEARBY: Record<string, { id: KidPlaceId; km: number }> = {
   모슬포항: { id: "osulloc", km: 10.5 },
   "송악산 둘레길": { id: "aero", km: 11.6 },
   마라도: { id: "yeomiji", km: 20.2 },
+  사계항: { id: "camelliaHill", km: 7.4 },
 };
 
 export const KID_KIND_TEXT: Record<KidPlace["kind"], Localized> = {

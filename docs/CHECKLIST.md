@@ -532,3 +532,10 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 |---|---|---|
 | 서버 `POST /admin/ai/plan` (`services/admin_ai.py`, `services/gemini.py` `ask_gemini_json`, `routers/admin.py`, `docs/api.md` 먼저 갱신) — `GEMINI_API_KEY` 또는 요청 헤더 `X-Gemini-Key`(미저장), 지어낸 ID · `delete` · 제주 밖 좌표 차단, 키 없음/실패 시 규칙 초안 | ✅ `pytest` 88건 통과 (`test_admin_ai.py` 3건 추가) | ✅ 로컬 서버(:8000) + 로컬 Docker DB(:54321) 실측: 키 없는 상태에서 `"우도 해안 명소 임시 숨김"` · `"우도 다시 보이기"` · `"'김녕해수욕장' 동쪽 해변 추가"` 초안 `200` 확인 / ⏳ 실제 Gemini 키로 자연어 문구 다듬기 실측은 `GEMINI_API_KEY` 또는 `X-Gemini-Key` 입력 후 확인 |
 | 웹 `/admin` **"AI에게 시키기 (Gemini)"** 패널 (`lib/adminAi.ts`, `hooks/useAdminAi.ts`, `components/admin/AdminAiPanel.tsx`, `app/admin/page.tsx`) + `docs/admin-guide.md` · `docs/store-publishing.md`(7-4 Aside 절차) 갱신 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 189건(새 3건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: `예시 3`(우도 숨김) → 초안 미리보기 → `[적용]` → 표 `C005 우도` 즉시 `숨김` 반영 → `"우도 다시 보이기"` `[적용]` → `보임` 복구 → `예시 1`(김녕해수욕장 추가) 초안 미리보기 → 모바일 375px 가로 넘침 0, 콘솔/네트워크 오류 0 / ⏳ 실제 Gemini 키 응답 · 배포 웹 반영 전 |
+
+## 트윈쉽스 R1 · 강사 샘플(`/topics/coast`) 대비 보완 일괄 반영 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 권역별 대표 포구 4곳 추가 (`C023 김녕항` 동 · `C024 위미항` 남 · `C025 도두항` 북 · `C026 사계항` 서, 직접 그린 SVG 4장, R1 3절 주의·공식링크 14곳, 근처 어린이 장소 4곳, `app/assets` 동기화) | ✅ `pytest` 88건 · `vitest` 192건 · `flutter test` 95건 통과 | ✅ 로컬 Docker DB `seed_coast_spots.sql` 26건 적재, 4개 권역 모두 `포구 · 항` 1곳 이상 확인 / ⏳ 배포 Supabase 에 `seed_coast_spots.sql` 재적재 전 |
+| 첫 화면 `CoastExplorer` DB(`/coast-spots`) 완전 연동(`mergeCoastSpots`: 관리자 숨김 · 수정 · 신규 추가 즉시 반영) + 종류 필터(`전체 · 해변 · 포구 · 항 · 명소 · 섬`) + `자동으로 한 바퀴` + `아이와 지킬 것(kid_tip)` + `지도에서 위치 보기` + 제목 다듬기 + 푸터 `/explore`·`/admin` 링크 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 192건(새 3건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3000) + 로컬 서버(:8000) 브라우저 확인: 1280px · 375px(가로 넘침 0), `포구 · 항` 필터로 동 `김녕항`·북 `도두항`·남 `위미항`·서 `모슬포항·사계항` 확인, SVG 그림·`아이와 지킬 것`·구글 지도 링크·R1 주의/공식 링크 표시, `자동으로 한 바퀴` 재생/멈춤, 푸터 `/explore`·`/admin` 링크, 콘솔/네트워크 오류 0 / ⏳ 배포 웹 · 배포 DB 반영 전 |

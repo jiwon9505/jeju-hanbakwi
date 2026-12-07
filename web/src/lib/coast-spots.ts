@@ -1,6 +1,7 @@
 // 서버의 해안 명소(/coast-spots) 자료 모양과, 화면에서 쓰기 좋게 꺼내는 순수 함수.
 // 자료 자체는 서버(DB)에 있고, 여기에는 계산만 둡니다(화면 없이 테스트하려고).
-import type { RegionKey, SpotKind } from "./explorer-types";
+import type { LoadStatus } from "@/hooks/useFetched";
+import type { RegionKey, Spot, SpotKind } from "./explorer-types";
 
 /** docs/api.md 의 CoastSpot 과 같은 모양 */
 export interface CoastSpot {
@@ -23,6 +24,101 @@ export interface CoastSpot {
   caution?: string | null;
   /** 참고자료의 '공식 링크'. 바뀌는 정보(운항 · 개방)는 여기서 확인하라고 보냅니다 */
   official_url?: string | null;
+}
+
+/** 화면에 그릴 해안 명소 한 줄(정적 다국어 자료 + 서버 DB 최신 값 합본). */
+export interface ExplorerCoastSpot extends Spot {
+  id?: string;
+  kidTip?: string;
+  lat?: number | null;
+  lng?: number | null;
+}
+
+/** 섬을 한 바퀴 도는 시계 방향 권역 순서(북 → 동 → 남 → 서). 자동 미리보기에서 씁니다. */
+export const CLOCKWISE_REGIONS: RegionKey[] = ["north", "east", "south", "west"];
+
+/**
+ * 제주 위도(33.1~33.58) · 경도(126.15~126.98)를 330×170 지도 그림 좌표로 대략 옮깁니다.
+ * 관리자가 새로 추가한 해안 명소도 지도 위에 점이 찍히게 하려는 계산입니다.
+ */
+export function projectJejuPoint(lat: number | null, lng: number | null, region: RegionKey): { x: number; y: number } {
+  const fallback: Record<RegionKey, { x: number; y: number }> = {
+    north: { x: 165, y: 26 },
+    east: { x: 285, y: 76 },
+    south: { x: 165, y: 148 },
+    west: { x: 52, y: 86 },
+  };
+  if (lat === null || lng === null) return fallback[region];
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  const x = Math.round(clamp(((lng - 126.15) / (126.98 - 126.15)) * 290 + 22, 20, 320));
+  const y = Math.round(clamp(((33.58 - lat) / (33.58 - 33.1)) * 136 + 20, 18, 162));
+  return { x, y };
+}
+
+/**
+ * 정적 다국어 자료(SPOTS)와 서버 DB(/coast-spots)를 합쳐 지금 권역 · 종류에 맞는 목록을 만듭니다.
+ * - 서버 응답이 정상("ok")이면 DB 목록을 기준으로 삼아, 관리자에서 숨긴 곳은 빠지고 수정 · 추가된 명소가 바로 반영됩니다.
+ * - 서버가 아직 불러오는 중이거나 꺼져 있으면 정적 자료로 안전하게 보여 줍니다.
+ */
+export function mergeCoastSpots(
+  baseByRegion: Record<RegionKey, Spot[]>,
+  dbSpots: CoastSpot[],
+  status: LoadStatus,
+  region: RegionKey,
+  kindFilter: SpotKind | "" = "",
+): ExplorerCoastSpot[] {
+  const baseByName = new Map<string, Spot>();
+  for (const list of Object.values(baseByRegion)) {
+    for (const spot of list) baseByName.set(spot.name.ko, spot);
+  }
+
+  let list: ExplorerCoastSpot[];
+  if (status === "ok" && dbSpots.length > 0) {
+    list = dbSpots
+      .filter((db) => db.region === region)
+      .map((db) => {
+        const base = baseByName.get(db.name);
+        if (base) {
+          return {
+            ...base,
+            id: db.id,
+            kind: db.kind,
+            lat: db.lat,
+            lng: db.lng,
+            kidTip: db.kid_tip,
+            // 관리자가 한국어 소개 · 동네를 고쳤으면 최신 DB 값을 바로 보여 줍니다.
+            area: { ...base.area, ko: db.area || base.area.ko },
+            overview: { ...base.overview, ko: db.overview || base.overview.ko },
+          };
+        }
+        const pos = projectJejuPoint(db.lat, db.lng, db.region);
+        return {
+          id: db.id,
+          name: { ko: db.name, en: db.name, ja: db.name, zh: db.name },
+          kind: db.kind,
+          area: { ko: db.area, en: db.area, ja: db.area, zh: db.area },
+          x: pos.x,
+          y: pos.y,
+          overview: { ko: db.overview, en: db.overview, ja: db.overview, zh: db.overview },
+          kidTip: db.kid_tip,
+          lat: db.lat,
+          lng: db.lng,
+        };
+      });
+  } else {
+    list = baseByRegion[region].map((base) => {
+      const db = dbSpots.find((x) => x.name === base.name.ko);
+      return { ...base, id: db?.id, kidTip: db?.kid_tip, lat: db?.lat ?? null, lng: db?.lng ?? null };
+    });
+  }
+
+  return kindFilter ? list.filter((s) => s.kind === kindFilter) : list;
+}
+
+/** 실제 위치 확인용 구글 지도 링크(좌표가 있으면 좌표, 없으면 제주 + 명소 이름). */
+export function googleMapsUrlFor(nameKo: string, lat?: number | null, lng?: number | null): string {
+  const query = lat !== null && lat !== undefined && lng !== null && lng !== undefined ? `${lat},${lng}` : `제주 ${nameKo}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 export interface SpotPhotoInfo {

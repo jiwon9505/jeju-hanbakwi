@@ -105,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('서쪽'));
     await tester.pumpAndSettle();
-    expect(find.text('서쪽 해안 명소 7곳'), findsOneWidget);
+    expect(find.text('서쪽 해안 명소 8곳'), findsOneWidget);
   });
 
   testWidgets('바다 낱말: 🔊 을 누르면 낱말을 읽고, 영상 보기를 누르면 자막이 나와요', (tester) async {

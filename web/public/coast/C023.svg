@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="김녕항의 하얀 요트와 에메랄드빛 동쪽 바다 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="72" r="34" fill="#ffd21a"/>
+<path d="M-10 190 H650 V370 H-10 Z" fill="#6fe6c8"/>
+<path d="M-10 226 L210 226 L210 250 L-10 250 Z" fill="#e6e6e6"/>
+<path d="M168 226 L174 166 H194 L200 226 Z" fill="#ffffff"/>
+<rect x="170" y="150" width="28" height="16" fill="#ff4d12"/>
+<path d="M290 254 H470 L446 292 H314 Z" fill="#ffffff"/>
+<path d="M380 254 V104 L468 222 H380 Z" fill="#ff4d12"/>
+<path d="M372 254 V128 L314 232 H372 Z" fill="#ffd21a"/>
+<path d="M490 282 H596 L582 308 H504 Z" fill="#ffffff"/>
+<path d="M542 282 V192 L592 264 H542 Z" fill="#3d8bff"/>
+<path d="M70 318 q24 -12 48 0 t48 0 M330 330 q24 -12 48 0 t48 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+</g>
+</svg>

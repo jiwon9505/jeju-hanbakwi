@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="사계항과 산방산, 바다 건너 형제섬 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#f4fbff"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="546" cy="72" r="32" fill="#ffd21a"/>
+<path d="M60 190 Q170 68 290 190 Z" fill="#c6ff1a"/>
+<path d="M450 190 Q478 148 506 190 Z" fill="#6fe6c8"/>
+<path d="M512 190 Q530 162 550 190 Z" fill="#6fe6c8"/>
+<path d="M-10 188 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M-10 236 H230 V260 H-10 Z" fill="#e6e6e6"/>
+<path d="M270 264 H446 L426 302 H290 Z" fill="#ffffff"/>
+<rect x="326" y="228" width="54" height="36" fill="#ff7a45"/>
+<rect x="340" y="238" width="20" height="14" fill="#fff6cc"/>
+<path d="M88 320 q24 -10 48 0 t48 0 M454 328 q24 -10 48 0 t48 0" fill="none" stroke="#f4fbff" stroke-width="5"/>
+</g>
+</svg>

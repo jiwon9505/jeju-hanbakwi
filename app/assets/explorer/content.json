@@ -40,9 +40,9 @@
    "crewListen": "인사 듣기",
    "koOnlyNote": "",
    "sec1Label": "핵심 구성 1",
-   "sec1Title": "4대 권역 해안 151선",
-   "sec1Desc": "동 · 서 · 남 · 북 바다를 골라 포구, 항, 해변, 해안 명소를 지도와 카드로 찾아봐요.",
-   "sec1Note": "151곳은 이 서비스가 모은 제주 해안 데이터를 동 · 서 · 남 · 북 네 탐험 권역으로 나눈 수예요. 참고자료의 권역 구분(동부 · 서부 · 서남부 · 남부 · 제주시 북부/원거리)과는 나누는 방법이 달라요.",
+   "sec1Title": "4대 권역 대표 해안 미리 보기",
+   "sec1Desc": "동 · 서 · 남 · 북 바다를 골라 포구, 항, 해변, 해안 명소를 지도와 카드로 미리 둘러봐요.",
+   "sec1Note": "트윈쉽스 참고자료(R1)와 제주 해안 데이터에서 권역별 대표 해변 · 명소 · 포구 · 섬 26곳을 엄선해 담았어요. 관리자 화면에서 추가 · 수정 · 숨김한 내용도 바로 반영돼요.",
    "mapNote": "번호 위치는 대략이에요",
    "mapCredit": "출처: AI로 만든 제주 실사화(근사) 이미지 · 실제 지형 · 위치와 다를 수 있어요",
    "tapHint": "눌러서 자세히 보기",
@@ -173,6 +173,16 @@
    "spotPrev": "이전 명소",
    "spotNext": "다음 명소",
    "spotChips": "명소 고르기",
+   "kindAll": "전체",
+   "kindFilterLabel": "종류별 보기",
+   "autoPlay": "자동으로 한 바퀴",
+   "autoStop": "자동 멈춤",
+   "kidTipLabel": "아이와 지킬 것",
+   "mapOpenLabel": "지도에서 위치 보기",
+   "coastEmpty": "이 권역에는 고른 종류의 명소가 없어요.",
+   "coastResetKind": "전체 종류 보기",
+   "footExplore": "관광지 전체 검색",
+   "footAdmin": "관리자 모드",
    "photoOwn": "직접 그린 그림",
    "aiPhotoBadge": "AI 실사화 이미지(근사)",
    "aiUse": "과제 학습용이라 다른 곳에 쓰지 않아요 · 실제 정보는 공식 링크로 확인해요",
@@ -275,9 +285,9 @@
    "crewListen": "hear greeting",
    "koOnlyNote": "Names and Jeju words that can’t be translated are written as they sound, with the Korean beside them.",
    "sec1Label": "Feature 1",
-   "sec1Title": "151 Coastal Spots in 4 Areas",
-   "sec1Desc": "Pick the east, west, south or north sea and explore ports, harbors, beaches and coastal sights on the map and cards.",
-   "sec1Note": "The 151 spots come from this service’s Jeju coast data, grouped into four exploration areas (east, west, south, north). Reference materials may group areas differently (east, west, southwest, south, north Jeju City / remote).",
+   "sec1Title": "26 Coastal Highlights in 4 Areas",
+   "sec1Desc": "Pick the east, west, south or north sea to preview ports, harbors, beaches and coastal sights on the map and cards.",
+   "sec1Note": "Selected 26 representative beaches, sights, ports and islands across Jeju's four areas, synced with live updates from the admin console.",
    "mapNote": "Number positions are approximate",
    "mapCredit": "Source: AI-made photorealistic (approximate) image of Jeju · may differ from the real land and places",
    "tapHint": "Tap for details",
@@ -408,6 +418,16 @@
    "spotPrev": "Previous",
    "spotNext": "Next spot",
    "spotChips": "Choose a spot",
+   "kindAll": "All",
+   "kindFilterLabel": "Filter by type",
+   "autoPlay": "Auto tour",
+   "autoStop": "Pause tour",
+   "kidTipLabel": "Kid safety tip",
+   "mapOpenLabel": "View on map",
+   "coastEmpty": "No spots of this type in this area yet.",
+   "coastResetKind": "Show all types",
+   "footExplore": "Explore all spots",
+   "footAdmin": "Admin console",
    "photoOwn": "our own drawing",
    "aiPhotoBadge": "AI photorealistic image (approx.)",
    "aiUse": "Made for a school project only, not for other uses · check real information on the official links",
@@ -510,9 +530,9 @@
    "crewListen": "あいさつを聞く",
    "koOnlyNote": "訳せない名前や済州のことばは、読み方どおりにカタカナで書き、韓国語をそえています。",
    "sec1Label": "機能 1",
-   "sec1Title": "4エリアの海岸151選",
-   "sec1Desc": "東・西・南・北の海を選んで、港や浜辺、海岸の名所を地図とカードで探そう。",
-   "sec1Note": "151か所は、このサービスの済州海岸データを東・西・南・北の4つの探検エリアに分けた数です。参考資料のエリア区分（東部・西部・南西部・南部・済州市北部／遠距離）とは分け方が違います。",
+   "sec1Title": "4エリアの代表海岸スポット",
+   "sec1Desc": "東・西・南・北の海を選んで、港や浜辺、海岸の名所を地図とカードで先取りチェックしよう。",
+   "sec1Note": "4つのエリアから代表的な浜辺・名所・港・島の26か所を厳選しました。管理画面での追加・修正・非表示もそのまま反映されます。",
    "mapNote": "番号の位置はおおよそです",
    "mapCredit": "出典：AIで作った済州の実写風（近似）画像・実際の地形や位置とちがうことがあります",
    "tapHint": "タップで詳しく",
@@ -643,6 +663,16 @@
    "spotPrev": "前の名所",
    "spotNext": "次の名所",
    "spotChips": "名所をえらぶ",
+   "kindAll": "すべて",
+   "kindFilterLabel": "種類でしぼる",
+   "autoPlay": "自動で一周",
+   "autoStop": "一時停止",
+   "kidTipLabel": "子どもとの約束",
+   "mapOpenLabel": "地図で場所を見る",
+   "coastEmpty": "このエリアには選んだ種類のスポットがありません。",
+   "coastResetKind": "すべての種類を見る",
+   "footExplore": "観光地をさがす",
+   "footAdmin": "管理者モード",
    "photoOwn": "オリジナルのイラスト",
    "aiPhotoBadge": "AI実写風画像（近似）",
    "aiUse": "課題の学習用で、ほかには使いません・本当の情報は公式リンクで確かめてね",
@@ -745,9 +775,9 @@
    "crewListen": "聽問候",
    "koOnlyNote": "無法翻譯的名稱和濟州話依發音以羅馬字標示，並附上韓文。",
    "sec1Label": "功能 1",
-   "sec1Title": "四大區域海岸151選",
-   "sec1Desc": "選擇東、西、南、北的海，用地圖和卡片探索漁港、港口、海灘與海岸景點。",
-   "sec1Note": "151處是本服務的濟州海岸資料，依東、西、南、北四個探險區域分類的數量。與參考資料的區域劃分（東部、西部、西南部、南部、濟州市北部／遠距離）分法不同。",
+   "sec1Title": "四大區域代表海岸精選",
+   "sec1Desc": "選擇東、西、南、北的海，先用地圖與卡片預覽漁港、港口、海灘與海岸景點。",
+   "sec1Note": "從濟州四大區域精選 26 處代表海灘、景點、漁港與離島，並與管理後台的新增、修改與隱藏設定即時同步。",
    "mapNote": "編號位置為大概",
    "mapCredit": "出處：以AI製作的濟州寫實風（近似）圖片・可能與實際地形和位置不同",
    "tapHint": "點選看詳情",
@@ -878,6 +908,16 @@
    "spotPrev": "上一個",
    "spotNext": "下一個景點",
    "spotChips": "選擇景點",
+   "kindAll": "全部",
+   "kindFilterLabel": "依類型篩選",
+   "autoPlay": "自動環島預覽",
+   "autoStop": "暫停預覽",
+   "kidTipLabel": "親子安全小提醒",
+   "mapOpenLabel": "在地圖查看位置",
+   "coastEmpty": "這個區域目前沒有此類型的景點。",
+   "coastResetKind": "顯示全部類型",
+   "footExplore": "搜尋所有景點",
+   "footAdmin": "管理者模式",
    "photoOwn": "原創插畫",
    "aiPhotoBadge": "AI寫實風圖片（近似）",
    "aiUse": "僅供作業學習用，不作其他用途・實際資訊請以官方連結確認",
@@ -1175,6 +1215,29 @@
      "ja": "澄んだ浅い海とソウボンの散歩道が続く浜辺です。浜辺の前にカフェが多く、ひと休みにぴったりです。",
      "zh": "海水清澈又淺，還連著Seoubong散步道的海灘。海邊咖啡店很多，適合休息。"
     }
+   },
+   {
+    "name": {
+     "ko": "도두항",
+     "en": "Dodu Port",
+     "ja": "トドゥ港",
+     "zh": "Dodu Port"
+    },
+    "kind": "port",
+    "area": {
+     "ko": "제주시 도두일동",
+     "en": "Dodu 1-dong, Jeju-si",
+     "ja": "チェジュ市 トドゥ1洞",
+     "zh": "Dodu 1-dong, Jeju-si"
+    },
+    "x": 140,
+    "y": 26,
+    "overview": {
+     "ko": "제주공항과 가까운 작은 포구입니다. 방파제 너머로 바다와 비행기가 오가는 풍경을 함께 볼 수 있습니다.",
+     "en": "A small harbor close to Jeju Airport. Watch both the sea and planes flying overhead from the breakwater.",
+     "ja": "済州空港に近い小さな港です。防波堤の向こうに海と飛行機が行き交う景色を一緒に見られます。",
+     "zh": "靠近濟州機場的小漁港。在防波堤旁可以同時欣賞大海與飛機起降的風景。"
+    }
    }
   ],
   "east": [
@@ -1295,6 +1358,29 @@
      "en": "At low tide a wide, round sandy beach appears. The water is shallow and calm, good for playing with kids.",
      "ja": "引き潮になると丸く広い砂浜が現れる浜辺です。水が浅く穏やかで、子どもと水遊びしやすいです。",
      "zh": "退潮時會露出又圓又寬的沙灘。海水淺又平靜，適合和孩子玩水。"
+    }
+   },
+   {
+    "name": {
+     "ko": "김녕항",
+     "en": "Gimnyeong Port",
+     "ja": "キムニョン港",
+     "zh": "Gimnyeong Port"
+    },
+    "kind": "port",
+    "area": {
+     "ko": "제주시 구좌읍",
+     "en": "Gujwa-eup, Jeju-si",
+     "ja": "チェジュ市 クジャ邑",
+     "zh": "Gujwa-eup, Jeju-si"
+    },
+    "x": 242,
+    "y": 34,
+    "overview": {
+     "ko": "요트 계류장과 요트학교가 있는 동쪽의 요트 테마 항구입니다. 에메랄드빛 김녕 바다와 하얀 돛단배를 구경하기 좋습니다.",
+     "en": "A yacht-themed harbor in the east with marinas and a sailing school. Great for watching white sailboats on emerald water.",
+     "ja": "ヨットハーバーとヨットスクールがある東の港です。エメラルド色の海と白いヨットを眺められます。",
+     "zh": "位於濟州東部的遊艇主題港口，設有碼頭與帆船學校，適合在翡翠海邊欣賞白色帆船。"
     }
    }
   ],
@@ -1435,6 +1521,29 @@
      "en": "A deep pool where fresh water meets the sea. You can see it up close on a traditional raft (teu) or a kayak.",
      "ja": "淡水と海水が出会う深い淵の渓谷です。伝統の筏(テウ)やカヤックで間近に見られます。",
      "zh": "淡水與海水交會的深潭溪谷。可以搭傳統木筏（teu）或划獨木舟近距離欣賞。"
+    }
+   },
+   {
+    "name": {
+     "ko": "위미항",
+     "en": "Wimi Port",
+     "ja": "ウィミ港",
+     "zh": "Wimi Port"
+    },
+    "kind": "port",
+    "area": {
+     "ko": "서귀포시 남원읍",
+     "en": "Namwon-eup, Seogwipo-si",
+     "ja": "ソギポ市 ナムウォン邑",
+     "zh": "Namwon-eup, Seogwipo-si"
+    },
+    "x": 228,
+    "y": 144,
+    "overview": {
+     "ko": "따뜻한 남쪽의 국가어항으로 제주올레 5코스가 지납니다. 한라산 쪽으로 지는 노을을 볼 수 있고 가까운 곳에 위미동백나무군락이 있습니다.",
+     "en": "A warm southern fishing port along Jeju Olle Trail 5. Enjoy sunsets toward Hallasan and nearby Wimi camellia groves.",
+     "ja": "温暖な南の漁港で、済州オルレ5コースが通ります。漢拏山へ沈む夕日や近くの椿の群落を楽しめます。",
+     "zh": "溫暖南部的漁港，濟州偶來5號路線經過此地，可遠眺漢拏山夕陽與附近的山茶花群落。"
     }
    }
   ],
@@ -1602,6 +1711,29 @@
      "en": "Korea's southernmost small island. Take a boat there and walk all the way around it in about an hour.",
      "ja": "韓国でいちばん南の小さな島です。船で渡り、1時間ほどで島を一周歩けます。",
      "zh": "韓國最南端的小島。搭船過去，大約一小時就能繞島走一圈。"
+    }
+   },
+   {
+    "name": {
+     "ko": "사계항",
+     "en": "Sagye Port",
+     "ja": "サゲ港",
+     "zh": "Sagye Port"
+    },
+    "kind": "port",
+    "area": {
+     "ko": "서귀포시 안덕면",
+     "en": "Andeok-myeon, Seogwipo-si",
+     "ja": "ソギポ市 アンドク面",
+     "zh": "Andeok-myeon, Seogwipo-si"
+    },
+    "x": 74,
+    "y": 132,
+    "overview": {
+     "ko": "산방산 아래 자리한 아담한 포구로 제주올레 10코스가 지납니다. 바다 건너 형제섬과 산방산이 한눈에 보입니다.",
+     "en": "A cozy harbor below Sanbangsan along Jeju Olle Trail 10, with views of Hyeongjeseom Islets across the water.",
+     "ja": "サンバンサンのふもとにある小さな港で、済州オルレ10コースが通ります。海の向こうに兄弟島が見えます。",
+     "zh": "位於山房山腳下的小漁港，濟州偶來10號路線經過此地，隔海可望見兄弟島與山房山。"
     }
    }
   ]
@@ -2797,6 +2929,90 @@
     "ja": "大きなガラスの温室に熱帯植物がいっぱいの植物園で、雨の日にも楽しめます。",
     "zh": "大型玻璃溫室裡滿是熱帶植物的植物園，下雨天也能去。"
    }
+  },
+  "nationalMuseum": {
+   "name": {
+    "ko": "국립제주박물관",
+    "en": "Jeju National Museum",
+    "ja": "国立済州博物館",
+    "zh": "Jeju National Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "제주시 건입동",
+    "en": "Geonip-dong, Jeju-si",
+    "ja": "チェジュ市 コニプ洞",
+    "zh": "Geonip-dong, Jeju-si"
+   },
+   "desc": {
+    "ko": "제주의 역사와 문화를 한눈에 보고 어린이박물관 체험도 즐길 수 있는 실내 박물관이에요.",
+    "en": "An indoor museum showcasing Jeju's history and culture with a hands-on children's hall.",
+    "ja": "済州の歴史と文化をひと目で見られ、子ども博物館の体験も楽しめる屋内博物館です。",
+    "zh": "能一覽濟州歷史與文化、還有兒童互動體驗館的室內博物館。"
+   }
+  },
+  "haenyeoMuseum": {
+   "name": {
+    "ko": "제주해녀박물관",
+    "en": "Jeju Haenyeo Museum",
+    "ja": "済州海女博物館",
+    "zh": "Jeju Haenyeo Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "제주시 구좌읍",
+    "en": "Gujwa-eup, Jeju-si",
+    "ja": "チェジュ市 クジャ邑",
+    "zh": "Gujwa-eup, Jeju-si"
+   },
+   "desc": {
+    "ko": "테왁과 빗창 같은 물질 도구와 생활 유물로 제주 해녀의 일과 삶을 만나는 박물관이에요.",
+    "en": "A museum introducing the life and diving tools of Jeju haenyeo women divers.",
+    "ja": "テワクやビッチャンなど海女の道具とくらしの展示に出会える博物館です。",
+    "zh": "透過浮球與採集工具等生活文物，認識濟州海女工作與生活的博物館。"
+   }
+  },
+  "citrusMuseum": {
+   "name": {
+    "ko": "서귀포감귤박물관",
+    "en": "Seogwipo Citrus Museum",
+    "ja": "西帰浦みかん博物館",
+    "zh": "Seogwipo Citrus Museum"
+   },
+   "kind": "museum",
+   "area": {
+    "ko": "서귀포시 신효동",
+    "en": "Sinhyo-dong, Seogwipo-si",
+    "ja": "ソギポ市 シンヒョ洞",
+    "zh": "Sinhyo-dong, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "제주 감귤의 역사와 여러 감귤 나무를 보고 체험도 할 수 있는 박물관이에요.",
+    "en": "A museum about Jeju's citrus history with tropical fruit trees and family exhibits.",
+    "ja": "済州みかんの歴史やさまざまな柑橘の木を見て体験もできる博物館です。",
+    "zh": "介紹濟州柑橘歷史，並能觀賞多樣柑橘樹與體驗活動的博物館。"
+   }
+  },
+  "camelliaHill": {
+   "name": {
+    "ko": "카멜리아힐",
+    "en": "Camellia Hill",
+    "ja": "カメリアヒル",
+    "zh": "Camellia Hill"
+   },
+   "kind": "play",
+   "area": {
+    "ko": "서귀포시 안덕면",
+    "en": "Andeok-myeon, Seogwipo-si",
+    "ja": "ソギポ市 アンドク面",
+    "zh": "Andeok-myeon, Seogwipo-si"
+   },
+   "desc": {
+    "ko": "사계절 꽃길과 넓은 동백 숲을 아이와 천천히 걸으며 사진 찍기 좋은 수목원이에요.",
+    "en": "A scenic camellia arboretum with flower paths ideal for a gentle family stroll.",
+    "ja": "四季の花道と広い椿の森を子どもとゆっくり歩ける植物園です。",
+    "zh": "四季皆有花徑與寬廣山茶花林、適合親子悠閒散步拍照的植物園。"
+   }
   }
  },
  "nearby": {
@@ -2815,6 +3031,10 @@
   "함덕해수욕장": {
    "id": "manjanggul",
    "km": 9.6
+  },
+  "도두항": {
+   "id": "nationalMuseum",
+   "km": 7.1
   },
   "월정리해변": {
    "id": "maze",
@@ -2835,6 +3055,10 @@
   "표선해수욕장": {
    "id": "folk",
    "km": 0.7
+  },
+  "김녕항": {
+   "id": "haenyeoMuseum",
+   "km": 8.6
   },
   "용머리해안": {
    "id": "sanbang",
@@ -2859,6 +3083,10 @@
   "쇠소깍": {
    "id": "hueree",
    "km": 6.3
+  },
+  "위미항": {
+   "id": "citrusMuseum",
+   "km": 4.8
   },
   "한담해안산책로": {
    "id": "park981",
@@ -2887,6 +3115,10 @@
   "마라도": {
    "id": "yeomiji",
    "km": 20.2
+  },
+  "사계항": {
+   "id": "camelliaHill",
+   "km": 7.4
   }
  },
  "kidKindText": {

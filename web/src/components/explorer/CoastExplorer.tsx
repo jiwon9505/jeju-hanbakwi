@@ -3,19 +3,29 @@
 // 핵심 구성 1 — 4대 권역 해안. 권역 탭과 명소를 누르면 같은 자리에서 내용이 바뀝니다.
 // 휴대폰에서는 자세히 보기가 길어 목록이 한참 아래에 있으므로, 지도 바로 아래에 번호 단추 줄을 두고
 // 자세히 보기 끝에 '이전 · 다음' 단추를 둬서 위아래로 오가지 않고 명소를 넘겨 볼 수 있게 했어요.
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, MapPin, Pause, Play, ShieldCheck } from "lucide-react";
 import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
 import { AiSpotPhoto } from "./AiSpotPhoto";
 import { SpotPhoto } from "./SpotPhoto";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
-import { aiPhotoFor, photoFor, referenceFor } from "@/lib/coast-spots";
+import {
+  aiPhotoFor,
+  CLOCKWISE_REGIONS,
+  googleMapsUrlFor,
+  mergeCoastSpots,
+  photoFor,
+  referenceFor,
+} from "@/lib/coast-spots";
 import { COAST_REF_TEXT } from "@/lib/coast-ref-i18n";
 import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
 import { AI_COAST_PHOTOS, REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
-import type { Lang, RegionKey } from "@/lib/explorer-types";
+import type { Lang, RegionKey, SpotKind } from "@/lib/explorer-types";
+
+const KIND_ORDER: SpotKind[] = ["beach", "port", "sight", "island"];
+const AUTO_SECONDS = 4;
 
 const TAB_ON: Record<RegionKey, string> = {
   north: "bg-kid-mint",
@@ -32,13 +42,18 @@ const CARD_LIGHT: Record<RegionKey, string> = {
 
 export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
+  const [kindFilter, setKindFilter] = useState<SpotKind | "">("");
   const [spotIndex, setSpotIndex] = useState(0);
-  const coast = useCoastSpots(); // 사진·출처는 서버(DB)에서
+  const [autoTour, setAutoTour] = useState(false);
+  const coast = useCoastSpots(); // DB 와 연동: 숨김 · 수정 · 신규 추가까지 바로 반영
 
-  const spots = SPOTS[region];
+  const spots = useMemo(
+    () => mergeCoastSpots(SPOTS, coast.spots, coast.status, region, kindFilter),
+    [coast.spots, coast.status, region, kindFilter],
+  );
   const selected = clampIndex(spotIndex, spots.length);
   const sel = spots[selected];
-  const aiPhoto = aiPhotoFor(sel.name.ko, coast.spots, AI_COAST_PHOTOS);
+  const aiPhoto = sel ? aiPhotoFor(sel.name.ko, coast.spots, AI_COAST_PHOTOS) : null;
   const detailRef = useRef<HTMLDivElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
 
@@ -47,10 +62,28 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
     const row = chipsRef.current;
     const chip = row?.querySelector<HTMLElement>("[aria-pressed=true]");
     if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
-  }, [selected, region]);
+  }, [selected, region, kindFilter]);
+
+  // "자동으로 한 바퀴": 4초마다 다음 명소로 넘기고, 권역 끝에 닿으면 시계 방향(북→동→남→서) 다음 권역으로 이어 갑니다.
+  useEffect(() => {
+    if (!autoTour || spots.length === 0) return;
+    const timer = setInterval(() => {
+      if (selected + 1 < spots.length) {
+        setSpotIndex(selected + 1);
+      } else if (kindFilter === "") {
+        const nextRegionIdx = (CLOCKWISE_REGIONS.indexOf(region) + 1) % CLOCKWISE_REGIONS.length;
+        setRegion(CLOCKWISE_REGIONS[nextRegionIdx]);
+        setSpotIndex(0);
+      } else {
+        setSpotIndex(0);
+      }
+    }, AUTO_SECONDS * 1000);
+    return () => clearInterval(timer);
+  }, [autoTour, selected, spots.length, region, kindFilter]);
 
   /** 명소 바꾸기. 자세히 보기의 위쪽이 화면 밖이면(휴대폰에서 아래 목록 · 다음 단추를 눌렀을 때) 그 자리로 올려 줘요 */
   function pickSpot(i: number) {
+    setAutoTour(false);
     setSpotIndex(i);
     const top = detailRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 0 || top > window.innerHeight * 0.6) {
@@ -60,8 +93,15 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   }
 
   function pickRegion(key: RegionKey) {
+    setAutoTour(false);
     setRegion(key);
     setSpotIndex(0); // 새 권역은 첫 명소부터
+  }
+
+  function pickKind(next: SpotKind | "") {
+    setAutoTour(false);
+    setKindFilter(next);
+    setSpotIndex(0);
   }
 
   return (
@@ -95,9 +135,62 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
               );
             })}
           </div>
+
+          {/* 종류별 거르기(전체 · 해변 · 포구 · 항 · 해안 명소 · 섬) + 자동으로 한 바퀴 미리보기 */}
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.kindFilterLabel}>
+            <button
+              type="button"
+              aria-pressed={kindFilter === ""}
+              onClick={() => pickKind("")}
+              className={`min-h-10 rounded-pill border-2 border-kid-ink px-3.5 text-sm ${
+                kindFilter === "" ? "bg-kid-ink text-white" : "bg-white text-kid-ink"
+              }`}
+            >
+              {t.kindAll}
+            </button>
+            {KIND_ORDER.map((k) => {
+              const on = kindFilter === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => pickKind(on ? "" : k)}
+                  className={`min-h-10 rounded-pill border-2 border-kid-ink px-3.5 text-sm ${
+                    on ? `${TAB_ON[region]} shadow-pop` : "bg-white text-kid-ink"
+                  }`}
+                >
+                  {KIND_TEXT[k][lang]}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              aria-pressed={autoTour}
+              onClick={() => setAutoTour((on) => !on)}
+              className={`ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3.5 text-sm shadow-pop ${
+                autoTour ? "bg-kid-orange text-white" : "bg-white text-kid-ink"
+              }`}
+            >
+              {autoTour ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+              {autoTour ? t.autoStop : t.autoPlay}
+            </button>
+          </div>
         </div>
 
         {/* 지도와 명소 목록을 너무 양 끝으로 벌리지 않게 폭을 줄여 페이지 가운데로 모읍니다 */}
+        {!sel ? (
+          <div className="mx-auto mt-7 max-w-[640px] rounded-[22px] border-[2.5px] border-kid-ink bg-white p-8 text-center">
+            <p className="text-lg">{t.coastEmpty}</p>
+            <button
+              type="button"
+              onClick={() => pickKind("")}
+              className="mt-4 rounded-pill border-2 border-kid-ink bg-kid-yellow px-4 py-2 text-sm shadow-pop"
+            >
+              {t.coastResetKind}
+            </button>
+          </div>
+        ) : (
         <div className="mx-auto mt-7 flex max-w-[1000px] flex-wrap gap-6">
           {/* 지도 + 고른 명소 자세히 */}
           <div className="min-w-0 flex-[3_1_480px] rounded-[22px] border-[2.5px] border-kid-ink bg-white px-5 pb-5 pt-6">
@@ -153,6 +246,28 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                 <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
               )}
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
+              {/* 아이와 지킬 것(DB kid_tip): 꼬마 탐험대의 핵심 안전 팁을 명소 카드마다 바로 보여 줍니다 */}
+              {sel.kidTip && (
+                <div className="flex items-start gap-2 rounded-xl border-2 border-kid-ink bg-kid-mint-light px-3.5 py-2.5 text-[15px] leading-snug">
+                  <ShieldCheck size={18} className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
+                  <p className="min-w-0">
+                    <strong className="mr-1.5">{t.kidTipLabel}:</strong>
+                    <span lang="ko">{sel.kidTip}</span>
+                  </p>
+                </div>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={googleMapsUrlFor(sel.name.ko, sel.lat, sel.lng)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3.5 py-1.5 text-sm text-kid-ink no-underline shadow-pop hover:bg-kid-yellow-light"
+                >
+                  <MapPin size={15} className="text-kid-orange" aria-hidden="true" />
+                  {t.mapOpenLabel}
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              </div>
               <SpotReferenceNote reference={referenceFor(sel.name.ko, coast.spots)} lang={lang} />
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
@@ -225,6 +340,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
             })}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

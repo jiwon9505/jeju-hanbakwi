@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchCoastSpots } from "./api";
-import { aiPhotoFor, photoFor, referenceFor, type CoastSpot } from "./coast-spots";
+import { aiPhotoFor, googleMapsUrlFor, mergeCoastSpots, photoFor, projectJejuPoint, referenceFor, type CoastSpot } from "./coast-spots";
 
 function spot(over: Partial<CoastSpot>): CoastSpot {
   return {
@@ -143,5 +143,43 @@ describe("참고자료 기준 문구", () => {
       expect(t.plogJejuD).not.toMatch(/20\d\d/);
       expect(t.aiUse.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("mergeCoastSpots · googleMapsUrlFor · projectJejuPoint", () => {
+  it("서버가 ok 이면 관리자에서 숨긴 곳은 빠지고, 수정 · 새로 추가한 해안 명소가 바로 반영된다", async () => {
+    const { SPOTS } = await import("./explorer-data");
+    const dbSpots: CoastSpot[] = [
+      // 기존 동쪽 명소 중 월정리해변만 남기고 우도 등은 숨김 처리된 상태라고 가정
+      spot({ id: "C004", name: "월정리해변", kind: "beach", region: "east", area: "제주시 구좌읍", overview: "관리자가 고친 소개", kid_tip: "차 조심해요" }),
+      // 관리자가 새로 추가한 동쪽 포구
+      spot({ id: "C099", name: "새포구", kind: "port", region: "east", area: "제주시 구좌읍", lat: 33.55, lng: 126.75, overview: "새로 넣은 포구", kid_tip: "방파제 주의" }),
+    ];
+
+    const allEast = mergeCoastSpots(SPOTS, dbSpots, "ok", "east", "");
+    expect(allEast.map((s) => s.name.ko)).toEqual(["월정리해변", "새포구"]);
+    expect(allEast[0].overview.ko).toBe("관리자가 고친 소개");
+    expect(allEast[0].kidTip).toBe("차 조심해요");
+    expect(allEast[1].x).toBeGreaterThanOrEqual(20);
+
+    // 종류 필터(port) 적용
+    const portsOnly = mergeCoastSpots(SPOTS, dbSpots, "ok", "east", "port");
+    expect(portsOnly.map((s) => s.name.ko)).toEqual(["새포구"]);
+  });
+
+  it("서버가 꺼져 있으면(error) 정적 자료로 안전하게 보여 주고 종류 필터도 동작한다", async () => {
+    const { SPOTS } = await import("./explorer-data");
+    const eastPorts = mergeCoastSpots(SPOTS, [], "error", "east", "port");
+    expect(eastPorts.map((s) => s.name.ko)).toEqual(["김녕항"]);
+  });
+
+  it("구글 지도 링크와 제주 지도 투영 좌표를 안전하게 만든다", () => {
+    expect(googleMapsUrlFor("김녕항", 33.5582, 126.7485)).toBe(
+      "https://www.google.com/maps/search/?api=1&query=33.5582%2C126.7485",
+    );
+    expect(googleMapsUrlFor("김녕항", null, null)).toContain("google.com/maps");
+    const pt = projectJejuPoint(33.55, 126.75, "east");
+    expect(pt.x).toBeGreaterThanOrEqual(20);
+    expect(pt.y).toBeGreaterThanOrEqual(18);
   });
 });

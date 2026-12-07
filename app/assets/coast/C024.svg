@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="위미항의 따뜻한 남쪽 포구와 노을, 동백꽃 그림">
+<!-- 직접 그린 그림 (CC0). 색은 docs/design.md 의 kid-* 토큰, 굵은 검은 테두리 -->
+<rect width="640" height="360" fill="#fff6cc"/>
+<g stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="320" cy="170" r="56" fill="#ff7a45"/>
+<path d="M90 190 Q320 112 550 190 Z" fill="#6fe6c8"/>
+<path d="M-10 188 H650 V370 H-10 Z" fill="#3d8bff"/>
+<path d="M-10 232 H250 V256 H-10 Z" fill="#e6e6e6"/>
+<path d="M196 232 L202 162 H224 L230 232 Z" fill="#e5262b"/>
+<rect x="198" y="146" width="30" height="16" fill="#ffd21a"/>
+<path d="M350 264 H530 L508 302 H372 Z" fill="#ffffff"/>
+<rect x="406" y="226" width="58" height="38" fill="#ff8a00"/>
+<rect x="420" y="236" width="22" height="16" fill="#f4fbff"/>
+<circle cx="88" cy="288" r="24" fill="#e5262b"/>
+<circle cx="88" cy="288" r="8" fill="#ffd21a"/>
+<path d="M130 326 q22 -10 44 0 t44 0 M410 330 q22 -10 44 0 t44 0" fill="none" stroke="#fff6cc" stroke-width="5"/>
+</g>
+</svg>

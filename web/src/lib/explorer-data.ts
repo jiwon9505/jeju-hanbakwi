@@ -55,6 +55,16 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
         zh: "海水清澈又淺，還連著Seoubong散步道的海灘。海邊咖啡店很多，適合休息。",
       },
     },
+    {
+      name: sound("도두항", "Dodu Port", "トドゥ港"), kind: "port",
+      area: sound("제주시 도두일동", "Dodu 1-dong, Jeju-si", "チェジュ市 トドゥ1洞"), x: 140, y: 26,
+      overview: {
+        ko: "제주공항과 가까운 작은 포구입니다. 방파제 너머로 바다와 비행기가 오가는 풍경을 함께 볼 수 있습니다.",
+        en: "A small harbor close to Jeju Airport. Watch both the sea and planes flying overhead from the breakwater.",
+        ja: "済州空港に近い小さな港です。防波堤の向こうに海と飛行機が行き交う景色を一緒に見られます。",
+        zh: "靠近濟州機場的小漁港。在防波堤旁可以同時欣賞大海與飛機起降的風景。",
+      },
+    },
   ],
   east: [
     {
@@ -105,6 +115,16 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
         en: "At low tide a wide, round sandy beach appears. The water is shallow and calm, good for playing with kids.",
         ja: "引き潮になると丸く広い砂浜が現れる浜辺です。水が浅く穏やかで、子どもと水遊びしやすいです。",
         zh: "退潮時會露出又圓又寬的沙灘。海水淺又平靜，適合和孩子玩水。",
+      },
+    },
+    {
+      name: sound("김녕항", "Gimnyeong Port", "キムニョン港"), kind: "port",
+      area: sound("제주시 구좌읍", "Gujwa-eup, Jeju-si", "チェジュ市 クジャ邑"), x: 242, y: 34,
+      overview: {
+        ko: "요트 계류장과 요트학교가 있는 동쪽의 요트 테마 항구입니다. 에메랄드빛 김녕 바다와 하얀 돛단배를 구경하기 좋습니다.",
+        en: "A yacht-themed harbor in the east with marinas and a sailing school. Great for watching white sailboats on emerald water.",
+        ja: "ヨットハーバーとヨットスクールがある東の港です。エメラルド色の海と白いヨットを眺められます。",
+        zh: "位於濟州東部的遊艇主題港口，設有碼頭與帆船學校，適合在翡翠海邊欣賞白色帆船。",
       },
     },
   ],
@@ -167,6 +187,16 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
         en: "A deep pool where fresh water meets the sea. You can see it up close on a traditional raft (teu) or a kayak.",
         ja: "淡水と海水が出会う深い淵の渓谷です。伝統の筏(テウ)やカヤックで間近に見られます。",
         zh: "淡水與海水交會的深潭溪谷。可以搭傳統木筏（teu）或划獨木舟近距離欣賞。",
+      },
+    },
+    {
+      name: sound("위미항", "Wimi Port", "ウィミ港"), kind: "port",
+      area: sound("서귀포시 남원읍", "Namwon-eup, Seogwipo-si", "ソギポ市 ナムウォン邑"), x: 228, y: 144,
+      overview: {
+        ko: "따뜻한 남쪽의 국가어항으로 제주올레 5코스가 지납니다. 한라산 쪽으로 지는 노을을 볼 수 있고 가까운 곳에 위미동백나무군락이 있습니다.",
+        en: "A warm southern fishing port along Jeju Olle Trail 5. Enjoy sunsets toward Hallasan and nearby Wimi camellia groves.",
+        ja: "温暖な南の漁港で、済州オルレ5コースが通ります。漢拏山へ沈む夕日や近くの椿の群落を楽しめます。",
+        zh: "溫暖南部的漁港，濟州偶來5號路線經過此地，可遠眺漢拏山夕陽與附近的山茶花群落。",
       },
     },
   ],
@@ -239,6 +269,16 @@ export const SPOTS: Record<RegionKey, Spot[]> = {
         en: "Korea's southernmost small island. Take a boat there and walk all the way around it in about an hour.",
         ja: "韓国でいちばん南の小さな島です。船で渡り、1時間ほどで島を一周歩けます。",
         zh: "韓國最南端的小島。搭船過去，大約一小時就能繞島走一圈。",
+      },
+    },
+    {
+      name: sound("사계항", "Sagye Port", "サゲ港"), kind: "port",
+      area: sound("서귀포시 안덕면", "Andeok-myeon, Seogwipo-si", "ソギポ市 アンドク面"), x: 74, y: 132,
+      overview: {
+        ko: "산방산 아래 자리한 아담한 포구로 제주올레 10코스가 지납니다. 바다 건너 형제섬과 산방산이 한눈에 보입니다.",
+        en: "A cozy harbor below Sanbangsan along Jeju Olle Trail 10, with views of Hyeongjeseom Islets across the water.",
+        ja: "サンバンサンのふもとにある小さな港で、済州オルレ10コースが通ります。海の向こうに兄弟島が見えます。",
+        zh: "位於山房山腳下的小漁港，濟州偶來10號路線經過此地，隔海可望見兄弟島與山房山。",
       },
     },
   ],
