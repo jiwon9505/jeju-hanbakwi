@@ -56,7 +56,18 @@
   "image_license": "CC0",
   "image_source_url": "/coast/C002.svg",
   "caution": null,
-  "official_url": null
+  "official_url": null,
+  "address": null,
+  "stay_minutes": 60,
+  "explore_points": ["용 머리 모양 바위"],
+  "image_kind": "illustration",
+  "info_source": null,
+  "info_checked_at": null,
+  "hours": null,
+  "fee": null,
+  "closed_days": null,
+  "info_status": "검증 필요",
+  "updated_at": "2026-12-07T00:00:00+00:00"
 }
 ```
 
@@ -64,10 +75,18 @@
 - `kind`: `beach`(해변) · `sight`(명소) · `port`(포구·항) · `island`(섬)
 - `region`: `east` · `west` · `south` · `north` (화면 탭 순서도 동 → 서 → 남 → 북)
 - 사진 네 칸(`image_url`, `image_credit`, `image_license`, `image_source_url`)은 모두 `null` 일 수 있습니다. 화면은 **네 칸이 다 있을 때만** 사진을 보여 주고, 출처를 사진 아래에 함께 적습니다.
-- 지금 22곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
+- 지금 26곳은 모두 ② 직접 그린 그림입니다. 주소 모양은 두 가지가 될 수 있습니다. ① 위키미디어의 저작권 없는 사진: `https://upload.wikimedia.org/...` 완성된 주소. ② 직접 그린 그림: `/coast/C001.svg` 처럼 `/` 로 시작하는 상대 경로이고, 파일은 **웹의 `web/public/coast/`** 에 있어 웹 주소 기준으로 열립니다(`image_credit` 은 `"직접 그린 그림"`, `image_license` 는 `"CC0"`, `image_source_url` 도 같은 상대 경로).
   앱(Flutter)은 같은 파일을 `app/assets/coast/` 에 함께 넣어 두고(`app/tool/export_web_content.mjs` 가 복사), `/` 로 시작하는 주소는 그 파일로 엽니다.
 - `caution`, `official_url`: 트윈쉽스 참고자료(R1) 3절 「해안 장소 목록」의 **주의** 한 줄과 **공식 링크** 하나입니다. 참고자료에 **정확히 같은 곳이 있을 때만** 채우고, 없으면 둘 다 `null` 입니다(지어내지 않음). 운항·개방 여부 같은 바뀌는 정보는 적지 않고 링크로 보냅니다. `caution` 은 한국어뿐입니다.
   같은 곳 14곳: C001↔X05 · C005↔E01(도항선) · C006↔E11 · C009↔S05 · C011↔N07 · C014↔N05(테우) · C018↔S07 · C019↔S06 · C020↔S01(여객선) · C022↔W04 · C023↔E19(김녕항) · C024↔N11(위미항) · C025↔X04(도두항) · C026↔S11(사계항). (도두봉 C021 과 도두항 C025 는 별도 장소)
+- 명소 정보 카드 칸(마이그레이션 008). **모두 `null` 일 수 있고, 확인하지 못한 값은 지어내지 않고 `null` 로 둡니다.**
+  - `address`: 도로명 · 지번 주소. 공공 자료(TourAPI, 서버 도구 `api/tools/fetch_coast_address.py`)에서 가져온 것만 넣고, 어디서 언제 가져왔는지 `info_source` · `info_checked_at` 에 남깁니다.
+  - `stay_minutes`: **추천** 머무는 시간(분). 사실 정보가 아니라 종류별 어림값(해변 90 · 명소 60 · 포구 40 · 섬 120)입니다. 화면은 "추천"이라고 함께 씁니다.
+  - `explore_points`: 탐험 포인트 2~3개(한국어). 그 명소의 `overview` 글에 있는 것만 뽑았습니다.
+  - `image_kind`: `image_url` 이 무엇인지 — `photo`(실제 사진) · `illustration`(그림) · `ai`(AI 이미지). 지금 26곳은 모두 `illustration`. 웹 · 앱이 AI 실사화 이미지를 대신 보여 줄 때는 화면이 `AI 이미지` 배지를 붙입니다.
+  - `hours` · `fee` · `closed_days`: 운영시간 · 요금 · 쉬는 날. 공식 자료로 확인한 것만 넣습니다. 해변 · 포구처럼 운영시간이 없는 곳은 `null` 이고, 화면은 "상시 개방 — 출입 통제는 공식 안내 확인"이라고 씁니다.
+  - `info_status`: `확인됨` 또는 `검증 필요`(기본). `검증 필요` 면 화면은 값을 사실처럼 보이지 않고 `official_url` 로 보냅니다.
+  - `updated_at`: 그 줄을 DB 에 마지막으로 넣은 때(ISO 8601).
 
 ### Itinerary (일정)
 
@@ -119,6 +138,7 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
 | POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
+| GET | `/sea-conditions` | - | 오늘의 바다 신호등 — 권역별 파도 · 바람 · 비 (Open-Meteo, 참고용) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -379,6 +399,38 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 - `exception_*`: 같은 제주 안에서도 기간이 다른 곳(소라: 추자도 7.1~8.31). 없으면 셋 다 `null`.
 - `may_change`: 시·도지사가 따로 고시하면 기간이 달라질 수 있음(참문어 · 넓미역). 화면에 "고시로 달라질 수 있어요"를 함께 보여 줍니다.
 - 법령이 바뀌면 `closed_seasons.py` 의 표와 `LAW_NAME` 을 함께 고칩니다.
+
+### GET /sea-conditions
+
+오늘의 바다 신호등. 권역 4곳의 지금 파고 · 풍속과 앞으로 6시간 강수확률을 Open-Meteo(무료 · 키 없음)에서 가져와 신호등 색으로 바꿉니다. 결과는 서버에 30분 동안 저장해 두고 다시 씁니다.
+
+쿼리: `region` (선택, `east` · `west` · `south` · `north`) — 주면 그 권역 하나만 돌려줍니다.
+
+```json
+{
+  "items": [
+    { "region": "east", "level": "yellow", "wave_m": 0.9, "wind_ms": 6.1, "rain_prob": 30, "reasons": ["wave"] }
+  ],
+  "fetched_at": "2026-12-07T09:30:00+09:00",
+  "source": "Open-Meteo",
+  "source_url": "https://open-meteo.com/",
+  "official_links": [
+    { "key": "sea_weather", "url": "https://www.weather.go.kr/w/ocean/forecast/sea-forecast.do" },
+    { "key": "tide", "url": "https://www.khoa.go.kr/oceangrid/khoa/intro.do" }
+  ]
+}
+```
+
+- `level`:
+  - `red`: 파고 1.5m 이상 또는 풍속 14m/s 이상.
+  - `yellow`: 파고 0.8m 이상, 풍속 9m/s 이상, 강수확률 60% 이상 가운데 하나라도 해당.
+  - `green`: 그 밖. 화면에는 '안전'이 아니라 '주의해서 가능'으로 씁니다.
+  - `unknown`: 불러오지 못함. 화면에는 '정보 없음 — 출발 전 공식 안내 확인'으로 씁니다. 임의로 안전하다고 하지 않습니다.
+- `reasons`: 색을 정한 까닭. `wave` · `wind` · `rain` 가운데 몇 개, `green` · `unknown` 은 빈 목록.
+- `wave_m` · `wind_ms` · `rain_prob`: 받지 못한 값은 `null`. 하나라도 `null` 이고 다른 값으로 `red`/`yellow` 가 아니면 `unknown` 입니다.
+- `fetched_at`: 외부에서 받아 온 시각(한국 시간). 모두 실패하면 `null`.
+- 기준값은 `services/sea_conditions.py` 의 `LIMITS` 한 곳에만 둡니다. 참고용이며 기상특보 · 현장 출입 통제가 우선입니다.
+- 물때는 무료 · 키 없는 실시간 자료가 없어 계산하지 않고, `official_links` 의 `tide`(바다누리)로 안내합니다.
 
 ### GET /weather
 

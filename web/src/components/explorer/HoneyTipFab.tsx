@@ -15,7 +15,7 @@ export function HoneyTipFab({ t }: { t: UiText }) {
       href={`#${HONEY_TIP_ID}`}
       aria-hidden={tipVisible}
       tabIndex={tipVisible ? -1 : undefined}
-      className={`honey-fab fixed bottom-3 right-3 z-40 flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-yellow py-0.5 pl-0.5 pr-2.5 no-underline shadow-pop transition-[opacity,transform] duration-300 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${
+      className={`honey-fab fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 md:bottom-3 z-40 flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-yellow py-0.5 pl-0.5 pr-2.5 no-underline shadow-pop transition-[opacity,transform] duration-300 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${
         tipVisible ? "pointer-events-none translate-y-4 opacity-0" : "opacity-55 hover:opacity-100 focus-visible:opacity-100 active:opacity-100"
       }`}
     >

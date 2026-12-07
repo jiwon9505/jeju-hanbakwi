@@ -90,6 +90,8 @@ def test_coast_spots_all(client):
     assert set(body["items"][0]) == {
         "id", "name", "kind", "region", "area", "lat", "lng", "overview", "kid_tip",
         "image_url", "image_credit", "image_license", "image_source_url", "caution", "official_url",
+        "address", "stay_minutes", "explore_points", "image_kind", "info_source", "info_checked_at",
+        "hours", "fee", "closed_days", "info_status", "updated_at",
     }
 
 
@@ -150,6 +152,27 @@ def test_coast_spot_reference_caution_and_link(client):
     assert ihoteu["caution"] and ihoteu["official_url"].startswith("https://")
     yongduam = client.get("/coast-spots/C002").json()
     assert yongduam["caution"] is None and yongduam["official_url"] is None
+
+
+def test_coast_spot_info_card_fields(client):
+    # 정보 카드 칸(008)과 updated_at 이 내려갑니다. 확인한 곳만 출처 · 확인한 날이 있고, 나머지는 '검증 필요' + 빈 값.
+    checked = client.get("/coast-spots/C010").json()
+    assert checked["info_status"] == "확인됨"
+    assert checked["address"] and checked["info_source"] and checked["info_checked_at"] == "2026-12-07"
+    assert checked["hours"] is None  # 포구는 운영시간이 없어 비워 둡니다
+    unchecked = client.get("/coast-spots/C002").json()
+    assert unchecked["info_status"] == "검증 필요"
+    assert unchecked["address"] is None and unchecked["info_source"] is None
+    assert unchecked["image_kind"] == "photo" and unchecked["stay_minutes"] == 60
+    assert unchecked["explore_points"] and unchecked["updated_at"]
+
+
+def test_coast_spot_info_status_defaults_to_unverified():
+    # 서버가 값을 못 받으면 '확인됨'이 아니라 '검증 필요'가 기본입니다(확인 안 된 걸 사실처럼 보이지 않게).
+    from schemas import CoastSpot
+
+    spot = CoastSpot(id="C999", name="시험", kind="beach", region="east")
+    assert spot.info_status == "검증 필요" and spot.explore_points == [] and spot.image_kind is None
 
 
 # ---------------------------------------------------------------- 마을어장 생물 조사 요약

@@ -12,6 +12,7 @@ import 'tabs/words_tab.dart';
 import '../logic/explorer_logic.dart';
 import '../logic/kid_food_logic.dart';
 import '../widgets/badang_planner.dart';
+import '../widgets/guardian_sheet.dart';
 import '../widgets/kid_food_tip.dart';
 import '../widgets/lang_switch.dart';
 
@@ -50,7 +51,8 @@ class ExplorerShell extends StatelessWidget {
                 ),
               ],
             ),
-            actions: [LangMenu()],
+            // 오른쪽 위: 보호자 한눈 보기(오늘 신호등 · 안전수칙 · 긴급 전화) + 언어
+            actions: [GuardianButton(lang: lang), LangMenu()],
           ),
           // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 권역, 퀴즈 번호, 게임 판)를 유지합니다.
           body: IndexedStack(

@@ -51,11 +51,15 @@ class ExplorerData {
       : coastSpots = LoadController(api.getCoastSpots),
         seaLife = LoadController(api.getSeaLife),
         closedSeasons = LoadController(api.getClosedSeasons),
+        seaConditions = LoadController(api.getSeaConditions),
         kidTrip = KidTripController(api.planKidTrip);
 
   final LoadController<List<CoastSpot>> coastSpots;
   final LoadController<List<SeaLifeStat>> seaLife;
   final LoadController<ClosedSeasonList> closedSeasons;
+
+  /// 오늘의 바다 신호등 — 실패하면 화면이 '정보 없음 — 공식 안내 확인'으로 바뀝니다(안전하다고 넘겨짚지 않음)
+  final LoadController<SeaConditions> seaConditions;
 
   /// 바당이 플래너 — 대화창을 닫았다 열어도 짜 둔 일정이 남게 여기 둡니다
   final KidTripController kidTrip;
@@ -64,12 +68,14 @@ class ExplorerData {
     coastSpots.load();
     seaLife.load();
     closedSeasons.load();
+    seaConditions.load();
   }
 
   void dispose() {
     coastSpots.dispose();
     seaLife.dispose();
     closedSeasons.dispose();
+    seaConditions.dispose();
     kidTrip.dispose();
   }
 }

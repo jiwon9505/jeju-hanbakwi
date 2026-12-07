@@ -25,6 +25,7 @@ import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
 import type { KidTripPlan, KidTripRequest } from "./kid-trip";
 import type { SeaLifeStat } from "./sea-life";
+import type { SeaConditions } from "./sea-signal";
 import { spotsQuery, type Meta, type SpotList, type SpotsParams } from "./spots";
 
 /** 서버 주소. .env.local 의 NEXT_PUBLIC_API_URL (비밀 값이 아니라 공개 주소입니다) */
@@ -52,6 +53,11 @@ export async function fetchSeaLife(): Promise<SeaLifeStat[]> {
 export async function fetchClosedSeasons(): Promise<ClosedSeasonList> {
   const body = await getJson<ClosedSeasonList & { total: number }>("/closed-seasons");
   return { items: body.items, law: body.law, source_url: body.source_url };
+}
+
+/** 오늘의 바다 신호등: 권역 4곳의 파고 · 바람 · 비 (Open-Meteo, 서버가 30분씩 저장) */
+export async function fetchSeaConditions(): Promise<SeaConditions> {
+  return getJson<SeaConditions>("/sea-conditions");
 }
 
 /** 꼬마 탐험대 해안 명소 전체 (20곳 남짓이라 한 번에 받습니다) */

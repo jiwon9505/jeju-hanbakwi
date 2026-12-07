@@ -8,3 +8,11 @@ export const BRAND = {
   // 이름 아래 한 줄 설명
   sub: "제주어 낱말을 풀며 떠나는 바다 탐험",
 };
+
+/** 휴대폰 아래 탭의 '홈'(앱 하단 탭과 같은 말). 다른 메뉴 이름은 explorer-i18n 의 navCoast 등을 씁니다. */
+export const HOME_TAB: Record<"ko" | "en" | "ja" | "zh", string> = {
+  ko: "홈",
+  en: "Home",
+  ja: "ホーム",
+  zh: "首頁",
+};
