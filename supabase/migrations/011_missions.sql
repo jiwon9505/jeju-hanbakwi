@@ -1,4 +1,4 @@
--- 009_missions.sql — 꼬마 탐험대 명소별 · 나이대별 탐험 미션
+-- 011_missions.sql — 꼬마 탐험대 명소별 · 나이대별 탐험 미션
 -- Supabase 대시보드 > SQL Editor 에서 003(해안 명소) 다음에 실행합니다. (여러 번 실행해도 안전)
 -- 값은 seed_missions.sql 로 넣습니다. 그 파일은 supabase/missions.json 에서 api/tools/build_missions_seed.py 가 만듭니다.
 --

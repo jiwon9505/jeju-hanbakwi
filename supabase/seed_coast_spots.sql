@@ -1,9 +1,9 @@
 -- seed_coast_spots.sql — 꼬마 탐험대 해안 명소 22건
--- 003 · 007 · 008 마이그레이션 다음에 실행합니다. 같은 id 는 덮어쓰므로 여러 번 실행해도 안전합니다.
+-- 003 · 007 · 010 마이그레이션 다음에 실행합니다. 같은 id 는 덮어쓰므로 여러 번 실행해도 안전합니다.
 -- 이 파일은 api/tools/build_coast_seed.py 가 만듭니다. 고칠 때는 supabase/coast_spots.json 을 고치고 도구를 다시 돌리세요.
 -- 원본: supabase/coast_spots.json (직접 만든 샘플. 좌표는 대략값, 사진은 모두 직접 그린 그림 web/public/coast/*.svg, CC0)
 -- caution · official_url: 트윈쉽스 참고자료(R1) 3절의 주의 · 공식 링크. 같은 곳만 채우고 나머지는 null (007)
--- 정보 카드(008): 주소 · 운영시간 · 요금은 확인한 것만 넣고 나머지는 null + '검증 필요'.
+-- 정보 카드(010): 주소 · 운영시간 · 요금은 확인한 것만 넣고 나머지는 null + '검증 필요'.
 --   stay_minutes 는 종류별 어림 추천, explore_points 는 overview 글에서 뽑은 것입니다(docs/api.md).
 
 insert into public.coast_spots

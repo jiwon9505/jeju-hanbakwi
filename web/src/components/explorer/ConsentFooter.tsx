@@ -6,7 +6,7 @@ import { withdrawConsent } from "@/lib/consent";
 
 export function ConsentFooter() {
   const [done, setDone] = useState(false);
-  const link = "text-kid-ink underline underline-offset-2";
+  const link = "inline-flex min-h-12 items-center text-kid-ink underline underline-offset-2"; // 휴대폰에서 손가락으로 누르기 쉽게 48px
   return (
     <p>
       <a href="/privacy" className={link}>

@@ -7,12 +7,14 @@ import { useCallback, useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
 import { AgeButton, AgeDialog } from "./AgePicker";
 import { BadangPlanner } from "./BadangPlanner";
+import { BottomTabBar } from "./BottomTabBar";
 import { BeachCleanupGame } from "./BeachCleanupGame";
 import { ClosingSection } from "./ClosingSection";
 import { HoneyTipFab } from "./HoneyTipFab";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
+import { GuardianButton } from "./GuardianSheet";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
 import { NotebookButton, NotebookDialog } from "./Notebook";
@@ -56,7 +58,7 @@ export function ExplorerHome() {
   }
 
   return (
-    <div lang={htmlLang(lang)} className={`min-h-screen bg-white text-kid-ink ${LANG_FONT[lang]}`}>
+    <div lang={htmlLang(lang)} className={`min-h-screen bg-white pb-[calc(4rem+env(safe-area-inset-bottom))] text-kid-ink md:pb-0 ${LANG_FONT[lang]}`}>
       {intro.phase !== "done" && (
         <ExplorerIntro lang={lang} t={t} leaving={intro.phase === "leaving"} onLang={setLang} onStart={startExploring} />
       )}
@@ -70,14 +72,15 @@ export function ExplorerHome() {
               </svg>
               <span className="font-display text-2xl">{t.brand}</span>
             </a>
-            {/* 나이대 단추: 휴대폰에서는 이름 옆 빈자리(언어 줄이 좁아지지 않게), 넓은 화면에서는 음악 단추 옆 */}
-            <div className="flex gap-2 sm:hidden">
+            {/* 휴대폰: 언어 줄이 좁아 탐험 수첩 · 나이대 · 보호자 단추는 이름 줄 오른쪽에 */}
+            <div className="flex items-center gap-2 sm:hidden">
               <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
               <AgeButton age={age.age} lang={lang} onClick={age.open} />
+              <GuardianButton lang={lang} className="flex" />
             </div>
-            {/* 휴대폰: 메뉴 네 칸이 한 줄(칸 안에서만 글이 줄바꿈), 그 아래 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
+            {/* 휴대폰(768 미만): 메뉴는 화면 아래 탭(BottomTabBar)으로, 여기엔 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-              <nav aria-label={t.navLabel} className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:gap-1.5">
+              <nav aria-label={t.navLabel} className="hidden md:flex md:w-auto md:gap-1.5">
                 <a href="#coast" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="map" />{t.navCoast}</a>
                 <a href="#words" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="words" />{t.navWords}</a>
                 <a href="#sealife" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="sea" />{t.navSea}</a>
@@ -85,6 +88,8 @@ export function ExplorerHome() {
               </nav>
               <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />
+              {/* 보호자 한눈 보기: 오늘 신호등 · 안전수칙 · 긴급 전화를 한 창에 */}
+              <GuardianButton lang={lang} className="hidden sm:flex" />
               <button
                 type="button"
                 aria-pressed={music.playing}
@@ -111,7 +116,7 @@ export function ExplorerHome() {
               {/* 참고자료(트윈쉽스 R1): 결과물 맨 위에서 '학습용 결과물(공식 안내 아님)'임을 작고 분명하게 밝혀요. 누르면 공식 링크로 */}
               <a
                 href="#official"
-                className="mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 text-sm text-kid-ink no-underline"
+                className="mb-4 inline-flex min-h-12 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-3 py-1 text-sm text-kid-ink no-underline"
                 title={t.learnBadgeNote}
               >
                 <Info size={16} aria-hidden="true" />
@@ -159,6 +164,8 @@ export function ExplorerHome() {
 
         {/* 바닥: 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 한곳에 */}
         <SiteFooter lang={lang} t={t} />
+        {/* 휴대폰: 앱처럼 아래 탭 다섯 개 */}
+        <BottomTabBar lang={lang} t={t} />
       </div>
       {/* 시작 화면이 걷힌 뒤에 한 번: 나이대 고르기(저장된 값이 있으면 뜨지 않아요) */}
       {intro.phase === "done" && age.asking && <AgeDialog age={age.age} lang={lang} onChoose={age.choose} onClose={age.close} />}

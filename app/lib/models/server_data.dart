@@ -32,7 +32,7 @@ class CoastSpot {
   final String? imageLicense;
   final String? imageSourceUrl;
   final String? officialUrl;
-  // 명소 정보 카드 칸(서버 마이그레이션 008). 옛 서버는 칸이 없어 기본값('검증 필요' · 빈 목록)이 됩니다.
+  // 명소 정보 카드 칸(서버 마이그레이션 010). 옛 서버는 칸이 없어 기본값('검증 필요' · 빈 목록)이 됩니다.
   final String? address; // 공공 자료(TourAPI)에서 가져온 주소만
   final int? stayMinutes; // 추천 머무는 시간(분) — 사실이 아닌 어림값
   final List<String> explorePoints; // 소개 글에서 뽑은 탐험 포인트(한국어뿐)

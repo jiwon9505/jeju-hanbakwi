@@ -1,10 +1,11 @@
-"""꼬마 탐험대 해안 명소 주소: 목록(권역·종류로 거르기), 상세. 누구나 볼 수 있습니다."""
+"""꼬마 탐험대 해안 명소 주소: 목록(검색 · 권역 · 종류 · 커서 페이징), 상세. 누구나 볼 수 있습니다."""
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from constants import KINDS, REGIONS
 from repo import get_repo
 from schemas import CoastSpot, CoastSpotList
+from services.paging import cut_page
 
 router = APIRouter(tags=["해안 명소"])
 
@@ -15,12 +16,16 @@ KIND_PATTERN = f"^({'|'.join(KINDS)})$"
 
 @router.get("/coast-spots", response_model=CoastSpotList)
 def list_coast_spots(
+    q: str | None = Query(default=None, max_length=50),
     region: str | None = Query(default=None, pattern=REGION_PATTERN),
     kind: str | None = Query(default=None, pattern=KIND_PATTERN),
+    cursor: str | None = Query(default=None, max_length=20, description="앞 응답의 next_cursor. 없으면 처음부터"),
+    size: int = Query(default=50, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_coast_spots(region=region, kind=kind)
-    return {"items": items, "total": total}
+    rows, total = repo.list_coast_spots(q=q, region=region, kind=kind, after_id=cursor, size=size + 1)
+    items, next_cursor = cut_page(rows, size, lambda spot: spot["id"])
+    return {"items": items, "next_cursor": next_cursor, "total": total, "size": size}
 
 
 @router.get("/coast-spots/{spot_id}", response_model=CoastSpot)

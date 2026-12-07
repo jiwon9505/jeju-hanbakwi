@@ -131,7 +131,7 @@ export function CoastExplorer({ lang, t, age, onPickAge }: { lang: Lang; t: UiTe
                     type="button"
                     aria-pressed={on}
                     onClick={() => setSpotIndex(i)}
-                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 border-kid-ink px-3 py-1.5 text-[15px] ${
+                    className={`flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 border-kid-ink px-3 py-1.5 text-[15px] ${
                       on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
                     }`}
                   >

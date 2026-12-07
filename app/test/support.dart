@@ -81,15 +81,23 @@ final sampleTrip = {
       'day': 1, 'date': '2027-07-20', 'region': 'west',
       'items': [
         {'slot': 'morning', 'spot_id': 'C017', 'name': '협재해수욕장', 'kind': 'beach', 'region': 'west', 'kid_tip': '해파리가 보이면 물에서 나와요'},
-        {'slot': 'afternoon', 'spot_id': 'C015', 'name': '한담해안산책로', 'kind': 'sight', 'region': 'west', 'kid_tip': '난간 안쪽으로 걸어요'},
+        {'slot': 'afternoon', 'spot_id': 'C015', 'name': '한담해안산책로', 'kind': 'sight', 'region': 'west', 'kid_tip': '난간 안쪽으로 걸어요',
+         'travel': {'km': 9.1, 'road_km': 12.7, 'minutes': 20, 'approx': true}},
+      ],
+      'lunch': [
+        {'name': '애월연어', 'dish': '초밥', 'query': '애월연어 애월', 'area': '제주시 애월읍 유수암리', 'match': 'town'},
       ],
       'nearby': [
         {'spot_id': 6, 'title': '아쿠아플라넷 제주', 'category': '문화시설', 'indoor': true, 'km': 1.8},
       ],
+      'sea_level': null,
+      'rainy_course': [
+        {'spot_id': 5, 'title': '오설록 티뮤지엄', 'category': '문화시설', 'km': 8.5, 'minutes': 20, 'approx': true},
+      ],
     },
-    {'day': 2, 'date': '2027-07-21', 'region': 'north', 'items': []},
+    {'day': 2, 'date': '2027-07-21', 'region': 'north', 'items': [], 'rainy_course': []},
   ],
-  'notes': ['easy_walk', 'ask_official', 'new_code'],
+  'notes': ['easy_walk', 'ask_official', 'new_code', 'rest'],
   'mentioned': ['협재해수욕장'],
 };
 

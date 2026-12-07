@@ -5,7 +5,7 @@
 // 서버를 부르는 일은 hooks/useKidTrip → lib/api.ts, 이름 바꾸기 · 요청 만들기 같은 계산은 lib/kid-trip.ts.
 // 움직임 줄이기 설정이면 걷는 몸짓 없이 빈 칸으로 바로 옮겨요(globals.css).
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ExternalLink, MapPin, RotateCcw, Sparkles, X } from "lucide-react";
+import { ExternalLink, MapPin, Navigation, RotateCcw, Sparkles, X } from "lucide-react";
 import { BadangSays } from "./BadangSays";
 import { BadangWink } from "./BadangWink";
 import { ConsentDialog } from "./ConsentDialog";
@@ -18,7 +18,10 @@ import { googleMapUrl } from "@/lib/kid-food";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
 import { ageToCompanion, type AgeKey } from "@/lib/age";
-import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
+import {
+  answerNotes, buildTripRequest, COMPANIONS, directionsUrl, hasRainyCourse, knownNotes, lunchText, MESSAGE_MAX, spotName, travelText, TRIP_DAYS, tripDate,
+  type Companion, type KidTripDay, type KidTripItem, type KidTripPlan,
+} from "@/lib/kid-trip";
 import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
 
 const REGION_BG: Record<RegionKey, string> = {
@@ -40,6 +43,7 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
   const [picked, setCompanions] = useState<Companion | null | undefined>(undefined);
   const companions = picked === undefined ? ageToCompanion(age) : picked;
   const [date, setDate] = useState("");
+  const [rainy, setRainy] = useState(false); // 비 오는 날 코스도 받기
   const [asking, setAsking] = useState(false); // 개인정보 동의 창
   const trip = useKidTrip();
   const opener = useRef<HTMLButtonElement>(null);
@@ -71,13 +75,13 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
     e.preventDefault();
     // 글을 서버로 보내기 전에 개인정보 수집·이용 동의를 확인해요(없으면 동의 창)
     if (!readConsent(window.localStorage)) return setAsking(true);
-    trip.submit(buildTripRequest({ message, days, companions, date }));
+    trip.submit(buildTripRequest({ message, days, companions, date, rainy }));
   }
 
   function onAgree(guardian: boolean) {
     saveConsent(window.localStorage, guardian);
     setAsking(false);
-    trip.submit(buildTripRequest({ message, days, companions, date }));
+    trip.submit(buildTripRequest({ message, days, companions, date, rainy }));
   }
 
   return (
@@ -86,7 +90,7 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
       {/* 걸어 다니는 바당이 — 허니-팁 단추(오른쪽 아래)보다 조금 위 줄에서, 아래에 누르는 것이 없는 칸으로만 옮겨 다녀요.
           빈 칸이 없으면 흐려지고 눌리지 않게 비켜서, 아래 단추 · 링크를 그대로 누를 수 있어요(hooks/useBadangDodge). */}
       {!open && (
-        <div ref={lane} className="pointer-events-none fixed inset-x-0 bottom-[88px] z-40 h-0">
+        <div ref={lane} className="pointer-events-none fixed inset-x-0 bottom-[calc(152px+env(safe-area-inset-bottom))] z-40 h-0 md:bottom-[88px]">
           <button
             ref={opener}
             type="button"
@@ -192,6 +196,10 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
                   </span>
                 </label>
 
+                <button type="button" aria-pressed={rainy} onClick={() => setRainy(!rainy)} className={`${chip(rainy)} self-start`}>
+                  {p.rainy}
+                </button>
+
                 {trip.status === "error" && (
                   <p role="alert" className="rounded-[12px] border-2 border-kid-ink bg-kid-coral-light px-3 py-2 text-[15px]">⚠️ {p.error}</p>
                 )}
@@ -207,7 +215,7 @@ export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null })
                 <div className="self-end rounded-[14px] rounded-br-sm border-2 border-kid-ink bg-kid-mint-light px-3 py-2 text-[15px]">
                   {trip.asked?.message || p.noWish}
                   <span className="mt-1 block text-[13px] text-kid-ink/70">
-                    {[withN(p.dayN, trip.asked?.days ?? 2), trip.asked?.companions ? p.companions[trip.asked.companions] : null, tripDate(trip.asked?.start_date ?? null, lang)]
+                    {[withN(p.dayN, trip.asked?.days ?? 2), trip.asked?.companions ? p.companions[trip.asked.companions] : null, tripDate(trip.asked?.start_date ?? null, lang), trip.asked?.rainy ? "☔" : null]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
@@ -269,34 +277,22 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
               <ul className="mt-1.5 flex flex-col gap-1.5">
                 {d.items.map((it, i) => (
                   <li key={it.spot_id}>
-                    {i === 1 && (
-                      <a href={`#${HONEY_TIP_ID}`} onClick={onLunch} className="mb-1.5 flex items-center gap-1.5 rounded-[10px] border-2 border-dashed border-kid-ink bg-white/70 px-2 py-1 text-[14px] no-underline">
-                        🍽️ <span className="font-display">{p.lunch}</span>
-                      </a>
-                    )}
-                    <div className="flex items-start gap-2 rounded-[10px] border-2 border-kid-ink bg-white px-2 py-1.5">
-                      <span className="shrink-0 rounded-pill bg-kid-ink px-2 py-0.5 text-[12px] text-white">{it.slot === "morning" ? p.morning : p.afternoon}</span>
-                      <span className="min-w-0">
-                        <span className="flex flex-wrap items-center gap-x-1.5">
-                          <MapPin size={14} aria-hidden="true" className="shrink-0" />
-                          <span className="font-display text-[17px]">{spotName(it.name, it.region, lang)}</span>
-                          <span className="text-[12px] text-kid-ink/70">{KIND_TEXT[it.kind]?.[lang]}</span>
-                        </span>
-                        {/* 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만 */}
-                        {lang === "ko" && it.kid_tip && <span className="mt-0.5 block text-[13px] leading-snug text-kid-ink/80">🛟 {it.kid_tip}</span>}
-                      </span>
-                    </div>
+                    {i > 0 && <TravelLine from={d.items[i - 1]} to={it} p={p} />}
+                    <SpotRow it={it} lang={lang} p={p} />
+                    {/* 점심은 오전 곳 바로 뒤(하루 1곳이면 그 뒤) */}
+                    {i === 0 && <LunchBlock day={d} lang={lang} p={p} onLunch={onLunch} />}
                   </li>
                 ))}
               </ul>
             )}
+            {hasRainyCourse(d) && <RainyCourse day={d} p={p} />}
             {/* 그날 해안 명소 가까이 어린이 갈 곳 — 서버가 DB 관광지에서만 골라 줘요. 누르면 구글 지도 */}
             {(d.nearby ?? []).length > 0 && (
               <div className="mt-1.5">
                 <p className="text-[13px] font-display">🧒 {p.nearby}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {d.nearby!.map((n) => (
-                    <a key={n.spot_id} href={googleMapUrl(`제주 ${n.title}`)} target="_blank" rel="noreferrer" className="flex min-h-9 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
+                    <a key={n.spot_id} href={googleMapUrl(`제주 ${n.title}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
                       {n.title}
                       <span className="text-kid-ink/70">· {n.km}km{n.indoor ? ` · ${p.indoor}` : ""}</span>
                       <ExternalLink size={12} aria-hidden="true" />
@@ -332,5 +328,93 @@ function PlanReply({ plan, lang, p, onLunch }: { plan: KidTripPlan; lang: Lang; 
         ))}
       </div>
     </BadangSays>
+  );
+}
+
+/** 오전 · 오후 한 곳 */
+function SpotRow({ it, lang, p }: { it: KidTripItem; lang: Lang; p: PlanText }) {
+  return (
+    <div className="flex items-start gap-2 rounded-[10px] border-2 border-kid-ink bg-white px-2 py-1.5">
+      <span className="shrink-0 rounded-pill bg-kid-ink px-2 py-0.5 text-[12px] text-white">{it.slot === "morning" ? p.morning : p.afternoon}</span>
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-center gap-x-1.5">
+          <MapPin size={14} aria-hidden="true" className="shrink-0" />
+          <span className="font-display text-[17px]">{spotName(it.name, it.region, lang)}</span>
+          <span className="text-[12px] text-kid-ink/70">{KIND_TEXT[it.kind]?.[lang]}</span>
+        </span>
+        {/* 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만 */}
+        {lang === "ko" && it.kid_tip && <span className="mt-0.5 block text-[13px] leading-snug text-kid-ink/80">🛟 {it.kid_tip}</span>}
+      </span>
+    </div>
+  );
+}
+
+/** 두 곳 사이 '→ 약 25분 (어림)' + 길찾기는 지도 앱에서. 서버가 이동 어림을 안 주면(예전 서버 · 좌표 없음) 그리지 않아요 */
+function TravelLine({ from, to, p }: { from: KidTripItem; to: KidTripItem; p: PlanText }) {
+  const label = travelText(to.travel, p.travel);
+  if (!label) return null;
+  return (
+    <p className="mb-1.5 flex flex-wrap items-center gap-x-2 pl-2 text-[13px]">
+      <span>→ 🚗 {label}</span>
+      <a href={directionsUrl(from.name, to.name)} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1 underline">
+        <Navigation size={12} aria-hidden="true" />
+        {p.directions}
+      </a>
+    </p>
+  );
+}
+
+/** 점심 — 서버가 고른 허니팁 식당(같은 동네 · 같은 쪽 바다). 없으면(예전 서버 · 식당 없는 권역) 허니팁 목록으로 가는 링크만 */
+function LunchBlock({ day, lang, p, onLunch }: { day: KidTripDay; lang: Lang; p: PlanText; onLunch: () => void }) {
+  const lunch = day.lunch ?? [];
+  return (
+    <div className="mt-1.5 rounded-[10px] border-2 border-dashed border-kid-ink bg-white/70 px-2 py-1.5 text-[14px]">
+      {lunch.length > 0 && (
+        <>
+          <p className="font-display">🍽️ {p.lunchTitle}</p>
+          <ul className="mt-1 flex flex-col gap-1">
+            {lunch.map((f) => {
+              const text = lunchText(f, lang);
+              return (
+                <li key={f.name}>
+                  <a href={googleMapUrl(f.query)} target="_blank" rel="noreferrer" className="flex flex-wrap items-center gap-x-1.5 no-underline">
+                    <span className="font-display">{f.name}</span>
+                    <span className="text-[12px] text-kid-ink/70">· {text.dish} · {f.match === "town" ? p.lunchTown : p.lunchRegion}</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      <a href={`#${HONEY_TIP_ID}`} onClick={onLunch} className={`flex items-center gap-1.5 no-underline ${lunch.length > 0 ? "mt-1 text-[13px] underline" : ""}`}>
+        {lunch.length === 0 && "🍽️ "}
+        <span className={lunch.length === 0 ? "font-display" : ""}>{p.lunch}</span>
+      </a>
+    </div>
+  );
+}
+
+/** 비 오는 날 코스 — DB 의 실내 관광지만. 빈 목록이면 '가까운 실내가 자료에 없어요' */
+function RainyCourse({ day, p }: { day: KidTripDay; p: PlanText }) {
+  const course = day.rainy_course ?? [];
+  return (
+    <div className="mt-1.5 rounded-[10px] border-2 border-kid-ink bg-kid-sky px-2 py-1.5">
+      <p className="font-display text-[14px]">{p.rainyTitle}</p>
+      {course.length === 0 ? (
+        <p className="mt-0.5 text-[13px]">{p.rainyNone}</p>
+      ) : (
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          {course.map((c) => (
+            <a key={c.spot_id} href={googleMapUrl(`제주 ${c.title}`)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-2.5 text-[13px] no-underline">
+              {c.title}
+              <span className="text-kid-ink/70">· {travelText(c, p.travel)}</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

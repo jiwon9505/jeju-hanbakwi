@@ -13,6 +13,7 @@ import '../logic/explorer_logic.dart';
 import '../logic/kid_food_logic.dart';
 import '../widgets/age_picker.dart';
 import '../widgets/badang_planner.dart';
+import '../widgets/guardian_sheet.dart';
 import '../widgets/kid_food_tip.dart';
 import '../widgets/lang_switch.dart';
 
@@ -41,17 +42,26 @@ class ExplorerShell extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             titleSpacing: 16,
-            title: Row(
-              children: [
-                const _BrandStar(),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(t['brand'],
-                      overflow: TextOverflow.ellipsis, style: KidType.of(context).display.copyWith(fontSize: 22)),
-                ),
-              ],
+            // 오른쪽 단추(나이대 · 보호자 · 언어)가 길어지는 언어에서도 넘치지 않게, 자리가 모자라면 별 · 이름을 함께 작게
+            title: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const _BrandStar(),
+                  const SizedBox(width: 8),
+                  Text(t['brand'], style: KidType.of(context).display.copyWith(fontSize: 22)),
+                ],
+              ),
             ),
-            actions: [AgeButton(lang: lang), LangMenu()],
+            // 오른쪽 위: 나이대 · 보호자 한눈 보기(오늘 신호등 · 안전수칙 · 긴급 전화) + 언어
+            // 휴대폰 폭(480 미만)에서는 보호자 단추를 그림만 — 세 단추가 한 줄에 들어가게
+            actions: [
+              AgeButton(lang: lang),
+              GuardianButton(lang: lang, compact: MediaQuery.sizeOf(context).width < 480),
+              LangMenu(),
+            ],
           ),
           // IndexedStack: 탭을 바꿔도 각 화면이 상태(고른 권역, 퀴즈 번호, 게임 판)를 유지합니다.
           body: Stack(

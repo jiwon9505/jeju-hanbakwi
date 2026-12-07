@@ -6,6 +6,7 @@
 - 직접 눌러 보기: `http://localhost:8000/docs`
 - 모든 응답은 JSON, 오류는 `{ "detail": "설명" }`
 - 로그인이 필요한 주소는 `Authorization: Bearer <Supabase 액세스 토큰>` 헤더가 있어야 하고, 없거나 틀리면 `401`
+- 목록을 나눠 주는 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 **커서 방식**을 씁니다 → 아래 "목록을 나눠 받기"
 
 ## 자료 모양
 
@@ -78,7 +79,7 @@
   앱(Flutter)은 같은 파일을 `app/assets/coast/` 에 함께 넣어 두고(`app/tool/export_web_content.mjs` 가 복사), `/` 로 시작하는 주소는 그 파일로 엽니다.
 - `caution`, `official_url`: 트윈쉽스 참고자료(R1) 3절 「해안 장소 목록」의 **주의** 한 줄과 **공식 링크** 하나입니다. 참고자료에 **정확히 같은 곳이 있을 때만** 채우고, 없으면 둘 다 `null` 입니다(지어내지 않음). 운항·개방 여부 같은 바뀌는 정보는 적지 않고 링크로 보냅니다. `caution` 은 한국어뿐입니다.
   같은 곳 10곳: C001↔X05 · C005↔E01(도항선) · C006↔E11 · C009↔S05 · C011↔N07 · C014↔N05(테우) · C018↔S07 · C019↔S06 · C020↔S01(여객선) · C022↔W04. (도두봉 C021 과 도두항 X04 는 다른 곳)
-- 명소 정보 카드 칸(마이그레이션 008). **모두 `null` 일 수 있고, 확인하지 못한 값은 지어내지 않고 `null` 로 둡니다.**
+- 명소 정보 카드 칸(마이그레이션 010). **모두 `null` 일 수 있고, 확인하지 못한 값은 지어내지 않고 `null` 로 둡니다.**
   - `address`: 도로명 · 지번 주소. 공공 자료(TourAPI, 서버 도구 `api/tools/fetch_coast_address.py`)에서 가져온 것만 넣고, 어디서 언제 가져왔는지 `info_source` · `info_checked_at` 에 남깁니다.
   - `stay_minutes`: **추천** 머무는 시간(분). 사실 정보가 아니라 종류별 어림값(해변 90 · 명소 60 · 포구 40 · 섬 120)입니다. 화면은 "추천"이라고 함께 씁니다.
   - `explore_points`: 탐험 포인트 2~3개(한국어). 그 명소의 `overview` 글에 있는 것만 뽑았습니다.
@@ -105,6 +106,24 @@
 - `time`: 오전 · 점심 · 오후 · 저녁
 - `date`, `weather` 는 `null` 일 수 있습니다.
 
+## 목록을 나눠 받기 — 커서 페이징
+
+관광지 · 해안 명소 · 사용자처럼 건수가 늘어나는 목록 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 커서 방식으로 나눠 줍니다.
+
+| 쿼리 | 뜻 |
+|---|---|
+| `size` | 한 번에 받을 개수(1~50) |
+| `cursor` | 앞 응답의 `next_cursor`(숫자 또는 `C005` 같은 글자 ID). 처음에는 보내지 않습니다 |
+
+응답에는 `items` 와 `next_cursor` 가 있습니다. `next_cursor` 가 `null` 이면 끝입니다. 숫자면 그 값을 `cursor` 에 넣어 다시 부르면 이어지는 묶음이 옵니다. `total` 은 첫 묶음(`cursor` 없음)에서만 내려오고, 이어지는 묶음에서는 `null` 입니다.
+
+```text
+GET /spots?size=20            → { "items": [1번 ~ 20번], "next_cursor": 20, "total": 68, "size": 20 }
+GET /spots?size=20&cursor=20  → { "items": [21번 ~ 40번], "next_cursor": 40, "total": null, "size": 20 }
+...
+GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": null, "total": null, "size": 20 }
+```
+
 ## 주소 목록
 
 | 방법 | 주소 | 로그인 | 설명 |
@@ -130,6 +149,15 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/users` | 관리자 | 사용자 목록(찜 수 · 일정 수, 커서 페이징) |
+| PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 / 해제 |
+| GET | `/admin/spots` | 관리자 | 여행지 목록(숨긴 곳 포함, 커서 페이징) |
+| POST | `/admin/spots` | 관리자 | 여행지 추가 |
+| PATCH | `/admin/spots/{id}` | 관리자 | 여행지 수정 · 숨김 / 다시 보이기 |
+| GET | `/admin/coast-spots` | 관리자 | 꼬마 탐험대 해안 명소 목록(숨긴 곳 포함 · 검색 · 커서 페이징) |
+| POST | `/admin/coast-spots` | 관리자 | 해안 명소 추가 |
+| PATCH | `/admin/coast-spots/{id}` | 관리자 | 해안 명소 수정(주의 · 공식 링크 · 아이 팁) · 숨김 / 다시 보이기 |
+| POST | `/admin/ai/plan` | 관리자 | AI 관리자 비서 — 자연어 명령으로 추가 · 수정 · 숨김 초안 생성 (Gemini, 키 없으면 규칙 초안) |
 
 ### GET /status
 
@@ -170,37 +198,47 @@
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
 | `indoor` | `true` / `false` | 실내 / 실외 |
-| `page` | `1` | 쪽 번호(1부터) |
-| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+| `cursor` | `20` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `20` | 한 번에 받을 개수(1~50, 기본 20) |
 
 응답:
 
 ```json
-{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+{ "items": [ Spot, ... ], "next_cursor": 20, "total": 42, "size": 20 }
 ```
+
+- 번호(`id`)가 작은 순으로 옵니다. `next_cursor` 가 `null` 이면 끝입니다.
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
+- 관리자가 숨긴 곳(`hidden: true`)은 일반 목록(`/spots`)과 상세(`/spots/{id}` → `404`)에서 보이지 않습니다.
 
 ### GET /coast-spots
 
-해안 명소는 20곳 남짓이라 쪽을 나누지 않고 한 번에 돌려줍니다. `id` 순서입니다.
+해안 명소 목록을 `id` 순서로 커서 방식으로 나눠 줍니다. 관리자가 숨긴 명소는 나오지 않습니다.
+기존 웹·앱 호환을 위해 `size` 기본값은 `50`(1~50)입니다.
 
 쿼리(모두 선택):
 
 | 이름 | 예 | 뜻 |
 |---|---|---|
+| `q` | `해수욕장` | 이름 · 동네 · 소개에서 찾기(최대 50자) |
 | `region` | `east` | 권역 (`east` · `west` · `south` · `north`) |
 | `kind` | `beach` | 종류 (`beach` · `sight` · `port` · `island`) |
+| `cursor` | `C005` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `50` | 한 번에 받을 개수(1~50, 기본 50) |
 
-목록에 없는 값을 넣으면 `422` 입니다.
+목록에 없는 값을 넣거나 `size` 가 1~50 을 벗어나면 `422` 입니다.
 
 응답:
 
 ```json
-{ "items": [ CoastSpot, ... ], "total": 20 }
+{ "items": [ CoastSpot, ... ], "next_cursor": "C005", "total": 22, "size": 50 }
 ```
+
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
 
 ### GET /coast-spots/{id}
 
-`CoastSpot` 하나. 없으면 `404`.
+`CoastSpot` 하나. 없거나 관리자가 숨긴 명소면 `404`.
 
 ### POST /kid-trip/plan
 
@@ -210,11 +248,11 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 요청:
 
 ```json
-{ "message": "아기랑 해수욕장 가고 싶어요, 서쪽 숙소", "days": 2, "companions": "baby", "start_date": "2027-07-20" }
+{ "message": "아기랑 해수욕장 가고 싶어요, 서쪽 숙소", "days": 2, "companions": "baby", "start_date": "2027-07-20", "rainy": false }
 ```
 
 - `message` 선택(0~300자). 글에서 알아듣는 것: 명소 이름(먼저 넣음), 권역(동쪽 · 서쪽 · 남쪽 · 북쪽, 애월 · 성산 · 중문 · 공항 같은 동네), 해수욕장 · 물놀이(해변 먼저), 배 · 섬(섬 먼저), 걷기 싫음 · 유모차(계단 많은 곳 빼기).
-- `days` 1~3(기본 2). `companions` 선택(나이대): `baby`(아기 0~3세) · `preschool`(유치원생 4~6세) · `elementary`(초등학생 7~12세) · `teen`(중 · 고등학생 13~18세). 예전 값 `kid` · `grandparents` · `friends` 도 받아요. `baby` · `grandparents` 는 걷기 쉬운 곳 위주. `start_date` 선택(`YYYY-MM-DD`).
+- `days` 1~3(기본 2). `companions` 선택(나이대): `baby`(아기 0~3세) · `preschool`(유치원생 4~6세) · `elementary`(초등학생 7~12세) · `teen`(중 · 고등학생 13~18세). 예전 값 `kid` · `grandparents` · `friends` 도 받아요. `baby` · `grandparents` 는 걷기 쉬운 곳 위주. `start_date` 선택(`YYYY-MM-DD`). `rainy` 선택(기본 `false`) — `true` 면 날마다 '비 오는 날 코스'(`rainy_course`)도 함께 돌려줘요.
 
 응답:
 
@@ -226,12 +264,18 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
       "date": "2027-07-20",
       "region": "west",
       "items": [
-        { "slot": "morning", "spot_id": "C017", "name": "협재해수욕장", "kind": "beach", "region": "west", "kid_tip": "해파리가 보이면 …" },
-        { "slot": "afternoon", "spot_id": "C015", "name": "한담해안산책로", "kind": "sight", "region": "west", "kid_tip": "…" }
+        { "slot": "morning", "spot_id": "C017", "name": "협재해수욕장", "kind": "beach", "region": "west", "kid_tip": "해파리가 보이면 …", "travel": null },
+        { "slot": "afternoon", "spot_id": "C015", "name": "한담해안산책로", "kind": "sight", "region": "west", "kid_tip": "…",
+          "travel": { "km": 9.1, "road_km": 12.7, "minutes": 20, "approx": true } }
+      ],
+      "lunch": [
+        { "name": "애월연어", "dish": "초밥", "query": "애월연어 애월", "area": "제주시 애월읍 유수암리", "match": "town" }
       ],
       "nearby": [
         { "spot_id": 6, "title": "아쿠아플라넷 제주", "category": "문화시설", "indoor": true, "km": 1.8 }
-      ]
+      ],
+      "sea_level": null,
+      "rainy_course": null
     }
   ],
   "notes": ["easy_walk"],
@@ -247,9 +291,14 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 
 - `nearby`: 그날 간 해안 명소 가까이(12km 안)에 있는 **어린이와 갈 만한 곳** 최대 2곳, 가까운 순서. 관광지(`/spots`) 중 테마가 `아이와` 또는 `체험` 이고 위치가 있는 곳만(DB 에 있는 곳만, 그날 해안 명소와 이름이 같은 곳은 뺌). `km` 는 그날 명소 중 가장 가까운 곳까지 곧은 거리(소수 한 자리). 관광지를 못 불러오면 빈 목록(일정은 그대로 나옴).
 - 하루는 한 권역만 돕니다(차 타는 시간을 줄이려고). 첫날은 글에서 말한 권역(없으면 북쪽 — 공항이 있는 곳), 다음 날부터는 섬을 시계 방향으로(북 → 동 → 남 → 서).
-- 하루 두 곳: `slot` 은 `morning`(오전) · `afternoon`(오후). 점심은 화면이 '허니팁' 식당으로 이어 줍니다.
+- 하루 두 곳: `slot` 은 `morning`(오전) · `afternoon`(오후). 하루 안 순서는 **가까운 차례**(둘째 날부터는 전날 마지막 곳에서 가까운 곳이 먼저).
+- `travel`(이동 어림): 앞 곳에서 이 곳까지. `km` 곧은 거리(DB 좌표로 하버사인), `road_km` = `km` × 도로 계수 1.4, `minutes` = 평균 시속 35km 로 나눈 값을 5분 단위로(최소 5분). `approx` 는 늘 `true` — 화면은 "약 20분 (어림)" 과 "길찾기는 지도 앱에서" 링크를 함께 씁니다. 그날 첫 곳이거나 좌표가 없으면 `null`. (계수 · 속도는 `services/kid_trip.py` 의 `ROAD_FACTOR` · `AVG_KMH` 한 곳에만)
+- `lunch`(점심, 오전과 오후 사이): 허니팁 식당(마무리 Tip 목록의 서버 사본 `api/kid_food.py`) 중 그날 권역의 곳 최대 2곳, 같은 식당은 하루만. 식당 좌표가 없어서 거리 대신 `match` 로 알려요 — `town`(그날 명소와 동네 이름이 겹침) 먼저, `region`(같은 권역). 그 권역에 식당이 없으면 빈 목록.
+- 나이대: `baby` 는 하루 1곳, `preschool` 은 두 곳 사이 이동 어림이 30분을 넘으면 1곳. 둘 다 `notes` 에 `rest`(낮잠 · 쉬는 시간 넣기). `elementary` · `teen` 은 하루 2곳 그대로.
+- 바다 신호등(`sea_level`): 그날이 **오늘(한국 시간)** 일 때만 `/sea-conditions` 의 그 권역 색(`green` · `yellow` · `red` · `unknown`), 다른 날은 `null`. 값을 못 받으면 `unknown` — 안전으로 넘겨짚지 않고 `notes` 에 `sea_unknown`(공식 바다 정보 확인)을 붙여요. `red` 면 `sea_red` 알림과 함께 비 오는 날 코스를 줘요.
+- `rainy_course`(비 오는 날 코스): `rainy: true` 이거나 오늘 신호등이 `red` 인 날만. 관광지(`/spots`) 중 `indoor=true` 이고 위치가 있는 곳, 그날 명소에서 곧은 거리 20km 안, 가까운 순서로 최대 2곳(DB 에 있는 곳만). `km` · `minutes` 는 그날 가장 가까운 명소에서의 어림(`approx: true`). 가까운 실내가 없으면 빈 목록 + `notes` 에 `no_indoor`. 필요 없는 날은 `null`.
 - 같은 명소는 두 번 넣지 않습니다. 하루 안에서는 해변과 다른 종류를 섞습니다.
-- `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음).
+- `notes` 는 화면이 그 언어로 바꿔 보여 줄 알림 코드입니다: `easy_walk`(계단 · 가파른 길이 많은 곳을 뺌), `boat`(배를 타는 섬이 들어감 — 배 시간 확인), `cold_sea`(11~4월인데 해변이 들어감 — 물에 들어가기엔 추움), `missing`(말한 명소 중 넣지 못한 곳이 있음), `rest`(아기 · 유치원생 — 쉬는 시간), `sea_red`(오늘 바다 신호등 빨강 — 바다 대신 실내), `sea_unknown`(오늘 바다 정보 없음 — 공식 정보 확인), `no_indoor`(비 오는 날 코스에 넣을 가까운 실내가 DB 에 없음).
 - `mentioned` 는 글에서 알아들은 명소 이름입니다.
 - `date` 는 `start_date` 가 없으면 `null`. `start_date` 모양이 틀리면 `422`. DB 가 응답하지 않으면 `503`.
 
@@ -399,7 +448,7 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 
 명소 카드 위에 나오는 **나이대별 탐험 미션**입니다. 누구나 볼 수 있습니다.
 미션 글은 새 사실을 지어내지 않고 이미 있는 자료에서만 만듭니다: 해안 명소의 `overview` · `kid_tip` · `caution`, 낱말 카드(불턱 · 테왁 · 구쟁기 · 물질), 금어기 표(`/closed-seasons`).
-원본은 `supabase/missions.json`, DB 는 `missions` 표(`009_missions.sql`), seed 는 `python -m tools.build_missions_seed` 로 만듭니다.
+원본은 `supabase/missions.json`, DB 는 `missions` 표(`011_missions.sql`), seed 는 `python -m tools.build_missions_seed` 로 만듭니다.
 
 쿼리(둘 다 선택, `age` 가 목록에 없으면 `422`):
 
@@ -478,8 +527,171 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 ### GET /me
 
 ```json
-{ "id": "사용자 UUID", "email": "user@example.com" }
+{ "id": "사용자 UUID", "email": "user@example.com", "is_admin": false, "suspended": false }
 ```
+
+- `is_admin` 은 서버 환경변수 `ADMIN_EMAILS` 에 적힌 이메일인지로 서버가 판단합니다.
+- `suspended` 가 `true` 면 이용이 정지된 계정입니다.
+
+### 관리자 주소 (`/admin/*`)
+
+모든 `/admin/*` 주소는 로그인이 필요하고(`401`), `ADMIN_EMAILS` 에 없는 계정이 부르면 **`403`** 을 돌려줍니다. (메뉴를 숨기는 것만으로 막지 않고 서버가 직접 막습니다.)
+
+#### GET /admin/users
+
+쿼리(모두 선택): `q`(이메일 일부, 최대 50자) · `cursor`(앞 응답의 `next_cursor`) · `size`(1~50, 기본 20)
+
+응답(최근 가입한 순):
+
+```json
+{
+  "items": [
+    {
+      "id": "사용자 UUID",
+      "email": "user@example.com",
+      "suspended": false,
+      "created_at": "2026-12-01T03:00:00+00:00",
+      "favorite_count": 2,
+      "trip_count": 1
+    }
+  ],
+  "next_cursor": 10
+}
+```
+
+#### PATCH /admin/users/{id}
+
+요청: `{ "suspended": true }` (또는 `false`)
+
+- 응답: 고쳐진 `AdminUser` 한 줄.
+- 관리자가 자기 자신을 정지하려고 하면 **`400`**(`"자기 자신은 정지할 수 없습니다."`).
+- 없는 사용자면 **`404`**.
+
+#### GET /admin/spots
+
+쿼리(모두 선택): `q`(이름 · 한 줄 소개) · `hidden`(`true` 숨긴 곳만 / `false` 보이는 곳만 / 생략 전체) · `cursor` · `size`(1~50, 기본 20)
+
+응답(`Spot` 에 `hidden`, `source` 포함):
+
+```json
+{ "items": [ { "id": 1, "title": "성산일출봉", "...", "hidden": false, "source": "sample" } ], "next_cursor": 20, "total": 12 }
+```
+
+#### POST /admin/spots
+
+요청(`title`, `category`, `area` 필수):
+
+```json
+{
+  "title": "새 여행지",
+  "category": "관광지",
+  "area": "동부",
+  "address": "제주특별자치도 제주시 ...",
+  "one_liner": "한 줄 소개",
+  "overview": "긴 소개",
+  "theme_tags": ["바다"],
+  "indoor": false,
+  "lat": 33.45,
+  "lng": 126.94
+}
+```
+
+- 응답: **`201`** 추가된 `AdminSpot` (`source` 는 `"admin"`).
+- 검사 실패 시 **`422`**: 빈 제목(공백만 포함), 목록에 없는 분류·지역·테마, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), 잘못된 사진 주소.
+
+#### PATCH /admin/spots/{id}
+
+보낸 칸만 고칩니다(`title`, `category`, `area`, `address`, `one_liner`, `overview`, `theme_tags`, `indoor`, `hidden`, `lat`, `lng`, `image_url`, `image_credit`, `image_source_url`).
+
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 비어 있으면 **`400`**, `null` 로 고치려 하거나 값이 규칙에 어긋나면(빈 제목, 제주 밖 좌표 등) **`422`**, 없는 번호면 **`404`**.
+
+#### GET /admin/coast-spots
+
+꼬마 탐험대 해안 명소 목록(숨긴 곳 포함). 커서 기반 페이지네이션을 씁니다.
+
+쿼리(모두 선택): `q`(이름 · 동네 · 소개) · `region` · `kind` · `hidden`(`true`/`false`) · `cursor`(예: `C005`) · `size`(1~50, 기본 20)
+
+응답(`CoastSpot` 에 `hidden` 포함):
+
+```json
+{ "items": [ { "id": "C001", "name": "이호테우해수욕장", "...", "hidden": false } ], "next_cursor": "C020", "total": 22 }
+```
+
+#### POST /admin/coast-spots
+
+요청(`name`, `kind`, `region` 필수):
+
+```json
+{
+  "name": "김녕해수욕장",
+  "kind": "beach",
+  "region": "east",
+  "area": "제주시 구좌읍",
+  "lat": 33.557,
+  "lng": 126.759,
+  "overview": "에메랄드빛 얕은 바다",
+  "kid_tip": "모래가 고와서 맨발로 걷기 좋아요.",
+  "caution": "바람이 강한 날에는 파도를 조심해요.",
+  "official_url": "https://www.visitjeju.net/"
+}
+```
+
+- 응답: **`201`** 추가된 `AdminCoastSpot` (`id` 는 `C023` 처럼 자동 발급).
+- 빈 이름, 목록 밖 권역·종류, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), `https://` 가 아닌 `official_url` 은 **`422`**.
+
+#### PATCH /admin/coast-spots/{id}
+
+보낸 칸만 고칩니다(`name`, `kind`, `region`, `area`, `lat`, `lng`, `overview`, `kid_tip`, `caution`, `official_url`, `hidden`).
+
+- `caution` · `official_url` 은 빈 글자(`""`)로 보내면 `null`(지움)로 저장됩니다.
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 없으면 **`400`**, 잘못된 값이면 **`422`**, 없는 번호면 **`404`**.
+
+#### POST /admin/ai/plan
+
+관리자가 자연어로 물품(해안 명소 · 일반 관광지) **추가 · 문구 정리(수정) · 숨김 / 다시 보이기**를 시키면, Gemini AI 가 바로 DB 를 고치지 않고 **검증된 변경 초안 목록**을 돌려줍니다. 화면은 초안을 보여 주고, 관리자가 **[적용]**을 눌렀을 때 기존 `POST/PATCH /admin/*` 주소로 실제 반영합니다.
+
+- 선택 헤더 `X-Gemini-Key`: 서버의 `GEMINI_API_KEY` 가 비어 있을 때 관리자가 입력한 Gemini 키(영문·숫자·`_`·`-`·`.` 20~200자, 잘못되면 `422`). 서버는 이 요청에만 쓰고 저장·로그하지 않습니다.
+
+요청:
+
+```json
+{ "instruction": "김녕해수욕장 동쪽 해변으로 새로 추가해 줘. 바람 센 날 주의 문구도 넣어 줘.", "target": "coast" }
+```
+
+- `instruction`: 필수(1~500자). `target`: `"coast"`(해안 명소) · `"spot"`(일반 관광지) · `"auto"`(자동 판별, 기본 `"auto"`).
+
+응답:
+
+```json
+{
+  "source": "ai",
+  "summary": "김녕해수욕장을 동쪽 해변으로 추가하는 초안 1건을 만들었어요.",
+  "actions": [
+    {
+      "target": "coast",
+      "op": "create",
+      "spot_id": null,
+      "label": "김녕해수욕장 (새 해안 명소)",
+      "reason": "동쪽 해변으로 추가하고 아이 팁과 주의 문구를 정리했습니다.",
+      "payload": {
+        "name": "김녕해수욕장",
+        "region": "east",
+        "kind": "beach",
+        "area": "제주시 구좌읍",
+        "kid_tip": "모래가 고와서 아이와 걷기 좋아요.",
+        "caution": "바람이 강한 날에는 파도를 조심해요."
+      }
+    }
+  ]
+}
+```
+
+- `source`: `"ai"`(Gemini 가 만든 초안) 또는 `"rule"`(키가 없거나 AI 실패 시 규칙으로 만든 초안/안내).
+- `op`: `"create"` · `"update"` · `"hide"` · `"unhide"` (영구 삭제는 만들지 않음).
+- `update` · `hide` · `unhide` 는 **실제 DB 에 존재하는 `spot_id` 만** 남기고 AI 가 지어낸 번호는 서버가 버립니다.
+- 모든 `payload` 는 `CoastSpotCreate`/`CoastSpotPatch`/`SpotCreate`/`SpotPatch` 규칙(선택지 · 제주 범위 좌표 · `https://` 링크)을 통과한 값만 돌려줍니다.
 
 ### 찜
 

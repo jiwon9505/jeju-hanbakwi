@@ -65,7 +65,7 @@ def test_reference_columns_are_in_seed_sql():
             assert f"'{s['official_url']}'" in SEED
 
 
-# ---------------------------------------------------------------- 정보 카드 (008)
+# ---------------------------------------------------------------- 정보 카드 (010)
 
 def test_seed_sql_is_built_from_json():
     # json 을 고치고 python -m tools.build_coast_seed 를 돌리지 않으면 여기서 걸립니다.

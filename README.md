@@ -8,7 +8,8 @@
 ```
 [web  Next.js] ─┐                     ┌─ Supabase (PostgreSQL)
                 ├─→ [api  FastAPI] ───┼─ Gemini (바당이 챗봇)
-[app  Flutter] ─┘                     └─ 해안 명소 22곳 · 바다 친구 요약(마을어장 조사 · 수협 위판)
+[app  Flutter] ─┘                     ├─ Open-Meteo (오늘의 바다 신호등 — 파도 · 바람 · 비)
+                                      └─ 해안 명소 22곳 · 바다 친구 요약(마을어장 조사 · 수협 위판)
 
 [api/tools/fetch_fish.py · build_sea_life.py]  공공데이터 → 권역 × 계절 요약 → DB 에 넣을 SQL
 ```
@@ -27,11 +28,11 @@
 ## 목차
 
 1. [제출물 — 영상 · 포트폴리오 · 배포 주소](#제출물--영상--포트폴리오--배포-주소) — 무엇을 만들었는지 한눈에
-2. [무엇을 할 수 있나](#무엇을-할-수-있나) — 기능 8가지
+2. [무엇을 할 수 있나](#무엇을-할-수-있나) — 기능 9가지
 3. [문서](#문서) · [브랜치](#브랜치) · [지키는 규칙](#지키는-규칙)
 4. [다시 열었을 때 — 10분 튜토리얼](#다시-열었을-때--10분-튜토리얼) — 오랜만에 열어 다시 켜기
 5. [처음 실행하기](#처음-실행하기) · [VS Code 에서 작업하기](#vs-code-에서-작업하기) — 새 PC에서 처음부터
-6. [검사](#검사) · [데이터 가져오기](#데이터-가져오기) · [배포](#배포) — 고친 뒤 확인하고 올리기
+6. [검사](#검사) · [실측 점검](#실측-점검--서버와-db-가-정말-연결됐는지) · [데이터 가져오기](#데이터-가져오기) · [배포](#배포) — 고친 뒤 확인하고 올리기
 7. [내 주제로 바꾸기](#내-주제로-바꾸기) · [쓰는 외부 서비스와 자료](#쓰는-외부-서비스와-자료)
 
 ## 제출물 — 영상 · 포트폴리오 · 배포 주소
@@ -59,6 +60,7 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 | 기능 | 내용 |
 |---|---|
 | 해안 지도 · 명소 | 제주 해안 명소 22곳을 동 · 서 · 남 · 북 권역으로 나눠 보여 주고, 아이와 갈 때 지킬 것 한 줄 · 주의 · 공식 링크를 붙여요 |
+| 오늘의 바다 신호등 | 권역마다 지금 파도 · 바람 · 비 올 확률(Open-Meteo)을 신호등 색으로. 초록도 '안전'이 아니라 '주의해서 가능', 못 불러오면 '정보 없음 — 공식 안내 확인' |
 | 오늘의 바다 낱말 | 불턱 · 테왁 · 구쟁기 · 물질 카드와, 해녀 삼춘 이야기 AI 생성 영상(영어 · 일본어 · 중국어 자막) |
 | 바다 친구 달력 | 마을어장 생물 조사 · 수협 위판 기록(공공데이터)으로 권역 × 계절별 바다 친구 |
 | 쓰레기 줍기 게임 · 플로깅 | 쓰레기만 골라 줍는 게임, 어린이 플로깅 미션 체크리스트(효과음) |
@@ -83,6 +85,7 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 | [시연 영상 대본](docs/demo-script.md) | 1인 3분 시연 시간표 |
 | [개인정보 처리방침 · 동의서](docs/privacy-policy.md) | 동의 절차 · 처리방침 초안(웹 `/privacy`) |
 | [앱 스토어 배포 튜토리얼](docs/store-publishing.md) | 구글 플레이 · 앱 스토어 가입 조건 · 비용 · 업로드 순서 |
+| [고도화 기획](docs/upgrade-plan.md) | 지금 구조 분석 · 우선순위(P1~P3) · 기능별 설계 — 바다 신호등 · 명소 정보 · 나이대 미션 · 탐험 수첩 |
 | [체크리스트](docs/CHECKLIST.md) | 기능마다 테스트 · 실제 실행 · 화면 확인 결과 (확인하지 못한 것은 ⏳) |
 | [일차별 진행](docs/steps.md) · [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 수업 진행과 분석 기록 |
 | [사진 출처](docs/photo-credits.md) | 사진 저작자 · 라이선스 |
@@ -169,7 +172,7 @@ flutter run -d chrome --dart-define-from-file=env.json
 
 ### 1. DB 만들기
 
-- **진짜 Supabase**: SQL Editor에서 [`supabase/migrations/`](supabase/migrations)의 파일을 **번호순(001 → 007)** 으로 실행하고, [`supabase/seed_coast_spots.sql`](supabase/seed_coast_spots.sql) · [`seed_sea_life.sql`](supabase/seed_sea_life.sql) 로 데이터를 넣습니다. 007을 빼면 해안 명소의 주의 · 공식 링크 칸이 비어요.
+- **진짜 Supabase**: SQL Editor에서 [`supabase/migrations/`](supabase/migrations)의 파일을 **번호순(001 → 011)** 으로 실행하고, [`supabase/seed_coast_spots.sql`](supabase/seed_coast_spots.sql) · [`seed_missions.sql`](supabase/seed_missions.sql) · [`seed_sea_life.sql`](supabase/seed_sea_life.sql) 로 데이터를 넣습니다. 007 · 010 을 빼면 해안 명소의 주의 · 공식 링크 · 정보 카드 칸이 비어요.
 - **내 PC 연습용(Docker)**: `docker compose -f dev/docker-compose.yml up -d` (구글 로그인은 진짜 Supabase가 필요합니다. 자세한 것은 [dev/docker-compose.yml](dev/docker-compose.yml) 머리말).
 
 ### 2. 서버 (api)
@@ -228,6 +231,19 @@ flutter run --dart-define-from-file=env.json
 
 VS Code에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "웹 실행"과 "검사: 웹"을 쓸 수 있어요.
 
+## 실측 점검 — 서버와 DB 가 정말 연결됐는지
+
+단위 테스트(`pytest`)는 가짜 DB 로 논리를 보고, 실측 점검은 **켜져 있는 서버를 실제로 불러** DB 와 외부 서비스까지 다녀온 결과를 봅니다.
+
+```bash
+curl http://localhost:8000/health                      # {"status":"ok"}
+curl http://localhost:8000/coast-spots?region=east     # DB: 동쪽 해안 명소
+curl http://localhost:8000/sea-life?region=south       # DB: 남쪽 바다 친구 요약
+curl http://localhost:8000/sea-conditions              # 외부: Open-Meteo 바다 신호등 (fetched_at 이 null 이면 못 불러온 것)
+```
+
+배포한 서버는 `localhost:8000` 자리에 배포 주소를 넣습니다. 바당이 챗봇(`POST /kid-trip/chat`)은 Gemini 키가 있을 때만 AI 답을 줍니다.
+
 ## 데이터 가져오기
 
 해안 명소 22곳은 직접 만든 자료(`supabase/coast_spots.json` → `seed_coast_spots.sql`)이고, 바다 친구 달력은 공공데이터를 받아 **권역 × 계절로 요약**해 넣습니다.
@@ -273,7 +289,9 @@ npx vercel deploy --prod --yes
 
 ## 쓰는 외부 서비스와 자료
 
-- Supabase(DB · 구글 로그인), Vercel(배포), Google Gemini(바당이 챗봇)
+모두 무료 등급이거나 공공데이터입니다.
+
+- Supabase(DB · 구글 로그인), Vercel(배포), Google Gemini(바당이 챗봇), Open-Meteo(바다 신호등 — 키 없음)
 - 공공데이터포털 마을어장 생태환경 조사(15110779 · 15110776), 수협 위판 기록(15059417)
 - 국가법령정보센터 수산자원관리법 시행령 별표(금어기)
 - 한국해양교통안전공단 · 기상청 · 국립해양조사원 · 제주관광공사 · 제주어왓 (공식 링크로만 안내)

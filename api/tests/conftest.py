@@ -19,6 +19,7 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "supabase_url", "")
     monkeypatch.setattr(settings, "supabase_service_role_key", "")
     monkeypatch.setattr(settings, "gemini_api_key", "")  # 진짜 Gemini 도 부르지 않아요
+    monkeypatch.setattr(settings, "admin_emails", ["admin@example.com"])
 
 
 @pytest.fixture

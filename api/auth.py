@@ -1,0 +1,64 @@
+"""로그인 및 관리자 권한 확인.
+
+화면(웹·앱)이 로그인으로 받은 토큰을 `Authorization: Bearer <토큰>` 으로 보내면,
+서버가 Supabase 에 "이 토큰 주인이 누구냐"고 물어 사용자를 확인합니다.
+화면이 보낸 사용자 ID 나 관리자 여부를 믿지 않고, 서버가 직접 검증합니다.
+"""
+
+import httpx
+from fastapi import Depends, Header, HTTPException
+
+from config import settings
+from repo import get_repo
+from schemas import User
+
+# 연결을 재사용해 매 요청마다 핸드셰이크를 반복하지 않게 합니다.
+_http = httpx.Client(timeout=5)
+
+
+def verify_token(token: str) -> User | None:
+    """Supabase 에 토큰을 확인받습니다. 틀리거나 만료됐으면 None."""
+    if not settings.supabase_url or not token:
+        return None
+    try:
+        response = _http.get(
+            f"{settings.supabase_url}/auth/v1/user",
+            headers={"apikey": settings.supabase_service_role_key, "Authorization": f"Bearer {token}"},
+        )
+    except httpx.HTTPError:
+        return None
+    if response.status_code != 200:
+        return None
+    data = response.json()
+    if not data.get("id"):
+        return None
+    return User(id=data["id"], email=data.get("email"))
+
+
+def get_current_user(authorization: str | None = Header(default=None)) -> User:
+    """로그인이 필요한 주소에 붙이는 문지기. 통과 못 하면 401."""
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="로그인이 필요합니다.")
+    user = verify_token(authorization[7:].strip())
+    if user is None:
+        raise HTTPException(status_code=401, detail="로그인 정보가 올바르지 않거나 만료되었습니다.")
+    return user
+
+
+def is_admin(user: User) -> bool:
+    """서버 환경변수 ADMIN_EMAILS 에 적힌 이메일인지 확인합니다."""
+    return bool(user.email) and user.email.lower() in settings.admin_emails
+
+
+def get_active_user(user: User = Depends(get_current_user), repo=Depends(get_repo)) -> User:
+    """로그인했고 이용 정지가 아닌 사용자. 정지된 계정이면 403."""
+    if repo.is_suspended(user.id):
+        raise HTTPException(status_code=403, detail="이용이 정지된 계정입니다. 관리자에게 문의해 주세요.")
+    return user
+
+
+def get_admin_user(user: User = Depends(get_current_user)) -> User:
+    """관리자 주소에 붙이는 문지기. 로그인은 했지만 관리자가 아니면 403."""
+    if not is_admin(user):
+        raise HTTPException(status_code=403, detail="관리자만 쓸 수 있습니다.")
+    return user
