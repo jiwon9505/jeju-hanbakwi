@@ -23,7 +23,27 @@ export interface CoastSpot {
   caution?: string | null;
   /** 참고자료의 '공식 링크'. 바뀌는 정보(운항 · 개방)는 여기서 확인하라고 보냅니다 */
   official_url?: string | null;
+  // 아래는 명소 정보 카드 칸(서버 마이그레이션 008). 옛 서버는 칸이 없을 수 있어 모두 선택입니다 — lib/spot-info.ts 가 다룹니다
+  /** 공공 자료(TourAPI)에서 가져온 주소. 확인 못 했으면 null */
+  address?: string | null;
+  /** 추천 머무는 시간(분) — 사실이 아닌 종류별 어림값 */
+  stay_minutes?: number | null;
+  /** 소개 글(overview)에서 뽑은 탐험 포인트(한국어뿐) */
+  explore_points?: string[];
+  /** image_url 이 실제 사진 · 그림 · AI 이미지 중 무엇인지 */
+  image_kind?: ImageKind | null;
+  info_source?: string | null;
+  /** 정보를 확인한 날 (YYYY-MM-DD) */
+  info_checked_at?: string | null;
+  hours?: string | null;
+  fee?: string | null;
+  closed_days?: string | null;
+  info_status?: "확인됨" | "검증 필요";
+  /** DB 에 마지막으로 넣은 때 (ISO 8601) */
+  updated_at?: string | null;
 }
+
+export type ImageKind = "photo" | "illustration" | "ai";
 
 export interface SpotPhotoInfo {
   url: string;
