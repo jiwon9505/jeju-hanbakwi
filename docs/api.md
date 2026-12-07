@@ -6,7 +6,7 @@
 - 직접 눌러 보기: `http://localhost:8000/docs`
 - 모든 응답은 JSON, 오류는 `{ "detail": "설명" }`
 - 로그인이 필요한 주소는 `Authorization: Bearer <Supabase 액세스 토큰>` 헤더가 있어야 하고, 없거나 틀리면 `401`
-- 목록을 나눠 주는 주소(`/spots`, `/admin/users`, `/admin/spots`)는 **커서 방식**을 씁니다 → 아래 "목록을 나눠 받기"
+- 목록을 나눠 주는 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 **커서 방식**을 씁니다 → 아래 "목록을 나눠 받기"
 
 ## 자료 모양
 
@@ -89,12 +89,12 @@
 
 ## 목록을 나눠 받기 — 커서 페이징
 
-관광지처럼 건수가 늘어나는 목록 주소(`/spots`)는 커서 방식으로 나눠 줍니다.
+관광지 · 해안 명소 · 사용자처럼 건수가 늘어나는 목록 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 커서 방식으로 나눠 줍니다.
 
 | 쿼리 | 뜻 |
 |---|---|
-| `size` | 한 번에 받을 개수(1~50, 기본 20) |
-| `cursor` | 앞 응답의 `next_cursor`. 처음에는 보내지 않습니다 |
+| `size` | 한 번에 받을 개수(1~50) |
+| `cursor` | 앞 응답의 `next_cursor`(숫자 또는 `C005` 같은 글자 ID). 처음에는 보내지 않습니다 |
 
 응답에는 `items` 와 `next_cursor` 가 있습니다. `next_cursor` 가 `null` 이면 끝입니다. 숫자면 그 값을 `cursor` 에 넣어 다시 부르면 이어지는 묶음이 옵니다. `total` 은 첫 묶음(`cursor` 없음)에서만 내려오고, 이어지는 묶음에서는 `null` 입니다.
 
@@ -133,6 +133,9 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | GET | `/admin/spots` | 관리자 | 여행지 목록(숨긴 곳 포함, 커서 페이징) |
 | POST | `/admin/spots` | 관리자 | 여행지 추가 |
 | PATCH | `/admin/spots/{id}` | 관리자 | 여행지 수정 · 숨김 / 다시 보이기 |
+| GET | `/admin/coast-spots` | 관리자 | 꼬마 탐험대 해안 명소 목록(숨긴 곳 포함 · 검색 · 커서 페이징) |
+| POST | `/admin/coast-spots` | 관리자 | 해안 명소 추가 |
+| PATCH | `/admin/coast-spots/{id}` | 관리자 | 해안 명소 수정(주의 · 공식 링크 · 아이 팁) · 숨김 / 다시 보이기 |
 
 ### GET /status
 
@@ -188,26 +191,32 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 
 ### GET /coast-spots
 
-해안 명소는 20곳 남짓이라 쪽을 나누지 않고 한 번에 돌려줍니다. `id` 순서입니다.
+해안 명소 목록을 `id` 순서로 커서 방식으로 나눠 줍니다. 관리자가 숨긴 명소는 나오지 않습니다.
+기존 웹·앱 호환을 위해 `size` 기본값은 `50`(1~50)입니다.
 
 쿼리(모두 선택):
 
 | 이름 | 예 | 뜻 |
 |---|---|---|
+| `q` | `해수욕장` | 이름 · 동네 · 소개에서 찾기(최대 50자) |
 | `region` | `east` | 권역 (`east` · `west` · `south` · `north`) |
 | `kind` | `beach` | 종류 (`beach` · `sight` · `port` · `island`) |
+| `cursor` | `C005` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `50` | 한 번에 받을 개수(1~50, 기본 50) |
 
-목록에 없는 값을 넣으면 `422` 입니다.
+목록에 없는 값을 넣거나 `size` 가 1~50 을 벗어나면 `422` 입니다.
 
 응답:
 
 ```json
-{ "items": [ CoastSpot, ... ], "total": 20 }
+{ "items": [ CoastSpot, ... ], "next_cursor": "C005", "total": 22, "size": 50 }
 ```
+
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
 
 ### GET /coast-spots/{id}
 
-`CoastSpot` 하나. 없으면 `404`.
+`CoastSpot` 하나. 없거나 관리자가 숨긴 명소면 `404`.
 
 ### POST /kid-trip/plan
 
@@ -498,6 +507,48 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 
 - 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
 - 고칠 내용이 비어 있으면 **`400`**, `null` 로 고치려 하거나 값이 규칙에 어긋나면(빈 제목, 제주 밖 좌표 등) **`422`**, 없는 번호면 **`404`**.
+
+#### GET /admin/coast-spots
+
+꼬마 탐험대 해안 명소 목록(숨긴 곳 포함). 커서 기반 페이지네이션을 씁니다.
+
+쿼리(모두 선택): `q`(이름 · 동네 · 소개) · `region` · `kind` · `hidden`(`true`/`false`) · `cursor`(예: `C005`) · `size`(1~50, 기본 20)
+
+응답(`CoastSpot` 에 `hidden` 포함):
+
+```json
+{ "items": [ { "id": "C001", "name": "이호테우해수욕장", "...", "hidden": false } ], "next_cursor": "C020", "total": 22 }
+```
+
+#### POST /admin/coast-spots
+
+요청(`name`, `kind`, `region` 필수):
+
+```json
+{
+  "name": "김녕해수욕장",
+  "kind": "beach",
+  "region": "east",
+  "area": "제주시 구좌읍",
+  "lat": 33.557,
+  "lng": 126.759,
+  "overview": "에메랄드빛 얕은 바다",
+  "kid_tip": "모래가 고와서 맨발로 걷기 좋아요.",
+  "caution": "바람이 강한 날에는 파도를 조심해요.",
+  "official_url": "https://www.visitjeju.net/"
+}
+```
+
+- 응답: **`201`** 추가된 `AdminCoastSpot` (`id` 는 `C023` 처럼 자동 발급).
+- 빈 이름, 목록 밖 권역·종류, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), `https://` 가 아닌 `official_url` 은 **`422`**.
+
+#### PATCH /admin/coast-spots/{id}
+
+보낸 칸만 고칩니다(`name`, `kind`, `region`, `area`, `lat`, `lng`, `overview`, `kid_tip`, `caution`, `official_url`, `hidden`).
+
+- `caution` · `official_url` 은 빈 글자(`""`)로 보내면 `null`(지움)로 저장됩니다.
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 없으면 **`400`**, 잘못된 값이면 **`422`**, 없는 번호면 **`404`**.
 
 ### 찜
 

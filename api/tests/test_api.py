@@ -100,13 +100,38 @@ def test_coast_spots_filter_by_region_and_kind(client):
     assert beaches["total"] == 2
     both = client.get("/coast-spots", params={"region": "north", "kind": "sight"}).json()
     assert [s["id"] for s in both["items"]] == ["C002"]
-    assert client.get("/coast-spots", params={"region": "south"}).json() == {"items": [], "total": 0}
+    assert client.get("/coast-spots", params={"region": "south"}).json() == {
+        "items": [],
+        "next_cursor": None,
+        "total": 0,
+        "size": 50,
+    }
+
+
+def test_coast_spots_search_and_cursor_paging(client):
+    # 전체 5건을 size=2 로 커서 순회: 2 + 2 + 1 = 5건, 겹침 · 빠짐 없음
+    p1 = client.get("/coast-spots", params={"size": 2}).json()
+    assert [s["id"] for s in p1["items"]] == ["C001", "C002"]
+    assert p1["next_cursor"] == "C002" and p1["total"] == 5 and p1["size"] == 2
+
+    p2 = client.get("/coast-spots", params={"size": 2, "cursor": p1["next_cursor"]}).json()
+    assert [s["id"] for s in p2["items"]] == ["C004", "C005"]
+    assert p2["next_cursor"] == "C005" and p2["total"] is None
+
+    p3 = client.get("/coast-spots", params={"size": 2, "cursor": p2["next_cursor"]}).json()
+    assert [s["id"] for s in p3["items"]] == ["C010"]
+    assert p3["next_cursor"] is None and p3["total"] is None
+
+    searched = client.get("/coast-spots", params={"q": "해변"}).json()
+    assert [s["id"] for s in searched["items"]] == ["C004"]
 
 
 def test_coast_spots_bad_query_is_rejected(client):
-    # 선택지에 없는 값은 DB 까지 가지 않고 422
+    # 선택지에 없는 값이나 size 범위 밖(1~50)은 DB 까지 가지 않고 422
     assert client.get("/coast-spots", params={"region": "동부"}).status_code == 422
     assert client.get("/coast-spots", params={"kind": "mountain"}).status_code == 422
+    assert client.get("/coast-spots", params={"size": 0}).status_code == 422
+    assert client.get("/coast-spots", params={"size": 51}).status_code == 422
 
 
 def test_coast_spot_detail_and_404(client):

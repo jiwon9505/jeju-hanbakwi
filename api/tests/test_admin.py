@@ -175,3 +175,68 @@ def test_admin_spots_search_and_cursor_paging(client):
 
     searched = client.get("/admin/spots", params={"q": "폭포"}, headers=h).json()
     assert [s["id"] for s in searched["items"]] == [4]
+
+
+# ---------------------------------------------------------------- 해안 명소 관리 (꼬마 탐험대)
+
+
+def test_non_admin_calling_coast_admin_endpoints_returns_403(client):
+    h = headers("user-token")
+    assert client.get("/admin/coast-spots", headers=h).status_code == 403
+    assert client.post("/admin/coast-spots", json={"name": "김녕", "kind": "beach", "region": "east"}, headers=h).status_code == 403
+    assert client.patch("/admin/coast-spots/C001", json={"hidden": True}, headers=h).status_code == 403
+
+
+def test_admin_coast_spots_crud_hide_search_and_cursor(client):
+    h = headers("admin-token")
+
+    # 1) 커서 페이징 + 검색
+    p1 = client.get("/admin/coast-spots", params={"size": 2}, headers=h).json()
+    assert [s["id"] for s in p1["items"]] == ["C001", "C002"] and p1["next_cursor"] == "C002" and p1["total"] == 5
+    p2 = client.get("/admin/coast-spots", params={"size": 2, "cursor": p1["next_cursor"]}, headers=h).json()
+    assert [s["id"] for s in p2["items"]] == ["C004", "C005"] and p2["total"] is None
+    assert [s["id"] for s in client.get("/admin/coast-spots", params={"q": "모슬포"}, headers=h).json()["items"]] == ["C010"]
+
+    # 2) 새 해안 명소 추가 (id 자동 발급: C011) + 잘못된 값 422
+    created = client.post(
+        "/admin/coast-spots",
+        json={
+            "name": "  김녕해수욕장  ",
+            "kind": "beach",
+            "region": "east",
+            "area": "제주시 구좌읍",
+            "lat": 33.557,
+            "lng": 126.759,
+            "kid_tip": "모래가 고와요.",
+            "caution": "바람 센 날 파도 주의",
+            "official_url": "https://www.visitjeju.net/",
+        },
+        headers=h,
+    )
+    assert created.status_code == 201
+    spot = created.json()
+    assert spot["id"] == "C011" and spot["name"] == "김녕해수욕장" and spot["hidden"] is False
+
+    assert client.post("/admin/coast-spots", json={"name": "  ", "kind": "beach", "region": "east"}, headers=h).status_code == 422
+    assert client.post("/admin/coast-spots", json={"name": "서울", "kind": "beach", "region": "east", "lat": 37.5}, headers=h).status_code == 422
+    assert client.post("/admin/coast-spots", json={"name": "나쁜링크", "kind": "beach", "region": "east", "official_url": "http://bad.com"}, headers=h).status_code == 422
+
+    # 3) 부분 수정(주의 · 아이 팁 수정, official_url 빈 글자로 지움)
+    patched = client.patch(
+        "/admin/coast-spots/C011",
+        json={"kid_tip": "바꾼 팁", "official_url": ""},
+        headers=h,
+    )
+    assert patched.status_code == 200
+    assert patched.json()["kid_tip"] == "바꾼 팁" and patched.json()["official_url"] is None and patched.json()["name"] == "김녕해수욕장"
+    assert client.patch("/admin/coast-spots/C011", json={}, headers=h).status_code == 400
+    assert client.patch("/admin/coast-spots/C999", json={"kid_tip": "없음"}, headers=h).status_code == 404
+
+    # 4) 숨김 → 일반 /coast-spots · /coast-spots/C011 404, 관리자 목록에는 보임 → 다시 보이기
+    assert client.patch("/admin/coast-spots/C011", json={"hidden": True}, headers=h).json()["hidden"] is True
+    assert client.get("/coast-spots/C011").status_code == 404
+    assert "C011" not in [s["id"] for s in client.get("/coast-spots").json()["items"]]
+    assert [s["id"] for s in client.get("/admin/coast-spots", params={"hidden": True}, headers=h).json()["items"]] == ["C011"]
+
+    assert client.patch("/admin/coast-spots/C011", json={"hidden": False}, headers=h).json()["hidden"] is False
+    assert client.get("/coast-spots/C011").status_code == 200

@@ -1,5 +1,7 @@
 """테스트용 가짜 DB. repo.SupabaseRepo 와 같은 함수를 메모리 안에서 흉내 냅니다."""
 
+import re
+
 from repo import clean_email_word, clean_search_word
 
 
@@ -69,6 +71,7 @@ def make_coast(spot_id: str, name: str, kind: str, region: str, photo: bool = Fa
         "image_source_url": "https://example.com/a" if photo else None,
         "caution": "방파제 위 파도 주의" if spot_id == "C001" else None,
         "official_url": "https://www.visitjeju.net/" if spot_id == "C001" else None,
+        "hidden": False,
     }
 
 
@@ -227,12 +230,67 @@ class FakeRepo:
         user["suspended"] = suspended
         return user
 
-    def list_coast_spots(self, region=None, kind=None):
-        items = [s for s in self.coast_spots if (not region or s["region"] == region) and (not kind or s["kind"] == kind)]
-        return items, len(items)
+    def list_coast_spots(
+        self,
+        q=None,
+        region=None,
+        kind=None,
+        after_id=None,
+        size=None,
+        include_hidden=False,
+        hidden=None,
+    ):
+        rows = sorted(self.coast_spots, key=lambda s: s["id"])
+        word = clean_search_word(q).lower() if q else ""
+        if word:
+            rows = [
+                s
+                for s in rows
+                if word in s["name"].lower() or word in s["area"].lower() or word in s["overview"].lower()
+            ]
+        if region:
+            rows = [s for s in rows if s["region"] == region]
+        if kind:
+            rows = [s for s in rows if s["kind"] == kind]
+        if not include_hidden:
+            rows = [s for s in rows if not s.get("hidden", False)]
+        elif hidden is not None:
+            rows = [s for s in rows if bool(s.get("hidden", False)) is hidden]
+        total = len(rows) if after_id is None else None
+        if after_id is not None:
+            rows = [s for s in rows if s["id"] > after_id]
+        return (rows[:size] if size is not None else rows), total
 
-    def get_coast_spot(self, spot_id):
-        return next((s for s in self.coast_spots if s["id"] == spot_id), None)
+    def get_coast_spot(self, spot_id, include_hidden=False):
+        spot = next((s for s in self.coast_spots if s["id"] == spot_id), None)
+        if spot is None or (not include_hidden and spot.get("hidden", False)):
+            return None
+        return spot
+
+    def next_coast_spot_id(self) -> str:
+        nums = [int(m.group(1)) for s in self.coast_spots if (m := re.fullmatch(r"C(\d+)", s["id"]))]
+        return f"C{(max(nums) if nums else 0) + 1:03d}"
+
+    def add_coast_spot(self, row: dict):
+        created = {
+            "image_url": None,
+            "image_credit": None,
+            "image_license": None,
+            "image_source_url": None,
+            "caution": None,
+            "official_url": None,
+            "hidden": False,
+            **row,
+        }
+        self.coast_spots.append(created)
+        return created
+
+    def update_coast_spot(self, spot_id: str, changes: dict):
+        spot = next((s for s in self.coast_spots if s["id"] == spot_id), None)
+        if spot is None:
+            return None
+        spot.update(changes)
+        return spot
 
     def list_sea_life(self, taxon=None, region=None, season=None):
         want = {"taxon": taxon, "region": region, "season": season}

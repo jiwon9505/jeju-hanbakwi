@@ -8,8 +8,9 @@
   get_spot(spot_id, include_hidden) → 한 곳 또는 None
   add_spot(row) / update_spot(spot_id, changes) → 한 곳 또는 None
   is_suspended(user_id) / list_users(q, before_no, size) / set_suspended(user_id, suspended)
-  list_coast_spots(region, kind) → (해안 명소 목록, 전체 개수)
-  get_coast_spot(spot_id) → 해안 명소 한 곳 또는 None
+  list_coast_spots(q, region, kind, after_id, size, include_hidden, hidden) → (해안 명소 목록, 전체 개수 또는 None)
+  get_coast_spot(spot_id, include_hidden) → 해안 명소 한 곳 또는 None
+  add_coast_spot(row) / update_coast_spot(spot_id, changes) → 한 곳 또는 None
   list_sea_life(taxon, region, season) → (마을어장 생물 요약 목록, 전체 개수)
 """
 
@@ -139,37 +140,84 @@ class SupabaseRepo:
 
     # ---------- 해안 명소 (꼬마 탐험대) ----------
     # updated_at 은 화면에 필요 없어서 고르는 칸에서 뺍니다.
-    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,caution,official_url"
-    # caution · official_url 은 마이그레이션 007 에서 더한 칸. 실제 DB 에 아직 없으면(칸 없음 42703)
-    # 그 둘을 빼고 다시 묻고 빈 값(None)으로 채워요 — 해안 명소 · 플래너가 통째로 멈추지 않게.
-    COAST_LATER = ("caution", "official_url")
+    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,caution,official_url,hidden"
+    # caution · official_url(007) · hidden(009) 은 나중에 더한 칸. 실제 DB 에 아직 없으면(칸 없음 42703)
+    # 그 칸들을 빼고 다시 묻고 기본값으로 채워요 — 해안 명소 · 플래너가 통째로 멈추지 않게.
+    COAST_LATER_DEFAULTS = {"caution": None, "official_url": None, "hidden": False}
 
     def _coast_rows(self, build):
-        """build(고를 칸) → 질의. 새 칸이 없는 DB 에서도 답이 나오게 한 번 더 묻는 곳 → result"""
+        """build(고를 칸, fallback 여부) → 질의. 새 칸이 없는 DB 에서도 답이 나오게 한 번 더 묻는 곳 → result"""
         try:
-            return build(self.COAST_COLUMNS).execute()
+            return build(self.COAST_COLUMNS, False).execute()
         except APIError as exc:
             if getattr(exc, "code", None) != "42703":
                 raise
-            base = ",".join(c for c in self.COAST_COLUMNS.split(",") if c not in self.COAST_LATER)
-            result = build(base).execute()
+            base = ",".join(c for c in self.COAST_COLUMNS.split(",") if c not in self.COAST_LATER_DEFAULTS)
+            result = build(base, True).execute()
             for row in result.data:
-                for column in self.COAST_LATER:
-                    row.setdefault(column, None)
+                for column, default in self.COAST_LATER_DEFAULTS.items():
+                    row.setdefault(column, default)
             return result
 
-    def list_coast_spots(self, region=None, kind=None):
-        """해안 명소를 id 순서로 돌려줍니다. 20곳 남짓이라 쪽을 나누지 않습니다. → (목록, 전체 개수)"""
-        def build(columns):
-            query = self.db.table("coast_spots").select(columns, count="exact")
+    def list_coast_spots(
+        self,
+        q=None,
+        region=None,
+        kind=None,
+        after_id=None,
+        size=None,
+        include_hidden=False,
+        hidden=None,
+    ):
+        """해안 명소를 id 순서로 커서 페이징해 돌려줍니다. → (목록, 전체 개수 또는 None)"""
+        first = after_id is None
+        word = clean_search_word(q) if q else ""
+
+        def build(columns, fallback):
+            query = self.db.table("coast_spots").select(columns, count="exact" if first else None)
+            if word:
+                query = query.or_(f"name.ilike.*{word}*,area.ilike.*{word}*,overview.ilike.*{word}*")
             if region:
                 query = query.eq("region", region)
             if kind:
                 query = query.eq("kind", kind)
-            return query.order("id")
+            if not fallback:
+                if not include_hidden:
+                    query = query.eq("hidden", False)
+                elif hidden is not None:
+                    query = query.eq("hidden", hidden)
+            if not first:
+                query = query.gt("id", after_id)
+            query = query.order("id")
+            if size is not None:
+                query = query.limit(size)
+            return query
 
         result = self._coast_rows(build)
-        return result.data, result.count or 0
+        return result.data, (result.count or 0) if first else None
+
+    def get_coast_spot(self, spot_id: str, include_hidden=False):
+        def build(columns, fallback):
+            query = self.db.table("coast_spots").select(columns).eq("id", spot_id)
+            if not fallback and not include_hidden:
+                query = query.eq("hidden", False)
+            return query.limit(1)
+
+        result = self._coast_rows(build)
+        return result.data[0] if result.data else None
+
+    def next_coast_spot_id(self) -> str:
+        """기존 C001..C022 다음 번호(예: C023)를 계산합니다."""
+        rows = self.db.table("coast_spots").select("id").execute().data
+        nums = [int(m.group(1)) for row in rows if (m := re.fullmatch(r"C(\d+)", str(row.get("id", ""))))]
+        return f"C{(max(nums) if nums else 0) + 1:03d}"
+
+    def add_coast_spot(self, row: dict):
+        return self.db.table("coast_spots").insert(row).execute().data[0]
+
+    def update_coast_spot(self, spot_id: str, changes: dict):
+        result = self.db.table("coast_spots").update(changes).eq("id", spot_id).execute()
+        return result.data[0] if result.data else None
 
     # ---------- 마을어장 생물 조사 요약 ----------
     SEA_LIFE_COLUMNS = "taxon,region,season,samples,species_count,density,biomass,top_species,catch_species,years,fish_species,fish_count,fish_days"
@@ -182,10 +230,6 @@ class SupabaseRepo:
                 query = query.eq(column, value)
         result = query.execute()
         return result.data, result.count or 0
-
-    def get_coast_spot(self, spot_id: str):
-        result = self._coast_rows(lambda columns: self.db.table("coast_spots").select(columns).eq("id", spot_id).limit(1))
-        return result.data[0] if result.data else None
 
 
 def get_repo() -> SupabaseRepo:

@@ -53,7 +53,9 @@ class CoastSpot(BaseModel):
 
 class CoastSpotList(BaseModel):
     items: list[CoastSpot]
-    total: int
+    next_cursor: str | None = None
+    total: int | None = None
+    size: int = 50
 
 
 class SeaLifeStat(BaseModel):
@@ -283,4 +285,55 @@ class SpotPatch(BaseModel):
     @field_validator("title")
     @classmethod
     def check_title(cls, value: str | None) -> str | None:
+        return _clean_title(value)
+
+
+class AdminCoastSpot(CoastSpot):
+    hidden: bool = False
+
+
+class AdminCoastSpotPage(BaseModel):
+    items: list[AdminCoastSpot]
+    next_cursor: str | None = None
+    total: int | None = None
+
+
+class CoastSpotCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    kind: str
+    region: str
+    area: str = Field(default="", max_length=80)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    overview: str = Field(default="", max_length=1000)
+    kid_tip: str = Field(default="", max_length=300)
+    caution: str | None = Field(default=None, max_length=300)
+    official_url: str | None = Field(default=None, max_length=300, pattern=r"^https://\S+$")
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value: str) -> str:
+        cleaned = _clean_title(value)
+        assert cleaned is not None
+        return cleaned
+
+
+class CoastSpotPatch(BaseModel):
+    """보낸 칸만 고칩니다. caution · official_url 은 빈 글자("")로 보내면 비워집니다."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=60)
+    kind: str | None = None
+    region: str | None = None
+    area: str | None = Field(default=None, max_length=80)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    overview: str | None = Field(default=None, max_length=1000)
+    kid_tip: str | None = Field(default=None, max_length=300)
+    caution: str | None = Field(default=None, max_length=300)
+    official_url: str | None = Field(default=None, max_length=300, pattern=r"^(https://\S+)?$")
+    hidden: bool | None = None
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value: str | None) -> str | None:
         return _clean_title(value)

@@ -28,6 +28,7 @@ services:
       - ../supabase/seed_sea_life.sql:/docker-entrypoint-initdb.d/06_seed_sea_life.sql:ro
       - ../supabase/migrations/007_coast_spots_reference.sql:/docker-entrypoint-initdb.d/07_coast_spots_reference.sql:ro
       - ../supabase/migrations/008_admin.sql:/docker-entrypoint-initdb.d/08_admin.sql:ro
+      - ../supabase/migrations/009_coast_admin.sql:/docker-entrypoint-initdb.d/09_coast_admin.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

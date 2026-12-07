@@ -10,14 +10,18 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from auth import get_admin_user
-from constants import AREAS, CATEGORIES, THEMES
+from constants import AREAS, CATEGORIES, KINDS, REGIONS, THEMES
 from repo import get_repo
 from schemas import (
+    AdminCoastSpot,
+    AdminCoastSpotPage,
     AdminSpot,
     AdminSpotPage,
     AdminUser,
     AdminUserPage,
     AdminUserPatch,
+    CoastSpotCreate,
+    CoastSpotPatch,
     SpotCreate,
     SpotPatch,
     User,
@@ -107,4 +111,61 @@ def update_spot(spot_id: int, body: SpotPatch, repo=Depends(get_repo)):
     row = repo.update_spot(spot_id, changes)
     if row is None:
         raise HTTPException(status_code=404, detail="관광지를 찾을 수 없습니다.")
+    return row
+
+
+# ---------------------------------------------------------------- 해안 명소 (꼬마 탐험대)
+
+
+def check_coast_choices(region: str | None, kind: str | None) -> None:
+    if region is not None and region not in REGIONS:
+        raise HTTPException(status_code=422, detail="권역은 east · west · south · north 중에서 골라 주세요.")
+    if kind is not None and kind not in KINDS:
+        raise HTTPException(status_code=422, detail="종류는 beach · sight · port · island 중에서 골라 주세요.")
+
+
+@router.get("/coast-spots", response_model=AdminCoastSpotPage)
+def list_coast_spots(
+    q: str | None = Query(default=None, max_length=50),
+    region: str | None = None,
+    kind: str | None = None,
+    hidden: bool | None = Query(default=None, description="true = 숨긴 곳만, false = 보이는 곳만"),
+    cursor: str | None = Query(default=None, max_length=20),
+    size: int = Query(default=20, ge=1, le=50),
+    repo=Depends(get_repo),
+):
+    check_coast_choices(region, kind)
+    rows, total = repo.list_coast_spots(
+        q=q, region=region, kind=kind, after_id=cursor, size=size + 1, include_hidden=True, hidden=hidden
+    )
+    items, next_cursor = cut_page(rows, size, lambda spot: spot["id"])
+    return {"items": items, "next_cursor": next_cursor, "total": total}
+
+
+@router.post("/coast-spots", response_model=AdminCoastSpot, status_code=201)
+def add_coast_spot(body: CoastSpotCreate, repo=Depends(get_repo)):
+    check_coast_choices(body.region, body.kind)
+    row = body.model_dump()
+    row["id"] = repo.next_coast_spot_id()
+    row["hidden"] = False
+    for key in ("caution", "official_url"):
+        if row.get(key) == "":
+            row[key] = None
+    return repo.add_coast_spot(row)
+
+
+@router.patch("/coast-spots/{spot_id}", response_model=AdminCoastSpot)
+def update_coast_spot(spot_id: str, body: CoastSpotPatch, repo=Depends(get_repo)):
+    changes = body.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(status_code=400, detail="고칠 내용이 없습니다.")
+    if any(value is None for value in changes.values()):
+        raise HTTPException(status_code=422, detail="빈 값(null)으로는 고칠 수 없습니다.")
+    check_coast_choices(changes.get("region"), changes.get("kind"))
+    for key in ("caution", "official_url"):
+        if changes.get(key) == "":
+            changes[key] = None
+    row = repo.update_coast_spot(spot_id, changes)
+    if row is None:
+        raise HTTPException(status_code=404, detail="해안 명소를 찾을 수 없습니다.")
     return row
