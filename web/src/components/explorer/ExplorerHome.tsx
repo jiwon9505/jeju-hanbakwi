@@ -5,6 +5,7 @@
 // 전체 화면을 미리 그려 두는 까닭: #구역 공유 링크가 바로 그 자리로 가고, 자료도 미리 불러오게 하려고요.
 import { useEffect, useState } from "react";
 import { Info, Music, VolumeX } from "lucide-react";
+import { AgeButton, AgeDialog } from "./AgePicker";
 import { BadangPlanner } from "./BadangPlanner";
 import { BeachCleanupGame } from "./BeachCleanupGame";
 import { ClosingSection } from "./ClosingSection";
@@ -19,6 +20,7 @@ import { SeaLifeCalendar } from "./SeaLifeCalendar";
 import { WordCards } from "./WordCards";
 import { INTRO_FOCUS_ID, useExplorerIntro } from "@/hooks/useExplorerIntro";
 import { useExplorerMusic } from "@/hooks/useExplorerMusic";
+import { useAge } from "@/hooks/useAge";
 import { NavIcon } from "./NavIcon";
 import { htmlLang } from "@/lib/explorer";
 import { warmUpVoices } from "@/lib/speech";
@@ -40,6 +42,7 @@ export function ExplorerHome() {
   // 음성 목록을 미리 불러 둬서, 처음 누를 때부터 바당이 · 크루가 고른 목소리로 말하게 합니다.
   useEffect(() => warmUpVoices(), []);
   const music = useExplorerMusic();
+  const age = useAge(); // 나이대: 처음 한 번 묻고 기기에 저장, 머리말 단추로 바꾸기
 
   function startExploring() {
     music.playIfWanted(); // 누르는 순간이어야 브라우저가 소리를 허락합니다
@@ -62,6 +65,10 @@ export function ExplorerHome() {
               </svg>
               <span className="font-display text-2xl">{t.brand}</span>
             </a>
+            {/* 나이대 단추: 휴대폰에서는 이름 옆 빈자리(언어 줄이 좁아지지 않게), 넓은 화면에서는 음악 단추 옆 */}
+            <div className="sm:hidden">
+              <AgeButton age={age.age} lang={lang} onClick={age.open} />
+            </div>
             {/* 휴대폰: 메뉴 네 칸이 한 줄(칸 안에서만 글이 줄바꿈), 그 아래 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <nav aria-label={t.navLabel} className="grid w-full grid-cols-4 gap-1 sm:flex sm:w-auto sm:gap-1.5">
@@ -82,6 +89,9 @@ export function ExplorerHome() {
               >
                 {music.playing ? <Music size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
               </button>
+              <div className="hidden sm:block">
+                <AgeButton age={age.age} lang={lang} onClick={age.open} />
+              </div>
               </div>
             </div>
           </div>
@@ -126,7 +136,7 @@ export function ExplorerHome() {
             </div>
           )}
 
-          <CoastExplorer lang={lang} t={t} />
+          <CoastExplorer lang={lang} t={t} age={age.age} onPickAge={age.open} />
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
           <BeachCleanupGame lang={lang} t={t} />
@@ -138,11 +148,13 @@ export function ExplorerHome() {
         {/* 끝까지 내리지 않아도 보이게: 화면 오른쪽 아래에 늘 떠 있는 '바당이의 허니-팁!' */}
         <HoneyTipFab t={t} />
         {/* 화면 아래를 걸어 다니는 바당이 — 누르면 일정 짜 주는 대화창(바당이 플래너) */}
-        <BadangPlanner lang={lang} />
+        <BadangPlanner lang={lang} age={age.age} />
 
         {/* 바닥: 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 한곳에 */}
         <SiteFooter lang={lang} t={t} />
       </div>
+      {/* 시작 화면이 걷힌 뒤에 한 번: 나이대 고르기(저장된 값이 있으면 뜨지 않아요) */}
+      {intro.phase === "done" && age.asking && <AgeDialog age={age.age} lang={lang} onChoose={age.choose} onClose={age.close} />}
     </div>
   );
 }

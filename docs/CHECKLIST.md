@@ -547,3 +547,11 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | `GET /missions?spot_id=&age=` (`docs/api.md` 먼저 고침). 나이대 `preschool`(4~6) · `lower`(7~9) · `upper`(10~12), 종류 `observe` · `find` · `quiz` · `photo`, `near_water`(물가 미션). `routers/missions.py` → `services/missions.py`(명소 → 나이대 → 순서 정렬) → `repo.list_missions`(009 가 없는 DB 는 빈 목록) | ✅ pytest 107개 통과 (새 11개: 정렬 · 거르기 · 응답 칸 · 없는 명소 빈 목록 · 나쁜 나이대 422 · 표 없는 DB) | ✅ 이 브랜치 서버(8001) `/missions` → 132개, `?spot_id=C005&age=upper` → 2개(성산항 · 소라 금어기), `?age=baby` → 422 |
 | 데이터: `supabase/missions.json` 132개(22곳 × 3 나이대 × 2개) → `tools/build_missions_seed.py` → `seed_missions.sql`. 마이그레이션 `009_missions.sql`(서버만 읽기, coast_spots 와 같은 보안). `dev/docker-compose.yml` 에 009 · seed 추가 | ✅ 자료 시험: id 겹침 없음, spot_id 가 모두 해안 명소에 있음, 나이대 · 종류 값, 명소 · 나이대마다 2~3개, 멀리서 하는 미션 1개 이상, **각 미션의 근거 말(basis)이 overview · kid_tip · caution · 낱말 카드 · 금어기 표 안에 그대로 있고 정답도 그 안의 말**, seed 가 json 과 같음 | ✅ 로컬 Docker DB 에 009 · seed 를 두 번 넣어도 오류 없음, 나이대별 44개 |
 | 문구 범위 | - | ⏳ 미션 글은 한국어만(명소 소개 글과 같음). 화면 문구만 4개 언어. 물가 미션 판단(`near_water`)은 글 내용으로 정한 것이라 현장 확인은 안 함 |
+
+## P1-3 나이대 + 탐험 미션 — 웹 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 나이대 고르기: `lib/age.ts`(기기 저장 · 읽기 try/catch, 플래너 companions 잇기, 4개 언어) → `hooks/useAge.ts` → `AgePicker.tsx`(머리말 단추 + 처음 한 번 뜨는 창). 휴대폰은 이름 옆, 넓은 화면은 음악 단추 옆. 플래너는 직접 고르기 전까지 나이대를 그대로 씀(유아 → 유치원생, 초등 저 · 고학년 → 초등학생) | ✅ vitest 189개 통과 (새 `age.test.ts` 5개: 저장 · 읽기, 모르는 값 · 막힌 저장소, companions 잇기, 4개 언어 글). lint · tsc · build 통과 | ✅ 이 브랜치 웹(3001, API 8001) 375px: 시작 화면이 걷힌 뒤 창이 뜸 → 저학년 고름 → `kkoma-age=lower` 저장, 새로고침 뒤 다시 안 뜸, 머리말 단추로 유아로 바꿈, 언어 줄(日本語 · 中文)이 잘리지 않음(795px · 375px 가로 넘침 없음), 플래너 열면 'Preschooler (4–6)' 눌려 있음 |
+| 명소 카드 맨 위 '탐험 미션': `lib/missions.ts`(빨강 · 정보 없음이면 물가 미션 숨김, 숨긴 까닭 한 줄, 서버 명소 id 찾기, 4개 언어) → `hooks/useMissions.ts`(`/missions?age=`) → `SpotMissions.tsx`(불러오는 중 · 없음 · 오류 · 나이대 안 고름, 퀴즈 정답은 눌러서 보기) | ✅ 새 `missions.test.ts` 6개: 초록 · 노랑은 모두, 빨강 · 정보 없음은 물가 숨김 + 숨긴 수, 서버 꺼짐 빈 목록, 까닭 글, id 찾기, 4개 언어 글 | ✅ 월정리 · 저학년: 찾기 + 물가 관찰 2개. 브라우저에서 `/sea-conditions` 응답을 빨강으로 바꿔 다시 그림 → 물가 1개 숨김 + "바다 신호등이 빨강이라…", 500 으로 바꿈 → "바다 정보를 못 불러와서…", `/missions` 500 → 오류 글. 영어 화면 · 정답 보기 확인. API 를 끄고 새로고침 → 화면이 죽지 않고 미션 오류 글 · 신호등 '정보 없음' |
+| 남은 것 | - | ⏳ 진짜 빨강 날씨(Open-Meteo)로는 못 봄 — 응답을 바꿔 확인. 일본어 · 중국어 화면은 글이 있는지만 테스트(화면으로는 영어만 봄). 미션 글은 한국어만 |

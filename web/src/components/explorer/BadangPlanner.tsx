@@ -17,6 +17,7 @@ import { HONEY_TIP_ID } from "@/lib/explorer-intro";
 import { googleMapUrl } from "@/lib/kid-food";
 import { KIND_TEXT, REGION_TEXT } from "@/lib/explorer-i18n";
 import type { Lang, RegionKey } from "@/lib/explorer-types";
+import { ageToCompanion, type AgeKey } from "@/lib/age";
 import { answerNotes, buildTripRequest, COMPANIONS, knownNotes, MESSAGE_MAX, spotName, TRIP_DAYS, tripDate, type Companion, type KidTripPlan } from "@/lib/kid-trip";
 import { PLAN_TEXT, withN, type PlanText } from "@/lib/planner-i18n";
 
@@ -30,12 +31,14 @@ const REGION_BG: Record<RegionKey, string> = {
 const chip = (on: boolean) =>
   `min-h-11 rounded-pill border-2 border-kid-ink px-4 py-1.5 text-[15px] ${on ? "bg-kid-orange text-white shadow-pop" : "bg-white"}`;
 
-export function BadangPlanner({ lang }: { lang: Lang }) {
+export function BadangPlanner({ lang, age }: { lang: Lang; age: AgeKey | null }) {
   const p = PLAN_TEXT[lang];
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [days, setDays] = useState(2);
-  const [companions, setCompanions] = useState<Companion | null>(null);
+  // 직접 고르기 전에는 머리말에서 고른 나이대를 그대로 씁니다(유아 → 유치원생, 초등 저 · 고학년 → 초등학생)
+  const [picked, setCompanions] = useState<Companion | null | undefined>(undefined);
+  const companions = picked === undefined ? ageToCompanion(age) : picked;
   const [date, setDate] = useState("");
   const [asking, setAsking] = useState(false); // 개인정보 동의 창
   const trip = useKidTrip();

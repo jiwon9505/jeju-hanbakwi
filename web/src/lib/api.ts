@@ -3,6 +3,8 @@
 import type { ClosedSeasonList } from "./closed-season";
 import type { CoastSpot } from "./coast-spots";
 import type { KidTripPlan, KidTripRequest } from "./kid-trip";
+import type { AgeKey } from "./age";
+import type { Mission } from "./missions";
 import type { SeaLifeStat } from "./sea-life";
 import type { SeaConditions } from "./sea-signal";
 
@@ -35,6 +37,12 @@ export async function fetchSeaConditions(): Promise<SeaConditions> {
 /** 꼬마 탐험대 해안 명소 전체 (20곳 남짓이라 한 번에 받습니다) */
 export async function fetchCoastSpots(): Promise<CoastSpot[]> {
   const body = await getJson<{ items: CoastSpot[]; total: number }>("/coast-spots");
+  return body.items;
+}
+
+/** 고른 나이대의 탐험 미션 전체 (22곳 × 2~3개라 한 번에 받고, 명소별로는 화면에서 고릅니다) */
+export async function fetchMissions(age: AgeKey): Promise<Mission[]> {
+  const body = await getJson<{ items: Mission[]; total: number }>(`/missions?age=${age}`);
   return body.items;
 }
 
