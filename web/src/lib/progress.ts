@@ -3,8 +3,11 @@
 // 화면 없이 테스트하려고 계산은 모두 여기 두고, 저장소가 막혀도 던지지 않습니다.
 import type { CrewId, Lang, RegionKey } from "./explorer-types";
 
-/** 미션 하나에 찍힌 스탬프. 서버가 꺼져도 수첩을 그릴 수 있게 명소 이름 · 권역을 함께 적어 둬요 */
-export type Stamp = { spot: string; region: RegionKey; name: string };
+/**
+ * 미션 하나에 찍힌 스탬프. 서버가 꺼져도 수첩을 그릴 수 있게 명소 이름 · 권역을 함께 적어 둬요.
+ * photo: 관찰 사진을 붙인 시각(ms). 사진 자체는 IndexedDB 에만 두고 여기에는 표시만 남겨요(lib/photo-log.ts).
+ */
+export type Stamp = { spot: string; region: RegionKey; name: string; photo?: number };
 
 export type Progress = {
   /** 미션 id → 스탬프 */
@@ -40,7 +43,10 @@ export function readProgress(store: Store | null): Progress {
     const p = JSON.parse(raw) as Partial<Progress>;
     const stamps: Record<string, Stamp> = {};
     for (const [id, s] of Object.entries(p.stamps ?? {})) {
-      if (s && typeof s.spot === "string" && typeof s.name === "string" && isRegion(s.region)) stamps[id] = { spot: s.spot, region: s.region, name: s.name };
+      if (s && typeof s.spot === "string" && typeof s.name === "string" && isRegion(s.region)) {
+        stamps[id] = { spot: s.spot, region: s.region, name: s.name };
+        if (typeof s.photo === "number" && Number.isFinite(s.photo)) stamps[id].photo = s.photo;
+      }
     }
     const words = Array.isArray(p.words) ? p.words.filter((w): w is string => typeof w === "string") : [];
     const friends: Record<string, string> = {};
@@ -193,7 +199,7 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     done: "완료",
     doneAlready: "스탬프 쾅!",
     reset: "수첩 처음부터",
-    resetAsk: "스탬프 · 배지 · 도감을 모두 지울까요? 되돌릴 수 없어요.",
+    resetAsk: "스탬프 · 배지 · 도감 · 관찰 사진을 모두 지울까요? 되돌릴 수 없어요.",
     resetYes: "네, 지울게요",
     resetNo: "아니요",
     deviceNote: "이 기기에만 저장해요.",
@@ -226,7 +232,7 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     done: "Done",
     doneAlready: "Stamped!",
     reset: "Start notebook over",
-    resetAsk: "Erase all stamps, badges and collection pages? This can't be undone.",
+    resetAsk: "Erase all stamps, badges, collection pages and observation photos? This can't be undone.",
     resetYes: "Yes, erase",
     resetNo: "No",
     deviceNote: "Saved on this device only.",
@@ -259,7 +265,7 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     done: "できた",
     doneAlready: "スタンプ ポン！",
     reset: "手帳をはじめから",
-    resetAsk: "スタンプ・バッジ・図鑑を全部消しますか？もとに戻せません。",
+    resetAsk: "スタンプ・バッジ・図鑑・観察写真を全部消しますか？もとに戻せません。",
     resetYes: "はい、消します",
     resetNo: "いいえ",
     deviceNote: "この端末だけに保存します。",
@@ -292,7 +298,7 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     done: "完成",
     doneAlready: "蓋章！",
     reset: "手冊重新開始",
-    resetAsk: "要刪除所有印章、徽章和圖鑑嗎？無法復原。",
+    resetAsk: "要刪除所有印章、徽章、圖鑑和觀察照片嗎？無法復原。",
     resetYes: "是，刪除",
     resetNo: "否",
     deviceNote: "只儲存在這台裝置。",

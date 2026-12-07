@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Lock, Volume2, X } from "lucide-react";
 import { CrewCharacter } from "./Characters";
+import { PhotoAlbum } from "./PhotoLog";
 import { useClosedSeasons } from "@/hooks/useClosedSeasons";
 import { updateProgress, useProgress } from "@/hooks/useProgress";
 import { introLine } from "@/lib/explorer";
@@ -26,6 +27,7 @@ import {
   BADGE_STAMPS,
   type Progress,
 } from "@/lib/progress";
+import { clearPhotos } from "@/lib/photo-store";
 import { closedSeasonName } from "@/lib/sea-names";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
 import { CREW_CLIPS, playClip, stopClip } from "@/lib/voice-clip";
@@ -84,6 +86,7 @@ export function NotebookDialog({ lang, onClose }: { lang: Lang; onClose: () => v
         <div className="flex flex-col gap-5 overflow-y-auto p-4">
           <NextStory p={p} lang={lang} />
           <Stamps p={p} lang={lang} />
+          <PhotoAlbum lang={lang} />
           <CrewGrowth p={p} lang={lang} />
           <Collection p={p} lang={lang} />
           <ResetRow p={p} lang={lang} />
@@ -291,6 +294,8 @@ function ResetRow({ p, lang }: { p: Progress; lang: Lang }) {
             <button
               type="button"
               onClick={() => {
+                // 관찰 사진도 함께 지워요. 저장소가 막혀 실패해도 수첩은 비우고, 남은 사진은 다음에 수첩을 열 때 정리돼요
+                clearPhotos().catch(() => undefined);
                 updateProgress(() => EMPTY_PROGRESS);
                 setAsking(false);
               }}
