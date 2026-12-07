@@ -40,7 +40,7 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 소개 영상 (2분 24초, 소리 없음 — 실제 화면 캡처로 기능 14가지) | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 직접 녹화할 때 대본 [docs/demo-script.md](docs/demo-script.md) |
+| 1 | 기능 소개 영상 (2분 51초, 한국어 자막 · 음성 없음 — 실제 화면을 누르고 스크롤하는 장면으로 기능 12가지) | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 직접 녹화할 때 대본 [docs/demo-script.md](docs/demo-script.md) |
 | 2 | 포트폴리오 (PDF, A4 26쪽) | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [QR 그림](docs/qr) |
 | 4 | 포트폴리오 pptx (38장, 학교안심 돌담체 내장) | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |

@@ -10,12 +10,15 @@ import '../models/explorer_content.dart';
 import '../theme.dart';
 
 class SpotPhotoView extends StatelessWidget {
-  const SpotPhotoView({super.key, required this.status, required this.photo, required this.t, this.onRetry});
+  const SpotPhotoView({super.key, required this.status, required this.photo, required this.t, this.onRetry, this.badge});
 
   final LoadStatus status;
   final SpotPhoto? photo;
   final UiText t;
   final VoidCallback? onRetry;
+
+  /// 사진 위 '실제 사진' · '그림' · 'AI 이미지' 표시(logic/spot_info_logic.dart). 모르면 그리지 않아요
+  final String? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +50,25 @@ class SpotPhotoView extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: KidColors.ink, width: 2),
             ),
-            child: image,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                image,
+                if (badge != null)
+                  Positioned(
+                    left: 8,
+                    top: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: KidColors.ink.withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(KidRadius.pill),
+                      ),
+                      child: Text(badge!, style: const TextStyle(color: Colors.white, fontSize: 12)),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 4),

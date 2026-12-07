@@ -9,9 +9,14 @@ import { JejuMap } from "./JejuMap";
 import { NearbyKids } from "./NearbyKids";
 import { AiSpotPhoto } from "./AiSpotPhoto";
 import { SpotPhoto } from "./SpotPhoto";
+import { SeaSignal } from "./SeaSignal";
+import { SpotInfoCard } from "./SpotInfoCard";
 import { useCoastSpots } from "@/hooks/useCoastSpots";
+import { useSeaConditions } from "@/hooks/useSeaConditions";
+import { LEVEL_DOT, signalFor } from "@/lib/sea-signal";
 import { aiPhotoFor, photoFor, referenceFor } from "@/lib/coast-spots";
 import { COAST_REF_TEXT } from "@/lib/coast-ref-i18n";
+import { imageKindFor, SPOT_INFO_TEXT, spotInfoFor } from "@/lib/spot-info";
 import { clampIndex, missionLabel, spotListTitle, stepIndex, wordReading } from "@/lib/explorer";
 import { AI_COAST_PHOTOS, REGION_ORDER, SPOTS } from "@/lib/explorer-data";
 import { KIND_TEXT, REGION_TEXT, type UiText } from "@/lib/explorer-i18n";
@@ -34,6 +39,7 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
   const [region, setRegion] = useState<RegionKey>(REGION_ORDER[0]); // 첫 탭(동쪽)부터
   const [spotIndex, setSpotIndex] = useState(0);
   const coast = useCoastSpots(); // 사진·출처는 서버(DB)에서
+  const sea = useSeaConditions(); // 오늘의 바다 신호등(서버 → Open-Meteo)
 
   const spots = SPOTS[region];
   const selected = clampIndex(spotIndex, spots.length);
@@ -91,10 +97,13 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
                   }`}
                 >
                   {REGION_TEXT[key][lang][0]}
+                  {/* 권역마다 신호등 점 — 색만으로 알리지 않게 글은 아래 신호등 칸에 있어요 */}
+                  {sea.status !== "loading" && <span aria-hidden className={`ml-1.5 inline-block size-2.5 rounded-full border border-kid-ink align-middle ${LEVEL_DOT[signalFor(sea.data, key).level]}`} />}
                 </button>
               );
             })}
           </div>
+          <SeaSignal lang={lang} region={region} label={REGION_TEXT[region][lang][0]} status={sea.status} data={sea.data} />
         </div>
 
         {/* 지도와 명소 목록을 너무 양 끝으로 벌리지 않게 폭을 줄여 페이지 가운데로 모읍니다 */}
@@ -150,10 +159,17 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
               {aiPhoto ? (
                 <AiSpotPhoto photo={aiPhoto} alt={sel.name[lang]} t={t} />
               ) : (
-                <SpotPhoto status={coast.status} photo={photoFor(sel.name.ko, coast.spots)} alt={sel.name[lang]} t={t} />
+                <SpotPhoto
+                  status={coast.status}
+                  photo={photoFor(sel.name.ko, coast.spots)}
+                  alt={sel.name[lang]}
+                  t={t}
+                  badge={badgeText(imageKindFor(sel.name.ko, coast.spots, false), lang)}
+                />
               )}
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
               <SpotReferenceNote reference={referenceFor(sel.name.ko, coast.spots)} lang={lang} />
+              <SpotInfoCard status={coast.status} view={spotInfoFor(sel.name.ko, coast.spots)} lang={lang} />
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
                   <span className="text-[15px]">{t.wordHere}</span>
@@ -228,6 +244,11 @@ export function CoastExplorer({ lang, t }: { lang: Lang; t: UiText }) {
       </div>
     </section>
   );
+}
+
+/** 사진 위 배지 글. 종류를 모르면 null(배지 없음) */
+function badgeText(kind: ReturnType<typeof imageKindFor>, lang: Lang) {
+  return kind ? SPOT_INFO_TEXT[lang].image[kind] : null;
 }
 
 /** 참고자료의 주의 한 줄 + 공식 안내 단추. 자료에 없는 곳이거나 서버가 꺼져 있으면 아무것도 그리지 않아요. */

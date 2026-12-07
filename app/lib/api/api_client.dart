@@ -42,6 +42,10 @@ class ApiClient {
     return [for (final i in (json['items'] as List).cast<Map<String, dynamic>>()) SeaLifeStat.fromJson(i)];
   }
 
+  /// 오늘의 바다 신호등: 권역 4곳 파고 · 바람 · 비 (Open-Meteo, 서버가 30분씩 저장)
+  Future<SeaConditions> getSeaConditions() async =>
+      SeaConditions.fromJson(await _get('/sea-conditions') as Map<String, dynamic>);
+
   /// 금어기 목록과 법령 이름 · 주소 (금어기 퀴즈)
   Future<ClosedSeasonList> getClosedSeasons() async =>
       ClosedSeasonList.fromJson(await _get('/closed-seasons') as Map<String, dynamic>);
