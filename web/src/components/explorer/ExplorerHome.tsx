@@ -12,6 +12,7 @@ import { HoneyTipFab } from "./HoneyTipFab";
 import { CoastExplorer } from "./CoastExplorer";
 import { CrewGrid } from "./CrewGrid";
 import { ExplorerIntro } from "./ExplorerIntro";
+import { GuardianButton } from "./GuardianSheet";
 import { LangSwitch } from "./LangSwitch";
 import { Manners } from "./Manners";
 import { SiteFooter } from "./SiteFooter";
@@ -72,6 +73,8 @@ export function ExplorerHome() {
               </nav>
               <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />
+              {/* 보호자 한눈 보기: 오늘 신호등 · 안전수칙 · 긴급 전화를 한 창에 */}
+              <GuardianButton lang={lang} />
               <button
                 type="button"
                 aria-pressed={music.playing}
