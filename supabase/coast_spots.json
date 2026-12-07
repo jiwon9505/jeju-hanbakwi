@@ -14,7 +14,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C001.svg",
     "caution": "방파제 위 파도 주의",
-    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019997"
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019997",
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "빨간색과 흰색 말 모양 등대",
+      "해 질 무렵 노을"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C002",
@@ -31,7 +44,19 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C002.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "용이 머리를 든 모양의 바위"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C003",
@@ -48,7 +73,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C003.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "맑고 얕은 바다",
+      "서우봉 산책로"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C004",
@@ -65,7 +103,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C004.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "밝은 물빛",
+      "해안도로"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C005",
@@ -82,7 +133,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C005.svg",
     "caution": "도항선 — 신분증·승선신고서. 렌터카 반입 제한 확인",
-    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014703"
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000014703",
+    "address": null,
+    "stay_minutes": 120,
+    "explore_points": [
+      "하얀 해변",
+      "등대"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C006",
@@ -99,7 +163,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C006.svg",
     "caution": "유산 범위와 지질공원 범위 구분",
-    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349&menuId=DOM_000001719003000000"
+    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349&menuId=DOM_000001719003000000",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "바다 위로 솟은 분화구",
+      "일출"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C007",
@@ -116,7 +193,21 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C007.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "바다로 길게 뻗은 해안 언덕",
+      "등대",
+      "성산일출봉"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C008",
@@ -133,7 +224,19 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C008.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "둥글고 넓은 모래밭"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C009",
@@ -150,7 +253,19 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C009.svg",
     "caution": "파도·물때로 통제될 수 있음",
-    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=dragon"
+    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=dragon",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "층층의 사암 절벽"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C010",
@@ -167,7 +282,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C010.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "여러 색 모래",
+      "서핑하는 사람"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C011",
@@ -184,7 +312,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C011.svg",
     "caution": "지정 전망대에서만",
-    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=joosang"
+    "official_url": "https://eticket.seogwipo.go.kr/contents?bmcode=joosang",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "육각형 돌기둥",
+      "파도가 기둥에 부딪히는 모습"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C012",
@@ -201,7 +342,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C012.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "홀로 선 바위기둥",
+      "올레길 해안 산책로"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C013",
@@ -218,7 +372,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C013.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "바다로 바로 떨어지는",
+      "물보라"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C014",
@@ -235,7 +402,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C014.svg",
     "caution": "테우·조각배 — 비·만조 때 중단",
-    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500384"
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500384",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "민물과 바닷물이 만나는",
+      "전통 배 테우"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C015",
@@ -252,7 +432,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C015.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "애월 바다",
+      "해안 산책로"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C016",
@@ -269,7 +462,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C016.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "넓은 모래밭",
+      "차가운 용천수 노천탕"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C017",
@@ -286,7 +492,21 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C017.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 90,
+    "explore_points": [
+      "에메랄드빛 얕은 바다",
+      "흰 모래",
+      "비양도 풍경"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C018",
@@ -303,7 +523,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C018.svg",
     "caution": "항만 작업 방해 금지",
-    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020343"
+    "official_url": "https://visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020343",
+    "address": null,
+    "stay_minutes": 40,
+    "explore_points": [
+      "겨울 방어",
+      "마라도 여객선 터미널"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C019",
@@ -320,7 +553,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C019.svg",
     "caution": "통제 구간·유적 진입 금지",
-    "official_url": "https://m.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500378&menuId=DOM_000001718002000000"
+    "official_url": "https://m.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500378&menuId=DOM_000001718002000000",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "바다 절벽",
+      "마라도와 산방산"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C020",
@@ -337,7 +583,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C020.svg",
     "caution": "여객선 — 출발 항구(운진항·송악산항) 확인, 신분증",
-    "official_url": "http://www.maradoferry.co.kr/"
+    "official_url": "http://www.maradoferry.co.kr/",
+    "address": null,
+    "stay_minutes": 120,
+    "explore_points": [
+      "우리나라 가장 남쪽",
+      "섬 둘레"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C021",
@@ -354,7 +613,20 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C021.svg",
     "caution": null,
-    "official_url": null
+    "official_url": null,
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "비행기가 뜨고 내리는 모습",
+      "바다 전망"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   },
   {
     "id": "C022",
@@ -371,6 +643,19 @@
     "image_license": "CC0",
     "image_source_url": "/coast/C022.svg",
     "caution": "통제 구간 우회 금지",
-    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500388&menuId=DOM_000001718008000000"
+    "official_url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500388&menuId=DOM_000001718008000000",
+    "address": null,
+    "stay_minutes": 60,
+    "explore_points": [
+      "화산재가 쌓인 절벽 지층",
+      "차귀도로 지는 노을"
+    ],
+    "image_kind": "illustration",
+    "info_source": null,
+    "info_checked_at": null,
+    "hours": null,
+    "fee": null,
+    "closed_days": null,
+    "info_status": "검증 필요"
   }
 ]

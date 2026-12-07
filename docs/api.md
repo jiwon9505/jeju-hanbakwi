@@ -55,7 +55,18 @@
   "image_license": "CC0",
   "image_source_url": "/coast/C002.svg",
   "caution": null,
-  "official_url": null
+  "official_url": null,
+  "address": null,
+  "stay_minutes": 60,
+  "explore_points": ["용 머리 모양 바위"],
+  "image_kind": "illustration",
+  "info_source": null,
+  "info_checked_at": null,
+  "hours": null,
+  "fee": null,
+  "closed_days": null,
+  "info_status": "검증 필요",
+  "updated_at": "2026-12-07T00:00:00+00:00"
 }
 ```
 
@@ -67,6 +78,14 @@
   앱(Flutter)은 같은 파일을 `app/assets/coast/` 에 함께 넣어 두고(`app/tool/export_web_content.mjs` 가 복사), `/` 로 시작하는 주소는 그 파일로 엽니다.
 - `caution`, `official_url`: 트윈쉽스 참고자료(R1) 3절 「해안 장소 목록」의 **주의** 한 줄과 **공식 링크** 하나입니다. 참고자료에 **정확히 같은 곳이 있을 때만** 채우고, 없으면 둘 다 `null` 입니다(지어내지 않음). 운항·개방 여부 같은 바뀌는 정보는 적지 않고 링크로 보냅니다. `caution` 은 한국어뿐입니다.
   같은 곳 10곳: C001↔X05 · C005↔E01(도항선) · C006↔E11 · C009↔S05 · C011↔N07 · C014↔N05(테우) · C018↔S07 · C019↔S06 · C020↔S01(여객선) · C022↔W04. (도두봉 C021 과 도두항 X04 는 다른 곳)
+- 명소 정보 카드 칸(마이그레이션 008). **모두 `null` 일 수 있고, 확인하지 못한 값은 지어내지 않고 `null` 로 둡니다.**
+  - `address`: 도로명 · 지번 주소. 공공 자료(TourAPI, 서버 도구 `api/tools/fetch_coast_address.py`)에서 가져온 것만 넣고, 어디서 언제 가져왔는지 `info_source` · `info_checked_at` 에 남깁니다.
+  - `stay_minutes`: **추천** 머무는 시간(분). 사실 정보가 아니라 종류별 어림값(해변 90 · 명소 60 · 포구 40 · 섬 120)입니다. 화면은 "추천"이라고 함께 씁니다.
+  - `explore_points`: 탐험 포인트 2~3개(한국어). 그 명소의 `overview` 글에 있는 것만 뽑았습니다.
+  - `image_kind`: `image_url` 이 무엇인지 — `photo`(실제 사진) · `illustration`(그림) · `ai`(AI 이미지). 지금 22곳은 모두 `illustration`. 웹 · 앱이 AI 실사화 이미지를 대신 보여 줄 때는 화면이 `AI 이미지` 배지를 붙입니다.
+  - `hours` · `fee` · `closed_days`: 운영시간 · 요금 · 쉬는 날. 공식 자료로 확인한 것만 넣습니다. 해변 · 포구처럼 운영시간이 없는 곳은 `null` 이고, 화면은 "상시 개방 — 출입 통제는 공식 안내 확인"이라고 씁니다.
+  - `info_status`: `확인됨` 또는 `검증 필요`(기본). `검증 필요` 면 화면은 값을 사실처럼 보이지 않고 `official_url` 로 보냅니다.
+  - `updated_at`: 그 줄을 DB 에 마지막으로 넣은 때(ISO 8601).
 
 ### Itinerary (일정)
 

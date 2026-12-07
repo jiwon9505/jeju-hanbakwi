@@ -59,7 +59,74 @@ def test_reference_caution_and_link_only_for_matched_spots():
 
 
 def test_reference_columns_are_in_seed_sql():
-    assert "caution, official_url)" in SEED
+    assert "caution, official_url," in SEED
     for s in SPOTS:
         if s["official_url"]:
             assert f"'{s['official_url']}'" in SEED
+
+
+# ---------------------------------------------------------------- 정보 카드 (008)
+
+def test_seed_sql_is_built_from_json():
+    # json 을 고치고 python -m tools.build_coast_seed 를 돌리지 않으면 여기서 걸립니다.
+    from tools.build_coast_seed import build
+
+    assert SEED == build(SPOTS)  # read_text 가 줄바꿈(CRLF)을 맞춰 줍니다
+
+
+def test_explore_points_come_only_from_overview():
+    # 탐험 포인트는 지어내지 않고 그 명소 소개 글(overview)에 있는 말만 씁니다.
+    for s in SPOTS:
+        assert 1 <= len(s["explore_points"]) <= 3
+        for point in s["explore_points"]:
+            assert point in s["overview"], (s["id"], point)
+
+
+def test_stay_minutes_is_recommendation_by_kind():
+    # 사실 정보가 아니라 종류별 어림 추천값입니다(docs/api.md). 곳마다 다른 숫자를 지어내지 않게 표 하나로 묶습니다.
+    by_kind = {"beach": 90, "sight": 60, "port": 40, "island": 120}
+    assert all(s["stay_minutes"] == by_kind[s["kind"]] for s in SPOTS)
+
+
+def test_image_kind_matches_image_credit():
+    for s in SPOTS:
+        assert s["image_kind"] == ("illustration" if s["image_credit"] == "직접 그린 그림" else s["image_kind"])
+        assert s["image_kind"] in ("photo", "illustration", "ai")
+
+
+def test_unsourced_info_is_null_and_unverified():
+    # 출처 · 확인한 날이 없으면 주소 · 운영시간 · 요금 · 쉬는 날도 없고 '검증 필요'입니다.
+    for s in SPOTS:
+        if not (s["info_source"] and s["info_checked_at"]):
+            assert s["address"] is None and s["hours"] is None and s["fee"] is None and s["closed_days"] is None
+            assert s["info_status"] == "검증 필요"
+        if s["kind"] in ("beach", "port"):
+            assert s["hours"] is None  # 늘 열린 곳. 화면이 '상시 개방 — 출입 통제는 공식 안내 확인'으로 씁니다
+
+
+# ---------------------------------------------------------------- 주소 가져오기 도구 (TourAPI, 네트워크 없이)
+
+def test_fetch_address_picks_same_name_nearby_only():
+    from tools.fetch_coast_address import apply_match, pick_match
+
+    spot = {"id": "C018", "name": "모슬포항", "kind": "port", "lat": 33.217, "lng": 126.251}
+    items = [
+        {"title": "모슬포항 방어축제", "addr1": "다른 곳", "mapy": "33.217", "mapx": "126.251"},   # 이름 다름
+        {"title": "모슬포 항", "addr1": "먼 곳", "mapy": "33.5", "mapx": "126.5"},                 # 이름 같지만 멂
+        {"title": "모슬포항", "addr1": "제주특별자치도 서귀포시 대정읍", "addr2": "", "mapy": "33.2175", "mapx": "126.2505"},
+    ]
+    item = pick_match(spot, items)
+    assert item["addr1"] == "제주특별자치도 서귀포시 대정읍"
+    done = apply_match(spot, item, "2026-12-07")
+    assert done["address"] == "제주특별자치도 서귀포시 대정읍" and done["info_status"] == "확인됨"
+    assert done["info_checked_at"] == "2026-12-07" and "TourAPI" in done["info_source"]
+
+
+def test_fetch_address_leaves_unfound_and_sights_unverified():
+    from tools.fetch_coast_address import apply_match, pick_match
+
+    sight = {"id": "C006", "name": "성산일출봉", "kind": "sight", "lat": 33.4581, "lng": 126.9425, "address": None}
+    assert pick_match(sight, [{"title": "성산일출봉", "addr1": "", "mapy": "33.458", "mapx": "126.942"}]) is None
+    assert apply_match(sight, None, "2026-12-07") == sight
+    found = apply_match(sight, {"addr1": "서귀포시 성산읍"}, "2026-12-07")
+    assert found["info_status"] == "검증 필요"  # 운영시간 · 요금을 아직 확인하지 않았으므로

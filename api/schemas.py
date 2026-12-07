@@ -49,6 +49,18 @@ class CoastSpot(BaseModel):
     # 트윈쉽스 참고자료 3절의 '주의' · '공식 링크'. 같은 곳이 자료에 있을 때만 있고, 없으면 None (지어내지 않기)
     caution: str | None = None
     official_url: str | None = None
+    # 명소 정보 카드(마이그레이션 008). 확인하지 못한 값은 None — 화면이 '검증 필요'와 공식 링크를 보여 줍니다
+    address: str | None = None            # 공공 자료(TourAPI)에서 가져온 주소만
+    stay_minutes: int | None = None       # 추천 머무는 시간(분). 사실이 아닌 종류별 어림값
+    explore_points: list[str] = []        # overview 글에서 뽑은 탐험 포인트
+    image_kind: Literal["photo", "illustration", "ai"] | None = None  # image_url 이 실제 사진 · 그림 · AI 이미지 중 무엇인지
+    info_source: str | None = None        # 주소 · 운영 정보의 출처
+    info_checked_at: str | None = None    # 그 정보를 확인한 날 (YYYY-MM-DD)
+    hours: str | None = None              # 운영시간. 해변 · 포구처럼 늘 열린 곳은 None
+    fee: str | None = None
+    closed_days: str | None = None
+    info_status: Literal["확인됨", "검증 필요"] = "검증 필요"
+    updated_at: str | None = None         # DB 에 마지막으로 넣은 때 (ISO 8601)
 
 
 class CoastSpotList(BaseModel):

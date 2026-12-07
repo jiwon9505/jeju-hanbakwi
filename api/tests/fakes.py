@@ -56,6 +56,18 @@ def make_coast(spot_id: str, name: str, kind: str, region: str, photo: bool = Fa
         "image_source_url": "https://example.com/a" if photo else None,
         "caution": "방파제 위 파도 주의" if spot_id == "C001" else None,
         "official_url": "https://www.visitjeju.net/" if spot_id == "C001" else None,
+        # 정보 카드(008): 포구 C010 만 출처 · 확인한 날이 있는 '확인됨', 나머지는 비워 둔 '검증 필요'
+        "address": "제주특별자치도 서귀포시 대정읍" if spot_id == "C010" else None,
+        "stay_minutes": {"beach": 90, "sight": 60, "port": 40, "island": 120}[kind],
+        "explore_points": [f"{name} 풍경"],
+        "image_kind": "photo" if photo else "illustration",
+        "info_source": "한국관광공사 TourAPI" if spot_id == "C010" else None,
+        "info_checked_at": "2026-12-07" if spot_id == "C010" else None,
+        "hours": None,
+        "fee": None,
+        "closed_days": None,
+        "info_status": "확인됨" if spot_id == "C010" else "검증 필요",
+        "updated_at": "2026-12-07T00:00:00+00:00",
     }
 
 

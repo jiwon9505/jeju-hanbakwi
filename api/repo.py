@@ -50,25 +50,43 @@ class SupabaseRepo:
         return result.data[0] if result.data else None
 
     # ---------- 해안 명소 (꼬마 탐험대) ----------
-    # updated_at 은 화면에 필요 없어서 고르는 칸에서 뺍니다.
-    COAST_COLUMNS = "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,caution,official_url"
-    # caution · official_url 은 마이그레이션 007 에서 더한 칸. 실제 DB 에 아직 없으면(칸 없음 42703)
-    # 그 둘을 빼고 다시 묻고 빈 값(None)으로 채워요 — 해안 명소 · 플래너가 통째로 멈추지 않게.
-    COAST_LATER = ("caution", "official_url")
+    COAST_COLUMNS = (
+        "id,name,kind,region,area,lat,lng,overview,kid_tip,image_url,image_credit,image_license,image_source_url,"
+        "caution,official_url,"
+        "address,stay_minutes,explore_points,image_kind,info_source,info_checked_at,hours,fee,closed_days,info_status,updated_at"
+    )
+    # 나중 마이그레이션에서 더한 칸들(새것부터). 실제 DB 에 아직 없으면(칸 없음 42703) 새 묶음부터 하나씩 빼고 다시 묻고,
+    # 뺀 칸은 기본값으로 채워요 — 해안 명소 · 플래너가 통째로 멈추지 않게.
+    COAST_LATER = (
+        {"address": None, "stay_minutes": None, "explore_points": [], "image_kind": None, "info_source": None,
+         "info_checked_at": None, "hours": None, "fee": None, "closed_days": None, "info_status": "검증 필요",
+         "updated_at": None},                                  # 008 (updated_at 은 003 에도 있지만 008 과 함께 내보내기 시작)
+        {"caution": None, "official_url": None},              # 007
+    )
 
     def _coast_rows(self, build):
-        """build(고를 칸) → 질의. 새 칸이 없는 DB 에서도 답이 나오게 한 번 더 묻는 곳 → result"""
-        try:
-            return build(self.COAST_COLUMNS).execute()
-        except APIError as exc:
-            if getattr(exc, "code", None) != "42703":
-                raise
-            base = ",".join(c for c in self.COAST_COLUMNS.split(",") if c not in self.COAST_LATER)
-            result = build(base).execute()
-            for row in result.data:
-                for column in self.COAST_LATER:
-                    row.setdefault(column, None)
-            return result
+        """build(고를 칸) → 질의. 새 칸이 없는 DB 에서도 답이 나오게 묶음을 하나씩 빼며 다시 묻는 곳 → result"""
+        columns = self.COAST_COLUMNS.split(",")
+        missing: dict = {}
+        for later in (*self.COAST_LATER, None):
+            try:
+                result = build(",".join(columns)).execute()
+                break
+            except APIError as exc:
+                if getattr(exc, "code", None) != "42703" or later is None:
+                    raise
+                columns = [c for c in columns if c not in later]
+                missing.update(later)
+        for row in result.data:
+            for column, default in missing.items():
+                row.setdefault(column, list(default) if isinstance(default, list) else default)
+            # DB 가 비워 둔 칸(null)도 화면이 다루기 쉬운 모양으로
+            if row.get("explore_points") is None and "explore_points" in row:
+                row["explore_points"] = []
+            for column in ("info_checked_at", "updated_at"):
+                if row.get(column) is not None:
+                    row[column] = str(row[column])
+        return result
 
     def list_coast_spots(self, region=None, kind=None):
         """해안 명소를 id 순서로 돌려줍니다. 20곳 남짓이라 쪽을 나누지 않습니다. → (목록, 전체 개수)"""

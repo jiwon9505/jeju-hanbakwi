@@ -519,3 +519,11 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
 | 해안 지도 탭: 권역 칸마다 신호등 점 + 아래 `SeaSignalCard`(색 · 까닭 · 할 일 · 파도/바람/비 · 받은 시각 · 공식 링크 · '참고용'). `models/server_data.dart`(SeaConditions) → `api_client.getSeaConditions` → `ExplorerData.seaConditions`(LoadController) → `logic/sea_signal_logic.dart`(웹과 같은 4개 언어 글 · 순수 함수) → `widgets/sea_signal.dart` | ✅ flutter test 101개 통과 (새 `sea_signal_test.dart` 5개 + 화면 시험 1개, 서버 꺼짐 시험에 신호등 확인 추가). flutter analyze: 새 문제 없음(이미 있던 `manners_tab.dart` 안 쓰는 import 경고 1개 · material.dart 안내만) | ✅ Flutter 웹 빌드(API_URL=이 브랜치 서버 8001)를 375×812 에서 열어 해안 지도 탭 확인: 동쪽 '주의 (파도 높음 · 비 올 수 있음)', 파도 1.5m · 바람 7.3m/s · 비 100% · 09:40 기준, 탭 점. 서버 꺼짐은 화면 시험으로만 확인(⏳ 실기기 · 안드로이드 에뮬레이터는 안 봄) |
+
+## P1-2 명소 정보 카드 보강 — 서버 (2026-12-07)
+
+| 할 일 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 마이그레이션 `008_coast_spots_info.sql`: `coast_spots` 에 `address` · `stay_minutes` · `explore_points` · `image_kind` · `info_source` · `info_checked_at` · `hours` · `fee` · `closed_days` · `info_status`(기본 `검증 필요`) 칸. `docs/api.md` 먼저 고침 → `schemas.CoastSpot`(+`updated_at`) → `repo.py`(007/008 이 없는 DB 는 묶음별로 빼고 기본값) | ✅ pytest 96개 통과 (새로 12개: 응답 칸 · 기본 '검증 필요', 008 없는 DB · null 배열, seed 가 json 과 같음, 탐험 포인트가 overview 안의 말인지, 출처 없으면 주소 · 운영시간 · 요금 · 쉬는 날 null) | ✅ 로컬 Docker DB 에 007 · 008(두 번 실행해도 안전) · seed 를 넣고 이 브랜치 서버(8001) `/coast-spots` → 22곳, 새 칸 · `updated_at` 내려옴 |
+| 데이터: `stay_minutes` 는 종류별 **추천**(해변 90 · 명소 60 · 포구 40 · 섬 120분), `explore_points` 는 각 명소 `overview` 글에서 그대로 뽑음, `image_kind` 는 `image_credit`('직접 그린 그림') → 22곳 모두 `illustration`. `api/tools/build_coast_seed.py` 로 json → seed SQL. `dev/docker-compose.yml` 에 007 · 008 을 seed 앞에 추가 | ✅ 위 테스트 | ⏳ **주소 · 운영시간 · 요금 · 쉬는 날은 22곳 모두 비어 있음(`검증 필요`)**: `api/.env` 에 `TOUR_API_KEY` 가 없어 TourAPI 를 부를 수 없었음. 주소 도구 `api/tools/fetch_coast_address.py` 는 이름 · 거리 고르기만 테스트했고 실제 TourAPI 호출은 ⏳ (키 넣은 뒤 `python -m tools.fetch_coast_address` → `python -m tools.build_coast_seed`) |
+| `transform.py` 의 `CORRECTIONS` | - | 이 저장소에 `transform.py` 가 없음(해안 명소는 손으로 만든 `coast_spots.json`). 고칠 값은 json 에서 고침 |
