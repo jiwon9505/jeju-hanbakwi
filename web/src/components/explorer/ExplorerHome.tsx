@@ -148,7 +148,7 @@ export function ExplorerHome() {
             </div>
           )}
 
-          <CoastExplorer lang={lang} t={t} age={age.age} onPickAge={age.open} />
+          <CoastExplorer lang={lang} t={t} age={age.age} onPickAge={age.open} onOpenNotebook={() => setNotebook(true)} />
           <WordCards lang={lang} t={t} />
           <SeaLifeCalendar lang={lang} t={t} />
           <BeachCleanupGame lang={lang} t={t} />
@@ -160,7 +160,7 @@ export function ExplorerHome() {
         {/* 끝까지 내리지 않아도 보이게: 화면 오른쪽 아래에 늘 떠 있는 '바당이의 허니-팁!' */}
         <HoneyTipFab t={t} />
         {/* 화면 아래를 걸어 다니는 바당이 — 누르면 일정 짜 주는 대화창(바당이 플래너) */}
-        <BadangPlanner lang={lang} age={age.age} />
+        <BadangPlanner lang={lang} age={age.age} onAge={age.choose} />
 
         {/* 바닥: 필수 고지 · AI 실사화 이미지 출처 · 참고 출처 · 주의사항을 한곳에 */}
         <SiteFooter lang={lang} t={t} />

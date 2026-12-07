@@ -27,9 +27,14 @@ export function saveAge(store: Store | null, age: AgeKey): void {
   }
 }
 
-/** 플래너의 companions 값으로. 플래너에는 초등을 나누는 값이 없어 저학년 · 고학년 모두 elementary */
-export function ageToCompanion(age: AgeKey | null): Companion | null {
+/** 플래너 칩: 머리말 나이대 세 개 + 중고등학생(미션은 12세까지라 이 값은 기기에 저장하지 않아요) */
+export type PlannerAge = AgeKey | "teen";
+export const PLANNER_AGES: PlannerAge[] = [...AGE_KEYS, "teen"];
+
+/** 플래너의 companions 값으로. 서버에는 초등을 나누는 값이 없어 저학년 · 고학년 모두 elementary */
+export function ageToCompanion(age: PlannerAge | null): Companion | null {
   if (!age) return null;
+  if (age === "teen") return "teen";
   return age === "preschool" ? "preschool" : "elementary";
 }
 

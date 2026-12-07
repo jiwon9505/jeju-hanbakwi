@@ -4,7 +4,7 @@
 // 물가 미션을 숨긴 까닭을 한 줄로 알려 줍니다. 퀴즈 정답은 눌러야 보여요(먼저 생각해 보게).
 // '완료'를 누르면 탐험 수첩에 스탬프가 찍혀요(기기에만 저장, hooks/useProgress).
 import type { ReactNode } from "react";
-import { Camera, Check, Eye, HelpCircle, Search, Stamp, Waves } from "lucide-react";
+import { BookOpen, Camera, Check, Eye, HelpCircle, RotateCcw, Search, Stamp, Waves } from "lucide-react";
 import { PhotoMission } from "./PhotoLog";
 import { updateProgress, useProgress } from "@/hooks/useProgress";
 import type { LoadStatus } from "@/hooks/useFetched";
@@ -29,9 +29,13 @@ type Props = {
   /** 스탬프에 함께 적어 둘 권역 · 한국어 이름 (서버가 꺼져도 수첩을 그리려고) */
   region: RegionKey;
   spotName: string;
+  /** 서버는 켜져 있는데 미션만 못 불러왔을 때 '다시 불러오기'(없으면 단추도 없음) */
+  onRetry?: () => void;
+  /** 미션을 마친 뒤 그 자리에서 탐험 수첩 열기(머리말까지 올라가지 않아도 되게) */
+  onOpenNotebook: () => void;
 };
 
-export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, level, seaLoading, region, spotName }: Props) {
+export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, level, seaLoading, region, spotName, onRetry, onOpenNotebook }: Props) {
   const progress = useProgress();
   const m = MISSION_TEXT[lang];
   const a = AGE_TEXT[lang];
@@ -58,7 +62,15 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
         <p role="status" className="mt-2 text-base text-kid-ink/70">{m.loading}</p>
       ) : status === "error" || !spotId ? (
         // 서버가 꺼져 있으면 명소 id 도 미션도 없어요 — 카드 나머지는 그대로 보입니다
-        <p role="status" className="mt-2 text-base">{m.error}</p>
+        <div className="mt-2 flex flex-col items-start gap-2">
+          <p role="status" className="text-base">{m.error}</p>
+          {onRetry && status === "error" && (
+            <button type="button" onClick={onRetry} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-4 text-[15px]">
+              <RotateCcw size={16} aria-hidden="true" />
+              {m.retry}
+            </button>
+          )}
+        </div>
       ) : (
         <>
           {note && (
@@ -80,6 +92,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
                     lang={lang}
                     done={!!progress.stamps[x.id]}
                     onDone={() => updateProgress((p) => stampMission(p, x.id, stamp))}
+                    onOpenNotebook={onOpenNotebook}
                     photo={x.type === "photo" ? <PhotoMission lang={lang} missionId={x.id} stamp={stamp} savedAt={progress.stamps[x.id]?.photo} /> : null}
                   />
                 );
@@ -93,9 +106,9 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
   );
 }
 
-type ItemProps = { mission: Mission; lang: Lang; done: boolean; onDone: () => void; photo: ReactNode };
+type ItemProps = { mission: Mission; lang: Lang; done: boolean; onDone: () => void; onOpenNotebook: () => void; photo: ReactNode };
 
-function MissionItem({ mission, lang, done, onDone, photo }: ItemProps) {
+function MissionItem({ mission, lang, done, onDone, onOpenNotebook, photo }: ItemProps) {
   const m = MISSION_TEXT[lang];
   const n = NOTEBOOK_TEXT[lang];
   const Icon = TYPE_ICON[mission.type];
@@ -137,6 +150,13 @@ function MissionItem({ mission, lang, done, onDone, photo }: ItemProps) {
         {done ? <Stamp size={18} aria-hidden="true" /> : <Check size={18} aria-hidden="true" />}
         {done ? n.doneAlready : n.done}
       </button>
+      {/* 스탬프를 찍었으면 바로 수첩으로 — 배지 · 크루 성장을 그 자리에서 볼 수 있게 */}
+      {done && (
+        <button type="button" onClick={onOpenNotebook} className="ml-2 mt-2 inline-flex min-h-11 items-center gap-1.5 px-1 text-[15px] underline underline-offset-2">
+          <BookOpen size={18} aria-hidden="true" />
+          {n.open}
+        </button>
+      )}
     </li>
   );
 }

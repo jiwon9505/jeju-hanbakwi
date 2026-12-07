@@ -3,9 +3,10 @@
 import { KID_FOOD_PLACES, SEA_FOOD_NAMES, SPOTS } from "./explorer-data";
 import type { Lang, RegionKey, SpotKind } from "./explorer-types";
 
-/** 함께 가는 아이의 나이대: 아기(0~3) · 유치원생(4~6) · 초등학생(7~12) · 중고등학생(13~18) */
-export type Companion = "baby" | "preschool" | "elementary" | "teen";
-export const COMPANIONS: Companion[] = ["baby", "preschool", "elementary", "teen"];
+/** 서버로 보내는 아이 나이대: 유치원생(4~6) · 초등학생(7~12) · 중고등학생(13~18).
+ *  화면의 칩은 머리말 나이대와 같은 것을 써요(lib/age.ts 의 PLANNER_AGES → ageToCompanion) */
+export type Companion = "preschool" | "elementary" | "teen";
+export const COMPANIONS: Companion[] = ["preschool", "elementary", "teen"];
 export const TRIP_DAYS = [1, 2, 3] as const;
 export const MESSAGE_MAX = 300;
 
