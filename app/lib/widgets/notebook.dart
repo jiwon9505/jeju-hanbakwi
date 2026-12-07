@@ -14,6 +14,7 @@ import '../models/lang.dart';
 import '../speech.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
+import 'photo_log.dart';
 
 /// 홈 탭의 입구 — 여섯째 아래 탭을 만들지 않고 첫 화면 안에 둡니다
 class NotebookCard extends StatelessWidget {
@@ -81,6 +82,8 @@ class NotebookPage extends StatelessWidget {
             _NextStory(p: p, lang: lang),
             const SizedBox(height: 18),
             _Stamps(p: p, lang: lang),
+            const SizedBox(height: 18),
+            PhotoAlbum(p: p, lang: lang),
             const SizedBox(height: 18),
             _CrewGrowth(p: p, lang: lang),
             const SizedBox(height: 18),
@@ -386,6 +389,8 @@ class _ResetRowState extends State<_ResetRow> {
                 label: n['resetYes']!,
                 small: true,
                 onPressed: () {
+                  // 관찰 사진도 함께 지워요. 실패해도 수첩은 비우고, 남은 파일은 다음에 수첩을 열 때 정리돼요
+                  AppScope.of(context).data.photos.removeAll();
                   AppScope.of(context).data.progress.reset();
                   setState(() => _asking = false);
                 },

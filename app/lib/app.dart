@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'api/api_client.dart';
 import 'app_scope.dart';
 import 'controllers/age_controller.dart';
+import 'controllers/photo_controller.dart';
 import 'controllers/progress_controller.dart';
 import 'brand.dart';
 import 'models/explorer_content.dart';
@@ -14,7 +15,7 @@ import 'theme.dart';
 
 /// 앱의 뿌리. api · 문구 · 음성을 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class JejuApp extends StatefulWidget {
-  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false, this.ageStore, this.progressStore});
+  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false, this.ageStore, this.progressStore, this.photoStore, this.photoPicker});
 
   final ApiClient api;
   final ExplorerContent content;
@@ -29,13 +30,18 @@ class JejuApp extends StatefulWidget {
   /// 탐험 수첩을 둘 곳(없으면 기기 저장소). 테스트에서 메모리 저장소를 넣습니다
   final ProgressStore? progressStore;
 
+  /// 관찰 사진을 둘 곳 · 받아올 곳(없으면 기기 파일 · image_picker). 테스트에서 가짜를 넣습니다
+  final PhotoStore? photoStore;
+  final PhotoPicker? photoPicker;
+
   @override
   State<JejuApp> createState() => _JejuAppState();
 }
 
 class _JejuAppState extends State<JejuApp> {
   late final ShellController _shell = ShellController(introDone: widget.skipIntro);
-  late final ExplorerData _data = ExplorerData(widget.api, ageStore: widget.ageStore, progressStore: widget.progressStore)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
+  late final ExplorerData _data = ExplorerData(widget.api,
+      ageStore: widget.ageStore, progressStore: widget.progressStore, photoStore: widget.photoStore, photoPicker: widget.photoPicker)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
 
   // 언어마다 글꼴이 달라 테마도 언어마다 하나씩. 탭을 바꿀 때마다 새로 만들지 않게 모아 둡니다.
   final Map<Lang, ThemeData> _themes = {};

@@ -16,20 +16,23 @@ const badgeStamps = 2;
 /// 크루 단계: 새싹 → 탐험가 → 대장
 const crewLevels = ['sprout', 'explorer', 'captain'];
 
-/// 미션 하나에 찍힌 스탬프. 서버가 꺼져도 수첩을 그릴 수 있게 명소 이름 · 권역을 함께 적어 둬요
+/// 미션 하나에 찍힌 스탬프. 서버가 꺼져도 수첩을 그릴 수 있게 명소 이름 · 권역을 함께 적어 둬요.
+/// photo: 관찰 사진을 붙인 시각(ms). 사진 자체는 기기 파일로만 두고 여기에는 표시만 남겨요(logic/photo_log_logic.dart).
 class Stamp {
-  const Stamp({required this.spot, required this.region, required this.name});
+  const Stamp({required this.spot, required this.region, required this.name, this.photo});
   final String spot;
   final String region;
   final String name;
+  final int? photo;
 
-  Map<String, dynamic> toJson() => {'spot': spot, 'region': region, 'name': name};
-
-  @override
-  bool operator ==(Object other) => other is Stamp && other.spot == spot && other.region == region && other.name == name;
+  Map<String, dynamic> toJson() => {'spot': spot, 'region': region, 'name': name, if (photo != null) 'photo': photo};
 
   @override
-  int get hashCode => Object.hash(spot, region, name);
+  bool operator ==(Object other) =>
+      other is Stamp && other.spot == spot && other.region == region && other.name == name && other.photo == photo;
+
+  @override
+  int get hashCode => Object.hash(spot, region, name, photo);
 }
 
 class Progress {
@@ -66,7 +69,13 @@ class Progress {
         for (final e in rawStamps.entries) {
           final s = e.value;
           if (s is Map && s['spot'] is String && s['name'] is String && progressRegions.contains(s['region'])) {
-            stamps['${e.key}'] = Stamp(spot: s['spot'] as String, region: s['region'] as String, name: s['name'] as String);
+            final photo = s['photo'];
+            stamps['${e.key}'] = Stamp(
+              spot: s['spot'] as String,
+              region: s['region'] as String,
+              name: s['name'] as String,
+              photo: photo is num && photo.isFinite ? photo.toInt() : null,
+            );
           }
         }
       }
@@ -191,7 +200,7 @@ const Map<Lang, Map<String, String>> notebookText = {
     'done': '완료',
     'doneAlready': '스탬프 쾅!',
     'reset': '수첩 처음부터',
-    'resetAsk': '스탬프 · 배지 · 도감을 모두 지울까요? 되돌릴 수 없어요.',
+    'resetAsk': '스탬프 · 배지 · 도감 · 관찰 사진을 모두 지울까요? 되돌릴 수 없어요.',
     'resetYes': '네, 지울게요',
     'resetNo': '아니요',
     'deviceNote': '이 기기에만 저장해요.',
@@ -225,7 +234,7 @@ const Map<Lang, Map<String, String>> notebookText = {
     'done': 'Done',
     'doneAlready': 'Stamped!',
     'reset': 'Start notebook over',
-    'resetAsk': "Erase all stamps, badges and collection pages? This can't be undone.",
+    'resetAsk': "Erase all stamps, badges, collection pages and observation photos? This can't be undone.",
     'resetYes': 'Yes, erase',
     'resetNo': 'No',
     'deviceNote': 'Saved on this device only.',
@@ -259,7 +268,7 @@ const Map<Lang, Map<String, String>> notebookText = {
     'done': 'できた',
     'doneAlready': 'スタンプ ポン！',
     'reset': '手帳をはじめから',
-    'resetAsk': 'スタンプ・バッジ・図鑑を全部消しますか？もとに戻せません。',
+    'resetAsk': 'スタンプ・バッジ・図鑑・観察写真を全部消しますか？もとに戻せません。',
     'resetYes': 'はい、消します',
     'resetNo': 'いいえ',
     'deviceNote': 'この端末だけに保存します。',
@@ -293,7 +302,7 @@ const Map<Lang, Map<String, String>> notebookText = {
     'done': '完成',
     'doneAlready': '蓋章！',
     'reset': '手冊重新開始',
-    'resetAsk': '要刪除所有印章、徽章和圖鑑嗎？無法復原。',
+    'resetAsk': '要刪除所有印章、徽章、圖鑑和觀察照片嗎？無法復原。',
     'resetYes': '是，刪除',
     'resetNo': '否',
     'deviceNote': '只儲存在這台裝置。',
