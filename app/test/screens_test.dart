@@ -266,6 +266,28 @@ void main() {
     expect(find.textContaining('사진을 못 불러왔어요'), findsOneWidget);
   });
 
+  testWidgets('보호자 단추: 네 권역 신호등 · 안전수칙 · 긴급 전화 · 공식 링크, 서버가 꺼지면 넷 다 정보 없음', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('보호자'));
+    await tester.pumpAndSettle();
+    expect(find.text('보호자 한눈 보기'), findsOneWidget);
+    expect(find.text('주의'), findsOneWidget); // 동쪽(가짜 서버)
+    expect(find.text('정보 없음 — 공식 안내 확인'), findsNWidgets(2)); // 가짜 서버에 없는 남 · 북
+    await tester.scrollUntilVisible(find.text('1330'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.text('119'), findsOneWidget);
+    expect(find.text('112'), findsOneWidget);
+    await tester.tap(find.byTooltip('닫기'));
+    await tester.pumpAndSettle();
+    expect(find.text('보호자 한눈 보기'), findsNothing);
+  });
+
+  testWidgets('보호자 창: 서버가 꺼지면 네 권역 모두 정보 없음', (tester) async {
+    await open(tester, down: true);
+    await tester.tap(find.text('보호자'));
+    await tester.pumpAndSettle();
+    expect(find.text('정보 없음 — 공식 안내 확인'), findsNWidgets(4));
+  });
+
   testWidgets('해안 지도: 권역마다 오늘의 바다 신호등 — 동쪽 주의, 서쪽은 "안전"이 아니라 "주의해서 가능"', (tester) async {
     await open(tester);
     await goTab(tester, '해안 지도');
