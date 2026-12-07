@@ -147,20 +147,21 @@ class _KidFoodTipState extends State<KidFoodTip> {
 }
 
 /// 오른쪽 아래에 떠 있는 '바당이의 허니-팁!' 단추(웹 HoneyTipFab). 맨 끝까지 내리지 않는 사람도 맛집 · 혜택을 찾게 해요.
-/// 누르면 약속 · 안내 탭으로 가서 허니팁 칸을 화면 위로 올려요. 아래 글을 덜 가리게 작고 살짝 투명하게.
+/// 약속 · 안내 탭으로 가서 허니팁 칸을 화면 위로 올려요. 떠 있는 단추와 플래너의 점심 안내가 함께 써요.
+void goToHoneyTip(BuildContext context) {
+  final shell = AppScope.of(context).shell;
+  shell.goTab(ExplorerTab.manners);
+  // 탭이 바뀐 다음 화면에서 칸을 찾아 올려요(웹 scroll-mt-4 처럼 위에 살짝 여백)
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final target = shell.honeyTipKey.currentContext;
+    if (target != null) Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic, alignment: 0.02);
+  });
+}
+
+/// 누르면 허니팁 칸으로(goToHoneyTip). 아래 글을 덜 가리게 작고 살짝 투명하게.
 class HoneyTipButton extends StatelessWidget {
   const HoneyTipButton({super.key, required this.lang});
   final Lang lang;
-
-  void _go(BuildContext context) {
-    final shell = AppScope.of(context).shell;
-    shell.goTab(ExplorerTab.manners);
-    // 탭이 바뀐 다음 화면에서 칸을 찾아 올려요(웹 scroll-mt-4 처럼 위에 살짝 여백)
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = shell.honeyTipKey.currentContext;
-      if (target != null) Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic, alignment: 0.02);
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +171,7 @@ class HoneyTipButton extends StatelessWidget {
       label: t['foodFab'],
       excludeSemantics: true,
       child: GestureDetector(
-        onTap: () => _go(context),
+        onTap: () => goToHoneyTip(context),
         child: Opacity(
           opacity: 0.85,
           child: Container(
