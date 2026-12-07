@@ -41,10 +41,11 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 소개 영상 (2분 51초, 한국어 자막 · 음성 없음 — 실제 화면을 누르고 스크롤하는 장면으로 기능 12가지) | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 직접 녹화할 때 대본 [docs/demo-script.md](docs/demo-script.md) |
-| 2 | 포트폴리오 (PDF, A4 26쪽) | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
-| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [QR 그림](docs/qr) |
-| 4 | 포트폴리오 pptx (38장, 학교안심 돌담체 내장) | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |
+| 0 | **한곳에서 보기 (최종 제출 폴더)** | [portfolio/](portfolio) ([portfolio/README.md](portfolio/README.md)) |
+| 1 | 기능 소개 영상 (2분 55초, **한국어 음성 해설 · 돌담체 자막**, 12-07 고도화 포함) | [portfolio/kkoma_intro.mp4](portfolio/kkoma_intro.mp4) · [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 대본 [docs/demo-script.md](docs/demo-script.md) |
+| 2 | 포트폴리오 PDF (A4 31쪽, 12-07 최종본) | [portfolio/kkoma_portfolio.pdf](portfolio/kkoma_portfolio.pdf) · [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
+| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [portfolio/qr_web.png](portfolio/qr_web.png) · [docs/qr](docs/qr) |
+| 4 | 포트폴리오 PPTX (42장, 16:9, 12-07 최종본) | [portfolio/kkoma_portfolio.pptx](portfolio/kkoma_portfolio.pptx) · [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |
 
 휴대폰 카메라로 QR 을 비추면 바로 열립니다.
 
