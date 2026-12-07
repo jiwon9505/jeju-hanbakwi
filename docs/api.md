@@ -6,6 +6,7 @@
 - 직접 눌러 보기: `http://localhost:8000/docs`
 - 모든 응답은 JSON, 오류는 `{ "detail": "설명" }`
 - 로그인이 필요한 주소는 `Authorization: Bearer <Supabase 액세스 토큰>` 헤더가 있어야 하고, 없거나 틀리면 `401`
+- 목록을 나눠 주는 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 **커서 방식**을 씁니다 → 아래 "목록을 나눠 받기"
 
 ## 자료 모양
 
@@ -105,6 +106,24 @@
 - `time`: 오전 · 점심 · 오후 · 저녁
 - `date`, `weather` 는 `null` 일 수 있습니다.
 
+## 목록을 나눠 받기 — 커서 페이징
+
+관광지 · 해안 명소 · 사용자처럼 건수가 늘어나는 목록 주소(`/spots`, `/coast-spots`, `/admin/users`, `/admin/spots`, `/admin/coast-spots`)는 커서 방식으로 나눠 줍니다.
+
+| 쿼리 | 뜻 |
+|---|---|
+| `size` | 한 번에 받을 개수(1~50) |
+| `cursor` | 앞 응답의 `next_cursor`(숫자 또는 `C005` 같은 글자 ID). 처음에는 보내지 않습니다 |
+
+응답에는 `items` 와 `next_cursor` 가 있습니다. `next_cursor` 가 `null` 이면 끝입니다. 숫자면 그 값을 `cursor` 에 넣어 다시 부르면 이어지는 묶음이 옵니다. `total` 은 첫 묶음(`cursor` 없음)에서만 내려오고, 이어지는 묶음에서는 `null` 입니다.
+
+```text
+GET /spots?size=20            → { "items": [1번 ~ 20번], "next_cursor": 20, "total": 68, "size": 20 }
+GET /spots?size=20&cursor=20  → { "items": [21번 ~ 40번], "next_cursor": 40, "total": null, "size": 20 }
+...
+GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": null, "total": null, "size": 20 }
+```
+
 ## 주소 목록
 
 | 방법 | 주소 | 로그인 | 설명 |
@@ -129,6 +148,15 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/users` | 관리자 | 사용자 목록(찜 수 · 일정 수, 커서 페이징) |
+| PATCH | `/admin/users/{id}` | 관리자 | 이용 정지 / 해제 |
+| GET | `/admin/spots` | 관리자 | 여행지 목록(숨긴 곳 포함, 커서 페이징) |
+| POST | `/admin/spots` | 관리자 | 여행지 추가 |
+| PATCH | `/admin/spots/{id}` | 관리자 | 여행지 수정 · 숨김 / 다시 보이기 |
+| GET | `/admin/coast-spots` | 관리자 | 꼬마 탐험대 해안 명소 목록(숨긴 곳 포함 · 검색 · 커서 페이징) |
+| POST | `/admin/coast-spots` | 관리자 | 해안 명소 추가 |
+| PATCH | `/admin/coast-spots/{id}` | 관리자 | 해안 명소 수정(주의 · 공식 링크 · 아이 팁) · 숨김 / 다시 보이기 |
+| POST | `/admin/ai/plan` | 관리자 | AI 관리자 비서 — 자연어 명령으로 추가 · 수정 · 숨김 초안 생성 (Gemini, 키 없으면 규칙 초안) |
 
 ### GET /status
 
@@ -169,37 +197,47 @@
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
 | `indoor` | `true` / `false` | 실내 / 실외 |
-| `page` | `1` | 쪽 번호(1부터) |
-| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+| `cursor` | `20` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `20` | 한 번에 받을 개수(1~50, 기본 20) |
 
 응답:
 
 ```json
-{ "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+{ "items": [ Spot, ... ], "next_cursor": 20, "total": 42, "size": 20 }
 ```
+
+- 번호(`id`)가 작은 순으로 옵니다. `next_cursor` 가 `null` 이면 끝입니다.
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
+- 관리자가 숨긴 곳(`hidden: true`)은 일반 목록(`/spots`)과 상세(`/spots/{id}` → `404`)에서 보이지 않습니다.
 
 ### GET /coast-spots
 
-해안 명소는 20곳 남짓이라 쪽을 나누지 않고 한 번에 돌려줍니다. `id` 순서입니다.
+해안 명소 목록을 `id` 순서로 커서 방식으로 나눠 줍니다. 관리자가 숨긴 명소는 나오지 않습니다.
+기존 웹·앱 호환을 위해 `size` 기본값은 `50`(1~50)입니다.
 
 쿼리(모두 선택):
 
 | 이름 | 예 | 뜻 |
 |---|---|---|
+| `q` | `해수욕장` | 이름 · 동네 · 소개에서 찾기(최대 50자) |
 | `region` | `east` | 권역 (`east` · `west` · `south` · `north`) |
 | `kind` | `beach` | 종류 (`beach` · `sight` · `port` · `island`) |
+| `cursor` | `C005` | 앞 응답의 `next_cursor`(처음에는 보내지 않음) |
+| `size` | `50` | 한 번에 받을 개수(1~50, 기본 50) |
 
-목록에 없는 값을 넣으면 `422` 입니다.
+목록에 없는 값을 넣거나 `size` 가 1~50 을 벗어나면 `422` 입니다.
 
 응답:
 
 ```json
-{ "items": [ CoastSpot, ... ], "total": 20 }
+{ "items": [ CoastSpot, ... ], "next_cursor": "C005", "total": 22, "size": 50 }
 ```
+
+- `total` 은 첫 묶음(`cursor` 없음)에서만 오고, 이어지는 묶음에서는 `null` 입니다.
 
 ### GET /coast-spots/{id}
 
-`CoastSpot` 하나. 없으면 `404`.
+`CoastSpot` 하나. 없거나 관리자가 숨긴 명소면 `404`.
 
 ### POST /kid-trip/plan
 
@@ -444,8 +482,171 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 ### GET /me
 
 ```json
-{ "id": "사용자 UUID", "email": "user@example.com" }
+{ "id": "사용자 UUID", "email": "user@example.com", "is_admin": false, "suspended": false }
 ```
+
+- `is_admin` 은 서버 환경변수 `ADMIN_EMAILS` 에 적힌 이메일인지로 서버가 판단합니다.
+- `suspended` 가 `true` 면 이용이 정지된 계정입니다.
+
+### 관리자 주소 (`/admin/*`)
+
+모든 `/admin/*` 주소는 로그인이 필요하고(`401`), `ADMIN_EMAILS` 에 없는 계정이 부르면 **`403`** 을 돌려줍니다. (메뉴를 숨기는 것만으로 막지 않고 서버가 직접 막습니다.)
+
+#### GET /admin/users
+
+쿼리(모두 선택): `q`(이메일 일부, 최대 50자) · `cursor`(앞 응답의 `next_cursor`) · `size`(1~50, 기본 20)
+
+응답(최근 가입한 순):
+
+```json
+{
+  "items": [
+    {
+      "id": "사용자 UUID",
+      "email": "user@example.com",
+      "suspended": false,
+      "created_at": "2026-12-01T03:00:00+00:00",
+      "favorite_count": 2,
+      "trip_count": 1
+    }
+  ],
+  "next_cursor": 10
+}
+```
+
+#### PATCH /admin/users/{id}
+
+요청: `{ "suspended": true }` (또는 `false`)
+
+- 응답: 고쳐진 `AdminUser` 한 줄.
+- 관리자가 자기 자신을 정지하려고 하면 **`400`**(`"자기 자신은 정지할 수 없습니다."`).
+- 없는 사용자면 **`404`**.
+
+#### GET /admin/spots
+
+쿼리(모두 선택): `q`(이름 · 한 줄 소개) · `hidden`(`true` 숨긴 곳만 / `false` 보이는 곳만 / 생략 전체) · `cursor` · `size`(1~50, 기본 20)
+
+응답(`Spot` 에 `hidden`, `source` 포함):
+
+```json
+{ "items": [ { "id": 1, "title": "성산일출봉", "...", "hidden": false, "source": "sample" } ], "next_cursor": 20, "total": 12 }
+```
+
+#### POST /admin/spots
+
+요청(`title`, `category`, `area` 필수):
+
+```json
+{
+  "title": "새 여행지",
+  "category": "관광지",
+  "area": "동부",
+  "address": "제주특별자치도 제주시 ...",
+  "one_liner": "한 줄 소개",
+  "overview": "긴 소개",
+  "theme_tags": ["바다"],
+  "indoor": false,
+  "lat": 33.45,
+  "lng": 126.94
+}
+```
+
+- 응답: **`201`** 추가된 `AdminSpot` (`source` 는 `"admin"`).
+- 검사 실패 시 **`422`**: 빈 제목(공백만 포함), 목록에 없는 분류·지역·테마, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), 잘못된 사진 주소.
+
+#### PATCH /admin/spots/{id}
+
+보낸 칸만 고칩니다(`title`, `category`, `area`, `address`, `one_liner`, `overview`, `theme_tags`, `indoor`, `hidden`, `lat`, `lng`, `image_url`, `image_credit`, `image_source_url`).
+
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 비어 있으면 **`400`**, `null` 로 고치려 하거나 값이 규칙에 어긋나면(빈 제목, 제주 밖 좌표 등) **`422`**, 없는 번호면 **`404`**.
+
+#### GET /admin/coast-spots
+
+꼬마 탐험대 해안 명소 목록(숨긴 곳 포함). 커서 기반 페이지네이션을 씁니다.
+
+쿼리(모두 선택): `q`(이름 · 동네 · 소개) · `region` · `kind` · `hidden`(`true`/`false`) · `cursor`(예: `C005`) · `size`(1~50, 기본 20)
+
+응답(`CoastSpot` 에 `hidden` 포함):
+
+```json
+{ "items": [ { "id": "C001", "name": "이호테우해수욕장", "...", "hidden": false } ], "next_cursor": "C020", "total": 22 }
+```
+
+#### POST /admin/coast-spots
+
+요청(`name`, `kind`, `region` 필수):
+
+```json
+{
+  "name": "김녕해수욕장",
+  "kind": "beach",
+  "region": "east",
+  "area": "제주시 구좌읍",
+  "lat": 33.557,
+  "lng": 126.759,
+  "overview": "에메랄드빛 얕은 바다",
+  "kid_tip": "모래가 고와서 맨발로 걷기 좋아요.",
+  "caution": "바람이 강한 날에는 파도를 조심해요.",
+  "official_url": "https://www.visitjeju.net/"
+}
+```
+
+- 응답: **`201`** 추가된 `AdminCoastSpot` (`id` 는 `C023` 처럼 자동 발급).
+- 빈 이름, 목록 밖 권역·종류, 제주 밖 좌표(`lat` 32.5~34.5, `lng` 125.5~127.5), `https://` 가 아닌 `official_url` 은 **`422`**.
+
+#### PATCH /admin/coast-spots/{id}
+
+보낸 칸만 고칩니다(`name`, `kind`, `region`, `area`, `lat`, `lng`, `overview`, `kid_tip`, `caution`, `official_url`, `hidden`).
+
+- `caution` · `official_url` 은 빈 글자(`""`)로 보내면 `null`(지움)로 저장됩니다.
+- 숨김은 `{ "hidden": true }`, 다시 보이기는 `{ "hidden": false }`.
+- 고칠 내용이 없으면 **`400`**, 잘못된 값이면 **`422`**, 없는 번호면 **`404`**.
+
+#### POST /admin/ai/plan
+
+관리자가 자연어로 물품(해안 명소 · 일반 관광지) **추가 · 문구 정리(수정) · 숨김 / 다시 보이기**를 시키면, Gemini AI 가 바로 DB 를 고치지 않고 **검증된 변경 초안 목록**을 돌려줍니다. 화면은 초안을 보여 주고, 관리자가 **[적용]**을 눌렀을 때 기존 `POST/PATCH /admin/*` 주소로 실제 반영합니다.
+
+- 선택 헤더 `X-Gemini-Key`: 서버의 `GEMINI_API_KEY` 가 비어 있을 때 관리자가 입력한 Gemini 키(영문·숫자·`_`·`-`·`.` 20~200자, 잘못되면 `422`). 서버는 이 요청에만 쓰고 저장·로그하지 않습니다.
+
+요청:
+
+```json
+{ "instruction": "김녕해수욕장 동쪽 해변으로 새로 추가해 줘. 바람 센 날 주의 문구도 넣어 줘.", "target": "coast" }
+```
+
+- `instruction`: 필수(1~500자). `target`: `"coast"`(해안 명소) · `"spot"`(일반 관광지) · `"auto"`(자동 판별, 기본 `"auto"`).
+
+응답:
+
+```json
+{
+  "source": "ai",
+  "summary": "김녕해수욕장을 동쪽 해변으로 추가하는 초안 1건을 만들었어요.",
+  "actions": [
+    {
+      "target": "coast",
+      "op": "create",
+      "spot_id": null,
+      "label": "김녕해수욕장 (새 해안 명소)",
+      "reason": "동쪽 해변으로 추가하고 아이 팁과 주의 문구를 정리했습니다.",
+      "payload": {
+        "name": "김녕해수욕장",
+        "region": "east",
+        "kind": "beach",
+        "area": "제주시 구좌읍",
+        "kid_tip": "모래가 고와서 아이와 걷기 좋아요.",
+        "caution": "바람이 강한 날에는 파도를 조심해요."
+      }
+    }
+  ]
+}
+```
+
+- `source`: `"ai"`(Gemini 가 만든 초안) 또는 `"rule"`(키가 없거나 AI 실패 시 규칙으로 만든 초안/안내).
+- `op`: `"create"` · `"update"` · `"hide"` · `"unhide"` (영구 삭제는 만들지 않음).
+- `update` · `hide` · `unhide` 는 **실제 DB 에 존재하는 `spot_id` 만** 남기고 AI 가 지어낸 번호는 서버가 버립니다.
+- 모든 `payload` 는 `CoastSpotCreate`/`CoastSpotPatch`/`SpotCreate`/`SpotPatch` 규칙(선택지 · 제주 범위 좌표 · `https://` 링크)을 통과한 값만 돌려줍니다.
 
 ### 찜
 

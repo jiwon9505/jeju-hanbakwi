@@ -29,5 +29,9 @@ class Settings:
     gemini_api_key = _env("GEMINI_API_KEY")
     gemini_model = _env("GEMINI_MODEL", "gemini-2.5-flash")
 
+    # 관리자 이메일(쉼표로 구분). 이 이메일로 로그인한 사람만 /admin 주소를 쓸 수 있습니다.
+    # 화면이 "나는 관리자"라고 우기지 못하게 서버 환경변수에서만 정합니다.
+    admin_emails = [e.strip().lower() for e in _env("ADMIN_EMAILS").split(",") if e.strip()]
+
 
 settings = Settings()

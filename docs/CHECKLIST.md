@@ -1,6 +1,6 @@
 # 작업 체크리스트 — 제주 한 바퀴
 
-마지막 갱신: 2026-12-04
+마지막 갱신: 2026-12-07
 
 ## 일하는 순서 (기능 하나마다)
 
@@ -441,9 +441,9 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 |---|---|---|
 | 앱 한국어 · 영어 글꼴을 돌담체 한 가족(`HakgyoansimDoldam` L 300 · M 400/500 · B 700)으로: 본문 M · 큰 제목 B · 말풍선 M · 하단 탭 B · 테마 `bodySmall` L. 자간 -0.06em(제목 22 · 대사 18 기준), 테마 본문 1.08배. `theme.dart` 의 `KidFonts` 한 곳만 고침(화면 파일은 그대로). Do Hyeon · Black Han Sans · Jua 파일은 뺌, 일본어 · 중국어는 그대로 Pretendard | ✅ flutter test 82건(`theme_test.dart` 돌담 굵기 · 자간 · 크기 새로 확인), analyze 오류 · 경고 0(info 는 Flutter 3.50 의 `material.dart` 옛것 표시뿐) | ✅ 앱 웹 빌드 390px 폭: 시작 화면 · 홈(크루 카드) · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내(쓰레기 줍기 · 플로깅 목록)에서 글자 넘침 · 겹침 없음 / ⏳ 안드로이드 에뮬레이터 · 실제 폰(웹 빌드로만 봄), APK 크기 실측(글꼴 약 +4.5 MB 예상), 학교안심체 이용 범위(글꼴 파일에 라이선스 문구 없음 — KERIS 배포 안내 확인 필요), 일본어 · 중국어 화면(바뀐 것 없어 보지 않음) |
 | 앱 웹 빌드 첫 Vercel 배포 — 새 프로젝트 `kkoma-tamheomdae-app`, https://kkoma-tamheomdae-app.vercel.app (`flutter build web --release --dart-define=API_URL=https://jeju-hanbakwi-api-rho.vercel.app` 결과 `app/build/web` 을 `npx vercel deploy --prod`). 서버 `ALLOWED_ORIGINS` 에 이 주소를 더하고(기존 web-gold · kkoma-tamheomdae · localhost:3000 유지) 서버 다시 배포 | — | ✅ 2026-12-04 배포 주소: 첫 화면 · 해안 지도 · 바닷속 친구(서버 자료 '한눈에 보기' 표 나옴)가 돌담체로, 콘솔 오류 0. 돌담 B 파일 내려받기 200. 서버 CORS: 새 주소 · 기존 웹 주소 허용, 다른 주소 거부, /health 200. 배포 폴더의 CLI 토큰 파일(`.env.local`)은 주소로 열리지 않음(404) 확인 / ⏳ 실제 폰 브라우저 |
-| 앱에 '바당이의 허니팁' 넣기(웹 KidFoodTip) — 약속 · 안내 탭 맨 끝 마무리(연락처 다음, 웹과 같은 자리): 갈래 칩 다섯(죽 · 구이·조림 · 국·탕 · 면 · 회·초밥) + 🎁 어린이 혜택, 메뉴마다 음식 그림 · 7대 향토음식 표시 · 식당(구글 지도 바로가기 · 노포 · 근거 한 줄), 혜택은 식당 · 호텔 뷔페 두 묶음. 자료 · 그림은 `export_web_content.mjs` 로 웹에서 옮김(content.json `food`, art `honey_pot` · `badang_wink` · `food_*` 11장). 다시 내보내며 플래너 문구 `datePick` 하나도 함께 들어옴 | ✅ flutter test 89건(새 `kid_food_test.dart` 6건: 자료 · 그림 파일 · 묶음 · 고르기 · 지도 주소 · 노포 표시, 화면 시험 1건: 죽 → 국·탕 → 🎁 혜택), analyze 오류 · 경고 0 | ✅ 앱 웹 빌드 390px: 허니팁 제목(꿀단지 · 윙크 바당이) · 칩 두 줄 · 전복죽 · 보말죽 · 갈치국 · 성게국 카드와 식당 줄이 넘침 없이 나옴 / ⏳ 🎁 혜택 칸은 화면 시험으로만 봄(브라우저에서 사용자 조작과 겹쳐 못 봄), 실제 폰. 배포 주소(kkoma-tamheomdae-app)에는 아직 안 올라감 — 2026-12-04 Vercel 무료 계정의 하루 배포 100회 한도에 걸림(`api-deployments-free-per-day`), 24시간 뒤 `app/build/web` 에서 `npx vercel deploy --prod` 다시 |
-| 앱에 떠 있는 '바당이의 허니-팁!' 단추(웹 HoneyTipFab): 오른쪽 아래, 바당이 플래너 단추 위(나란히 두면 영어 · 일본어에서 휴대폰 폭을 146px 넘어 위아래로). 누르면 약속 · 안내 탭으로 가서 허니팁 칸을 화면 위로, 그 칸이 보이는 동안엔 숨음(다른 탭에선 다시 보임). 꿀단지 + 문구, 살짝 투명(85%) | ✅ flutter test 92건(새 3건: 숨김 규칙 · 화면에 보임 판단 · 화면 시험 '홈에서 누르면 허니팁 칸, 단추 숨김, 다른 탭에서 다시 보임'), analyze 오류 · 경고 0 | ✅ 앱 웹 빌드 390px: 홈에서 단추 보임 → 누르면 약속 · 안내의 허니팁 제목이 맨 위 · 단추 사라짐 / ⏳ 배포 주소는 Vercel 하루 배포 한도로 24시간 뒤, 실제 폰 |
-| 앱 마무리 바당이 인사를 제주어로: "오늘 혼디 놀아서 막 재미졌주! 바당 여행 잘 허곡, 제주 바당에서 또 보게!"(웹과 같은 문구, 웹 원본은 다른 세션이 고치는 중이라 content.json 의 byeHello 한국어만 직접 바꿈 — 웹이 푸시되면 export 도구로 다시 맞추기). 녹음 bye.mp3 는 옛 표준어 대사라 새 녹음 전까지 한국어 마무리 인사도 기기 음성(TTS)으로 읽음(파일은 그대로 둠) | ✅ flutter test 92건(녹음 규칙 · 화면 시험: 🔊 를 누르면 제주어 문구를 읽고 bye.mp3 는 틀지 않음), analyze 오류 · 경고 0 | ⏳ 배포 주소 반영은 Vercel 하루 배포 한도 상태에 따름, 실제 폰 소리 |
+| 앱에 '바당이의 허니팁' 넣기(웹 KidFoodTip) — 약속 · 안내 탭 맨 끝 마무리(연락처 다음, 웹과 같은 자리): 갈래 칩 다섯(죽 · 구이·조림 · 국·탕 · 면 · 회·초밥) + 🎁 어린이 혜택, 메뉴마다 음식 그림 · 7대 향토음식 표시 · 식당(구글 지도 바로가기 · 노포 · 근거 한 줄), 혜택은 식당 · 호텔 뷔페 두 묶음. 자료 · 그림은 `export_web_content.mjs` 로 웹에서 옮김(content.json `food`, art `honey_pot` · `badang_wink` · `food_*` 11장). 다시 내보내며 플래너 문구 `datePick` 하나도 함께 들어옴 | ✅ flutter test 89건(새 `kid_food_test.dart` 6건: 자료 · 그림 파일 · 묶음 · 고르기 · 지도 주소 · 노포 표시, 화면 시험 1건: 죽 → 국·탕 → 🎁 혜택), analyze 오류 · 경고 0 | ✅ 앱 웹 빌드 390px: 허니팁 제목(꿀단지 · 윙크 바당이) · 칩 두 줄 · 전복죽 · 보말죽 · 갈치국 · 성게국 카드와 식당 줄이 넘침 없이 나옴 / ⏳ 🎁 혜택 칸은 화면 시험으로만 봄(브라우저에서 사용자 조작과 겹쳐 못 봄), 실제 폰. ✅ 2026-12-07 배포 확인(curl, 브라우저 첫 화면·콘솔은 안 봄): kkoma-tamheomdae-app 의 content.json 에 `food` 있음 |
+| 앱에 떠 있는 '바당이의 허니-팁!' 단추(웹 HoneyTipFab): 오른쪽 아래, 바당이 플래너 단추 위(나란히 두면 영어 · 일본어에서 휴대폰 폭을 146px 넘어 위아래로). 누르면 약속 · 안내 탭으로 가서 허니팁 칸을 화면 위로, 그 칸이 보이는 동안엔 숨음(다른 탭에선 다시 보임). 꿀단지 + 문구, 살짝 투명(85%) | ✅ flutter test 92건(새 3건: 숨김 규칙 · 화면에 보임 판단 · 화면 시험 '홈에서 누르면 허니팁 칸, 단추 숨김, 다른 탭에서 다시 보임'), analyze 오류 · 경고 0 | ✅ 앱 웹 빌드 390px: 홈에서 단추 보임 → 누르면 약속 · 안내의 허니팁 제목이 맨 위 · 단추 사라짐 / ✅ 2026-12-07 배포 확인(curl, 브라우저 첫 화면·콘솔은 안 봄): kkoma-tamheomdae-app 200 · 새 빌드 올라감(단추 화면은 눈으로 안 봄) / ⏳ 실제 폰 |
+| 앱 마무리 바당이 인사를 제주어로: "오늘 혼디 놀아서 막 재미졌주! 바당 여행 잘 허곡, 제주 바당에서 또 보게!"(웹과 같은 문구, 웹 원본은 다른 세션이 고치는 중이라 content.json 의 byeHello 한국어만 직접 바꿈 — 웹이 푸시되면 export 도구로 다시 맞추기). 녹음 bye.mp3 는 옛 표준어 대사라 새 녹음 전까지 한국어 마무리 인사도 기기 음성(TTS)으로 읽음(파일은 그대로 둠) | ✅ flutter test 92건(녹음 규칙 · 화면 시험: 🔊 를 누르면 제주어 문구를 읽고 bye.mp3 는 틀지 않음), analyze 오류 · 경고 0 | ✅ 2026-12-07 배포 확인(curl, 브라우저 첫 화면·콘솔은 안 봄): kkoma-tamheomdae-app content.json 에 "혼디 놀아서" 있음 / ⏳ 실제 폰 소리 |
 | 구쟁이 카드 글 순서와 해녀 이모 말풍선 정렬: 카드 한국어 글을 들리는 인사와 같은 "나는 구쟁이야! 동그라미 세모는, 바당!"으로(웹 `explorer-i18n.ts` 의 quote 를 고치고 export 도구로 옮김, 웹 카드도 같이 바뀜). 녹음 `gujaengi.wav` 는 파형이 짧은 마디(0.8초) → 긴 마디(1.0초) → 짧은 마디(0.5초)라 '나는 구쟁이야 → 동그라미 세모는 → 바당' 순서로 보여 다시 자르지 않음. 앱은 한글 낱말 사이에서 줄을 바꿔 "바/당!"처럼 쪼개져서, 한글 글자 사이에 보이지 않는 붙임표(U+2060)를 넣는 `keepWords` 를 크루 카드 · 말풍선에 씀. 말풍선은 문장마다 줄바꿈(`bubbleText`) · 가운데 정렬 · 🔊 를 글 아래로(옆에 두면 일본어 · 중국어에서 "봅서/예!"로 잘림) · 구름 한가운데 놓기(`CloudBubble` 정렬) | ✅ flutter test 95건(새 3건: `keepWords` · `bubbleText` · 화면 시험 '구쟁이 카드 글 = 읽는 말, gujaengi.wav'), analyze 오류 · 경고 0, 웹 vitest 158건 | ✅ 390 × 844 화면 사진(위젯 시험에서 실제 글꼴을 넣어 찍음 — 앱 웹 빌드는 미리보기 창이 숨겨져 그림이 안 바뀜): 홈 구쟁이 카드 두 줄 "…동그라미 세모는, / 바당!", 말풍선 한국어 · 영어 · 일본어 · 중국어 모두 두 줄 가운데 · 넘침 없음 / ⏳ 녹음 소리는 귀로 듣지 못하고 파형으로만 판단, 일본어 · 중국어는 시험 환경에 그 글꼴이 없어 칸 모양(□)으로 폭만 봄, 배포는 내일 15:13 예약 작업(my-jeju)에서 — 오늘은 Vercel 하루 한도라 하지 않음, 실제 폰 |
 
 ## 웹 글꼴을 학교안심 돌담체로 (2026-12-04)
@@ -465,7 +465,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 
 | 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
 |---|---|---|
-| 웹 마무리 인사를 제주어로: "오늘 혼디 놀아서 막 재미졌주! 바당 여행 잘 허곡, 제주 바당에서 또 보게!"(앱과 같은 문구, 영어 · 일본어 · 중국어는 그대로). `bye.mp3` 는 옛 표준어 대사라 새 녹음 전까지 한국어 화면도 브라우저 음성으로 읽음(`voice-clip.ts` `OUTDATED_CLIPS`, 파일은 둠). `docs/voice-script.md` 대사 · 표준어 뜻 갱신 | ✅ vitest 158건(새 1건: 문구 · 녹음 대신 음성), lint · tsc · 빌드 | ✅ 3200 빌드(1280): 말풍선에 새 문구, 🔊 누르면 녹음 파일을 열지 않고 ko-KR 음성으로 새 문구를 읽음. ⏳ 새 녹음 · 제주어 원어민 검수 전. ⏳ 배포: 2026-12-04 `npx vercel deploy --prod` 가 Vercel 하루 배포 한도(100회)에 걸려 실패 — 하루 뒤 다시 |
+| 웹 마무리 인사를 제주어로: "오늘 혼디 놀아서 막 재미졌주! 바당 여행 잘 허곡, 제주 바당에서 또 보게!"(앱과 같은 문구, 영어 · 일본어 · 중국어는 그대로). `bye.mp3` 는 옛 표준어 대사라 새 녹음 전까지 한국어 화면도 브라우저 음성으로 읽음(`voice-clip.ts` `OUTDATED_CLIPS`, 파일은 둠). `docs/voice-script.md` 대사 · 표준어 뜻 갱신 | ✅ vitest 158건(새 1건: 문구 · 녹음 대신 음성), lint · tsc · 빌드 | ✅ 3200 빌드(1280): 말풍선에 새 문구, 🔊 누르면 녹음 파일을 열지 않고 ko-KR 음성으로 새 문구를 읽음. ⏳ 새 녹음 · 제주어 원어민 검수 전. ✅ 2026-12-07 배포 확인(curl, 브라우저 첫 화면·콘솔은 안 봄): kkoma-tamheomdae.vercel.app 200, /_next/static 스크립트에 "혼디 놀아서" 있음 |
 
 ## 제출물 정리 — README · 포트폴리오 · 소개 영상 · QR (2026-12-04)
 
@@ -559,3 +559,40 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 768px 미만에서 화면 아래 탭 5개 `BottomTabBar`(앱과 같은 홈 · 해안 지도 · 바다 낱말 · 바닷속 친구 · 약속 · 안내, 같은 그림). 누르면 그 구역으로, 보고 있는 구역의 탭에 불(`aria-current`). 게임 · 마무리 구역은 앱처럼 '약속 · 안내'. `lib/bottom-tabs.ts`(순수 함수) → `hooks/useActiveTab.ts`. 휴대폰에서는 머리말 메뉴를 숨기고, 페이지 아래 여백 · 허니-팁 단추 · 걷는 바당이를 탭 높이만큼 올림. '홈' 글은 `brand.ts` | ✅ vitest 190개 통과 (새 `bottom-tabs.test.ts` 6개: 앱과 같은 순서 · 이름, 4개 언어, 게임/마무리 → 약속 · 안내, 지금 탭 계산), lint · tsc · build 통과 | ✅ 이 브랜치 서버(8002) + 웹(3002), 375×812: 탭 다섯 개 모두 눌러 해당 구역으로 이동 · 불 켜짐 확인, 맨 아래 바닥글이 탭에 가리지 않음, 4개 언어 탭 이름이 칸(64px) 안에 들어감. ✅ 768px 에서는 아래 탭이 숨고 머리말 메뉴가 보임 |
 | 버튼 48px · 본문 16px 점검(손댄 화면만 고침): 머리말 언어 단추 40 → 48px · 15 → 16px(시작 화면에도 같은 단추), 보호자 단추는 휴대폰에서 이름 줄 오른쪽 위로 옮김(P3-1 에서 언어 줄이 넘쳐 中文 이 잘리던 문제), 보호자 창 글 15 → 16px | - | ✅ 375px 에서 머리말 단추 모두 48px, 가로 넘침 없음(ko · en · ja · zh). 일본어는 이름이 길어 보호자 단추가 이름 아래 줄로 내려감(가리지 않음). 아래 탭 이름은 짧은 라벨이라 13px |
 | 손대지 않은 화면 | - | ⏳ 점검만 하고 고치지 않음(다른 화면 구조를 바꾸지 말라는 범위): 375px 에서 48px 보다 낮은 누름 칸 — 낱말 15 · 바닥글 15 · 마무리 11 · 해안 지도 9 · 약속 4 · 게임 3 · 바닷속 3개, 16px 보다 작은 긴 글 — 마무리 9 · 바닥글 7 · 해안 지도 5 · 낱말 4 · 게임 2 · 바닷속 2곳 |
+
+## [D6-2] 목록 · 검색 커서 기반 페이지네이션 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 서버 `GET /spots` 커서 기반 페이징 · 검색 · 필터 (`services/paging.py`, `repo.py`, `routers/spots.py`, `docs/api.md` 먼저 갱신) — `cursor`(없으면 처음부터) · `next_cursor`(끝이면 `null`) · `size`(1~50 상한) · 검색어 필터 조작 문자 제거 | ✅ `pytest` 73건 통과 (새 커서 · 검색 · 필터 · `cut_page` · `clean_search_word` 9건 포함) | ✅ 로컬 uvicorn(:8019) + 로컬 Docker DB(:54321): `size=5` 3묶음(5+5+2=12건, 겹침·빠짐 0, `total` 첫 묶음만 12 · 이후 `null`), `q=폭포` 1건, `area=동부&size=2` 2묶음(2+2=4건), `size=51` → 422 / ⏳ 배포 서버 반영 전 |
+| 웹 `/explore` 관광지 탐색 · 검색 · 필터 · "더 보기" (`lib/spots.ts`, `lib/cursorList.ts`, `hooks/useCursorList.ts`, `hooks/useSpotSearch.ts`, `hooks/useMeta.ts`, `app/explore/page.tsx`) | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 172건(새 14건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: 1280px 첫 묶음 5건 → 더 보기 10건 → 빠른 두 번 누름 12건(중복 0 · `next_cursor=null` 시 단추 숨김), `area=동부&size=2` 필터 유지 2 → 4건, 없는 검색어 0건 안내, 필터 지우기 후 모바일 폭 375px 넘침 0, API 중지 시 오류 화면 + "다시 시도" 단추 확인 / ⏳ 배포 웹 반영 · 앱 화면(현재 앱은 `/spots` 미사용) |
+
+## [D6-1] 관리자 모드 — 사용자 · 여행지 직접 관리 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| DB 마이그레이션 `supabase/migrations/008_admin.sql` (`spots.hidden`, `favorites.id`, `profiles`, `handle_new_user` 트리거, `admin_users` 보기, RLS) + `dev/docker-compose.yml` 연결 | — | ✅ 로컬 Docker DB(`jeju-hanbakwi-dev-db-1`) 적용 및 `admin_users` 보기 조회 확인 / ⏳ 배포 Supabase 프로젝트 적용 전 |
+| 서버 인증 · 관리자 API (`auth.py`, `routers/me.py`, `routers/admin.py`, `ADMIN_EMAILS`, `docs/api.md` 먼저 갱신) — 비관리자 `403`, 자기 정지 차단 `400`, 숨긴 여행지 일반 목록·상세(`404`) 제외 · 관리자 목록 포함, 추가·부분 수정 검증(빈 제목 · 제주 밖 좌표 `422`) | ✅ `pytest` 82건 통과 (`test_admin.py` 9건 추가) | ✅ 로컬 uvicorn(:8020) + 로컬 Docker DB(:54321): `ADMIN_EMAILS=""` → `/me` `is_admin=false`, `/admin/users` · `/admin/spots` `403`; `ADMIN_EMAILS="local-tester@example.com"` → 자기 정지 `400`, 타 사용자 정지/해제 `200`, 빈 제목·제주 밖 위도 `422`, 추가 `201` → 숨김(일반 `404` · 관리자 보임) → 다시 보이기·부분 수정 `200` / ⏳ 배포 서버 · 진짜 구글 OAuth 토큰 확인 전 |
+| 웹 `/admin` 관리자 화면 (`lib/admin.ts`, `lib/auth.ts`, `hooks/useAdminAuth.ts`, `useAdminUsers.ts`, `useAdminSpots.ts`, `components/admin/*`, `app/admin/page.tsx`) + 고객용 사용법 한 장 (`docs/admin-guide.md`) | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 180건(새 8건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000, `ADMIN_EMAILS=local-tester@example.com`) 브라우저 확인: 토큰 로그인 → 사용자 탭 본인 보호("나") · 타 사용자 정지/해제 · 0건 안내 → 여행지 탭 5→10→12건 더 보기 · 숨김(일반 `/explore` 미노출) → 숨긴 곳 필터에서 다시 보이기 → 추가 모달 빈 제목·제주 밖 좌표(`37.55`) 오류 문구 → 모바일 375px 두 탭 모두 가로 넘침 0 / ⏳ 배포 웹 · 실제 구글 OAuth 로그인 흐름 확인 전 |
+
+## [D6-3] 앱 배포 — 스토어 준비물 · 아이콘 교체 · 스크린샷 · 문구 초고 (2026-12-07)
+
+| 항목 | 검사 · 규격 확인 | 실제 확인 · 남은 일 |
+|---|---|---|
+| 기본 Flutter 아이콘 → `꼬마 탐험대` 전용 아이콘 교체 (`app/android/app/src/main/res/mipmap-*/ic_launcher.png`, `app/web/icons/*.png`, `app/web/favicon.png`) + 스토어용 원본(`docs/store/icon-1024.png`, `docs/store/icon-512.png`, `docs/store/feature-graphic-1024x500.png`) | ✅ 24비트 불투명 PNG 확인: `1024×1024`(911.8KB), `512×512`(268.2KB ≤ 1,024KB), `1024×500`(893KB) · `flutter analyze` 새 경고 없음 · `flutter test` 95건 통과 | ✅ 이미지 파일 열어 그림·여백·글자 없음 확인, 앱 이름 `"꼬마 탐험대"`(`AndroidManifest.xml` · `manifest.json`) 확인 / ⏳ 실제 폰 실기기 설치 확인 |
+| 스토어용 폰 스크린샷 4장 (`docs/store/screenshots/phone-01-intro.png` ~ `phone-04-sealife.png`) | ✅ 모두 `1080×1920` 24비트 불투명 PNG | ✅ 실제 Flutter 웹 빌드(`:5050`)에서 촬영해 4장 모두 눈으로 확인(개인정보 · 비밀 키 · 오류 배너 없음) / ⏳ iOS 전용 크기(`1320×2868` 등)는 iOS 출시 시 추가 |
+| 스토어 등록 문구 초고 · 비어 있는 항목 점검표 (`docs/store-listing-draft.md`, `docs/store-publishing.md` 연결) | — (문서) | ✅ 앱 이름 · 짧은 설명(69자 ≤ 80자) · 자세한 설명 · 검색 키워드 · 개인정보처리방침 URL · 심사용 메모(로그인 불필요) · 비어 있는 항목 정리 / ⏳ 개발자 계정 결제·본인 인증·`applicationId` 확정·`keystore` 생성·운영자 이메일 채우기·12명 14일 비공개 테스트·최종 심사 제출은 사용자가 직접 진행 |
+
+## 꼬마 탐험대 주제 맞춤 관리자 확장 · 해안 명소 커서 페이징 (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| DB `009_coast_admin.sql` (`coast_spots.hidden`) + 서버 `GET /coast-spots` 검색(`q`) · 문자 커서 페이징(`cursor`, `size` 1~50 기본 50) + `/admin/coast-spots` CRUD · 숨김/다시 보이기 (`docs/api.md` 먼저 갱신) | ✅ `pytest` 85건 통과 (해안 명소 커서 순회 · 검색 · 비관리자 403 · CRUD/숨김/초기화 3건 추가) | ✅ 로컬 Docker DB(`009_coast_admin.sql` 적용) + uvicorn(:8021): `/coast-spots` 22건 `size=7` 4묶음 겹침·빠짐 0, `/admin/coast-spots` `C023` 추가(`201`) → 숨김(일반 `404` · 관리자 보임) → 다시 보이기 · `kid_tip` 수정 · `caution` 비우기(`200`) / ⏳ 배포 Supabase · 서버 반영 전 |
+| 웹 `/admin` **해안 명소** 첫 탭 추가(`lib/adminCoast.ts`, `hooks/useAdminCoastSpots.ts`, `components/admin/AdminCoastTable.tsx`, `CoastSpotForm.tsx`, 문자 커서 `useCursorList` 확장) + `docs/admin-guide.md` 갱신 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 186건(새 6건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: 3탭(`해안 명소` · `일반 관광지` · `사용자`), 22건 중 `5 → 10건` 문자 커서 더 보기(중복 0), `동쪽` 권역 필터 초기화(5건), `C004 월정리해변` 숨김 → 다시 보이기, 추가 모달 빈 이름 안내, 모바일 375px 가로 넘침 0 / ⏳ 배포 웹 반영 전 |
+
+## [7-4 · 7-5] Aside 스토어 안내 · 관리자 모드 AI에게 시키기 (Gemini) (2026-12-07)
+
+| 기능 | 단위 테스트 | 실제 실행 · 화면 확인 |
+|---|---|---|
+| 서버 `POST /admin/ai/plan` (`services/admin_ai.py`, `services/gemini.py` `ask_gemini_json`, `routers/admin.py`, `docs/api.md` 먼저 갱신) — `GEMINI_API_KEY` 또는 요청 헤더 `X-Gemini-Key`(미저장), 지어낸 ID · `delete` · 제주 밖 좌표 차단, 키 없음/실패 시 규칙 초안 | ✅ `pytest` 88건 통과 (`test_admin_ai.py` 3건 추가) | ✅ 로컬 서버(:8000) + 로컬 Docker DB(:54321) 실측: 키 없는 상태에서 `"우도 해안 명소 임시 숨김"` · `"우도 다시 보이기"` · `"'김녕해수욕장' 동쪽 해변 추가"` 초안 `200` 확인 / ⏳ 실제 Gemini 키로 자연어 문구 다듬기 실측은 `GEMINI_API_KEY` 또는 `X-Gemini-Key` 입력 후 확인 |
+| 웹 `/admin` **"AI에게 시키기 (Gemini)"** 패널 (`lib/adminAi.ts`, `hooks/useAdminAi.ts`, `components/admin/AdminAiPanel.tsx`, `app/admin/page.tsx`) + `docs/admin-guide.md` · `docs/store-publishing.md`(7-4 Aside 절차) 갱신 | ✅ `npm run lint` · `npx tsc --noEmit` · `npm test` 189건(새 3건) · `npm run build` 통과 | ✅ 로컬 프로덕션(:3100) + 로컬 서버(:8000) 브라우저 확인: `예시 3`(우도 숨김) → 초안 미리보기 → `[적용]` → 표 `C005 우도` 즉시 `숨김` 반영 → `"우도 다시 보이기"` `[적용]` → `보임` 복구 → `예시 1`(김녕해수욕장 추가) 초안 미리보기 → 모바일 375px 가로 넘침 0, 콘솔/네트워크 오류 0 / ⏳ 실제 Gemini 키 응답 · 배포 웹 반영 전 |

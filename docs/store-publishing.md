@@ -1,7 +1,8 @@
 # 앱 스토어 배포 튜토리얼 — 구글 플레이 · 앱 스토어
 
 Flutter 앱(`app/`)을 스토어에 올리려면 **가입 조건 · 비용 · 업로드 조건**을 먼저 맞춰야 합니다.
-(2026-12-04 확인. 금액 · 정책은 자주 바뀌니 제출 전에 공식 안내를 다시 보세요.)
+스토어 등록 문구 초고 · 그래픽 자산 · 비어 있는 항목 점검표는 [store-listing-draft.md](store-listing-draft.md) 에 함께 정리해 두었습니다.
+(2026-12-07 갱신. 금액 · 정책은 자주 바뀌니 제출 전에 공식 안내를 다시 보세요.)
 
 ## 한눈에 비교
 
@@ -77,6 +78,16 @@ flutter build appbundle --release --dart-define-from-file=env.json
    `build/ios/ipa/*.ipa` 를 **Transporter** 앱으로 올리거나, `open build/ios/archive/Runner.xcarchive` → Xcode *Distribute App*.
 5. **TestFlight** 로 먼저 시험(가족 · 친구 초대) → 문제 없으면 **App Store** 탭에서 버전 정보 · 스크린샷 · 개인정보 처리방침 URL · **앱 개인정보** · 연령 등급 입력 → 빌드 선택 → **심사에 제출**.
 6. 앱이 "로그인 필요"라면 심사용 테스트 계정을 심사 메모에 적어야 해요(이 앱은 로그인 없이 쓸 수 있어 해당 없음).
+
+## Aside 도구로 스토어 등록 편하게 진행하기 (7-4)
+
+Google Play Console 과 App Store Connect 는 모두 웹 브라우저 화면입니다. 준비물을 일일이 손으로 옮기지 않고 **Aside** 같은 브라우저 보조 도구를 활용하면 로그인 이후의 등록 과정을 빠르게 정리할 수 있습니다.
+
+1. 브라우저에서 Play Console / App Store Connect 에 **본인이 직접 로그인**합니다(결제 · 본인 인증 · 약관 동의 · 최종 심사 제출은 직접 클릭).
+2. [store-listing-draft.md](store-listing-draft.md) 와 `docs/store/` 의 아이콘 · 그래픽 이미지 · 스크린샷 4장을 열어 두고, Aside 에게 다음을 시킵니다:
+   - 스토어 등록 화면에 앱 이름 · 짧은 설명(69자) · 자세한 설명 · 검색 키워드 초고 채우기
+   - 아직 비어 있는 필수 항목을 찾아 목록으로 정리하기
+   - 제출 후 심사 상태 확인하기
 
 ## 자주 거절되는 이유
 - 개인정보 처리방침 주소가 열리지 않거나 앱 · 스토어의 개인정보 답변과 처리방침이 서로 다름 → `docs/privacy-policy.md` 와 같은 내용으로 맞추세요.

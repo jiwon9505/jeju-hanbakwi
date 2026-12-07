@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Spot(BaseModel):
@@ -25,8 +25,8 @@ class Spot(BaseModel):
 
 class SpotList(BaseModel):
     items: list[Spot]
-    total: int
-    page: int
+    next_cursor: int | None = None
+    total: int | None = None
     size: int
 
 
@@ -65,7 +65,9 @@ class CoastSpot(BaseModel):
 
 class CoastSpotList(BaseModel):
     items: list[CoastSpot]
-    total: int
+    next_cursor: str | None = None
+    total: int | None = None
+    size: int = 50
 
 
 class SeaLifeStat(BaseModel):
@@ -214,3 +216,189 @@ class KidTripPlan(BaseModel):
     days: list[KidTripDay]
     notes: list[str]                      # easy_walk · boat · cold_sea · missing · ask_official · safety_first · look_only (화면이 그 언어로 바꿔 보여 줌)
     mentioned: list[str]                  # 글에서 알아들은 명소 이름
+
+
+# ---------------------------------------------------------------- 로그인 · 관리자
+
+
+class User(BaseModel):
+    id: str
+    email: str | None = None
+
+
+class Me(User):
+    """GET /me 응답. 화면이 관리자 메뉴와 이용 정지 안내를 보여 줄지 정하는 데 씁니다."""
+
+    is_admin: bool = False
+    suspended: bool = False
+
+
+class AdminUser(BaseModel):
+    id: str
+    email: str | None = None
+    suspended: bool
+    created_at: str
+    favorite_count: int
+    trip_count: int
+
+
+class AdminUserPage(BaseModel):
+    items: list[AdminUser]
+    next_cursor: int | None = None
+
+
+class AdminUserPatch(BaseModel):
+    suspended: bool
+
+
+class AdminSpot(Spot):
+    hidden: bool = False
+    source: str = ""
+
+
+class AdminSpotPage(BaseModel):
+    items: list[AdminSpot]
+    next_cursor: int | None = None
+    total: int | None = None
+
+
+# 사진 주소: 바깥 사진(https://...) 이거나, 서버의 사진 폴더 안 파일(/photos/S001.jpg)만 허용합니다.
+PHOTO_URL = r"^(https://\S+|/photos/[\w-]+(/[\w-]+)*\.(jpg|jpeg|png|webp))$"
+
+
+def _clean_title(value: str | None) -> str | None:
+    if value is None:
+        return None
+    stripped = value.strip()
+    if not stripped:
+        raise ValueError("제목은 비어 있을 수 없습니다.")
+    return stripped
+
+
+class SpotCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=60)
+    category: str
+    area: str
+    address: str = Field(default="", max_length=120)
+    one_liner: str = Field(default="", max_length=120)
+    overview: str = Field(default="", max_length=2000)
+    theme_tags: list[str] = Field(default_factory=list, max_length=5)
+    indoor: bool = False
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)    # 제주 범위만 허용
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    image_url: str | None = Field(default=None, max_length=300, pattern=PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^https://\S+$")
+
+    @field_validator("title")
+    @classmethod
+    def check_title(cls, value: str) -> str:
+        cleaned = _clean_title(value)
+        assert cleaned is not None
+        return cleaned
+
+
+class SpotPatch(BaseModel):
+    """보낸 칸만 고칩니다. 숨김(hidden)과 좌표(lat · lng)도 여기서 함께 고칠 수 있습니다."""
+
+    title: str | None = Field(default=None, min_length=1, max_length=60)
+    category: str | None = None
+    area: str | None = None
+    address: str | None = Field(default=None, max_length=120)
+    one_liner: str | None = Field(default=None, max_length=120)
+    overview: str | None = Field(default=None, max_length=2000)
+    theme_tags: list[str] | None = Field(default=None, max_length=5)
+    indoor: bool | None = None
+    hidden: bool | None = None
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    image_url: str | None = Field(default=None, max_length=300, pattern=PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^(https://\S+)?$")
+
+    @field_validator("title")
+    @classmethod
+    def check_title(cls, value: str | None) -> str | None:
+        return _clean_title(value)
+
+
+class AdminCoastSpot(CoastSpot):
+    hidden: bool = False
+
+
+class AdminCoastSpotPage(BaseModel):
+    items: list[AdminCoastSpot]
+    next_cursor: str | None = None
+    total: int | None = None
+
+
+class CoastSpotCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    kind: str
+    region: str
+    area: str = Field(default="", max_length=80)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    overview: str = Field(default="", max_length=1000)
+    kid_tip: str = Field(default="", max_length=300)
+    caution: str | None = Field(default=None, max_length=300)
+    official_url: str | None = Field(default=None, max_length=300, pattern=r"^https://\S+$")
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value: str) -> str:
+        cleaned = _clean_title(value)
+        assert cleaned is not None
+        return cleaned
+
+
+class CoastSpotPatch(BaseModel):
+    """보낸 칸만 고칩니다. caution · official_url 은 빈 글자("")로 보내면 비워집니다."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=60)
+    kind: str | None = None
+    region: str | None = None
+    area: str | None = Field(default=None, max_length=80)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    overview: str | None = Field(default=None, max_length=1000)
+    kid_tip: str | None = Field(default=None, max_length=300)
+    caution: str | None = Field(default=None, max_length=300)
+    official_url: str | None = Field(default=None, max_length=300, pattern=r"^(https://\S+)?$")
+    hidden: bool | None = None
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value: str | None) -> str | None:
+        return _clean_title(value)
+
+
+# ---------------------------------------------------------------- 관리자 AI 비서
+
+
+class AdminAiPlanRequest(BaseModel):
+    instruction: str = Field(min_length=1, max_length=500)
+    target: Literal["coast", "spot", "auto"] = "auto"
+
+    @field_validator("instruction")
+    @classmethod
+    def check_instruction(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("요청 내용을 입력해 주세요.")
+        return cleaned
+
+
+class AdminAiAction(BaseModel):
+    target: Literal["coast", "spot"]
+    op: Literal["create", "update", "hide", "unhide"]
+    spot_id: str | int | None = None
+    label: str
+    reason: str = ""
+    payload: dict
+
+
+class AdminAiPlanReply(BaseModel):
+    source: Literal["ai", "rule"]
+    summary: str
+    actions: list[AdminAiAction] = Field(default_factory=list)
