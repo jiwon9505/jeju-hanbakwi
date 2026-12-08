@@ -66,7 +66,7 @@
 | [해녀 삼춘 영상](docs/haenyeo-video.md) | AI 생성 영상 만들기, 출처 표시 |
 | [해안 명소 AI 그림](docs/coast-ai-images.md) | 명소 26곳 실사풍 그림 만들기 |
 | [음성 대본](docs/voice-script.md) | 화면에서 나오는 소리 전체 |
-| [시연 영상 대본](docs/demo-script.md) | 소개 영상 장면 · 해설 시간표 |
+| [발표 대체 영상 대본](docs/demo-script.md) | 영상(2분 59초) 장면 · 해설 시간표 — 인사 · 주제 · 목차 · 목적 · 도입 배경 → 실제 화면 |
 | [배포 안내](docs/deploy.md) | Supabase + Vercel 무료 등급에 올리는 순서 |
 | [운영과 수정](docs/operations.md) | 올린 뒤 살펴보기, 데이터 바꾸기, 사고 대응 |
 | [관리자 사용법](docs/admin-guide.md) | 사용자 · 여행지 정보를 직접 관리하는 방법 |
