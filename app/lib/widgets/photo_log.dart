@@ -281,7 +281,7 @@ class _PhotoAlbumState extends State<PhotoAlbum> {
     final photos = AppScope.of(context).data.photos;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Expanded(child: Semantics(header: true, child: Text(t['title']!, style: KidType.of(context).display.copyWith(fontSize: 21)))),
+        Expanded(child: Semantics(header: true, child: Text(t['title']!, style: KidType.of(context).displayAt(21)))),
         Text(photoCountText(widget.lang, list.length), style: const TextStyle(fontSize: 15)),
       ]),
       PhotoNotes(lang: widget.lang),

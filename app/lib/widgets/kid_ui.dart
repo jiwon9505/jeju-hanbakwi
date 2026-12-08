@@ -90,7 +90,7 @@ class SectionHead extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           emoji == null ? title : '$emoji $title',
-          style: KidType.of(context).display.copyWith(fontSize: 30, height: 1.15),
+          style: KidType.of(context).displayAt(30).copyWith(height: 1.15),
         ),
         if (desc != null && desc!.isNotEmpty) ...[
           const SizedBox(height: 8),

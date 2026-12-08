@@ -49,7 +49,7 @@ class BadangPlannerButton extends StatelessWidget {
                 border: Border.all(color: KidColors.ink, width: 2),
                 boxShadow: kidPop,
               ),
-              child: Text(p['bubble'], style: KidType.of(context).display.copyWith(fontSize: 14)),
+              child: Text(p['bubble'], style: KidType.of(context).displayAt(14)),
             ),
             const SizedBox(height: 4),
             Container(
@@ -150,7 +150,7 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
               child: Row(children: [
                 const SizedBox(width: 40, height: 40, child: ClipOval(child: KidArt('intro_kid'))),
                 const SizedBox(width: 8),
-                Expanded(child: Text(p['title'], style: KidType.of(context).display.copyWith(fontSize: 22))),
+                Expanded(child: Text(p['title'], style: KidType.of(context).displayAt(22))),
                 IconButton.outlined(tooltip: p['close'], onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.close)),
               ]),
             ),
@@ -192,7 +192,7 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
   }
 
   Widget _form(BuildContext context, PlanText p, KidTripController trip) {
-    final h = KidType.of(context).display.copyWith(fontSize: 17);
+    final h = KidType.of(context).displayAt(17);
     return KidBox(
       color: KidColors.yellowLight,
       radius: 14,
@@ -331,7 +331,7 @@ class PlanReply extends StatelessWidget {
             Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('$icon ${p[key]}', style: small)),
           // 운항 · 바다 날씨 · 물때 · 개방은 추측하지 않고 공식 링크로
           const SizedBox(height: 6),
-          Text(p['check'], style: KidType.of(context).display.copyWith(fontSize: 15)),
+          Text(p['check'], style: KidType.of(context).displayAt(15)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final (href, label) in links)
@@ -355,7 +355,7 @@ class PlanReply extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 6, children: [
-            Text(withN(p['dayTitle'], d.day), style: KidType.of(context).display.copyWith(fontSize: 18)),
+            Text(withN(p['dayTitle'], d.day), style: KidType.of(context).displayAt(18)),
             if (region != null) Text('· ${c.regionText(region, lang, 1)}', style: const TextStyle(fontSize: 15)),
             if (date != null) Text(date, style: TextStyle(fontSize: 13, color: KidColors.ink.withValues(alpha: 0.7))),
           ]),
@@ -370,7 +370,7 @@ class PlanReply extends StatelessWidget {
           if (d.rainyCourse != null) _RainyCourse(course: d.rainyCourse!, p: p),
           // 그날 해안 명소 가까이 어린이와 들르기 좋은 곳 — 서버가 DB 관광지에서만 골라 줘요. 누르면 구글 지도
           if (d.nearby.isNotEmpty) ...[
-            Text('🧒 ${p['nearby']}', style: KidType.of(context).display.copyWith(fontSize: 13)),
+            Text('🧒 ${p['nearby']}', style: KidType.of(context).displayAt(13)),
             const SizedBox(height: 4),
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (final n in d.nearby)
@@ -398,7 +398,7 @@ Widget _spotRowImpl(BuildContext context, ExplorerContent c, PlanText p, KidTrip
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
-              Text('📍 ${spotName(c, it.name, it.region, lang)}', style: KidType.of(context).display.copyWith(fontSize: 16)),
+              Text('📍 ${spotName(c, it.name, it.region, lang)}', style: KidType.of(context).displayAt(16)),
               Text(c.kindText[it.kind]?.of(lang) ?? '', style: TextStyle(fontSize: 12, color: KidColors.ink.withValues(alpha: 0.7))),
             ]),
             // 아이와 지킬 것 한 줄 — 서버 자료가 한국어뿐이라 한국어 화면에서만
@@ -463,7 +463,7 @@ class _LunchBlock extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (day.lunch.isNotEmpty) ...[
-          Text('🍽️ ${p['lunchTitle']}', style: KidType.of(context).display.copyWith(fontSize: 14)),
+          Text('🍽️ ${p['lunchTitle']}', style: KidType.of(context).displayAt(14)),
           const SizedBox(height: 4),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final f in day.lunch)
@@ -507,7 +507,7 @@ class _RainyCourse extends StatelessWidget {
           border: Border.all(color: KidColors.ink, width: 2),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(p['rainyTitle'], style: KidType.of(context).display.copyWith(fontSize: 14)),
+          Text(p['rainyTitle'], style: KidType.of(context).displayAt(14)),
           const SizedBox(height: 4),
           if (course.isEmpty)
             Text(p['rainyNone'], style: const TextStyle(fontSize: 13))

@@ -55,8 +55,16 @@ abstract final class KidFonts {
   /// 돌담체는 기본 자간이 넓어 글자 크기의 -6% 만큼 좁힙니다(발표 자료에서 자연스러웠던 값).
   /// Flutter 자간은 픽셀 값이라, 화면마다 크기를 따로 주는 제목 · 대사는 자주 쓰는 크기(22 · 18)에 맞춘 값을 씁니다.
   static const double tracking = -0.06;
-  static const double displaySpacing = tracking * 22;
-  static const double roundSpacing = tracking * 18;
+
+  /// 영어 화면: 영문 글자는 한글보다 폭이 좁아 같은 값이면 붙어 보여 덜 좁힙니다(웹 --tracking-doldam-latin 과 같음).
+  static const double latinTracking = -0.02;
+
+  /// 언어별 자간 비율(글자 크기에 곱함). 일본어 · 중국어는 돌담체가 아니라 0.
+  static double trackingFor(Lang lang) => switch (lang) {
+        Lang.ko => tracking,
+        Lang.en => latinTracking,
+        _ => 0,
+      };
 
   /// 같은 크기에서 작아 보여 테마의 본문 글자만 8% 키웁니다.
   static const double bodyScale = 1.08;
@@ -72,29 +80,29 @@ abstract final class KidFonts {
   };
 
   /// 글자 스타일 하나에 돌담체 굵기와 자간(크기의 -6%)을 입힙니다.
-  static TextStyle apply(TextStyle? style, FontWeight weight, {double scale = 1}) {
+  static TextStyle apply(TextStyle? style, FontWeight weight, {double scale = 1, double ratio = tracking}) {
     final base = style ?? const TextStyle();
     final size = (base.fontSize ?? 14) * scale;
-    return base.copyWith(fontFamily: doldam, fontSize: size, fontWeight: weight, letterSpacing: tracking * size);
+    return base.copyWith(fontFamily: doldam, fontSize: size, fontWeight: weight, letterSpacing: ratio * size);
   }
 
   /// Material 기본 글자 표를 돌담체로: 제목 · 단추 라벨 B, 본문 M, 작은 보조 글자 L.
-  static TextTheme textTheme(TextTheme t) => t.copyWith(
-        displayLarge: apply(t.displayLarge, bold),
-        displayMedium: apply(t.displayMedium, bold),
-        displaySmall: apply(t.displaySmall, bold),
-        headlineLarge: apply(t.headlineLarge, bold),
-        headlineMedium: apply(t.headlineMedium, bold),
-        headlineSmall: apply(t.headlineSmall, bold),
-        titleLarge: apply(t.titleLarge, bold),
-        titleMedium: apply(t.titleMedium, bold),
-        titleSmall: apply(t.titleSmall, regular),
-        bodyLarge: apply(t.bodyLarge, regular, scale: bodyScale),
-        bodyMedium: apply(t.bodyMedium, regular, scale: bodyScale),
-        bodySmall: apply(t.bodySmall, light, scale: bodyScale),
-        labelLarge: apply(t.labelLarge, bold),
-        labelMedium: apply(t.labelMedium, regular),
-        labelSmall: apply(t.labelSmall, regular),
+  static TextTheme textTheme(TextTheme t, {double ratio = tracking}) => t.copyWith(
+        displayLarge: apply(t.displayLarge, bold, ratio: ratio),
+        displayMedium: apply(t.displayMedium, bold, ratio: ratio),
+        displaySmall: apply(t.displaySmall, bold, ratio: ratio),
+        headlineLarge: apply(t.headlineLarge, bold, ratio: ratio),
+        headlineMedium: apply(t.headlineMedium, bold, ratio: ratio),
+        headlineSmall: apply(t.headlineSmall, bold, ratio: ratio),
+        titleLarge: apply(t.titleLarge, bold, ratio: ratio),
+        titleMedium: apply(t.titleMedium, bold, ratio: ratio),
+        titleSmall: apply(t.titleSmall, regular, ratio: ratio),
+        bodyLarge: apply(t.bodyLarge, regular, scale: bodyScale, ratio: ratio),
+        bodyMedium: apply(t.bodyMedium, regular, scale: bodyScale, ratio: ratio),
+        bodySmall: apply(t.bodySmall, light, scale: bodyScale, ratio: ratio),
+        labelLarge: apply(t.labelLarge, bold, ratio: ratio),
+        labelMedium: apply(t.labelMedium, regular, ratio: ratio),
+        labelSmall: apply(t.labelSmall, regular, ratio: ratio),
       );
 
   /// 한글 글꼴로 쓰는 언어. 일본어 · 중국어는 한글 전용 글꼴에 글자가 없어서 바탕 글꼴을 굵게 씁니다(웹 .lang-cjk 와 같음).
@@ -104,13 +112,23 @@ abstract final class KidFonts {
 /// 제목 · 대사 글자 모양. 언어마다 글꼴이 달라서 테마에 넣어 두고 KidType.of(context) 로 꺼내 씁니다.
 @immutable
 class KidType extends ThemeExtension<KidType> {
-  const KidType({required this.display, required this.round});
+  const KidType({required this.display, required this.round, this.ratio = 0});
 
-  /// 큰 제목 — 한국어 · 영어는 돌담체 B, 일본어 · 중국어는 바탕 글꼴 굵게
+  /// 큰 제목 — 한국어 · 영어는 돌담체 B, 일본어 · 중국어는 바탕 글꼴 굵게.
+  /// 크기를 정할 때는 [displayAt] 을 써야 자간도 그 크기에 맞춰집니다.
   final TextStyle display;
 
-  /// 캐릭터 대사(말풍선) — 한국어 · 영어는 돌담체 M
+  /// 캐릭터 대사(말풍선) — 한국어 · 영어는 돌담체 M. 크기는 [roundAt].
   final TextStyle round;
+
+  /// 자간 비율(글자 크기에 곱함). Flutter 자간은 픽셀 값이라 크기마다 다시 계산합니다(웹의 em 과 같은 효과).
+  final double ratio;
+
+  /// 큰 제목을 [size] 크기로 — 자간은 그 크기의 [ratio] 배
+  TextStyle displayAt(double size) => display.copyWith(fontSize: size, letterSpacing: ratio * size);
+
+  /// 대사를 [size] 크기로 — 자간은 그 크기의 [ratio] 배
+  TextStyle roundAt(double size) => round.copyWith(fontSize: size, letterSpacing: ratio * size);
 
   factory KidType.forLang(Lang lang) {
     const fallback = [KidFonts.base];
@@ -119,19 +137,22 @@ class KidType extends ThemeExtension<KidType> {
       return const KidType(display: bold, round: bold);
     }
     // 굵기는 돌담체에 실제로 있는 B(700) · M(500)만 씁니다(없는 굵기를 고르면 기계가 억지로 두껍게 그려 번져요).
-    return const KidType(
+    // 크기를 따로 주지 않고 쓰는 곳을 위해 자주 쓰는 크기(제목 22 · 대사 18) 기준 자간을 기본으로 둡니다.
+    final ratio = KidFonts.trackingFor(lang);
+    return KidType(
+      ratio: ratio,
       display: TextStyle(
-          fontFamily: KidFonts.display, fontWeight: KidFonts.bold, letterSpacing: KidFonts.displaySpacing, fontFamilyFallback: fallback),
+          fontFamily: KidFonts.display, fontWeight: KidFonts.bold, letterSpacing: ratio * 22, fontFamilyFallback: fallback),
       round: TextStyle(
-          fontFamily: KidFonts.round, fontWeight: KidFonts.regular, letterSpacing: KidFonts.roundSpacing, fontFamilyFallback: fallback),
+          fontFamily: KidFonts.round, fontWeight: KidFonts.regular, letterSpacing: ratio * 18, fontFamilyFallback: fallback),
     );
   }
 
   static KidType of(BuildContext context) => Theme.of(context).extension<KidType>() ?? KidType.forLang(Lang.ko);
 
   @override
-  KidType copyWith({TextStyle? display, TextStyle? round}) =>
-      KidType(display: display ?? this.display, round: round ?? this.round);
+  KidType copyWith({TextStyle? display, TextStyle? round, double? ratio}) =>
+      KidType(display: display ?? this.display, round: round ?? this.round, ratio: ratio ?? this.ratio);
 
   // 글꼴은 섞어 그릴 수 없어 반을 넘으면 새 것으로 바꿉니다.
   @override
@@ -183,5 +204,5 @@ ThemeData buildTheme([Lang lang = Lang.ko]) {
   );
   // 한국어 · 영어만 글자 표에 돌담체 굵기 · 자간을 입힙니다(일본어 · 중국어는 바탕 글꼴 그대로).
   if (!KidFonts.korean(lang)) return theme;
-  return theme.copyWith(textTheme: KidFonts.textTheme(theme.textTheme));
+  return theme.copyWith(textTheme: KidFonts.textTheme(theme.textTheme, ratio: KidFonts.trackingFor(lang)));
 }

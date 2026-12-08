@@ -96,7 +96,7 @@ class _SeaLifeTabState extends State<SeaLifeTab> {
                   spacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.end,
                   children: [
-                    Text(c.regionText(region, lang, 1), style: KidType.of(context).display.copyWith(fontSize: 22)),
+                    Text(c.regionText(region, lang, 1), style: KidType.of(context).displayAt(22)),
                     Text(c.regionText(region, lang, 2), style: TextStyle(fontSize: 14, color: KidColors.muted)),
                   ],
                 ),
@@ -184,7 +184,7 @@ class _SeaGlance extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(t['seaGlance'], style: KidType.of(context).display.copyWith(fontSize: 20)),
+          Text(t['seaGlance'], style: KidType.of(context).displayAt(20)),
           const SizedBox(height: 4),
           Text(view == 'fish' ? t['seaGlanceNoteFish'] : t['seaGlanceNote'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
           const SizedBox(height: 10),
@@ -286,7 +286,7 @@ class _SeasonCard extends StatelessWidget {
       children: [
         Expanded(
           child: Text('${c.seasonText[season]?.icon ?? ''} ${c.seasonText[season]?.name.of(lang) ?? season}',
-              style: KidType.of(context).display.copyWith(fontSize: 22)),
+              style: KidType.of(context).displayAt(22)),
         ),
         if (cell != null && view != 'fish' && cell.samples < fewSamples) KidPill(t['seaFew'], fontSize: 13),
       ],
@@ -317,7 +317,7 @@ class _SeasonCard extends StatelessWidget {
         children: [
           Text(label, style: const TextStyle(fontSize: 15)),
           const SizedBox(width: 6),
-          Text('$value', style: KidType.of(context).display.copyWith(fontSize: 38, height: 1)),
+          Text('$value', style: KidType.of(context).displayAt(38).copyWith(height: 1)),
           const SizedBox(width: 4),
           Text(unit, style: const TextStyle(fontSize: 17)),
         ],

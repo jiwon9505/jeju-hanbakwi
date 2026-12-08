@@ -30,6 +30,16 @@ void main() {
     expect(KidType.forLang(Lang.ko).display.letterSpacing, closeTo(-0.06 * 22, 0.001));
   });
 
+  test('제목 · 대사 자간은 정한 크기에 맞춰(웹 em 과 같게), 영어는 -2%, 일본어 · 중국어는 0', () {
+    final ko = KidType.forLang(Lang.ko);
+    expect(ko.displayAt(46).letterSpacing, closeTo(-0.06 * 46, 0.001));
+    expect(ko.displayAt(13).letterSpacing, closeTo(-0.06 * 13, 0.001));
+    expect(ko.roundAt(19).fontSize, 19);
+    expect(KidType.forLang(Lang.en).displayAt(22).letterSpacing, closeTo(-0.02 * 22, 0.001));
+    expect(buildTheme(Lang.en).textTheme.bodyMedium!.letterSpacing, closeTo(-0.02 * 14 * 1.08, 0.001));
+    expect(KidType.forLang(Lang.ja).displayAt(22).letterSpacing, 0);
+  });
+
   test('일본어 · 중국어는 한글 전용 글꼴 대신 바탕 글꼴을 굵게', () {
     for (final lang in [Lang.ja, Lang.zh]) {
       final theme = buildTheme(lang);

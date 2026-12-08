@@ -110,7 +110,7 @@ class SpotMissions extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Expanded(child: Semantics(header: true, child: Text(m['title']!, style: KidType.of(context).display.copyWith(fontSize: 21)))),
+                  Expanded(child: Semantics(header: true, child: Text(m['title']!, style: KidType.of(context).displayAt(21)))),
                   if (age != null)
                     InkWell(
                       onTap: data.age.open,

@@ -42,19 +42,20 @@ class ExplorerShell extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             titleSpacing: 16,
-            // 오른쪽 단추(나이대 · 보호자 · 언어)가 길어지는 언어에서도 넘치지 않게, 자리가 모자라면 별 · 이름을 함께 작게
-            title: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const _BrandStar(),
-                  const SizedBox(width: 8),
-                  Text(t['brand'], style: KidType.of(context).display.copyWith(fontSize: 22)),
-                ],
-              ),
-            ),
+            // 이름은 모든 언어에서 같은 22 크기. 영어처럼 길어 오른쪽 단추(나이대 · 보호자 · 언어)와 겹칠 만하면
+            // 글자를 줄이지 않고 두 줄로 바꿉니다('Little / Explorers').
+            // 일본어 · 중국어는 띄어쓰기가 없어 두 줄로 꺾으면 낱말 중간이 잘려('ちびっ/こ探…') 예전처럼 별 · 이름을 함께 작게.
+            // 두 줄로도 안 들어갈 만큼 자리가 아주 좁을 때(아주 작은 폰 · 글자 확대)도 마찬가지.
+            title: LayoutBuilder(builder: (context, box) {
+              final name = Text(t['brand'], maxLines: 2, style: KidType.of(context).displayAt(22).copyWith(height: 1.05));
+              const star = [_BrandStar(), SizedBox(width: 8)];
+              if (KidFonts.korean(lang) && box.maxWidth >= 110) return Row(children: [...star, Flexible(child: name)]);
+              return FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [...star, name]),
+              );
+            }),
             // 오른쪽 위: 나이대 · 보호자 한눈 보기(오늘 신호등 · 안전수칙 · 긴급 전화) + 언어
             // 휴대폰 폭(480 미만)에서는 보호자 단추를 그림만 — 세 단추가 한 줄에 들어가게
             actions: [

@@ -44,7 +44,7 @@ class IntroScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(t['brand'],
                         textAlign: TextAlign.center,
-                        style: KidType.of(context).display.copyWith(fontSize: 46, height: 1)),
+                        style: KidType.of(context).displayAt(46).copyWith(height: 1)),
                     const SizedBox(height: 8),
                     Text('${t['heroTitle1']} ${t['heroTitle2']}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
                     const SizedBox(height: 22),
@@ -60,7 +60,7 @@ class IntroScreen extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(t['introHello'],
-                                    textAlign: TextAlign.center, style: KidType.of(context).round.copyWith(fontSize: 19, height: 1.4)),
+                                    textAlign: TextAlign.center, style: KidType.of(context).roundAt(19).copyWith(height: 1.4)),
                               ),
                               IconButton.filled(
                                 tooltip: t['introListen'],

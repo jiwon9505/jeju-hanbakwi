@@ -60,7 +60,7 @@ class _BeachGameViewState extends State<BeachGameView> {
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   child: Text.rich(TextSpan(style: const TextStyle(fontSize: 17), children: [
                     TextSpan(text: '🗑️ ${t['gameCount']} '),
-                    TextSpan(text: '${round.picked.length}', style: KidType.of(context).display.copyWith(fontSize: 22)),
+                    TextSpan(text: '${round.picked.length}', style: KidType.of(context).displayAt(22)),
                     TextSpan(text: ' / ${_game.total}'),
                   ])),
                 ),
@@ -149,7 +149,7 @@ class _BeachGameViewState extends State<BeachGameView> {
         children: [
           const Text('✨🌊✨', style: TextStyle(fontSize: 44)),
           const SizedBox(height: 8),
-          Text(t['gameDone'], textAlign: TextAlign.center, style: KidType.of(context).display.copyWith(fontSize: 28)),
+          Text(t['gameDone'], textAlign: TextAlign.center, style: KidType.of(context).displayAt(28)),
           const SizedBox(height: 8),
           Semantics(
             label: '$stars / 3',

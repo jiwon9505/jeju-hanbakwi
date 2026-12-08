@@ -60,7 +60,7 @@ class SeaSignalCard extends StatelessWidget {
                 runSpacing: 4,
                 children: [
                   SeaSignalDot(level: c.level, size: 20),
-                  Text(sigText(lang, 'level.${c.level}'), style: KidType.of(context).display.copyWith(fontSize: 21)),
+                  Text(sigText(lang, 'level.${c.level}'), style: KidType.of(context).displayAt(21)),
                   if (reasons.isNotEmpty) Text('($reasons)', style: muted),
                 ],
               ),

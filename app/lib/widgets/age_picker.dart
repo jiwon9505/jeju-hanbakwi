@@ -93,7 +93,7 @@ class AgeSheet extends StatelessWidget {
                       ),
                       child: Semantics(
                         header: true,
-                        child: Text(a['dialogTitle']!, style: KidType.of(context).display.copyWith(fontSize: 22)),
+                        child: Text(a['dialogTitle']!, style: KidType.of(context).displayAt(22)),
                       ),
                     ),
                     Padding(
@@ -152,7 +152,7 @@ class _AgeChoice extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Expanded(child: Text(label, style: KidType.of(context).display.copyWith(fontSize: 19, color: fg))),
+              Expanded(child: Text(label, style: KidType.of(context).displayAt(19).copyWith(color: fg))),
               Text(range, style: TextStyle(fontSize: 16, color: fg)),
             ],
           ),

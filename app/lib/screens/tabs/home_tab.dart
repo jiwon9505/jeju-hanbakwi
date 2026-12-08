@@ -23,7 +23,7 @@ class HomeTab extends StatelessWidget {
         Text(t['heroPre'], style: const TextStyle(fontSize: 22)),
         const SizedBox(height: 4),
         Text('${t['heroTitle1']}\n${t['heroTitle2']}',
-            style: KidType.of(context).display.copyWith(fontSize: 48, height: 1.05)),
+            style: KidType.of(context).displayAt(48).copyWith(height: 1.05)),
         const SizedBox(height: 14),
         Text(t['heroLead'], style: const TextStyle(fontSize: 18, height: 1.5)),
         const SizedBox(height: 18),
@@ -119,7 +119,7 @@ class _CrewGridState extends State<_CrewGrid> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(t['crewTitle'], style: KidType.of(context).display.copyWith(fontSize: 22)),
+        Text(t['crewTitle'], style: KidType.of(context).displayAt(22)),
         Text(t['crewSub'], style: TextStyle(fontSize: 14, color: KidColors.muted)),
         const SizedBox(height: 14),
         for (final id in scope.content.crewOrder) ...[
@@ -163,12 +163,12 @@ class _CrewGridState extends State<_CrewGrid> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text.rich(TextSpan(children: [
-                        TextSpan(text: line.name, style: KidType.of(context).display.copyWith(fontSize: 24)),
+                        TextSpan(text: line.name, style: KidType.of(context).displayAt(24)),
                         if (line.sub.isNotEmpty) TextSpan(text: '  ${line.sub}', style: const TextStyle(fontSize: 13)),
                       ])),
                       Text(line.role, style: const TextStyle(fontSize: 13)),
                       const SizedBox(height: 4),
-                      Text(keepWords(line.quote), style: KidType.of(context).round.copyWith(fontSize: 16)), // 낱말이 "바/당!" 처럼 쪼개지지 않게
+                      Text(keepWords(line.quote), style: KidType.of(context).roundAt(16)), // 낱말이 "바/당!" 처럼 쪼개지지 않게
                     ],
                   ),
                 ),

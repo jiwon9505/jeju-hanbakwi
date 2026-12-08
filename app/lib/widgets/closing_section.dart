@@ -41,7 +41,7 @@ class ClosingSection extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(t['byeHello'], textAlign: TextAlign.center, style: KidType.of(context).round.copyWith(fontSize: 19, height: 1.35)),
+                        child: Text(t['byeHello'], textAlign: TextAlign.center, style: KidType.of(context).roundAt(19).copyWith(height: 1.35)),
                       ),
                       IconButton.filled(
                         tooltip: t['introListen'],
@@ -69,7 +69,7 @@ class ClosingSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('☎️ ${t['contactTitle']}', style: KidType.of(context).display.copyWith(fontSize: 23, height: 1.25)),
+              Text('☎️ ${t['contactTitle']}', style: KidType.of(context).displayAt(23).copyWith(height: 1.25)),
               const SizedBox(height: 12),
               for (final ct in c.contacts) ...[
                 KidBox(
@@ -148,7 +148,7 @@ class _CallButton extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.phone, size: 16),
             const SizedBox(width: 6),
-            Text(number, style: KidType.of(context).display.copyWith(fontSize: 20)),
+            Text(number, style: KidType.of(context).displayAt(20)),
           ]),
         ),
       ),

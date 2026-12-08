@@ -64,7 +64,7 @@ class MannersTab extends StatelessWidget {
                           children: [
                             Text(bubbleText(c.haenyeoImoLine),
                                 textAlign: TextAlign.center,
-                                style: KidType.of(context).round.copyWith(fontSize: 18, height: 1.3)),
+                                style: KidType.of(context).roundAt(18).copyWith(height: 1.3)),
                             const SizedBox(height: 2),
                             Text(keepWords(t['badge']),
                                 textAlign: TextAlign.center,
@@ -116,7 +116,7 @@ class MannersTab extends StatelessWidget {
         ],
         Text(t['wave'], style: TextStyle(fontSize: 15, color: KidColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 28),
-        Text(t['officialTitle'], style: KidType.of(context).display.copyWith(fontSize: 26)),
+        Text(t['officialTitle'], style: KidType.of(context).displayAt(26)),
         const SizedBox(height: 8),
         Text(t['officialNote'], style: TextStyle(fontSize: 15, height: 1.5, color: KidColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 14),
