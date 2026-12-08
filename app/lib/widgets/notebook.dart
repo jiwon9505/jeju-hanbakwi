@@ -278,7 +278,7 @@ class _CrewGrowthState extends State<_CrewGrowth> {
                 const SizedBox(width: 4),
                 Expanded(child: Text(n['lineLocked']!, style: _muted)),
               ]),
-            if (level == 'captain') Text(n['noNewLine']!, style: TextStyle(fontSize: 13, color: KidColors.muted)),
+            if (level == 'captain') Text('✨ ${crewDoneLine[id]![widget.lang]!}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           ]),
         ),
       ]),

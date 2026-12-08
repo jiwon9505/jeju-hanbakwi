@@ -23,6 +23,7 @@ import {
   placeBadges,
   REGION_CREW,
   spotProgress,
+  CREW_DONE_LINE,
   unlockedLines,
   BADGE_STAMPS,
   type Progress,
@@ -212,7 +213,7 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
                     {n.lineLocked}
                   </p>
                 )}
-                {level === "captain" && <p className="mt-1 text-[13px] text-kid-ink/60">{n.noNewLine}</p>}
+                {level === "captain" && <p className="mt-1 text-[14px] font-semibold">✨ {CREW_DONE_LINE[id][lang]}</p>}
               </div>
             </li>
           );

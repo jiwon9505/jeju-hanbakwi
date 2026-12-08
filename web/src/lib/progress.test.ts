@@ -16,6 +16,7 @@ import {
   spotProgress,
   stampMission,
   missionsToExplorer,
+  CREW_DONE_LINE,
   unlockedLines,
   type Progress,
   type Stamp,
@@ -146,6 +147,14 @@ describe("다음 이야기", () => {
     for (const lang of ["ko", "en", "ja", "zh"] as const) {
       expect(NOTEBOOK_TEXT[lang].title.length).toBeGreaterThan(0);
       expect(Object.keys(NOTEBOOK_TEXT[lang].level)).toEqual(["sprout", "explorer", "captain"]);
+    }
+  });
+});
+
+describe("대장 새 한마디", () => {
+  it("네 크루 · 네 언어 모두 있고 비지 않아요", () => {
+    for (const id of ["tewagi", "gujaengi", "sumbi", "sungsungi"] as const) {
+      for (const lang of ["ko", "en", "ja", "zh"] as const) expect(CREW_DONE_LINE[id][lang].length).toBeGreaterThan(5);
     }
   });
 });

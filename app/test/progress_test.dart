@@ -23,6 +23,14 @@ void main() {
     expect(missionsToExplorer(stamps([('m1', wol), ('m2', wol)]), wol.region), 0);
   });
 
+  test('대장 새 한마디: 네 크루 · 네 언어 모두 있어요', () {
+    for (final id in ['tewagi', 'gujaengi', 'sumbi', 'sungsungi']) {
+      for (final l in Lang.values) {
+        expect(crewDoneLine[id]![l]!.length, greaterThan(5));
+      }
+    }
+  });
+
   group('수첩 저장 모양 (웹 lib/progress.ts 와 같음)', () {
     test('저장한 것을 그대로 다시 읽어요', () {
       final p = seeFriend(seeWord(stamps([('m1', wol)]), '불턱'), 'sora', '구쟁기(소라)');

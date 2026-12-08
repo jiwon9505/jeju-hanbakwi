@@ -142,6 +142,34 @@ export function isEmptyProgress(p: Progress): boolean {
   return Object.keys(p.stamps).length === 0 && p.words.length === 0 && Object.keys(p.friends).length === 0;
 }
 
+/** 크루가 대장이 되면(권역 명소 배지 2개 = 미션을 마친 뒤) 열리는 새 한마디. 글로만 — 새 녹음 · 새 제주어는 지어내지 않아요. */
+export const CREW_DONE_LINE: Record<CrewId, Record<Lang, string>> = {
+  tewagi: {
+    ko: "미션 성공! 동쪽 바다는 이제 우리가 지킨다!",
+    en: "Mission complete! Together we look after the east sea!",
+    ja: "ミッション成功! 東の海はみんなで守るよ!",
+    zh: "任務成功！東邊的海由我們一起守護！",
+  },
+  gujaengi: {
+    ko: "암호 해독 끝! 서쪽 바다의 비밀을 다 풀었어!",
+    en: "Code cracked! I solved every secret of the west sea!",
+    ja: "暗号解読かんりょう! 西の海のひみつをぜんぶ解いたよ!",
+    zh: "密碼破解完成！西邊的海的祕密全解開了！",
+  },
+  sumbi: {
+    ko: "신호 확인! 남쪽 바다에서도 안전하게 탐험하자!",
+    en: "Signal checked! Let's explore the south sea safely!",
+    ja: "合図かくにん! 南の海も安全に探検しよう!",
+    zh: "信號確認！南邊的海也要安全探險！",
+  },
+  sungsungi: {
+    ko: "지도에 표시 완료! 북쪽 길은 이제 내가 다 알아!",
+    en: "Marked on the map! I know the north way now!",
+    ja: "地図にしるしをつけたよ! 北の道はもうばっちり!",
+    zh: "地圖標記完成！北邊的路我都熟了！",
+  },
+};
+
 type NotebookText = {
   title: string;
   open: string;

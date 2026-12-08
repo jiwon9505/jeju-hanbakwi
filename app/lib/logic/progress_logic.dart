@@ -179,6 +179,34 @@ String nextStoryText(Lang lang, String crew, String region) =>
 String stampCountText(Lang lang, int n) =>
     lang == Lang.en && n == 1 ? '1 stamp' : fillText(notebookText[lang]!['stampCount']!, {'n': n});
 
+/// 크루가 대장이 되면(권역 명소 배지 2개) 열리는 새 한마디 — 웹 CREW_DONE_LINE 과 같음. 글로만, 새 녹음 · 새 제주어는 지어내지 않아요.
+const Map<String, Map<Lang, String>> crewDoneLine = {
+  'tewagi': {
+    Lang.ko: '미션 성공! 동쪽 바다는 이제 우리가 지킨다!',
+    Lang.en: 'Mission complete! Together we look after the east sea!',
+    Lang.ja: 'ミッション成功! 東の海はみんなで守るよ!',
+    Lang.zh: '任務成功！東邊的海由我們一起守護！',
+  },
+  'gujaengi': {
+    Lang.ko: '암호 해독 끝! 서쪽 바다의 비밀을 다 풀었어!',
+    Lang.en: 'Code cracked! I solved every secret of the west sea!',
+    Lang.ja: '暗号解読かんりょう! 西の海のひみつをぜんぶ解いたよ!',
+    Lang.zh: '密碼破解完成！西邊的海的祕密全解開了！',
+  },
+  'sumbi': {
+    Lang.ko: '신호 확인! 남쪽 바다에서도 안전하게 탐험하자!',
+    Lang.en: 'Signal checked! Let\'s explore the south sea safely!',
+    Lang.ja: '合図かくにん! 南の海も安全に探検しよう!',
+    Lang.zh: '信號確認！南邊的海也要安全探險！',
+  },
+  'sungsungi': {
+    Lang.ko: '지도에 표시 완료! 북쪽 길은 이제 내가 다 알아!',
+    Lang.en: 'Marked on the map! I know the north way now!',
+    Lang.ja: '地図にしるしをつけたよ! 北の道はもうばっちり!',
+    Lang.zh: '地圖標記完成！北邊的路我都熟了！',
+  },
+};
+
 const Map<Lang, Map<String, String>> notebookText = {
   Lang.ko: {
     'title': '탐험 수첩',
