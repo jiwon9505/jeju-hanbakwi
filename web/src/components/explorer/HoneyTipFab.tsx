@@ -21,9 +21,9 @@ export function HoneyTipFab({ t }: { t: UiText }) {
     >
       <HoneyPot className="honey-sticker h-6 w-6 shrink-0" />
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="font-display text-[14px]">{t.foodFab}</span>
+        <span className="font-display text-[16px]">{t.foodFab}</span>
         {/* 휴대폰에선 한 줄만 — 작게 떠 있어 아래 글을 덜 가리게 */}
-        <span className="hidden text-[14px] text-kid-ink/80 sm:block">{t.foodFabSub}</span>
+        <span className="hidden text-[16px] text-kid-ink/80 sm:block">{t.foodFabSub}</span>
       </span>
     </a>
   );

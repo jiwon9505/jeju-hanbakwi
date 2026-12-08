@@ -63,9 +63,9 @@
   font-weight: 800;
 }
 
-/* 발표용 대형 화면: 기본 글씨를 16px → 19px 로 키워 rem 으로 쓴 글씨 · 여백이 함께 커집니다(약 1.19배). */
+/* 발표용 대형 화면: 기본 글씨를 16px → 21px 로 키워 rem 으로 쓴 글씨 · 여백이 함께 커집니다(약 1.31배). */
 html {
-  font-size: 19px;
+  font-size: 21px;
 }
 
 body {
@@ -367,6 +367,13 @@ body {
 .coast-pattern {
   background-image: url("/patterns/jeju-coast.svg");
   background-size: 320px 320px;
+  background-repeat: repeat;
+}
+
+/* 마지막 인사 구역 바탕 무늬: 불가사리 · 하트 · 반짝 별(public/patterns/closing-cute.svg). 글이 먼저 보이게 아주 옅고 듬성듬성. */
+.closing-pattern {
+  background-image: url("/patterns/closing-cute.svg");
+  background-size: 420px 420px;
   background-repeat: repeat;
 }
 

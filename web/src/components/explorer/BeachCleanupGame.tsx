@@ -166,7 +166,7 @@ export function BeachCleanupGame({ lang, t }: { lang: Lang; t: UiText }) {
             </div>
           )}
         </div>
-        <p className="mx-auto mt-3 max-w-[900px] text-[17px] text-kid-ink/70">{t.gameTip}</p>
+        <p className="mx-auto mt-3 max-w-[900px] text-[19px] text-kid-ink/70">{t.gameTip}</p>
 
         {/* 게임 다음엔 진짜 바닷가에서 — 어린이 플로깅 안내 */}
         <PloggingGuide lang={lang} t={t} />

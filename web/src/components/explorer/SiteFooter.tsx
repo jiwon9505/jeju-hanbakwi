@@ -10,7 +10,7 @@ function FootBlock({ title, children }: { title: string; children: React.ReactNo
   return (
     <div className="min-w-0">
       <h2 className="text-base text-kid-ink">{title}</h2>
-      <div className="mt-1.5 flex flex-col gap-1 text-[15px] leading-snug">{children}</div>
+      <div className="mt-1.5 flex flex-col gap-1 text-[17px] leading-snug">{children}</div>
     </div>
   );
 }
@@ -31,7 +31,7 @@ export function SiteFooter({ lang, t }: { lang: Lang; t: UiText }) {
     <footer className="border-t-[2.5px] border-kid-ink bg-white text-kid-ink/75">
       <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-6 px-6 pb-36 pt-8">
         <FootBlock title={t.footNoticeT}>
-          <p className="text-[17px] text-kid-ink">{t.foot1}</p>
+          <p className="text-[19px] text-kid-ink">{t.foot1}</p>
           {/* footRights 에 '참고: 트윈쉽스 … 참고자료(R1)'가 이미 들어 있어 따로 적지 않아요 */}
           <p>{t.footRights}</p>
         </FootBlock>

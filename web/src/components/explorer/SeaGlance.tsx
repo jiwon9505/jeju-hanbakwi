@@ -17,11 +17,11 @@ export function SeaGlance({ items, view, region, onPick, lang, t }: {
   return (
     <div className="rounded-card border-[2.5px] border-kid-ink bg-white p-3.5 lg:self-center">
       <div className="font-display text-xl">{t.seaGlance}</div>
-      <p className="mt-1 text-[17px] text-kid-ink/70">{view === "fish" ? t.seaGlanceNoteFish : t.seaGlanceNote}</p>
+      <p className="mt-1 text-[19px] text-kid-ink/70">{view === "fish" ? t.seaGlanceNoteFish : t.seaGlanceNote}</p>
       <div className="mt-2.5 grid grid-cols-[56px_repeat(4,minmax(0,1fr))] items-center gap-y-1 text-center">
         <span />
         {SEASONS.map((s) => (
-          <span key={s} className="text-[17px]">
+          <span key={s} className="text-[19px]">
             <span aria-hidden="true">{SEASON_TEXT[s].icon}</span> {SEASON_TEXT[s].name[lang]}
           </span>
         ))}
@@ -42,7 +42,7 @@ export function SeaGlance({ items, view, region, onPick, lang, t }: {
                 <span key={s} className="flex h-[52px] items-center justify-center">
                   {cell && value.label != null && size > 0 ? (
                     <span
-                      className={`flex items-center justify-center rounded-full border-2 border-kid-ink text-[15px] ${DOT[r]} ${cell.samples < FEW_SAMPLES ? "border-dashed opacity-70" : ""}`}
+                      className={`flex items-center justify-center rounded-full border-2 border-kid-ink text-[17px] ${DOT[r]} ${cell.samples < FEW_SAMPLES ? "border-dashed opacity-70" : ""}`}
                       style={{ width: size, height: size }}
                       title={`${view === "fish" ? t.seaFishKinds : t.seaSpecies} ${value.label}`}
                     >

@@ -19,7 +19,7 @@ export function FishSeasonCard({ season, cell, tone, lang, t }: {
     return (
       <div className="flex flex-col gap-3 rounded-card border-[2.5px] border-dashed border-kid-ink bg-white p-4">
         {head}
-        <p className="text-[17px] text-kid-ink/70">🫧 {t.seaNoData}</p>
+        <p className="text-[19px] text-kid-ink/70">🫧 {t.seaNoData}</p>
       </div>
     );
   }
@@ -30,17 +30,17 @@ export function FishSeasonCard({ season, cell, tone, lang, t }: {
 
       {/* 올라온 물고기 종 수 — 가장 크게 */}
       <div className="flex items-baseline gap-1.5">
-        <span className="text-[17px]">{t.seaFishKinds}</span>
+        <span className="text-[19px]">{t.seaFishKinds}</span>
         <span className="font-display text-[40px] leading-none">{cell.fish_count}</span>
         <span className="text-lg">{t.seaSpeciesUnit}</span>
       </div>
 
       {/* 이 계절 대표 물고기 — 다른 칩과 구분되는 민트색 */}
       <div>
-        <div className="text-[17px]">{t.seaFishTop}</div>
+        <div className="text-[19px]">{t.seaFishTop}</div>
         <ul className="mt-1 flex flex-wrap gap-1.5" lang={htmlLang(lang)}>
           {cell.fish_species.map((name) => (
-            <li key={name} className="rounded-pill border-2 border-kid-ink bg-kid-mint px-2.5 py-0.5 text-[17px]">
+            <li key={name} className="rounded-pill border-2 border-kid-ink bg-kid-mint px-2.5 py-0.5 text-[19px]">
               <span aria-hidden="true">🐟 </span>
               {seaName(name, lang)}
             </li>
@@ -48,7 +48,7 @@ export function FishSeasonCard({ season, cell, tone, lang, t }: {
         </ul>
       </div>
 
-      <div className="mt-auto text-[15px] text-kid-ink/70">{fishMeta(t.seaFishMeta, cell.fish_days, cell.fish_count)}</div>
+      <div className="mt-auto text-[17px] text-kid-ink/70">{fishMeta(t.seaFishMeta, cell.fish_days, cell.fish_count)}</div>
     </div>
   );
 }

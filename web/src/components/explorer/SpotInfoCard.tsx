@@ -7,8 +7,8 @@ import type { Lang } from "@/lib/explorer-types";
 
 export function SpotInfoCard({ status, view, lang }: { status: LoadStatus; view: SpotInfoView | null; lang: Lang }) {
   const t = SPOT_INFO_TEXT[lang];
-  if (status === "loading") return <p className="animate-pulse text-[17px] text-kid-ink/70" aria-busy="true">{t.loading}</p>;
-  if (status === "error") return <p className="text-[17px] text-kid-ink/70" role="status">🔌 {t.error}</p>;
+  if (status === "loading") return <p className="animate-pulse text-[19px] text-kid-ink/70" aria-busy="true">{t.loading}</p>;
+  if (status === "error") return <p className="text-[19px] text-kid-ink/70" role="status">🔌 {t.error}</p>;
   if (!view) return null; // 서버 자료에 없는 명소: 그리지 않음
 
   const stay = stayLabel(view.stayMinutes, lang);
@@ -37,7 +37,7 @@ export function SpotInfoCard({ status, view, lang }: { status: LoadStatus; view:
           </p>
           <ul lang="ko" className="mt-1 flex flex-wrap gap-1.5">
             {view.points.map((p) => (
-              <li key={p} className="rounded-pill border-2 border-kid-ink bg-kid-sky px-2.5 py-0.5 text-[17px]">{p}</li>
+              <li key={p} className="rounded-pill border-2 border-kid-ink bg-kid-sky px-2.5 py-0.5 text-[19px]">{p}</li>
             ))}
           </ul>
         </div>
@@ -58,7 +58,7 @@ export function SpotInfoCard({ status, view, lang }: { status: LoadStatus; view:
           )}
         </p>
       )}
-      <p className="border-t border-kid-ink/20 pt-1.5 text-[15px] text-kid-ink/70">{sourceLabel(view, lang)}</p>
+      <p className="border-t border-kid-ink/20 pt-1.5 text-[17px] text-kid-ink/70">{sourceLabel(view, lang)}</p>
     </div>
   );
 }

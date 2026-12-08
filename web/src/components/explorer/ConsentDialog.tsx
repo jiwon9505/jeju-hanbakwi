@@ -19,7 +19,7 @@ export function ConsentDialog({ onAgree, onCancel }: { onAgree: (guardian: boole
         <h2 id="consent-title" className="border-b-[2.5px] border-kid-ink bg-kid-sky px-4 py-3 font-display text-2xl">
           개인정보 수집·이용 동의
         </h2>
-        <div className="flex flex-col gap-3 overflow-y-auto p-4 text-[16px] leading-snug">
+        <div className="flex flex-col gap-3 overflow-y-auto p-4 text-[18px] leading-snug">
           <p>바당이가 일정을 짜려면 쓴 글을 서버로 보내야 해요. 아래 내용을 보호자와 함께 읽어 주세요.</p>
           <dl className="flex flex-col gap-2 rounded-[14px] border-2 border-kid-ink bg-kid-yellow-light p-3">
             {PRIVACY.summary.map(([k, v]) => (

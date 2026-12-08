@@ -41,13 +41,13 @@ export function NotebookButton({ lang, onClick }: { lang: Lang; onClick: () => v
       type="button"
       onClick={onClick}
       aria-label={`${n.open} — ${n.stampCount(count)}`}
-      className="relative flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-yellow-light px-3 text-[17px]"
+      className="relative flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-yellow-light px-3 text-[19px]"
     >
       <BookOpen size={20} aria-hidden="true" />
       {/* 휴대폰에서는 그림만(머리말이 두 줄로 넘치지 않게), 넓은 화면에서는 이름까지. 스탬프 수는 모서리에 얹어요 */}
       <span className="hidden whitespace-nowrap sm:inline">{n.title}</span>
       {count > 0 && (
-        <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 min-w-5 rounded-pill bg-kid-ink px-1 text-center text-[14px] leading-5 text-white">
+        <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 min-w-5 rounded-pill bg-kid-ink px-1 text-center text-[16px] leading-5 text-white">
           {count}
         </span>
       )}
@@ -104,7 +104,7 @@ function NextStory({ p, lang }: { p: Progress; lang: Lang }) {
   const r = nextRegion(p);
   const crew = r ? REGION_CREW[r] : null;
   return (
-    <p role="status" className="flex items-center gap-3 rounded-[16px] border-2 border-kid-ink bg-kid-sky px-3 py-2 text-[19px]">
+    <p role="status" className="flex items-center gap-3 rounded-[16px] border-2 border-kid-ink bg-kid-sky px-3 py-2 text-[21px]">
       {crew && <CrewCharacter id={crew} size={52} />}
       <span>{r && crew ? n.next(CREW_TEXT[lang][crew].name, REGION_TEXT[r][lang][0]) : `🎉 ${n.allVisited}`}</span>
     </p>
@@ -120,7 +120,7 @@ function Stamps({ p, lang }: { p: Progress; lang: Lang }) {
     <section aria-labelledby="nb-stamps">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="nb-stamps" className={h3}>{n.stampsTitle}</h3>
-        <span className="text-[17px]">{n.stampCount(Object.keys(p.stamps).length)}</span>
+        <span className="text-[19px]">{n.stampCount(Object.keys(p.stamps).length)}</span>
       </div>
       {spots.length === 0 ? (
         <p className="mt-2 rounded-xl border-2 border-dashed border-kid-ink/60 px-3 py-3 text-base">📭 {n.noStamps}</p>
@@ -131,8 +131,8 @@ function Stamps({ p, lang }: { p: Progress; lang: Lang }) {
             return (
               <li key={s.spot} className={`flex items-center justify-between gap-2 rounded-xl border-2 border-kid-ink px-3 py-2 ${got ? "bg-kid-yellow" : "bg-white"}`}>
                 <span>
-                  <span lang="ko" className="text-[19px]">{s.name}</span>{" "}
-                  <span className="text-[15px] text-kid-ink/70">{REGION_TEXT[s.region][lang][1]}</span>
+                  <span lang="ko" className="text-[21px]">{s.name}</span>{" "}
+                  <span className="text-[17px] text-kid-ink/70">{REGION_TEXT[s.region][lang][1]}</span>
                 </span>
                 <span aria-label={`${s.stamps} / ${BADGE_STAMPS}`} className="shrink-0 text-lg">
                   {got ? "🏅" : `${"⭐".repeat(Math.min(s.stamps, BADGE_STAMPS))}${"☆".repeat(Math.max(BADGE_STAMPS - s.stamps, 0))}`}
@@ -142,7 +142,7 @@ function Stamps({ p, lang }: { p: Progress; lang: Lang }) {
           })}
         </ul>
       )}
-      <p className="mt-2 text-[16px] text-kid-ink/70">
+      <p className="mt-2 text-[18px] text-kid-ink/70">
         {n.placeTitle} {badges} · {n.placeNote}
       </p>
       <h3 className={`${h3} mt-4`}>{n.regionTitle}</h3>
@@ -150,7 +150,7 @@ function Stamps({ p, lang }: { p: Progress; lang: Lang }) {
         {REGION_ORDER.map((r) => {
           const got = regionCount[r] > 0;
           return (
-            <li key={r} className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl border-2 border-kid-ink px-2 text-center text-[17px] ${got ? "bg-kid-lime" : "border-dashed bg-white text-kid-ink/60"}`}>
+            <li key={r} className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl border-2 border-kid-ink px-2 text-center text-[19px] ${got ? "bg-kid-lime" : "border-dashed bg-white text-kid-ink/60"}`}>
               <span aria-hidden="true">{got ? "🏆" : "🔒"}</span>
               {REGION_TEXT[r][lang][1]}
               <span className="sr-only">{got ? "" : n.badgeLocked}</span>
@@ -184,7 +184,7 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
   return (
     <section aria-labelledby="nb-crew">
       <h3 id="nb-crew" className={h3}>{n.crewTitle}</h3>
-      <p className="text-[16px] text-kid-ink/70">{n.levelHint}</p>
+      <p className="text-[18px] text-kid-ink/70">{n.levelHint}</p>
       <ul className="mt-2 flex flex-col gap-2">
         {REGION_ORDER.map((r) => {
           const id = REGION_CREW[r];
@@ -200,22 +200,22 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <b className="font-display text-lg">{c.name}</b>
-                  <span className="rounded-pill bg-kid-ink px-2 py-0.5 text-[15px] text-white">
+                  <span className="rounded-pill bg-kid-ink px-2 py-0.5 text-[17px] text-white">
                     {level === "sprout" ? "🌱" : level === "explorer" ? "🧭" : "👑"} {n.level[level]}
                   </span>
-                  <span className="text-[15px] text-kid-ink/70">{REGION_TEXT[r][lang][1]}</span>
+                  <span className="text-[17px] text-kid-ink/70">{REGION_TEXT[r][lang][1]}</span>
                 </div>
                 {open ? (
                   <button
                     type="button"
                     onClick={() => greet(id)}
-                    className={`mt-1 inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3 text-[17px] ${speaking === id ? "bg-kid-ink text-white" : "bg-kid-yellow-light"}`}
+                    className={`mt-1 inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3 text-[19px] ${speaking === id ? "bg-kid-ink text-white" : "bg-kid-yellow-light"}`}
                   >
                     <Volume2 size={16} aria-hidden="true" />
                     {c.quote}
                   </button>
                 ) : (
-                  <p className="mt-1 flex items-center gap-1 text-[16px] text-kid-ink/70">
+                  <p className="mt-1 flex items-center gap-1 text-[18px] text-kid-ink/70">
                     <Lock size={14} aria-hidden="true" />
                     {n.lineLocked}
                   </p>
@@ -225,12 +225,12 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
                     <button
                       type="button"
                       onClick={() => sayNew(id)}
-                      className={`mt-1 inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3 text-left text-[16px] font-semibold ${speaking === `${id}-new` ? "bg-kid-ink text-white" : "bg-kid-yellow-light"}`}
+                      className={`mt-1 inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3 text-left text-[18px] font-semibold ${speaking === `${id}-new` ? "bg-kid-ink text-white" : "bg-kid-yellow-light"}`}
                     >
                       <Volume2 size={16} aria-hidden="true" />✨ {CREW_DONE_LINE[id].ko}
                     </button>
                   ) : (
-                    <p className="mt-1 text-[16px] font-semibold">✨ {CREW_DONE_LINE[id][lang]}</p>
+                    <p className="mt-1 text-[18px] font-semibold">✨ {CREW_DONE_LINE[id][lang]}</p>
                   ))}
               </div>
             </li>
@@ -249,10 +249,10 @@ function Collection({ p, lang }: { p: Progress; lang: Lang }) {
   return (
     <section aria-labelledby="nb-book">
       <h3 id="nb-book" className={h3}>{n.bookTitle}</h3>
-      <h4 className="mt-2 text-[19px]">
+      <h4 className="mt-2 text-[21px]">
         {n.wordsTitle} {WORDS.filter((w) => p.words.includes(w.word)).length}/{WORDS.length}
       </h4>
-      <p className="text-[16px] text-kid-ink/70">{n.wordsHint}</p>
+      <p className="text-[18px] text-kid-ink/70">{n.wordsHint}</p>
       <ul className="mt-1.5 grid grid-cols-4 gap-2">
         {WORDS.map((w) => {
           const seen = p.words.includes(w.word);
@@ -264,19 +264,19 @@ function Collection({ p, lang }: { p: Progress; lang: Lang }) {
         })}
       </ul>
 
-      <h4 className="mt-3 text-[19px]">
+      <h4 className="mt-3 text-[21px]">
         {n.friendsTitle} {Object.keys(p.friends).length}
         {items.length > 0 && `/${items.length}`}
       </h4>
-      <p className="text-[16px] text-kid-ink/70">{n.friendsHint}</p>
+      <p className="text-[18px] text-kid-ink/70">{n.friendsHint}</p>
       {seas.status === "loading" ? (
-        <p role="status" className="mt-1.5 text-[17px]">🫧 …</p>
+        <p role="status" className="mt-1.5 text-[19px]">🫧 …</p>
       ) : items.length > 0 ? (
         <ul className="mt-1.5 grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">
           {items.map((c) => {
             const seen = !!p.friends[c.id];
             return (
-              <li key={c.id} className={`${chip} text-[17px] ${seen ? "bg-kid-sky" : "border-dashed bg-white text-kid-ink/40"}`}>
+              <li key={c.id} className={`${chip} text-[19px] ${seen ? "bg-kid-sky" : "border-dashed bg-white text-kid-ink/40"}`}>
                 {seen ? closedSeasonName(c.name, c.local_name, lang) : <span aria-label={n.locked}>?</span>}
               </li>
             );
@@ -285,11 +285,11 @@ function Collection({ p, lang }: { p: Progress; lang: Lang }) {
       ) : (
         // 서버가 꺼져 있으면 목록 대신, 만난 친구 이름(저장해 둔 한국어)만
         <>
-          <p role="status" className="mt-1.5 text-[17px]">🔌 {n.friendsError}</p>
+          <p role="status" className="mt-1.5 text-[19px]">🔌 {n.friendsError}</p>
           {Object.keys(p.friends).length > 0 && (
             <ul className="mt-1.5 flex flex-wrap gap-2">
               {Object.entries(p.friends).map(([id, name]) => (
-                <li key={id} lang="ko" className={`${chip} bg-kid-sky text-[17px]`}>{name}</li>
+                <li key={id} lang="ko" className={`${chip} bg-kid-sky text-[19px]`}>{name}</li>
               ))}
             </ul>
           )}
@@ -302,13 +302,13 @@ function Collection({ p, lang }: { p: Progress; lang: Lang }) {
 function ResetRow({ p, lang }: { p: Progress; lang: Lang }) {
   const n = NOTEBOOK_TEXT[lang];
   const [asking, setAsking] = useState(false);
-  if (isEmptyProgress(p)) return <p className="text-[15px] text-kid-ink/60">{n.deviceNote}</p>;
+  if (isEmptyProgress(p)) return <p className="text-[17px] text-kid-ink/60">{n.deviceNote}</p>;
   return (
     <div className="border-t-2 border-dashed border-kid-ink/40 pt-3">
-      <p className="text-[15px] text-kid-ink/60">{n.deviceNote}</p>
+      <p className="text-[17px] text-kid-ink/60">{n.deviceNote}</p>
       {asking ? (
         <div role="alertdialog" aria-label={n.reset} className="mt-2 rounded-xl border-2 border-kid-ink bg-kid-coral-light p-3">
-          <p className="text-[17px]">{n.resetAsk}</p>
+          <p className="text-[19px]">{n.resetAsk}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
@@ -318,17 +318,17 @@ function ResetRow({ p, lang }: { p: Progress; lang: Lang }) {
                 updateProgress(() => EMPTY_PROGRESS);
                 setAsking(false);
               }}
-              className="min-h-11 rounded-pill border-2 border-kid-ink bg-kid-ink px-4 text-[17px] text-white"
+              className="min-h-11 rounded-pill border-2 border-kid-ink bg-kid-ink px-4 text-[19px] text-white"
             >
               {n.resetYes}
             </button>
-            <button type="button" onClick={() => setAsking(false)} className="min-h-11 rounded-pill border-2 border-kid-ink bg-white px-4 text-[17px]">
+            <button type="button" onClick={() => setAsking(false)} className="min-h-11 rounded-pill border-2 border-kid-ink bg-white px-4 text-[19px]">
               {n.resetNo}
             </button>
           </div>
         </div>
       ) : (
-        <button type="button" onClick={() => setAsking(true)} className="mt-2 min-h-11 rounded-pill border-2 border-kid-ink bg-white px-4 text-[17px]">
+        <button type="button" onClick={() => setAsking(true)} className="mt-2 min-h-11 rounded-pill border-2 border-kid-ink bg-white px-4 text-[19px]">
           {n.reset}
         </button>
       )}

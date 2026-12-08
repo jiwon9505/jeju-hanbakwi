@@ -43,7 +43,7 @@ export function AdminUserTable({
                   <div className="flex flex-wrap items-center gap-1.5 font-medium text-ink">
                     <span className="break-all">{user.email ?? "(이메일 없음)"}</span>
                     {isMe && (
-                      <span className="rounded-pill bg-sand px-2 py-0.5 text-[14px] font-semibold text-muted">
+                      <span className="rounded-pill bg-sand px-2 py-0.5 text-[16px] font-semibold text-muted">
                         나
                       </span>
                     )}

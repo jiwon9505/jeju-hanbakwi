@@ -11,7 +11,7 @@ import { badangSay } from "@/lib/voice-clip";
 
 export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
   return (
-    <section id="bye" className="scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-sky">
+    <section id="bye" className="closing-pattern scroll-mt-4 border-t-[2.5px] border-kid-ink bg-kid-sky">
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6">
         {/* ① 바당이 마무리 인사 */}
         <div className="flex flex-wrap items-end justify-center gap-2">
@@ -49,7 +49,7 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[15px] text-kid-ink/60">{t.contactNote}</p>
+          <p className="mt-3 text-[17px] text-kid-ink/60">{t.contactNote}</p>
         </div>
 
         {/* ③ Tip — 메뉴를 고르면 아이와 가기 좋은 식당 + 네이버 지도 */}

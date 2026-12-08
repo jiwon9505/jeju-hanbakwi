@@ -83,7 +83,7 @@ export function SailTransition({ text }: { text: string }) {
         </div>
       </div>
 
-      <p className="sail-text absolute inset-x-0 bottom-[5%] text-center font-kr-serif text-[18px] text-white">{text}</p>
+      <p className="sail-text absolute inset-x-0 bottom-[5%] text-center font-kr-serif text-[20px] text-white">{text}</p>
     </div>
   );
 }

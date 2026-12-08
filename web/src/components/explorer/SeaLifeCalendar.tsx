@@ -55,7 +55,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="text-2xl" aria-hidden="true">{TAXON_TEXT[x].icon}</span>
                 <span>
                   <span className="block whitespace-nowrap text-lg leading-tight sm:text-xl">{TAXON_TEXT[x].name[lang]}</span>
-                  <span className={`hidden text-[15px] sm:block ${on ? "text-white/90" : "text-kid-ink/70"}`}>{TAXON_TEXT[x].hint[lang]}</span>
+                  <span className={`hidden text-[17px] sm:block ${on ? "text-white/90" : "text-kid-ink/70"}`}>{TAXON_TEXT[x].hint[lang]}</span>
                 </span>
               </button>
             );
@@ -90,7 +90,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
             <div>
               <div className="flex items-baseline gap-2">
                 <span className="font-display text-2xl">{REGION_TEXT[region][lang][1]}</span>
-                <span className="text-[17px] text-kid-ink/70">{REGION_TEXT[region][lang][2]}</span>
+                <span className="text-[19px] text-kid-ink/70">{REGION_TEXT[region][lang][2]}</span>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {SEASONS.map((s) =>
@@ -117,7 +117,7 @@ export function SeaLifeCalendar({ lang, t }: { lang: Lang; t: UiText }) {
         {/* 금어기 퀴즈 — 고른 보기의 친구들을 차례로 물어요 */}
         <ClosedSeasonQuiz view={view} lang={lang} t={t} />
 
-        <div className="mt-6 flex flex-col gap-1 text-[15px] text-kid-ink/70">
+        <div className="mt-6 flex flex-col gap-1 text-[17px] text-kid-ink/70">
           <span>{t.seaMethod}</span>
           {view === "benthos" && <span>{t.seaCatchNote}</span>}
           {view === "fish" && <span>{t.seaFishNote}</span>}

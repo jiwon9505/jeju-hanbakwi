@@ -41,7 +41,7 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
   return (
     <div className="min-w-0 flex-[1_1_440px]">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-display text-[24px]">{t.crewTitle}</span>
+        <span className="font-display text-[26px]">{t.crewTitle}</span>
         <span className="text-sm text-kid-ink/70">{t.crewSub}</span>
       </div>
       {/* 카드가 232px 보다 좁아지면 한 줄에 하나씩 — 역할 줄이 두 줄로 꺾이거나 카드 밖으로 나가지 않게 */}
@@ -69,15 +69,15 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
                 <span className="block font-display text-[26px] leading-tight">
                   {name}{" "}
                   {sub && (
-                    <span lang="ko" className="font-kid text-[15px] font-normal">
+                    <span lang="ko" className="font-kid text-[17px] font-normal">
                       {sub}
                     </span>
                   )}
                 </span>
                 {/* 역할("암호 해독 · 서쪽 해안")은 자간을 조금 좁혀 한 줄로. 영어도 한국어와 같은 크기 —
                     더 길어서 칸이 모자라면 글자를 줄이지 않고 줄을 바꿉니다 */}
-                <span className={`block text-[15px] sm:tracking-[-0.04em] ${lang === "en" ? "" : "sm:whitespace-nowrap"}`}>{role}</span>
-                <span className="mt-1 block font-round text-[17px]">{quote}</span>
+                <span className={`block text-[17px] sm:tracking-[-0.04em] ${lang === "en" ? "" : "sm:whitespace-nowrap"}`}>{role}</span>
+                <span className="mt-1 block font-round text-[19px]">{quote}</span>
               </span>
               <span
                 aria-hidden="true"

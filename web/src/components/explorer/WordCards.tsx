@@ -54,7 +54,7 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
         {WORDS.map((w) => (
           <article key={w.word} className={`flex flex-col gap-3 rounded-[22px] border-[2.5px] border-kid-ink p-[18px] shadow-pop-lg ${WORD_TONE[w.tone]}`}>
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-pill bg-kid-ink px-2.5 py-1 text-[15px] text-white">{w.place[lang]}</span>
+              <span className="rounded-pill bg-kid-ink px-2.5 py-1 text-[17px] text-white">{w.place[lang]}</span>
             </div>
             {/* 제주어 낱말은 번역하지 않고 한국어로 크게, 아래에 그 언어로 읽는 법 */}
             <div lang="ko" className="font-display text-[64px] leading-[0.95]">
@@ -77,14 +77,14 @@ export function WordCards({ lang, t }: { lang: Lang; t: UiText }) {
               </button>
             </div>
             <div className="rounded-[14px] border-2 border-kid-ink bg-white px-3 py-2.5">
-              <div className="text-[15px] text-kid-ink/70">{t.meaningLabel}</div>
+              <div className="text-[17px] text-kid-ink/70">{t.meaningLabel}</div>
               <div className="mt-0.5 text-lg leading-snug">{w.meaning[lang]}</div>
             </div>
             {/* 참고자료(트윈쉽스 R1) 3.6 이야기(해녀 · 원담 · 불턱 · 제주어)와 잇는 한 줄 + 출처 링크 */}
             <div className="mt-auto rounded-[14px] border-2 border-dashed border-kid-ink/60 bg-white/70 px-3 py-2.5">
-              <div className="text-[15px] text-kid-ink/70">📜 {t.refLabel}</div>
-              <p className="mt-0.5 text-[17px] leading-snug">{w.ref.text[lang]}</p>
-              <a href={w.ref.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-8 items-center gap-1 text-[15px] text-kid-ink underline underline-offset-2">
+              <div className="text-[17px] text-kid-ink/70">📜 {t.refLabel}</div>
+              <p className="mt-0.5 text-[19px] leading-snug">{w.ref.text[lang]}</p>
+              <a href={w.ref.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-8 items-center gap-1 text-[17px] text-kid-ink underline underline-offset-2">
                 {t.sourceLabel}: {w.ref.source[lang]}
                 <ExternalLink size={13} aria-hidden="true" />
               </a>

@@ -7,7 +7,7 @@ export function BadangSays({ children }: { children: React.ReactNode }) {
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-kid-ink bg-kid-sky">
         <BadangWink className="h-9 w-9" />
       </span>
-      <div className="min-w-0 rounded-[14px] rounded-tl-sm border-2 border-kid-ink bg-kid-yellow-light px-3 py-2 text-[17px] leading-snug">{children}</div>
+      <div className="min-w-0 rounded-[14px] rounded-tl-sm border-2 border-kid-ink bg-kid-yellow-light px-3 py-2 text-[19px] leading-snug">{children}</div>
     </div>
   );
 }
