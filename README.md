@@ -52,3 +52,7 @@
 ## 6. 포트폴리오 및 발표 자료
 * **포트폴리오 (PDF):** [`portfolio/kkoma_portfolio.pdf`](./portfolio/kkoma_portfolio.pdf)
 * **발표용 PPT 슬라이드:** [`portfolio/kkoma_portfolio.pptx`](./portfolio/kkoma_portfolio.pptx)
+* **최신 수정본 (2026-12-08):** 43장, 글꼴은 모두 학교안심 돌담체
+  * 로컬 실측 숫자로 갱신 — 자동 테스트 601건(서버 149 · 웹 276 · 앱 176), API 주소 22개, 해안 명소 26곳 · 미션 156개, 일정 짜기 2.1초
+  * 새 슬라이드 38 「실측 테스트 ② 로컬 서버 · 웹 · 앱」 — 측정 표와 화면 캡처 3장
+  * PPT 는 돌담체가 깔린 컴퓨터에서 열어야 같은 모양으로 보입니다. PDF 는 글꼴이 들어 있어 어디서나 같습니다.
