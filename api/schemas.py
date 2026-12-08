@@ -198,7 +198,7 @@ class ChatSpot(BaseModel):
 
 
 class BadangChatReply(BaseModel):
-    reply: str                            # 바당이 답. source 가 rule 이면 빈 글(화면이 그 언어로 안내)
+    reply: str                            # 바당이 답. rule 이면 규칙으로 쓴 안내 문장(빈 글 없음)
     source: Literal["ai", "rule"]
     notes: list[str]                      # ask_official · safety_first · look_only (참고자료 R1 챗봇 3줄)
     spots: list[ChatSpot]                 # 질문 · 답에 나온 해안 명소(DB 에 있는 것만)

@@ -1,6 +1,6 @@
 # 작업 체크리스트 — 제주 한 바퀴
 
-마지막 갱신: 2026-12-07
+마지막 갱신: 2026-12-08
 
 ## 일하는 순서 (기능 하나마다)
 
@@ -730,4 +730,5 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | `docs/api.md` ↔ 코드 주소 맞추기(P0): 주소 표 · 설명 칸을 `api/main.py` include_router 11개 + `api/routers/*.py` 의 22개 주소와 하나씩 대조. 코드에 있는데 표에 없던 `/closed-seasons` 추가, `/health` · `/spots/{id}` 설명 칸 추가. 코드에 없는 `/status` · `/weather` · `/agent/plan` · `/me/favorites*` · `/me/trips*` 는 '계획' 표(로그인 기능은 아직 안 만듦 한 줄). `/status` 는 `/health` + `/coast-spots` 로 충분해 만들지 않음. README 배포 뒤 확인도 `/health` · `/coast-spots` 로 | ✅ 웹 `lib/api.ts` · 앱 `api_client.dart` 에 계획 주소를 부르는 곳 0 | ✅ 이 브랜치 API(8021) + 로컬 DB 에 README 실측 명령 4개(`/health` · `/coast-spots?region=east` · `/sea-life?region=south` · `/sea-conditions`)와 `/closed-seasons` · `/spots/1` 모두 200, `/status` · `/weather` · `/me/favorites` 는 404(문서의 '계획'과 같음) |
 | 문서: README 기능 · 문서 표, 명소 26곳, 시연 대본, 운영 안내 `/status` → `/health`, 챗봇 기획 예시 질문 | - | ✅ 글 확인 |
 | 구쟁이 카드 글 '동그라미 세모는, 바당!' → '○△는, 바당!'(웹 · 앱, 다른 언어는 원래 ○△). 읽어 주는 소리 · 녹음은 '동그라미 세모는' 그대로(음성은 기호를 못 읽어서) | ✅ vitest 273 · tsc, flutter test 166(카드는 ○△, 소리는 동그라미 세모) | ✅ 웹 프로덕션(3021) 375×812 크루 카드에 “나는 구쟁이야! ○△는, 바당!”, 화면에 '동그라미 세모' 0건, 가로 넘침 0. ⏳ 앱은 화면으로는 안 봄(위젯 테스트만) |
+| 바당이 챗봇 AI 답 살리기: 원인 3가지(① 로컬 `api/.env` 에 키 값만 있고 `GEMINI_API_KEY=` 이름이 없어 빈 키 → 늘 rule ② 기본 모델 `gemini-2.5-flash` 가 새 키에서 404 ③ `thinkingBudget: 0` 을 3.x 모델이 400 으로 거절). 기본 모델 `gemini-3.5-flash-lite`, thinkingConfig 뺌 · 생각 조각 빼고 답만, 실패 상태 번호 로그(키는 안 남김), AI 실패 · 다른 언어 답 → 빈 답 대신 4개 언어 규칙 안내 문장, 다른 언어 답은 장소 이름 옆 괄호에 한국어 이름(명소 단추) | ✅ pytest 149 (규칙 문장 4개 언어 · 순서 · 600자 · 질문 명소만 · 다른 언어 답 버림 · 괄호 이름 단추 · 로그에 키 없음 · thinkingConfig 없음 · 생각 조각 뺌) | ✅ 2026-12-08 워크트리 api(:8002) + 로컬 DB + 진짜 Gemini 키: 질문 13개(ko 7 · en 2 · ja 2 · zh 2) 모두 source ai, 0.9~2.4초, 고른 언어로, 우도 배 시간 → 짐작 없이 KOMSA 공식 링크, 없는 '성산포 비밀해변' → '자료에 없어요', 주식 질문 → 바다 이야기로. ⏳ 배포 서버는 Vercel 에 `GEMINI_API_KEY` 를 넣고 재배포한 뒤 확인. 웹 · 앱은 챗봇 화면이 없어(12-03 에 뺌) 고칠 곳 없음. 영어 · 일본어 · 중국어 질문은 R1 표시(notes) 낱말이 한국어뿐이라 notes 가 비는 것은 그대로 |
 | ⏳ 남긴 것 | - | 안전 문구 · '기기에만 저장' 글 두세 벌, 앱 공식 링크 두 벌, `tools.check_live` 없음, 앱 동의 창 브랜치(`claude/app-consent-5b0844`) 아직 안 합침, 실제 휴대폰 · 영어/일본어/중국어 화면 전체는 이번에 안 봄, `flutter analyze` 의 material 사용 중단 안내 39건은 원래 있던 것 |

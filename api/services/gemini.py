@@ -12,6 +12,12 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 TIMEOUT_SECONDS = 15
 
 
+def _answer_text(data: dict) -> str:
+    """답 글만 모아요. 생각(thought) 조각은 빼요 — 아이에게 보여 줄 글이 아니에요."""
+    parts = data["candidates"][0]["content"].get("parts", [])
+    return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+
+
 def ask_gemini(system: str, turns: list[dict]) -> str:
     """system = 바당이 지시문, turns = [{"role": "user"|"model", "text": ...}] (마지막이 이번 질문).
     답 글을 돌려줍니다. 실패하면 예외를 던지고, 부르는 쪽이 AI 없는 답으로 바꿉니다."""
@@ -21,8 +27,7 @@ def ask_gemini(system: str, turns: list[dict]) -> str:
         "generationConfig": {
             "temperature": 0.6,
             "maxOutputTokens": 512,
-            # 생각(thinking)을 끄면 답이 훨씬 빨라요. 짧은 안내 답이라 생각이 없어도 충분해요.
-            "thinkingConfig": {"thinkingBudget": 0},
+            # thinkingConfig 는 보내지 않아요: 3.x 모델은 thinkingBudget 을 받으면 400(잘못된 인자)으로 거절해요.
         },
     }
     res = httpx.post(
@@ -32,8 +37,7 @@ def ask_gemini(system: str, turns: list[dict]) -> str:
         timeout=TIMEOUT_SECONDS,
     )
     res.raise_for_status()
-    parts = res.json()["candidates"][0]["content"]["parts"]
-    text = "".join(p.get("text", "") for p in parts).strip()
+    text = _answer_text(res.json())
     if not text:
         raise ValueError("Gemini 가 빈 답을 줬어요")
     return text
@@ -51,7 +55,6 @@ def ask_gemini_json(system: str, user_text: str, api_key: str | None = None) -> 
             "temperature": 0.2,
             "maxOutputTokens": 1024,
             "responseMimeType": "application/json",
-            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
     res = httpx.post(
@@ -61,8 +64,7 @@ def ask_gemini_json(system: str, user_text: str, api_key: str | None = None) -> 
         timeout=TIMEOUT_SECONDS,
     )
     res.raise_for_status()
-    parts = res.json()["candidates"][0]["content"]["parts"]
-    text = "".join(p.get("text", "") for p in parts).strip()
+    text = _answer_text(res.json())
     if not text:
         raise ValueError("Gemini 가 빈 JSON 답을 줬어요")
     return text

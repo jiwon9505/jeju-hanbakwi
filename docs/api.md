@@ -135,7 +135,7 @@ GET /spots?size=20&cursor=60  → { "items": [61번 ~ 68번], "next_cursor": nul
 | GET | `/coast-spots` | - | 해안 명소 목록 (꼬마 탐험대) |
 | GET | `/coast-spots/{id}` | - | 해안 명소 한 곳 (없으면 404) |
 | POST | `/kid-trip/plan` | - | 꼬마 탐험대 일정 짜기 (해안 명소로, 규칙 방식) |
-| POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없으면 규칙 표시만) |
+| POST | `/kid-trip/chat` | - | 바당이 챗봇 (Gemini, 키 없음 · 실패면 규칙 안내 문장) |
 | GET | `/sea-life` | - | 마을어장 생물 조사 요약 (권역 × 계절) |
 | GET | `/closed-seasons` | - | 금어기(포획 · 채취 금지 기간) — 금어기 퀴즈 |
 | GET | `/sea-conditions` | - | 오늘의 바다 신호등 — 권역별 파도 · 바람 · 비 (Open-Meteo, 참고용) |
@@ -323,7 +323,7 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 ### POST /kid-trip/chat
 
 꼬마 탐험대 '바당이에게 묻기'가 부릅니다(기획: [badang-chat.md](badang-chat.md)). 서버가 해안 명소 목록을 지시문에 넣어 Gemini 에게 묻습니다.
-키(`GEMINI_API_KEY`)가 없거나 Gemini 가 실패 · 15초를 넘기면 `source: "rule"` 과 빈 `reply` 를 돌려줍니다(화면이 그 언어로 안내). DB 가 꺼져 있어도 명소 없이 답합니다.
+모델은 `GEMINI_MODEL`(기본 `gemini-3.5-flash-lite`). 키(`GEMINI_API_KEY`)가 없거나 Gemini 가 실패 · 15초를 넘기거나 고른 언어가 아닌 답을 주면 `source: "rule"` 과 **규칙으로 쓴 안내 문장**을 돌려줍니다(빈 `reply` 없음). DB 가 꺼져 있어도 명소 없이 답합니다.
 
 요청:
 
@@ -344,7 +344,10 @@ AI 를 쓰지 않는 **규칙 방식**이라 키가 없어도 늘 같은 답이 
 }
 ```
 
-- `reply` 600자까지. `notes` 는 `/kid-trip/plan` 과 같은 참고자료(R1) 표시(`ask_official` · `safety_first` · `look_only`) — AI 답과 따로 늘 붙습니다.
+- `reply` 600자까지, 늘 `lang` 언어. `source: "rule"` 이면 `notes` 순서대로 정해진 문장(운항 · 요금은 공식 링크 확인 / 안전은 현장 안내 먼저 · 119 / 마을어장은 보기만) + 질문에 나온 명소 안내, 둘 다 없으면 '자료에 없어요' 안내.
+  예: `{"reply": "배 시간 · 요금 · 결항 · 문 여는 때는 자주 바뀌어서 바당이가 짐작하지 않을게. 아래 공식 링크에서 꼭 확인해 줘! 우도은(는) 꼬마 탐험대 자료에 있는 곳이야. 아래 단추로 살펴봐!", "source": "rule", "notes": ["ask_official"], "spots": [{"id": "C005", "name": "우도", "region": "east", "kind": "island"}]}`
+- `ko` 가 아닌 답은 장소 이름 뒤 괄호에 DB 의 한국어 이름을 붙입니다(예: `Hamdeok Beach (함덕해수욕장)`) — 그래야 `spots` 단추가 붙습니다.
+- `notes` 는 `/kid-trip/plan` 과 같은 참고자료(R1) 표시(`ask_official` · `safety_first` · `look_only`) — AI 답과 따로 늘 붙습니다.
 - `spots` 는 질문 · 답에 나온 해안 명소 중 **DB 에 있는 것만**(AI 가 지어낸 장소는 단추가 되지 않음).
 - 잘못된 요청(빈 글, 301자, 모르는 언어, 앞 대화 7개 · 모르는 role)은 422.
 

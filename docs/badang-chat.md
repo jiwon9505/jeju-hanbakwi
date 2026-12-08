@@ -25,7 +25,7 @@
 | 상황 | 화면 |
 | --- | --- |
 | 서버가 꺼짐 · 네트워크 오류 | 바당이 말풍선에 "바당이와 연결이 끊겼어요" + [다시 보내기] (보낸 글은 그대로) |
-| 서버에 Gemini 키 없음 · Gemini 오류 · 15초 넘김 | 서버가 `source: "rule"` 과 빈 답을 줌 → "지금은 바당이가 AI 로 대답하기 어려워요. [일정 짜기]나 해안 지도를 써 봐요" (R1 안내 · 명소 단추는 그대로) |
+| 서버에 Gemini 키 없음 · Gemini 오류 · 15초 넘김 · 다른 언어 답 | 서버가 `source: "rule"` 과 그 언어의 규칙 안내 문장을 줌(R1 표시 순서대로 + 질문에 나온 명소, 없으면 '자료에 없어요 — 해안 지도 · 일정 짜기에서 찾아봐') — 빈 답 없음 |
 | 빈 글 · 300자 넘김 | 보내기 단추가 잠김 / 서버도 422 |
 
 ## 바당이가 지키는 것 (서버의 지시문)
@@ -43,7 +43,7 @@
 
 - 요청 `{ message(1~300자), lang(ko|en|ja|zh), history([{role: user|model, text ≤600자}] 6개까지) }`
 - 응답 `{ reply, source(ai|rule), notes(ask_official|safety_first|look_only), spots([{id, name, region, kind}]) }`
-- 일의 순서: DB 에서 해안 명소 목록 → 지시문에 넣기 → Gemini(`GEMINI_MODEL`, 기본 gemini-2.5-flash) → 답을 600자로 자르기 → 명소 찾기 · R1 표시 붙이기.
+- 일의 순서: DB 에서 해안 명소 목록 → 지시문에 넣기 → Gemini(`GEMINI_MODEL`, 기본 gemini-3.5-flash-lite) → 답을 600자로 자르기 → 명소 찾기 · R1 표시 붙이기.
 - 새 패키지 없이 이미 쓰는 `httpx` 로 Gemini REST 를 부른다. 시간 제한 15초, 답 길이 제한.
 - DB 가 꺼져 있어도 명소 목록 없이 답한다(명소 단추만 없음).
 
