@@ -1,18 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
-  <!-- 마지막 인사 구역 바탕 무늬: 불가사리 · 하트 · 반짝 별 세 개만 넓게 띄운 무늬. 직접 그린 그림.
+  <!-- 마지막 인사 구역 바탕 무늬: 돛단배 · 불가사리 · 물방울만 넓게 띄운 무늬. 직접 그린 그림.
        글이 잘 읽히도록 개수를 줄이고 색 · 테두리를 아주 옅게 둡니다. -->
   <g stroke="#141414" stroke-opacity="0.08" stroke-width="2" stroke-linejoin="round" fill-opacity="0.16">
     <!-- 불가사리 -->
     <g transform="translate(70 80) rotate(-12)">
       <path d="M0 -20 L6 -6 L20 -6 L8 3 L13 17 L0 8 L-13 17 L-8 3 L-20 -6 L-6 -6 Z" fill="#ff7a45"/>
     </g>
-    <!-- 하트 -->
-    <g transform="translate(240 150) rotate(10)">
-      <path d="M0 13 C-24 -6 -11 -24 0 -11 C11 -24 24 -6 0 13 Z" fill="#ff5c8a"/>
+    <!-- 작은 돛단배 -->
+    <g transform="translate(236 220)">
+      <path d="M-20 6 H20 L13 17 H-13 Z" fill="#ff4d12"/>
+      <path d="M0 6 V-22 L16 2 Z" fill="#ffffff"/>
     </g>
-    <!-- 반짝 별 -->
-    <g transform="translate(110 250)">
-      <path d="M0 -14 Q3 -3 14 0 Q3 3 0 14 Q-3 3 -14 0 Q-3 -3 0 -14 Z" fill="#ffd21a"/>
+    <!-- 물방울 -->
+    <g fill="#ffffff" fill-opacity="0.5">
+      <circle cx="220" cy="70" r="4"/>
+      <circle cx="230" cy="58" r="2.6"/>
+      <circle cx="90" cy="250" r="4"/>
+      <circle cx="100" cy="238" r="2.6"/>
     </g>
   </g>
 </svg>

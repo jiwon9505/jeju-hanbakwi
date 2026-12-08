@@ -370,7 +370,7 @@ body {
   background-repeat: repeat;
 }
 
-/* 마지막 인사 구역 바탕 무늬: 불가사리 · 하트 · 반짝 별(public/patterns/closing-cute.svg). 글이 먼저 보이게 아주 옅고 듬성듬성. */
+/* 마지막 인사 구역 바탕 무늬: 돛단배 · 불가사리 · 물방울(public/patterns/closing-cute.svg). 글이 먼저 보이게 아주 옅고 듬성듬성. */
 .closing-pattern {
   background-image: url("/patterns/closing-cute.svg");
   background-size: 420px 420px;
