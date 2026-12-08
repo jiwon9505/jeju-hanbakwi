@@ -54,6 +54,24 @@ void main() {
     expect(find.text('함께 갈 꼬마 탐험대 크루'), findsOneWidget);
   });
 
+  testWidgets('탐험 시작을 누르면 출항 전환(바다 · 배 · 안내 문구)이 2.6초 나온 뒤 탭 화면으로 넘어가요', (tester) async {
+    await open(tester, skipIntro: false);
+    await scrollTo(tester, find.text('탐험 시작'));
+    // 시험 도우미는 움직임을 꺼 두므로, 여기서만 움직임을 켜서 출항 전환을 거치게 합니다.
+    tester.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures();
+    await tester.pump();
+    await tester.tap(find.text('탐험 시작'));
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('제주 바다로 출항합니다...'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing); // 아직 전환 중
+    // 전환은 첫 그림 순간부터 2.6초 — 끝나면 탭 화면으로 바뀌고, 겹쳐 사라지는 시간(0.45초)이 더 필요해요
+    await tester.pump(const Duration(milliseconds: 2000));
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('제주 바다로 출항합니다...'), findsNothing);
+  });
+
   testWidgets('시작 화면에서 언어를 고르면 탭 화면도 그 언어로 나와요', (tester) async {
     final speaker = await open(tester, skipIntro: false);
     await tester.tap(find.text('EN'));

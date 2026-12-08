@@ -7,9 +7,17 @@ import '../speech.dart';
 import '../theme.dart';
 import '../widgets/kid_ui.dart';
 import '../widgets/lang_switch.dart';
+import '../widgets/sail_transition.dart';
 
-class IntroScreen extends StatelessWidget {
+class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
+
+  @override
+  State<IntroScreen> createState() => _IntroScreenState();
+}
+
+class _IntroScreenState extends State<IntroScreen> {
+  bool _sailing = false; // 출항 화면 전환 중
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +29,16 @@ class IntroScreen extends StatelessWidget {
         final lang = shell.lang;
         final t = scope.content.ui(lang);
         void start() {
+          if (_sailing) return; // 두 번 눌러도 처음부터 다시 하지 않게
           // 바당이: "좋아, 날 따라와!" — 누르는 순간 말하게 하고, 은은한 제주 밤바다 배경음악을 켭니다
           scope.speaker.say(t['introGo'], lang: lang, voice: scope.content.badangVoice, clip: badangClip(BadangClip.go, lang));
           scope.bgm?.playIfWanted();
-          shell.startExploring();
+          // 움직임을 끈 기기는 바로, 아니면 출항 전환(2.6초)을 거쳐 탭 화면으로
+          if (MediaQuery.disableAnimationsOf(context)) {
+            shell.startExploring();
+          } else {
+            setState(() => _sailing = true);
+          }
         }
 
         return Scaffold(
@@ -88,6 +102,8 @@ class IntroScreen extends StatelessWidget {
                     Text(t['introHint'], textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: KidColors.muted)),
                   ],
                 ),
+                // 출항 화면 전환: 끝나면 탭 화면으로(웹 SailTransition)
+                if (_sailing) Positioned.fill(child: SailTransition(text: t['sailText'], onDone: shell.startExploring)),
               ],
             ),
           ),

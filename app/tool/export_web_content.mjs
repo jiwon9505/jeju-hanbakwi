@@ -141,6 +141,8 @@ for (const id of data.CREW_ORDER) art[`crew_${id}`] = h(CrewCharacter, { id });
 const { IntroBoat } = await load("components/explorer/IntroBoat.mjs");
 const { IntroKid } = await load("components/explorer/IntroKid.mjs");
 art.intro_boat = h(IntroBoat);
+// 출항 화면 전환에서 바다 위를 달릴 배(물결 띠 · 테왁 없이 배 + 바당이만)
+art.intro_boat_bare = h(IntroBoat, { bare: true });
 art.intro_kid = h(IntroKid);
 art.intro_kid_heart = h(IntroKid, { pose: "heart" }); // 마무리 인사: 손하트
 // 해녀 이모(지킬 것 구역): 웹 Manners.tsx 의 HaenyeoImo 와 같은 그림 — 테왁 옆에서 손 흔드는 삼춘
