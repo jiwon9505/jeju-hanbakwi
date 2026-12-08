@@ -16,6 +16,13 @@
 * **라이브 서비스 (Live):** https://kkoma-tamheomdae.vercel.app/
 * **시연 영상:** [`portfolio/kkoma_intro.mp4`](./portfolio/kkoma_intro.mp4)
 
+휴대폰 카메라로 QR 코드를 비추면 바로 열립니다.
+
+| 웹 서비스 (Next.js) | 앱 웹 빌드 (Flutter) | 서버 API 문서 (FastAPI) |
+| :---: | :---: | :---: |
+| ![웹 QR](./portfolio/qr_web.png) | ![앱 QR](./portfolio/qr_app.png) | ![API QR](./portfolio/qr_api.png) |
+| [kkoma-tamheomdae.vercel.app](https://kkoma-tamheomdae.vercel.app) | [kkoma-tamheomdae-app.vercel.app](https://kkoma-tamheomdae-app.vercel.app) | [jeju-hanbakwi-api-rho.vercel.app/docs](https://jeju-hanbakwi-api-rho.vercel.app/docs) |
+
 ## 2. 주요 화면 미리보기
 | 메인 및 바당이 챗봇 | 해안 명소 26선 & 156개 미션 | 해녀 삼춘 15초 AI 다큐 |
 | :---: | :---: | :---: |
