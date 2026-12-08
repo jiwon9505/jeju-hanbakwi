@@ -27,7 +27,7 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 구현 · 소개 영상 — 발표 대체 (2분 59초, 음성 해설 · 돌담체 자막) | [portfolio/kkoma_intro.mp4](portfolio/kkoma_intro.mp4) |
+| 1 | 기능 구현 · 소개 영상 — 발표 대체 (2분 59초, 음성 해설 · 돌담체 자막) | [▶ 바로 재생](https://cdn.jsdelivr.net/gh/jiwon9505/jeju-hanbakwi@fdaf1259d32f0f2984f5a6785c70455754e7242b/portfolio/kkoma_intro.mp4) · [파일](portfolio/kkoma_intro.mp4) |
 | 2 | 포트폴리오 (PDF 43쪽) | [portfolio/kkoma_portfolio.pdf](portfolio/kkoma_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> |
 | 4 | 포트폴리오 pptx (43장, 학교안심 돌담체) | [portfolio/kkoma_portfolio.pptx](portfolio/kkoma_portfolio.pptx) |
