@@ -17,7 +17,7 @@
 
 ## 참고 안내
 - 영상은 GitHub에서 파일을 누른 뒤 **"View raw"** 로 내려받아 재생할 수 있습니다.
-- 영상의 음성 해설은 테왁이 · 바당이 캐릭터와 같은 톤(`ko-KR-InJoonNeural +0Hz`, 순수 `1.20배` 리샘플링)의 무료 한국어 합성 음성으로 제작했고, 배경음악은 경쾌한 제주 바다 탐험 분위기의 **100% 창작 오리지널 우쿨렐레 · 마림바 BGM(116 BPM, CC0)**을 은은하게 깔았습니다(시연 대본: [docs/demo-script.md](../docs/demo-script.md)).
+- 영상의 음성 해설은 테왁이 · 바당이 캐릭터와 같은 톤(`ko-KR-InJoonNeural +0Hz`, `1.20배` 리샘플링, 3분 안에 맞추려 말 속도 `1.06배`)의 무료 한국어 합성 음성으로 제작했고, 자막은 학교안심 돌담체(44 · 36px)이며, 배경음악은 경쾌한 제주 바다 탐험 분위기의 **100% 창작 오리지널 우쿨렐레 · 마림바 BGM(116 BPM, CC0)**을 은은하게 깔았습니다(시연 대본: [docs/demo-script.md](../docs/demo-script.md)).
 - 반영된 기능: 해안 명소 26곳(대표 포구 4곳 추가) · 오늘의 바다 신호등 · 보호자 한눈 보기 · 나이대별 탐험 미션 156개 · 탐험 수첩 · 기기 저장 관찰 사진 · 플래너 보강 · 커서 페이징(`/explore`) · 관리자 모드(`/admin` + AI 비서) · 캐릭터 맞춤 자연 목소리 12개 · 앱 스토어 준비물 · 테스트 총 **601건**(`pytest 149` · `vitest 276` · `flutter test 176`, 2026-12-08 로컬).
 - 2026-12-08 Vercel 무료 계정의 하루 배포 한도(100회)에 걸려, 웹은 보조 계정으로 같은 주소(`kkoma-tamheomdae.vercel.app`)에 다시 배포했습니다. 앱 최신본은 한도가 풀린 뒤 배포합니다. 로컬 서버 · Docker DB 에서 전체 기능을 확인했고, 확인하지 못한 것은 [docs/CHECKLIST.md](../docs/CHECKLIST.md)에 ⏳ 로 남겼습니다.
 - 화면 캡처: [screen_main.png](screen_main.png) · [screen_spots.png](screen_spots.png) · [screen_haenyeo.png](screen_haenyeo.png) (1280×800, 2026-12-08 로컬 웹)
