@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../logic/explorer_logic.dart' show keepWords;
 import '../logic/voice_clip.dart';
 import '../speech.dart';
 import '../theme.dart';
@@ -73,7 +74,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           child: Row(
                             children: [
                               Expanded(
-                                child: Text(t['introHello'],
+                                child: Text(keepWords(t['introHello']), // 세 줄 인사 — 한국어 낱말이 가운데서 쪼개지지 않게
                                     textAlign: TextAlign.center, style: KidType.of(context).roundAt(19).copyWith(height: 1.4)),
                               ),
                               IconButton.filled(

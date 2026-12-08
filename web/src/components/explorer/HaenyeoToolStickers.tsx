@@ -88,7 +88,8 @@ export function ToolSticker({ id, lang, tilt = 0, size = 96, lift = 0 }: { id: H
       </svg>
       <figcaption className="-mt-1 flex flex-col items-center rounded-[10px] border-2 border-kid-ink bg-white px-2 py-0.5 leading-tight shadow-pop">
         <span lang="ko" className="font-display text-[21px]">{tool.name}</span>
-        <span className="whitespace-nowrap text-[16px] text-kid-ink/70 sm:text-[16px]">{tool.gloss[lang]}</span>
+        {/* 영어 · 일본어 뜻풀이는 길어서 한 줄로 묶으면 휴대폰에서 화면 밖으로 밀려나요 — 그림 너비 안에서 줄을 바꿉니다 */}
+        <span className="max-w-[min(110px,24vw)] text-center text-[16px] text-kid-ink/70">{tool.gloss[lang]}</span>
       </figcaption>
     </figure>
   );

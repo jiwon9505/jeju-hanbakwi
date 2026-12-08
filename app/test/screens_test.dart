@@ -43,7 +43,8 @@ void main() {
 
   testWidgets('시작 화면에서 탐험 시작을 누르면 바당이가 말하고 탭 화면이 나와요', (tester) async {
     final speaker = await open(tester, skipIntro: false);
-    expect(find.text('혼저 옵서예! 나는 꼬마 탐험대원 바당이야. 같이 제주 바다 탐험 갈래?'), findsOneWidget);
+    // 인사는 세 줄로 나뉘고, 한국어 낱말은 가운데서 쪼개지지 않아요
+    expect(find.text(keepWords('혼저 옵서예!\n나는 꼬마 탐험대원 바당이야.\n같이 제주 바다 탐험 갈래?')), findsOneWidget);
     await scrollTo(tester, find.text('탐험 시작'));
     await tester.tap(find.text('탐험 시작'));
     await tester.pumpAndSettle();

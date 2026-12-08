@@ -65,9 +65,10 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
             rel="noopener noreferrer"
             className="flex flex-col gap-1 rounded-[14px] border-2 border-kid-ink bg-kid-mint-light px-3.5 py-3 no-underline shadow-pop"
           >
+            {/* 글을 span 으로 감싸 min-w-0 을 줘야 칸이 좁을 때(일본어 긴 이름) 넘치지 않고 줄을 바꿉니다 */}
             <span className="flex items-center gap-1.5 text-lg">
-              {t[link.title]}
-              <ExternalLink size={15} aria-hidden="true" />
+              <span className="min-w-0">{t[link.title]}</span>
+              <ExternalLink size={15} aria-hidden="true" className="shrink-0" />
             </span>
             <span className="text-[18px] text-kid-ink/70">{t[link.desc]}</span>
           </a>

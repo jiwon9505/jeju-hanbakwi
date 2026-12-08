@@ -127,8 +127,9 @@ export function Manners({ t }: { t: UiText }) {
               const body = (
                 <>
                   <span className="flex items-center gap-1.5 text-lg">
-                    {title}
-                    {link.href && <ExternalLink size={16} aria-hidden="true" />}
+                    {/* min-w-0 span 으로 감싸야 긴 이름(일본어)이 칸 밖으로 넘치지 않고 줄을 바꿔요 */}
+                    <span className="min-w-0">{title}</span>
+                    {link.href && <ExternalLink size={16} aria-hidden="true" className="shrink-0" />}
                   </span>
                   <span className="text-sm text-kid-ink/70">{desc}</span>
                   {/* 참고자료 3.7 결항 · 승선 문구(원문)는 운항현황 칸에 함께 — 지킬 것 목록과 겹치지 않게 한곳에만 */}

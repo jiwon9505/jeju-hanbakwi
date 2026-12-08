@@ -369,7 +369,7 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
                     <span className="text-[19px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · {s.area[lang]}</span>
                   </span>
                   {s.mission && (
-                    <span className="shrink-0 rounded-pill bg-kid-ink px-2.5 py-1 text-[17px] text-white">{missionLabel(s.mission, lang)}</span>
+                    <span className="max-w-[45%] rounded-pill bg-kid-ink px-2.5 py-1 text-center text-[17px] leading-tight text-white">{missionLabel(s.mission, lang)}</span>
                   )}
                 </button>
               );

@@ -74,9 +74,9 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
                     </span>
                   )}
                 </span>
-                {/* 역할("암호 해독 · 서쪽 해안")은 자간을 조금 좁혀 한 줄로. 영어도 한국어와 같은 크기 —
-                    더 길어서 칸이 모자라면 글자를 줄이지 않고 줄을 바꿉니다 */}
-                <span className={`block text-[17px] sm:tracking-[-0.04em] ${lang === "en" ? "" : "sm:whitespace-nowrap"}`}>{role}</span>
+                {/* 역할("암호 해독 · 서쪽 해안")은 자간을 조금 좁혀 되도록 한 줄로. 글씨를 키운 뒤로는 칸이 모자랄 때가 있어
+                    한 줄로 묶지 않고, 모자라면 낱말 단위로 줄을 바꿉니다(모든 언어 같음) */}
+                <span className="block text-[17px] sm:tracking-[-0.04em]">{role}</span>
                 <span className="mt-1 block font-round text-[19px]">{quote}</span>
               </span>
               <span

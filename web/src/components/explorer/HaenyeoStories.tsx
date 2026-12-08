@@ -45,7 +45,7 @@ export function HaenyeoStories({ lang, t }: { lang: Lang; t: UiText }) {
             lang="ko"
             aria-pressed={i === picked}
             onClick={() => pick(i)}
-            className={`min-h-11 whitespace-nowrap rounded-pill border-2 px-2 text-lg sm:px-4 border-kid-ink ${i === picked ? `${WORD_TONE[x.tone]} shadow-pop` : "bg-white"}`}
+            className={`min-h-11 whitespace-nowrap rounded-pill border-2 px-1 text-base sm:px-4 sm:text-lg border-kid-ink ${i === picked ? `${WORD_TONE[x.tone]} shadow-pop` : "bg-white"}`}
           >
             {x.word}
           </button>

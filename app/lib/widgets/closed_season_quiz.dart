@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_scope.dart';
 import '../controllers/load_controller.dart';
 import '../logic/closed_season_logic.dart';
+import '../logic/mission_logic.dart' show missionText;
 import '../models/lang.dart';
 import '../theme.dart';
 import 'kid_ui.dart';
@@ -59,7 +60,7 @@ class _ClosedSeasonQuizState extends State<ClosedSeasonQuiz> {
               title,
               const SizedBox(height: 8),
               Text(error ? '🔌 ${t['quizError']}' : '🫧 ${t['quizEmpty']}'),
-              if (error) TextButton.icon(onPressed: data.load, icon: const Icon(Icons.refresh), label: const Text('다시 불러오기')),
+              if (error) TextButton.icon(onPressed: data.load, icon: const Icon(Icons.refresh), label: Text(missionText[widget.lang]!['retry']!)), // 고른 언어로(한국어로만 나오던 것 고침)
             ]),
           );
         }
