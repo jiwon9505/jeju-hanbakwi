@@ -26,8 +26,9 @@ class Settings:
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 
     # 바당이 챗봇(POST /kid-trip/chat). 키가 비어 있으면 AI 없이 정해진 안내만 돌려줍니다.
+    # 기본 모델: 2026-12 에 gemini-2.5-flash 가 새 키에서 404(새 사용자에게 안 열림)라 3.5 flash-lite 로 바꿨어요.
     gemini_api_key = _env("GEMINI_API_KEY")
-    gemini_model = _env("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     # 관리자 이메일(쉼표로 구분). 이 이메일로 로그인한 사람만 /admin 주소를 쓸 수 있습니다.
     # 화면이 "나는 관리자"라고 우기지 못하게 서버 환경변수에서만 정합니다.
