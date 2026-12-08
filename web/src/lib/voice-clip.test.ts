@@ -12,7 +12,7 @@ describe("바당이 녹음", () => {
     for (const w of new Set(WORDS.map((x) => x.word))) expect(WORD_CLIPS[w]).toBeDefined();
   });
   it("마무리 인사는 제주어 새 녹음(bye.wav)으로, 한국어 화면에서 녹음을 튼다", () => {
-    expect(UI_TEXT.ko.byeHello).toBe("오늘 혼디 놀아서 막 재미졌주! 바당 여행 잘 허곡, 제주 바당에서 또 보게!");
+    expect(UI_TEXT.ko.byeHello).toBe("오늘 혼디 놀아서 막 재미졌주!\n바당 여행 잘 허곡,\n제주 바당에서 또 보게!");
     expect(usesRecording("bye", "ko")).toBe(true);
     expect(BADANG_CLIPS.bye).toBe("/voice/badang/bye.wav");
     expect(usesRecording("bye", "en")).toBe(false);

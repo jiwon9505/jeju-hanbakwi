@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_scope.dart';
+import '../logic/explorer_logic.dart' show keepWords;
 import '../logic/voice_clip.dart';
 import '../models/lang.dart';
 import '../speech.dart';
@@ -41,7 +42,8 @@ class ClosingSection extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(t['byeHello'], textAlign: TextAlign.center, style: KidType.of(context).roundAt(19).copyWith(height: 1.35)),
+                        child: Text(keepWords(t['byeHello']), // 세 줄 인사, 한국어 낱말은 쪼개지지 않게
+                             textAlign: TextAlign.center, style: KidType.of(context).roundAt(19).copyWith(height: 1.35)),
                       ),
                       IconButton.filled(
                         tooltip: t['introListen'],
