@@ -107,7 +107,7 @@ describe("AI_COAST_PHOTOS 파일", () => {
     const { existsSync } = await import("node:fs");
     const { AI_COAST_PHOTOS } = await import("./explorer-data");
     const ids = Object.keys(AI_COAST_PHOTOS);
-    expect(ids).toHaveLength(22); // 동 · 서 · 남 · 북 22곳 모두
+    expect(ids).toHaveLength(26); // 동 · 서 · 남 · 북 26곳 모두
     for (const id of ids) expect(existsSync(`public/real/coast/${id}.jpg`)).toBe(true);
   });
 

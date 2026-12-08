@@ -290,7 +290,7 @@ export type HaenyeoToolId = "tewak" | "bitchang" | "golgaengi" | "nun";
  *  web/public/real/coast/C001.jpg 처럼 파일을 넣은 뒤 여기에 한 줄 더합니다(docs/coast-ai-images.md).
  *  표에 없는 명소는 지금 그림 · 사진이 그대로 나와요. */
 export const AI_COAST_PHOTOS: Record<string, string> = {
-  // 동 · 서 · 남 · 북 22곳 모두 — 사용자가 만든 AI 실사화 이미지(만든 도구 이름은 받지 못해 "AI 생성"으로 적음)
+  // 동 · 서 · 남 · 북 26곳 모두(C023~C026 새 포구 4곳 포함) — 사용자가 만든 AI 실사화 이미지(만든 도구 이름은 받지 못해 "AI 생성"으로 적음)
   C001: "AI 생성",
   C002: "AI 생성",
   C003: "AI 생성",
@@ -313,6 +313,10 @@ export const AI_COAST_PHOTOS: Record<string, string> = {
   C020: "AI 생성",
   C021: "AI 생성",
   C022: "AI 생성",
+  C023: "AI 생성",
+  C024: "AI 생성",
+  C025: "AI 생성",
+  C026: "AI 생성",
 };
 
 export const HAENYEO_TOOLS: Record<HaenyeoToolId, { name: string; gloss: Localized }> = {
