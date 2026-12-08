@@ -227,6 +227,16 @@ class _CrewGrowthState extends State<_CrewGrowth> {
     if (!started && mounted) setState(() => _speaking = null);
   }
 
+  // 새 한마디는 녹음이 없어, 크루 카드와 같은 크루 목소리(높이 · 빠르기 · 남자 어린이)로 기기 음성이 읽어요
+  Future<void> _sayNew(String id) async {
+    final scope = AppScope.of(context);
+    final voice = scope.content.crewSpeech[id]!;
+    setState(() => _speaking = '$id-new');
+    final started = await scope.speaker.speak(crewDoneLine[id]![Lang.ko]!,
+        lang: Lang.ko, voice: voice.voice, onDone: () => mounted ? setState(() => _speaking = null) : null);
+    if (!started && mounted) setState(() => _speaking = null);
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context).content;
@@ -278,7 +288,16 @@ class _CrewGrowthState extends State<_CrewGrowth> {
                 const SizedBox(width: 4),
                 Expanded(child: Text(n['lineLocked']!, style: _muted)),
               ]),
-            if (level == 'captain') Text('✨ ${crewDoneLine[id]![widget.lang]!}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            if (level == 'captain')
+              widget.lang == Lang.ko
+                  ? KidButton(
+                      label: '✨ ${crewDoneLine[id]![Lang.ko]!}',
+                      icon: Icons.volume_up,
+                      color: _speaking == '$id-new' ? KidColors.mint : KidColors.yellowLight,
+                      small: true,
+                      onPressed: () => _sayNew(id),
+                    )
+                  : Text('✨ ${crewDoneLine[id]![widget.lang]!}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           ]),
         ),
       ]),

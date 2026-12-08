@@ -165,7 +165,14 @@ function Stamps({ p, lang }: { p: Progress; lang: Lang }) {
 function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
   const n = NOTEBOOK_TEXT[lang];
   const count = badgesByRegion(p);
-  const [speaking, setSpeaking] = useState<CrewId | null>(null);
+  const [speaking, setSpeaking] = useState<string | null>(null);
+
+  // 새 한마디는 녹음이 없어, 크루 카드와 같은 크루 목소리(높이 · 빠르기 · 남자 어린이)로 기기 음성이 읽어 줘요
+  function sayNew(id: CrewId) {
+    const done = () => setSpeaking(null);
+    stopClip();
+    setSpeaking(speakKorean(CREW_DONE_LINE[id].ko, CREW_SPEECH[id], done) ? `${id}-new` : null);
+  }
 
   function greet(id: CrewId) {
     const voice = CREW_SPEECH[id];
@@ -213,7 +220,18 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
                     {n.lineLocked}
                   </p>
                 )}
-                {level === "captain" && <p className="mt-1 text-[14px] font-semibold">✨ {CREW_DONE_LINE[id][lang]}</p>}
+                {level === "captain" &&
+                  (lang === "ko" ? (
+                    <button
+                      type="button"
+                      onClick={() => sayNew(id)}
+                      className={`mt-1 inline-flex min-h-10 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-3 text-left text-[14px] font-semibold ${speaking === `${id}-new` ? "bg-kid-ink text-white" : "bg-kid-yellow-light"}`}
+                    >
+                      <Volume2 size={16} aria-hidden="true" />✨ {CREW_DONE_LINE[id].ko}
+                    </button>
+                  ) : (
+                    <p className="mt-1 text-[14px] font-semibold">✨ {CREW_DONE_LINE[id][lang]}</p>
+                  ))}
               </div>
             </li>
           );
