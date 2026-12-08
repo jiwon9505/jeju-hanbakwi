@@ -8,8 +8,8 @@ export const SECTION_IDS = ["coast", "words", "sealife", "manners", "game", HONE
 /** 시작 화면 → (나가는 움직임) → 전체 화면 */
 export type IntroPhase = "intro" | "leaving" | "done";
 
-/** 나가는 움직임(바다가 차오르고 바당이 배가 건너가는 출항 연출) 시간. globals.css 의 .intro-leave 시간과 맞춥니다. */
-export const INTRO_LEAVE_MS = 1200;
+/** 나가는 움직임(바다 풍경 위로 갈매기 · 돌고래와 함께 바당이 배가 건너가는 출항 연출) 시간. globals.css 의 .intro-leave 시간과 맞춥니다. */
+export const INTRO_LEAVE_MS = 2600;
 
 /** 주소의 #해시가 첫 화면의 구역을 가리키면 그 id, 아니면 null */
 export function sectionFromHash(hash: string, ids: readonly string[] = SECTION_IDS): string | null {
