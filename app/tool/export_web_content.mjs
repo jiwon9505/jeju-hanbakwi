@@ -215,6 +215,15 @@ for (const who of ["badang", "crew", "imo"]) {
   }
 }
 
+// ---------- 7-2) 배경음악 복사(제주 밤바다 창작 어쿠스틱 BGM, 웹 public/audio) ----------
+const AUDIO_DIR = join(WEB, "public", "audio");
+if (existsSync(AUDIO_DIR)) {
+  mkdirSync(join(OUT, "audio"), { recursive: true });
+  for (const f of readdirSync(AUDIO_DIR).filter((f) => /\.(mp3|wav)$/.test(f))) {
+    copyFileSync(join(AUDIO_DIR, f), join(OUT, "audio", f));
+  }
+}
+
 // ---------- 8) 해녀 삼춘 AI 실사 영상 복사(웹 public/haenyeo-video 의 mp4 — 자막은 영상 안에 박혀 있어요) ----------
 mkdirSync(join(OUT, "haenyeo_video"), { recursive: true });
 const videos = Object.values(data.REAL_STORY_VIDEOS).map((src) => src.split("/").pop());

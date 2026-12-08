@@ -13,6 +13,7 @@ import '../models/explorer_content.dart';
 import '../models/kid_trip.dart';
 import '../models/lang.dart';
 import '../theme.dart';
+import 'kid_food_tip.dart';
 import 'kid_ui.dart';
 
 const _regionBg = {'north': KidColors.mintLight, 'east': KidColors.yellowLight, 'south': KidColors.coralLight, 'west': KidColors.limeLight};
@@ -83,10 +84,25 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
   // 고른 값은 대화창을 닫으면 사라져요(일정 답은 컨트롤러에 남아요)
   final _message = TextEditingController();
   int _days = 2;
-  // 직접 고르기 전에는 고른 나이대를 그대로 써요(유아 → 유치원생, 초등 저 · 고학년 → 초등학생)
+  // 나이대는 머리말 단추와 같은 하나의 값: 유아 · 초등을 고르면 머리말(과 미션)도 바뀌어요.
+  // 중고등학생(미션 없음)과 '안 고름'만 이 창에서 따로 기억해요(웹 BadangPlanner 와 같음)
   String? _picked;
   bool _pickedByHand = false;
-  String? get _companions => _pickedByHand ? _picked : ageToCompanion(AppScope.of(context).data.age.age);
+  String? get _ageChoice => _pickedByHand ? _picked : AppScope.of(context).data.age.age;
+  String? get _companions => ageToCompanion(_ageChoice);
+
+  void _pickAge(String k) => setState(() {
+        if (_ageChoice == k) {
+          _picked = null; // 한 번 더 누르면 고르지 않음
+          _pickedByHand = true;
+        } else if (k == 'teen') {
+          _picked = k;
+          _pickedByHand = true;
+        } else {
+          _pickedByHand = false;
+          AppScope.of(context).data.age.choose(k);
+        }
+      });
   String _date = '';
   bool _rainy = false; // 비 오는 날 코스도 받기
 
@@ -208,11 +224,12 @@ class _BadangPlannerSheetState extends State<BadangPlannerSheet> {
           Text(p['who'], style: h),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final c in tripCompanions)
-              _Chip(label: p.companion(c), on: _companions == c, onTap: () => setState(() {
-                    _picked = _companions == c ? null : c;
-                    _pickedByHand = true;
-                  })),
+            for (final k in plannerAges)
+              _Chip(
+                label: k == 'teen' ? p.companion(k) : '${ageText[widget.lang]!['label.$k']} (${ageText[widget.lang]!['range.$k']})',
+                on: _ageChoice == k,
+                onTap: () => _pickAge(k),
+              ),
           ]),
           const SizedBox(height: 12),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 6, children: [
@@ -457,7 +474,18 @@ class _LunchBlock extends StatelessWidget {
           ]),
           const SizedBox(height: 4),
         ],
-        Text('${day.lunch.isEmpty ? '🍽️ ' : ''}${p['lunch']}', style: TextStyle(fontSize: day.lunch.isEmpty ? 14 : 12)),
+        // 웹처럼 누르면 대화창을 닫고 허니팁 칸으로 가요(일정 답은 컨트롤러에 남아 다시 열면 그대로)
+        InkWell(
+          onTap: () {
+            goToHoneyTip(context);
+            Navigator.of(context).pop();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text('${day.lunch.isEmpty ? '🍽️ ' : ''}${p['lunch']} →',
+                style: TextStyle(fontSize: day.lunch.isEmpty ? 14 : 12, decoration: TextDecoration.underline)),
+          ),
+        ),
       ]),
     );
   }

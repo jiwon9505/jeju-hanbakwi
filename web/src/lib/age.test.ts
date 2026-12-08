@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AGE_KEYS, AGE_TEXT, ageToCompanion, readAge, saveAge } from "./age";
+import { AGE_KEYS, AGE_TEXT, ageToCompanion, PLANNER_AGES, readAge, saveAge } from "./age";
 
 function memoryStore(init: Record<string, string> = {}) {
   const data = { ...init };
@@ -40,6 +40,11 @@ describe("플래너 companions 로 잇기", () => {
     expect(ageToCompanion("lower")).toBe("elementary");
     expect(ageToCompanion("upper")).toBe("elementary");
     expect(ageToCompanion(null)).toBeNull();
+  });
+
+  it("플래너 칩은 머리말 세 나이대 + 중고등학생, 0~3세는 없어요", () => {
+    expect(PLANNER_AGES).toEqual(["preschool", "lower", "upper", "teen"]);
+    expect(ageToCompanion("teen")).toBe("teen");
   });
 });
 

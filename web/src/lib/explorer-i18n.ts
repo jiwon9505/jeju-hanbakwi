@@ -631,7 +631,7 @@ export interface CrewLine {
 export const CREW_TEXT: Record<Lang, Record<CrewId, CrewLine>> = {
   ko: {
     tewagi: { name: "테왁이", sub: "", role: "대장 · 동쪽 해안", quote: "“혼저 옵서예!”" },
-    gujaengi: { name: "구쟁이", sub: "", role: "암호 해독 · 서쪽 해안", quote: "“나는 구쟁이야! 동그라미 세모는, 바당!”" },
+    gujaengi: { name: "구쟁이", sub: "", role: "암호 해독 · 서쪽 해안", quote: "“나는 구쟁이야! ○△는, 바당!”" },
     sungsungi: { name: "숭숭이", sub: "", role: "지도 담당 · 북쪽 해안", quote: "“길은 내가 알아!”" },
     sumbi: { name: "숨비", sub: "", role: "신호 담당 · 남쪽 해안", quote: "“휘— 모여라!”" },
   },

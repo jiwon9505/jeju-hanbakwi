@@ -12,7 +12,7 @@ import 'support.dart';
 void main() {
   group('요청 만들기 · 알림 · 날짜', () {
     test('글은 다듬어 300자까지, 일수는 1~3, 날짜는 YYYY-MM-DD 만', () {
-      final r = buildTripRequest(message: '  협재 ${'가' * 400}  ', days: 7, companions: 'baby', date: '2027-7-1');
+      final r = buildTripRequest(message: '  협재 ${'가' * 400}  ', days: 7, companions: 'preschool', date: '2027-7-1');
       expect(r.message.length, messageMax);
       expect(r.days, 3);
       expect(r.startDate, isNull);

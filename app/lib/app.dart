@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'api/api_client.dart';
 import 'app_scope.dart';
 import 'controllers/age_controller.dart';
+import 'controllers/bgm_controller.dart';
 import 'controllers/photo_controller.dart';
 import 'controllers/progress_controller.dart';
 import 'brand.dart';
@@ -15,7 +16,7 @@ import 'theme.dart';
 
 /// 앱의 뿌리. api · 문구 · 음성을 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class JejuApp extends StatefulWidget {
-  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false, this.ageStore, this.progressStore, this.photoStore, this.photoPicker});
+  const JejuApp({super.key, required this.api, required this.content, required this.speaker, this.skipIntro = false, this.ageStore, this.progressStore, this.photoStore, this.photoPicker, this.bgmPlayer});
 
   final ApiClient api;
   final ExplorerContent content;
@@ -34,12 +35,16 @@ class JejuApp extends StatefulWidget {
   final PhotoStore? photoStore;
   final PhotoPicker? photoPicker;
 
+  /// 배경음악 재생기(없으면 audioplayers). 테스트에서 가짜를 넣습니다
+  final BgmPlayer? bgmPlayer;
+
   @override
   State<JejuApp> createState() => _JejuAppState();
 }
 
 class _JejuAppState extends State<JejuApp> {
   late final ShellController _shell = ShellController(introDone: widget.skipIntro);
+  late final BgmController _bgm = BgmController(player: widget.bgmPlayer);
   late final ExplorerData _data = ExplorerData(widget.api,
       ageStore: widget.ageStore, progressStore: widget.progressStore, photoStore: widget.photoStore, photoPicker: widget.photoPicker)..loadAll(); // 시작 화면이 떠 있는 동안 미리 불러 둡니다
 
@@ -48,6 +53,7 @@ class _JejuAppState extends State<JejuApp> {
 
   @override
   void dispose() {
+    _bgm.dispose();
     _data.dispose();
     _shell.dispose();
     widget.speaker.stop();
@@ -61,6 +67,7 @@ class _JejuAppState extends State<JejuApp> {
       data: _data,
       speaker: widget.speaker,
       shell: _shell,
+      bgm: _bgm,
       child: ListenableBuilder(
         listenable: _shell,
         builder: (context, _) => MaterialApp(

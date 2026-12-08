@@ -169,7 +169,7 @@ class KidTripRequest(BaseModel):
 
     message: str = Field(default="", max_length=300)
     days: int = Field(default=2, ge=1, le=3)
-    # 나이대: baby(0~3) · preschool(4~6) · elementary(7~12) · teen(13~18). kid · grandparents · friends 는 예전 화면용
+    # 나이대: preschool(4~6) · elementary(7~12) · teen(13~18). baby(0~3) · kid · grandparents · friends 는 예전 화면용(지금 화면은 안 보냄)
     companions: Literal["baby", "preschool", "elementary", "teen", "kid", "grandparents", "friends"] | None = None
     start_date: date | None = None
     rainy: bool = False                   # 비 오는 날 코스도 함께 받기 (오늘 바다 신호등이 빨강이면 묻지 않아도 줌)

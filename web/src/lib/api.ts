@@ -78,7 +78,7 @@ export async function fetchSpots(params: SpotsParams = {}): Promise<SpotList> {
   return getJson<SpotList>(`/spots${spotsQuery(params)}`);
 }
 
-/** 고른 나이대의 탐험 미션 전체 (22곳 × 2~3개라 한 번에 받고, 명소별로는 화면에서 고릅니다) */
+/** 고른 나이대의 탐험 미션 전체 (26곳 × 2~3개라 한 번에 받고, 명소별로는 화면에서 고릅니다) */
 export async function fetchMissions(age: AgeKey): Promise<Mission[]> {
   const body = await getJson<{ items: Mission[]; total: number }>(`/missions?age=${age}`);
   return body.items;

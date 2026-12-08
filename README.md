@@ -9,7 +9,7 @@
 [web  Next.js] ─┐                     ┌─ Supabase (PostgreSQL)
                 ├─→ [api  FastAPI] ───┼─ Gemini (바당이 챗봇)
 [app  Flutter] ─┘                     ├─ Open-Meteo (오늘의 바다 신호등 — 파도 · 바람 · 비)
-                                      └─ 해안 명소 22곳 · 바다 친구 요약(마을어장 조사 · 수협 위판)
+                                      └─ 해안 명소 26곳 · 바다 친구 요약(마을어장 조사 · 수협 위판)
 
 [api/tools/fetch_fish.py · build_sea_life.py]  공공데이터 → 권역 × 계절 요약 → DB 에 넣을 SQL
 ```
@@ -41,10 +41,11 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 기능 소개 영상 (2분 51초, 한국어 자막 · 음성 없음 — 실제 화면을 누르고 스크롤하는 장면으로 기능 12가지) | [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 직접 녹화할 때 대본 [docs/demo-script.md](docs/demo-script.md) |
-| 2 | 포트폴리오 (PDF, A4 26쪽) | [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
-| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [QR 그림](docs/qr) |
-| 4 | 포트폴리오 pptx (38장, 학교안심 돌담체 내장) | [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |
+| 0 | **한곳에서 보기 (최종 제출 폴더)** | [portfolio/](portfolio) ([portfolio/README.md](portfolio/README.md)) |
+| 1 | 기능 소개 영상 (2분 55초, **한국어 음성 해설 · 돌담체 자막**, 12-07 고도화 포함) | [portfolio/kkoma_intro.mp4](portfolio/kkoma_intro.mp4) · [docs/media/kkoma-demo.mp4](docs/media/kkoma-demo.mp4) · 대본 [docs/demo-script.md](docs/demo-script.md) |
+| 2 | 포트폴리오 PDF (A4 31쪽, 12-07 최종본) | [portfolio/kkoma_portfolio.pdf](portfolio/kkoma_portfolio.pdf) · [docs/kkoma-tamheomdae.pdf](docs/kkoma-tamheomdae.pdf) |
+| 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [portfolio/qr_web.png](portfolio/qr_web.png) · [docs/qr](docs/qr) |
+| 4 | 포트폴리오 PPTX (42장, 16:9, 12-07 최종본) | [portfolio/kkoma_portfolio.pptx](portfolio/kkoma_portfolio.pptx) · [docs/kkoma-tamheomdae.pptx](docs/kkoma-tamheomdae.pptx) |
 
 휴대폰 카메라로 QR 을 비추면 바로 열립니다.
 
@@ -59,13 +60,19 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 
 | 기능 | 내용 |
 |---|---|
-| 해안 지도 · 명소 | 제주 해안 명소 22곳을 동 · 서 · 남 · 북 권역으로 나눠 보여 주고, 아이와 갈 때 지킬 것 한 줄 · 주의 · 공식 링크를 붙여요 |
+| 해안 지도 · 명소 | 제주 해안 명소 26곳을 동 · 서 · 남 · 북 권역으로 나눠 보여 주고, 아이와 갈 때 지킬 것 한 줄 · 주의 · 공식 링크를 붙여요 |
+| 명소 정보 카드 | 추천 시간 · 탐험 포인트 · 출처 · 자료 갱신일 · 사진 종류. 주소 · 운영시간 · 요금은 확인 전이면 `검증 필요` 와 공식 링크로만 |
+| 나이대 · 탐험 미션 | 처음 한 번 나이대(유아 4~6 · 초등 저학년 7~9 · 초등 고학년 10~12)를 고르면 명소마다 관찰 · 찾기 · 퀴즈 · 사진 미션. 바다 신호등이 빨강 · 정보 없음이면 물가 미션은 숨겨요. 고른 나이대는 플래너와 같이 써요 |
+| 탐험 수첩 | 미션을 마치면 스탬프 → 명소 · 권역 배지 · 바다 친구 도감 · 크루 성장. 미션 칸에서 바로 수첩을 열 수 있어요(기기에만 저장) |
+| 관찰 사진 기록 | 사진 미션에 사진을 붙여 수첩 스탬프에 함께 보여 줘요. 사진은 서버로 보내지 않고 기기에만 |
+| 보호자 한눈 보기 | 네 권역 바다 신호등 · 안전수칙 · 긴급 전화 · 공식 링크를 한 창에 |
+| 휴대폰 아래 탭 | 휴대폰 폭에서는 웹도 앱처럼 아래 탭 다섯 개로 옮겨 다녀요 |
 | 오늘의 바다 신호등 | 권역마다 지금 파도 · 바람 · 비 올 확률(Open-Meteo)을 신호등 색으로. 초록도 '안전'이 아니라 '주의해서 가능', 못 불러오면 '정보 없음 — 공식 안내 확인' |
 | 오늘의 바다 낱말 | 불턱 · 테왁 · 구쟁기 · 물질 카드와, 해녀 삼춘 이야기 AI 생성 영상(영어 · 일본어 · 중국어 자막) |
 | 바다 친구 달력 | 마을어장 생물 조사 · 수협 위판 기록(공공데이터)으로 권역 × 계절별 바다 친구 |
 | 쓰레기 줍기 게임 · 플로깅 | 쓰레기만 골라 줍는 게임, 어린이 플로깅 미션 체크리스트(효과음) |
 | 금어기 퀴즈 | 수산자원관리법 시행령 별표의 금어기로 만든 퀴즈 |
-| 바당이 플래너 | 하루 한 권역씩 일정을 짜 주고, 그날 가까이 아이와 들르기 좋은 곳과 공식 링크를 알려 줘요 |
+| 바당이 플래너 | 하루 한 권역씩 일정을 짜 주고, 두 곳 사이 이동 어림 · 점심 식당(허니-팁으로 이어짐) · 비 오는 날 실내 코스 · 가까이 아이와 들르기 좋은 곳 · 공식 링크를 알려 줘요. 나이대(유아 · 초등 저학년 · 초등 고학년 · 중고등학생)는 머리말 나이대와 같은 값 |
 | 바당이의 허니-팁 | 아이와 가기 좋은 제주 바다 음식과 식당(구글 지도 연결) |
 | 목소리 | 바당이 · 크루 · 해녀 이모의 녹음 목소리 (대본: [docs/voice-script.md](docs/voice-script.md)) |
 
@@ -85,7 +92,9 @@ QR 그림은 [docs/qr/](docs/qr)에 SVG 로 있어 크게 인쇄해도 깨지지
 | [시연 영상 대본](docs/demo-script.md) | 1인 3분 시연 시간표 |
 | [개인정보 처리방침 · 동의서](docs/privacy-policy.md) | 동의 절차 · 처리방침 초안(웹 `/privacy`) |
 | [앱 스토어 배포 튜토리얼](docs/store-publishing.md) | 구글 플레이 · 앱 스토어 가입 조건 · 비용 · 업로드 순서 |
-| [고도화 기획](docs/upgrade-plan.md) | 지금 구조 분석 · 우선순위(P1~P3) · 기능별 설계 — 바다 신호등 · 명소 정보 · 나이대 미션 · 탐험 수첩 |
+| [고도화 기획](docs/upgrade-plan.md) | 지금 구조 분석 · 우선순위(P1~P3) · 기능별 설계 — 바다 신호등 · 명소 정보 · 나이대 미션 · 탐험 수첩 · 플래너 보강 · 사진 기록 · 보호자 한눈 보기 · 모바일, 합친 뒤 점검 |
+| [관리자 안내](docs/admin-guide.md) | 관리자 화면에서 명소 · 사용자를 다루는 법 |
+| [스토어 등록 문구 초안](docs/store-listing-draft.md) | 앱 스토어 설명 · 스크린샷 문구 초고 |
 | [체크리스트](docs/CHECKLIST.md) | 기능마다 테스트 · 실제 실행 · 화면 확인 결과 (확인하지 못한 것은 ⏳) |
 | [일차별 진행](docs/steps.md) · [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 수업 진행과 분석 기록 |
 | [사진 출처](docs/photo-credits.md) | 사진 저작자 · 라이선스 |
@@ -246,7 +255,7 @@ curl http://localhost:8000/sea-conditions              # 외부: Open-Meteo 바�
 
 ## 데이터 가져오기
 
-해안 명소 22곳은 직접 만든 자료(`supabase/coast_spots.json` → `seed_coast_spots.sql`)이고, 바다 친구 달력은 공공데이터를 받아 **권역 × 계절로 요약**해 넣습니다.
+해안 명소 26곳은 직접 만든 자료(`supabase/coast_spots.json` → `seed_coast_spots.sql`)이고, 바다 친구 달력은 공공데이터를 받아 **권역 × 계절로 요약**해 넣습니다.
 
 ```bash
 cd api
@@ -275,7 +284,7 @@ npx vercel link --yes --project kkoma-tamheomdae-app   # .vercel 이 없을 때�
 npx vercel deploy --prod --yes
 ```
 
-배포 뒤에는 `https://<서버 주소>/status` 로 DB · AI 연결 상태를 확인합니다([docs/operations.md](docs/operations.md)).
+배포 뒤에는 `https://<서버 주소>/health`(`{"status":"ok"}`)와 `/coast-spots`(26곳이 오면 DB 도 연결됨)로 확인합니다. `/status` 는 아직 없는 주소입니다([docs/api.md](docs/api.md) '계획' 표, [docs/operations.md](docs/operations.md)).
 
 ## 내 주제로 바꾸기
 
