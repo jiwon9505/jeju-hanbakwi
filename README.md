@@ -30,7 +30,7 @@
 | 1 | 기능 구현 · 소개 영상 — 발표 대체 (2분 59초, 음성 해설 · 돌담체 자막) | [portfolio/kkoma_intro.mp4](portfolio/kkoma_intro.mp4) |
 | 2 | 포트폴리오 (PDF 43쪽) | [portfolio/kkoma_portfolio.pdf](portfolio/kkoma_portfolio.pdf) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> |
-| 4 | 포트폴리오 pptx (43장, 학교안심 돌담체) | [portfolio/kkoma_portfolio.pptx](portfolio/kkoma_portfolio.pptx) |
+| 4 | 포트폴리오 pptx (43장, 학교안심 돌담체) | [portfolio/꼬마탐험대 이지원 포트폴리오(최종2).pptx](portfolio/%EA%BC%AC%EB%A7%88%ED%83%90%ED%97%98%EB%8C%80%20%EC%9D%B4%EC%A7%80%EC%9B%90%20%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%28%EC%B5%9C%EC%A2%852%29.pptx) |
 
 휴대폰 카메라로 QR 코드를 비추면 바로 열립니다.
 

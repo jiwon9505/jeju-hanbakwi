@@ -758,4 +758,5 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | `docs/kkoma-tamheomdae.pdf` 가 12-07판(31쪽)으로 남아 있어 최신 43쪽(02 목차 포함) PDF 로 맞춤 — `portfolio/kkoma_portfolio.pdf` 와 같은 파일 | ✅ 두 파일 바이트 같음, 43쪽, 3쪽 목차 01~16 확인(GitHub 에서 내려받은 PDF 를 그림으로 뽑아 봄) | - |
 | README 영상 링크를 사용자 요청으로 원래 파일 주소(`portfolio/kkoma_intro.mp4`)로 되돌림 — 링크 바꾸기 전과 같은 글 | ✅ `git diff` 로 링크 바꾸기 전 README 두 벌과 차이 없음 확인 | - |
 | PPTX 두 벌에 남아 있던 맑은 고딕(발표자 노트 테마 · 기본 글꼴)을 학교안심 돌담체로 바꿔 모두 돌담체 — 바탕화면 제출본도 같은 파일로 | ✅ PowerPoint 로 열어 쓰인 글꼴이 돌담 B · M · L 세 가지뿐임을 확인, 3장 목차 01~16('02 목차' 포함) 그림으로 확인, 43장 | - |
+| README 제출물 4번 PPTX 를 사용자가 준 `꼬마탐험대 이지원 포트폴리오(최종2).pptx` 로 교체 — `portfolio/kkoma_portfolio.pptx` 를 이 이름으로 바꾸고 README 두 벌 링크를 맞춤(예전에 내려받은 `kkoma_portfolio*.pptx` 와 섞이지 않게) | ✅ 바탕화면 파일과 바이트 같음, 43장 · 3장 목차 01~16 · 글꼴 돌담 B·M·L, 푸시 뒤 GitHub 링크 200 확인 | - |
 | ⏳ 남긴 것 | - | 안전 문구 · '기기에만 저장' 글 두세 벌, 앱 공식 링크 두 벌, `tools.check_live` 없음, 앱 동의 창 브랜치(`claude/app-consent-5b0844`) 아직 안 합침, 실제 휴대폰 · 영어/일본어/중국어 화면 전체는 이번에 안 봄, `flutter analyze` 의 material 사용 중단 안내 39건은 원래 있던 것 |

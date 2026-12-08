@@ -7,7 +7,7 @@
 | 1 | 기능 구현 · 소개 영상 | [kkoma_intro.mp4](kkoma_intro.mp4) | **2분 59초**, 발표 대체 영상 (1280×720, 한국어 음성 해설 · 큰 돌담체 자막, 2026-12-08 로컬 실측판). 인사 · 이름 → 주제(트윈쉽스 관광) · 목차 · 목적 · 도입 배경 → 시작 세 줄 인사 · 해안 명소 26곳 · 바다 신호등 · 탐험 미션 · 사진 미션 → 탐험 수첩 관찰 사진(기기에만 저장) · 낱말 카드 · 해녀 영상(2초 뒤 목소리) · 바닷속 친구 달력 · 쓰레기 줍기 · 약속 · 허니팁 · 플래너(동의 → 일정) · 4개 언어 · Flutter 앱 · 테스트 601건 · 마무리 인사 |
 | 2 | 포트폴리오 PDF | [kkoma_portfolio.pdf](kkoma_portfolio.pdf) | 16:9 **43쪽** (PPTX 를 그대로 내보낸 PDF, 학교안심 돌담체). 개요 · 아키텍처 · 유스케이스 · 화면 · DB(001~011) · API(22개) · 12-07 최종 고도화 · 테스트 601건 · 실측 테스트 ①(12-07 배포) · ②(12-08 로컬) · 스토어 준비 |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [qr_web.png](qr_web.png) · [qr_app.png](qr_app.png) · [qr_api.png](qr_api.png) | 휴대폰 카메라로 QR을 비추면 바로 열림. 웹은 2026-12-08 보조 Vercel 계정으로 같은 주소에 최신본 배포, 앱 최신본은 한도가 풀린 뒤 배포 |
-| 4 | 포트폴리오 PPTX | [kkoma_portfolio.pptx](kkoma_portfolio.pptx) | 16:9, **43장**, 글꼴은 모두 학교안심 돌담체. 12-08 로컬 실측 숫자로 갱신 + 38장 '실측 테스트 ② 로컬 서버 · 웹 · 앱'(표 + 화면 캡처 3장) 추가 |
+| 4 | 포트폴리오 PPTX | [꼬마탐험대 이지원 포트폴리오(최종2).pptx](%EA%BC%AC%EB%A7%88%ED%83%90%ED%97%98%EB%8C%80%20%EC%9D%B4%EC%A7%80%EC%9B%90%20%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%28%EC%B5%9C%EC%A2%852%29.pptx) | 16:9, **43장**, 글꼴은 모두 학교안심 돌담체. 12-08 로컬 실측 숫자로 갱신 + 38장 '실측 테스트 ② 로컬 서버 · 웹 · 앱'(표 + 화면 캡처 3장) 추가 |
 | 5 | GitHub 코드 | <https://github.com/jiwon9505/jeju-hanbakwi/tree/my-jeju> | `my-jeju` 브랜치 (웹 · 앱 · 서버 · DB · 문서 전체) |
 
 | 웹 서비스 (Next.js) | 앱 웹 빌드 (Flutter) | 서버 API 문서 (FastAPI) |
