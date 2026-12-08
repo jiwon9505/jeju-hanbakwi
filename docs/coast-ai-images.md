@@ -1,6 +1,6 @@
 # 해안 명소 AI 실사화 이미지 만들기 안내
 
-해안 지도(핵심 구성 1)의 명소 22곳 그림(`web/public/coast/C001.svg` …)을 AI 실사화 이미지로 바꾸려고 합니다.
+해안 지도(핵심 구성 1)의 명소 26곳(C023~C026 은 새 포구 4곳, 권역마다 하나) 그림(`web/public/coast/C001.svg` …)을 AI 실사화 이미지로 바꾸려고 합니다.
 이미지는 사람이 이미지 생성 도구(Gemini, ChatGPT 등)로 만들어 넣고, 화면 연결 · 액자 카드 · 출처 표기는 코드에서 합니다.
 
 ## 넣는 방법
@@ -51,3 +51,7 @@
 | C020 | 마라도 | 서 | Marado Island south of Jeju, flat grassy island with a small lighthouse, surrounded by deep blue sea |
 | C021 | 도두봉 | 북 | Dodubong hill in Jeju, small green oreum by the sea with a view over the coast and village |
 | C022 | 수월봉 | 서 | Suwolbong in Jeju, layered volcanic ash cliff along the coast, sunset-side western sea |
+| C023 | 김녕항 | 동 | Gimnyeong Port in Jeju, small yacht harbor with white sailboats moored, emerald shallow sea, calm morning |
+| C024 | 위미항 | 남 | Wimi Port in Jeju, small national fishing harbor in the south with fishing boats, soft sunset sky over the sea, Hallasan faintly in the distance |
+| C025 | 도두항 | 북 | Dodu Port in Jeju, small harbor with a breakwater and calm sea, an airplane flying far in the sky |
+| C026 | 사계항 | 서 | Sagye Port in Jeju, tiny harbor under Sanbangsan mountain, Hyeongjeseom islets across the calm sea |
