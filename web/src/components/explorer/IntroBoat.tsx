@@ -6,12 +6,13 @@ import { IntroKidBody } from "./IntroKid";
 const INK = "var(--color-kid-ink)";
 const LINE = { stroke: INK, strokeWidth: 6, strokeLinejoin: "round", strokeLinecap: "round" } as const;
 
-export function IntroBoat({ className = "" }: { className?: string }) {
+/** bare: 물결 띠 · 테왁 없이 배 + 바당이만(출항 화면 전환에서 바다 위를 달릴 때) */
+export function IntroBoat({ className = "", bare = false }: { className?: string; bare?: boolean }) {
   return (
     // 위로 40 만큼 여유를 둬서 바당이 모자 꼭대기(y ≈ -10)가 그림 밖으로 잘리거나 말풍선에 붙지 않게 합니다.
     <svg viewBox="0 -40 400 360" className={className} aria-hidden="true">
       {/* 뒤쪽 물결 */}
-      <path d="M0 236 Q25 222 50 236 T100 236 T150 236 T200 236 T250 236 T300 236 T350 236 T400 236 V320 H0 Z" fill="var(--color-kid-mint)" {...LINE} strokeWidth={4} />
+      {!bare && <path d="M0 236 Q25 222 50 236 T100 236 T150 236 T200 236 T250 236 T300 236 T350 236 T400 236 V320 H0 Z" fill="var(--color-kid-mint)" {...LINE} strokeWidth={4} />}
       <g className="intro-boat">
         {/* 깃발 */}
         <path d="M66 198 V96" {...LINE} strokeWidth={5} fill="none" />
@@ -27,13 +28,15 @@ export function IntroBoat({ className = "" }: { className?: string }) {
         <circle cx="290" cy="240" r="9" fill="#bfe9ff" {...LINE} strokeWidth={4} />
       </g>
       {/* 물에 떠 있는 테왁 */}
-      <g className="intro-float">
+      {!bare && <g className="intro-float">
         <circle cx="366" cy="254" r="17" fill="var(--color-kid-tangerine)" {...LINE} strokeWidth={4} />
         <path d="M351 258 Q366 266 381 258" fill="none" {...LINE} strokeWidth={3} />
-      </g>
+      </g>}
       {/* 앞쪽 물결 */}
+      {!bare && <>
       <path d="M0 262 Q25 250 50 262 T100 262 T150 262 T200 262 T250 262 T300 262 T350 262 T400 262 V320 H0 Z" fill="var(--color-kid-blue)" {...LINE} strokeWidth={4} />
       <path d="M40 286 q10 -6 20 0 t20 0 M200 296 q10 -6 20 0 t20 0 M320 284 q10 -6 20 0" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
+      </>}
     </svg>
   );
 }

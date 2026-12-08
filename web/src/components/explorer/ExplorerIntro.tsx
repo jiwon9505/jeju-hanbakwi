@@ -19,6 +19,21 @@ type Props = {
   onStart: () => void;
 };
 
+/** 출항 연출: 에메랄드빛 바다가 차오르고 바당이 배가 왼쪽에서 오른쪽으로 건너갑니다(움직임을 끈 사람은 이 단계를 건너뜀). */
+function SailTransition({ text }: { text: string }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
+      <div className="sail-sea absolute inset-0" />
+      <div className="sail-boat absolute bottom-[22%] left-0 w-[clamp(240px,34vw,440px)]">
+        <div className="sail-bob">
+          <IntroBoat className="w-full" bare />
+        </div>
+      </div>
+      <p className="sail-text absolute inset-x-0 bottom-[8%] text-center font-kr-serif text-[16px] text-white">{text}</p>
+    </div>
+  );
+}
+
 export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
   const startRef = useRef<HTMLButtonElement>(null);
 
@@ -35,6 +50,7 @@ export function ExplorerIntro({ lang, t, leaving, onLang, onStart }: Props) {
       aria-describedby="intro-hello"
       className={`intro-screen fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-kid-sea-light ${leaving ? "intro-leave" : ""}`}
     >
+      {leaving && <SailTransition text={t.sailText} />}
       {/* 밝은 하늘: 해 · 구름 · 새 · 비행기 (꾸밈) */}
       <IntroSky />
       <div className="relative flex min-h-full flex-col items-center px-4 pb-36 pt-4 sm:px-6">

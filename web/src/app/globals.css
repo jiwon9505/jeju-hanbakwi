@@ -234,7 +234,7 @@ body {
 /* ---------- 꼬마 탐험대 시작 화면 (ExplorerIntro) ----------
    바당이(IntroKid)는 지킬 것 구역의 말풍선 옆에도 나옵니다. 그래서 움직임 끄기는 클래스 자체에도 겁니다.
    그림의 '움직이지 않은 모습'이 완성된 모습입니다. 움직임을 끄면 그대로 서 있고, 누르면 바로 열립니다.
-   .intro-leave 시간은 lib/explorer-intro.ts 의 INTRO_LEAVE_MS(650ms)와 맞춥니다. */
+   .intro-leave 시간은 lib/explorer-intro.ts 의 INTRO_LEAVE_MS(1200ms)와 맞춥니다. */
 .intro-bob,
 .intro-wave,
 .intro-tide,
@@ -252,7 +252,7 @@ body {
 .intro-bubble-late { animation-delay: 1.4s; }
 .intro-kid { transition: transform 0.15s; }
 .intro-kid:hover { transform: rotate(-3deg) scale(1.04); }
-.intro-leave { animation: intro-leave 0.65s ease-in forwards; pointer-events: none; }
+.intro-leave { animation: sail-leave 1.2s linear forwards; pointer-events: none; }
 /* 배 타고 흔들흔들 · 테왁 둥실 · 새 날갯짓 · 비행기 지나가기 · 해 빙글 (IntroBoat · IntroSky) */
 .intro-boat,
 .intro-float,
@@ -418,4 +418,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .badang-walk, .badang-bubble, .badang-typing::after { animation: none; }
   .badang-dodge { transition: opacity 0.2s; }
+}
+
+/* ---------- 출항 화면 전환 (ExplorerIntro 의 SailTransition) ----------
+   '탐험 시작'을 누르면 1.2초: 바다가 차오르고(0~0.35s) 바당이 배가 왼쪽 → 오른쪽으로 통통 건너가고(0.15~1.0s),
+   마지막 0.25s 에 시작 화면 전체가 걷히며 다음 화면이 나타납니다. 시간은 INTRO_LEAVE_MS 와 맞춥니다. */
+.sail-sea {
+  background: linear-gradient(to bottom, var(--color-kid-mint), var(--color-kid-blue));
+  animation: sail-rise 0.4s ease-out both;
+}
+.sail-boat { animation: sail-cross 1s 0.15s cubic-bezier(0.45, 0, 0.55, 1) both; }
+.sail-bob { transform-origin: 50% 90%; animation: sail-bob 0.32s ease-in-out infinite alternate; }
+.sail-text { animation: sail-text 0.4s 0.3s ease-out both; }
+@keyframes sail-leave { 0%, 80% { opacity: 1; } to { opacity: 0; } }
+@keyframes sail-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sail-cross { from { transform: translateX(-60vw); } to { transform: translateX(110vw); } }
+@keyframes sail-bob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-10px) rotate(3deg); } }
+@keyframes sail-text { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sail-sea, .sail-boat, .sail-bob, .sail-text { animation: none !important; }
 }
