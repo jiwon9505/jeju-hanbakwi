@@ -149,6 +149,15 @@ int unlockedLines(String level, int available) {
   return i < available ? i : available;
 }
 
+/// 그 권역 크루가 탐험가가 되려면 남은 미션 수(한 명소에서 badgeStamps 개를 채우는 데 가장 가까운 명소 기준)
+int missionsToExplorer(Progress p, String region) {
+  var best = 0;
+  for (final s in spotProgress(p)) {
+    if (s.region == region && s.stamps > best) best = s.stamps;
+  }
+  return best >= badgeStamps ? 0 : badgeStamps - best;
+}
+
 /// 다음 이야기: 스탬프가 하나도 없는 권역 중 첫 번째. 다 가 봤으면 null
 String? nextRegion(Progress p) {
   final visited = {for (final s in p.stamps.values) s.region};
@@ -193,8 +202,9 @@ const Map<Lang, Map<String, String>> notebookText = {
     'crewTitle': '크루 성장',
     'level.sprout': '새싹', 'level.explorer': '탐험가', 'level.captain': '대장',
     'levelHint': '그 권역 명소 배지를 모으면 단계가 올라가요.',
-    'lineLocked': '탐험가가 되면 한마디가 열려요',
+    'lineLocked': '탐험 미션 2개를 마쳐 탐험가가 되면 한마디가 열려요',
     'noNewLine': '새 한마디는 준비 중이에요',
+    'missionsLeft': '미션 {n}개만 더 하면 탐험가!',
     'next': '{crew}가 {region} 바다에서 기다려!',
     'allVisited': '네 권역을 모두 가 봤어요! 멋진 탐험대원이에요.',
     'done': '완료',
@@ -227,8 +237,9 @@ const Map<Lang, Map<String, String>> notebookText = {
     'crewTitle': 'Crew growth',
     'level.sprout': 'Sprout', 'level.explorer': 'Explorer', 'level.captain': 'Captain',
     'levelHint': 'Collect spot badges in a region to level up its crew.',
-    'lineLocked': 'A line unlocks at Explorer',
+    'lineLocked': 'Finish 2 missions at one spot to become Explorer and unlock a line',
     'noNewLine': 'New line coming soon',
+    'missionsLeft': '{n} more mission(s) to become Explorer!',
     'next': '{crew} is waiting by the {region} sea!',
     'allVisited': "You've been to all four regions! Great explorer.",
     'done': 'Done',
@@ -261,8 +272,9 @@ const Map<Lang, Map<String, String>> notebookText = {
     'crewTitle': 'クルーの成長',
     'level.sprout': '新芽', 'level.explorer': '探検家', 'level.captain': '隊長',
     'levelHint': 'そのエリアの名所バッジを集めるとレベルが上がります。',
-    'lineLocked': '探検家になるとひとことがひらきます',
+    'lineLocked': 'ミッション2つで探検家になると、ひとことがひらきます',
     'noNewLine': '新しいひとことは準備中です',
+    'missionsLeft': 'あと{n}ミッションで探検家！',
     'next': '{crew}が{region}の海で待ってるよ！',
     'allVisited': '4つのエリアを全部まわったね！すごい探検隊員！',
     'done': 'できた',
@@ -295,8 +307,9 @@ const Map<Lang, Map<String, String>> notebookText = {
     'crewTitle': '隊員成長',
     'level.sprout': '新芽', 'level.explorer': '探險家', 'level.captain': '隊長',
     'levelHint': '收集該區域的景點徽章，隊員就會升級。',
-    'lineLocked': '成為探險家就會解鎖一句話',
+    'lineLocked': '完成2個任務成為探險家，就會解鎖一句話',
     'noNewLine': '新的一句話準備中',
+    'missionsLeft': '再完成{n}個任務就是探險家！',
     'next': '{crew}在{region}邊的海等你！',
     'allVisited': '四個區域都去過了！真是厲害的探險隊員。',
     'done': '完成',

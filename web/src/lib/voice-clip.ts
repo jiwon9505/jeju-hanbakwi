@@ -32,17 +32,25 @@ export const CREW_CLIPS: Record<CrewId, string> = {
   sungsungi: "/voice/crew/sungsungi.mp3",
 };
 
+/**
+ * 같은 녹음 목소리라도 크루마다 조금씩 다르게 들리도록 재생 속도(음높이도 함께 달라져요)를 달리 줍니다.
+ * 구쟁이 — 제일 높고 앙증맞게, 숨비 — 빠르고 신나게, 테왁이 — 그대로, 숭숭이 — 낮고 느긋하게
+ */
+export const CREW_PLAYBACK: Record<CrewId, number> = { tewagi: 1.0, gujaengi: 1.14, sumbi: 1.07, sungsungi: 0.92 };
+
 /** 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리(음높이 0.86 · 떨림) */
 export const IMO_CLIP = "/voice/imo/line.mp3";
 
 let current: HTMLAudioElement | null = null;
 
 /** 녹음을 틀어요. 틀지 못하면 onFail 을 불러요(브라우저 음성으로 대신 읽게). */
-export function playClip(src: string, onEnd: () => void, onFail: () => void): void {
+export function playClip(src: string, onEnd: () => void, onFail: () => void, rate = 1): void {
   stopClip();
   if (typeof Audio === "undefined") return onFail();
   const audio = new Audio(src);
   current = audio;
+  audio.preservesPitch = false; // 빠르기와 함께 높이도 달라지게(목소리 결이 달라 보이게)
+  audio.playbackRate = rate;
   audio.onended = () => {
     if (current === audio) current = null;
     onEnd();

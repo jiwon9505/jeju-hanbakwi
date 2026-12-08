@@ -15,6 +15,7 @@ import {
   seeWord,
   spotProgress,
   stampMission,
+  missionsToExplorer,
   unlockedLines,
   type Progress,
   type Stamp,
@@ -114,6 +115,13 @@ describe("크루 성장", () => {
     const p = stamps(["m1", WOL], ["m2", WOL], ["s1", SEONG], ["s2", SEONG]);
     expect(crewLevel(badgesByRegion(p).east)).toBe("captain");
     expect(REGION_CREW.east).toBe("tewagi");
+  });
+
+  it("탐험가까지 남은 미션: 한 명소에서 2개를 채우는 데 가장 가까운 명소 기준", () => {
+    expect(missionsToExplorer(stamps(), "east")).toBe(2);
+    expect(missionsToExplorer(stamps(["m1", WOL]), "east")).toBe(1);
+    expect(missionsToExplorer(stamps(["m1", WOL]), "west")).toBe(2);
+    expect(missionsToExplorer(stamps(["m1", WOL], ["m2", WOL]), "east")).toBe(0);
   });
 
   it("있는 한마디보다 많이 열지 않아요", () => {

@@ -30,7 +30,7 @@ import {
 import { clearPhotos } from "@/lib/photo-store";
 import { closedSeasonName } from "@/lib/sea-names";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
-import { CREW_CLIPS, playClip, stopClip } from "@/lib/voice-clip";
+import { CREW_CLIPS, CREW_PLAYBACK, playClip, stopClip } from "@/lib/voice-clip";
 
 export function NotebookButton({ lang, onClick }: { lang: Lang; onClick: () => void }) {
   const n = NOTEBOOK_TEXT[lang];
@@ -170,7 +170,7 @@ function CrewGrowth({ p, lang }: { p: Progress; lang: Lang }) {
     const voice = CREW_SPEECH[id];
     const done = () => setSpeaking(null);
     setSpeaking(id);
-    playClip(CREW_CLIPS[id], done, () => setSpeaking(speakKorean(introLine(voice.name, voice.text), voice, done) ? id : null));
+    playClip(CREW_CLIPS[id], done, () => setSpeaking(speakKorean(introLine(voice.name, voice.text), voice, done) ? id : null), CREW_PLAYBACK[id]);
   }
 
   return (

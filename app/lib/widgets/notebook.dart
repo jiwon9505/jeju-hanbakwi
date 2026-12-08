@@ -223,7 +223,7 @@ class _CrewGrowthState extends State<_CrewGrowth> {
     final voice = scope.content.crewSpeech[id]!;
     setState(() => _speaking = id);
     final started = await scope.speaker.say(introLine(voice.name, voice.text),
-        clip: crewClip(id), lang: Lang.ko, voice: voice.voice, onDone: () => mounted ? setState(() => _speaking = null) : null);
+        clip: crewClip(id), clipRate: crewPlayback[id] ?? 1, lang: Lang.ko, voice: voice.voice, onDone: () => mounted ? setState(() => _speaking = null) : null);
     if (!started && mounted) setState(() => _speaking = null);
   }
 
@@ -237,13 +237,13 @@ class _CrewGrowthState extends State<_CrewGrowth> {
       Text(n['levelHint']!, style: _muted),
       const SizedBox(height: 8),
       for (final r in progressRegions) ...[
-        _crewRow(c, n, r, crewLevel(count[r] ?? 0)),
+        _crewRow(c, n, r, crewLevel(count[r] ?? 0), missionsToExplorer(widget.p, r)),
         const SizedBox(height: 8),
       ],
     ]);
   }
 
-  Widget _crewRow(ExplorerContent c, Map<String, String> n, String region, String level) {
+  Widget _crewRow(ExplorerContent c, Map<String, String> n, String region, String level, int missionsLeft) {
     final id = regionCrew[region]!;
     final line = c.crew(widget.lang, id);
     // 크루마다 녹음한 인사가 하나뿐 — 탐험가에서 열리고, 대장은 단계 이름만

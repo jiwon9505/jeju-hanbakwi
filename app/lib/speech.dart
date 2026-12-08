@@ -16,14 +16,14 @@ abstract class Speaker {
   Future<bool> speak(String text, {required Lang lang, required Voice voice, VoidCallback? onDone});
 
   /// 녹음 파일(assets/ 아래 경로)을 틀어요. 틀지 못하면(파일 없음 · 기기 문제) false.
-  Future<bool> play(String asset, {VoidCallback? onDone});
+  Future<bool> play(String asset, {VoidCallback? onDone, double rate = 1});
   Future<void> stop();
 }
 
 extension SpeakerSay on Speaker {
   /// 녹음이 있으면 녹음을, 없거나 못 틀면 기기 음성으로 읽어요(웹 playClip 의 onFail → 브라우저 음성).
-  Future<bool> say(String text, {required Lang lang, required Voice voice, String? clip, VoidCallback? onDone}) async {
-    if (clip != null && await play(clip, onDone: onDone)) return true;
+  Future<bool> say(String text, {required Lang lang, required Voice voice, String? clip, double clipRate = 1, VoidCallback? onDone}) async {
+    if (clip != null && await play(clip, onDone: onDone, rate: clipRate)) return true;
     return speak(text, lang: lang, voice: voice, onDone: onDone);
   }
 }
@@ -46,7 +46,7 @@ class SilentSpeaker implements Speaker {
   }
 
   @override
-  Future<bool> play(String asset, {VoidCallback? onDone}) async {
+  Future<bool> play(String asset, {VoidCallback? onDone, double rate = 1}) async {
     clips.add(asset);
     if (clipsWork) onDone?.call();
     return clipsWork;
@@ -98,11 +98,12 @@ class TtsSpeaker implements Speaker {
   }
 
   @override
-  Future<bool> play(String asset, {VoidCallback? onDone}) async {
+  Future<bool> play(String asset, {VoidCallback? onDone, double rate = 1}) async {
     try {
       await stop(); // 읽던 기기 음성 · 녹음을 먼저 멈춰요
       _onDone = onDone;
       _clipDone = _player.onPlayerComplete.listen((_) => _finish());
+      await _player.setPlaybackRate(rate); // 크루마다 조금씩 다른 빠르기(높이도 함께)
       await _player.play(AssetSource(asset));
       return true;
     } catch (_) {

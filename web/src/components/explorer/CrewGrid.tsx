@@ -9,7 +9,7 @@ import { CREW_TEXT, type UiText } from "@/lib/explorer-i18n";
 import type { CrewId, Lang } from "@/lib/explorer-types";
 import { introLine } from "@/lib/explorer";
 import { speakKorean, stopSpeaking } from "@/lib/speech";
-import { CREW_CLIPS, playClip, stopClip } from "@/lib/voice-clip";
+import { CREW_CLIPS, CREW_PLAYBACK, playClip, stopClip } from "@/lib/voice-clip";
 
 const CARD_STYLE: Record<CrewId, string> = {
   tewagi: "bg-kid-yellow -rotate-2",
@@ -35,7 +35,7 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
     const done = () => setSpeaking(null);
     // 녹음한 크루 목소리로, 못 틀면 브라우저 음성으로
     setSpeaking(id);
-    playClip(CREW_CLIPS[id], done, () => setSpeaking(speakKorean(introLine(voice.name, voice.text), voice, done) ? id : null));
+    playClip(CREW_CLIPS[id], done, () => setSpeaking(speakKorean(introLine(voice.name, voice.text), voice, done) ? id : null), CREW_PLAYBACK[id]);
   }
 
   return (

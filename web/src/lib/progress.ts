@@ -125,6 +125,12 @@ export function unlockedLines(level: CrewLevel, available: number): number {
   return Math.min(CREW_LEVELS.indexOf(level), available);
 }
 
+/** 그 권역 크루가 탐험가가 되려면 남은 미션 수: 한 명소에서 BADGE_STAMPS 개를 채우는 데 가장 가까운 명소 기준 */
+export function missionsToExplorer(p: Progress, region: RegionKey): number {
+  const best = Math.max(0, ...spotProgress(p).filter((s) => s.region === region).map((s) => s.stamps));
+  return Math.max(0, BADGE_STAMPS - best);
+}
+
 /** 다음 이야기: 스탬프가 하나도 없는 권역 중 첫 번째(동 → 서 → 남 → 북). 다 가 봤으면 null */
 export function nextRegion(p: Progress): RegionKey | null {
   const visited = new Set(Object.values(p.stamps).map((s) => s.region));
@@ -159,6 +165,7 @@ type NotebookText = {
   levelHint: string;
   lineLocked: string;
   noNewLine: string;
+  missionsLeft: (n: number) => string;
   next: (crew: string, region: string) => string;
   allVisited: string;
   done: string;
@@ -192,8 +199,9 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     crewTitle: "크루 성장",
     level: { sprout: "새싹", explorer: "탐험가", captain: "대장" },
     levelHint: "그 권역 명소 배지를 모으면 단계가 올라가요.",
-    lineLocked: "탐험가가 되면 한마디가 열려요",
+    lineLocked: "탐험 미션 2개를 마쳐 탐험가가 되면 한마디가 열려요",
     noNewLine: "새 한마디는 준비 중이에요",
+    missionsLeft: (n) => `미션 ${n}개만 더 하면 탐험가!`,
     next: (crew, region) => `${crew}가 ${region} 바다에서 기다려!`,
     allVisited: "네 권역을 모두 가 봤어요! 멋진 탐험대원이에요.",
     done: "완료",
@@ -225,8 +233,9 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     crewTitle: "Crew growth",
     level: { sprout: "Sprout", explorer: "Explorer", captain: "Captain" },
     levelHint: "Collect spot badges in a region to level up its crew.",
-    lineLocked: "A line unlocks at Explorer",
+    lineLocked: "Finish 2 missions at one spot to become Explorer and unlock a line",
     noNewLine: "New line coming soon",
+    missionsLeft: (n) => `${n} more mission(s) to become Explorer!`,
     next: (crew, region) => `${crew} is waiting by the ${region.toLowerCase()} sea!`,
     allVisited: "You've been to all four regions! Great explorer.",
     done: "Done",
@@ -258,8 +267,9 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     crewTitle: "クルーの成長",
     level: { sprout: "新芽", explorer: "探検家", captain: "隊長" },
     levelHint: "そのエリアの名所バッジを集めるとレベルが上がります。",
-    lineLocked: "探検家になるとひとことがひらきます",
+    lineLocked: "ミッション2つで探検家になると、ひとことがひらきます",
     noNewLine: "新しいひとことは準備中です",
+    missionsLeft: (n) => `あと${n}ミッションで探検家！`,
     next: (crew, region) => `${crew}が${region}の海で待ってるよ！`,
     allVisited: "4つのエリアを全部まわったね！すごい探検隊員！",
     done: "できた",
@@ -291,8 +301,9 @@ export const NOTEBOOK_TEXT: Record<Lang, NotebookText> = {
     crewTitle: "隊員成長",
     level: { sprout: "新芽", explorer: "探險家", captain: "隊長" },
     levelHint: "收集該區域的景點徽章，隊員就會升級。",
-    lineLocked: "成為探險家就會解鎖一句話",
+    lineLocked: "完成2個任務成為探險家，就會解鎖一句話",
     noNewLine: "新的一句話準備中",
+    missionsLeft: (n) => `再完成${n}個任務就是探險家！`,
     next: (crew, region) => `${crew}在${region}邊的海等你！`,
     allVisited: "四個區域都去過了！真是厲害的探險隊員。",
     done: "完成",

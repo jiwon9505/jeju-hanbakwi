@@ -17,6 +17,12 @@ const hyeop = Stamp(spot: 'C010', region: 'west', name: '협재해수욕장');
 Progress stamps(List<(String, Stamp)> list) => list.fold(Progress.empty, (p, e) => stampMission(p, e.$1, e.$2));
 
 void main() {
+  test('탐험가까지 남은 미션 (웹 missionsToExplorer 와 같음)', () {
+    expect(missionsToExplorer(Progress.empty, 'east'), 2);
+    expect(missionsToExplorer(stamps([('m1', wol)]), wol.region), 1);
+    expect(missionsToExplorer(stamps([('m1', wol), ('m2', wol)]), wol.region), 0);
+  });
+
   group('수첩 저장 모양 (웹 lib/progress.ts 와 같음)', () {
     test('저장한 것을 그대로 다시 읽어요', () {
       final p = seeFriend(seeWord(stamps([('m1', wol)]), '불턱'), 'sora', '구쟁기(소라)');
