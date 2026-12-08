@@ -30,7 +30,7 @@ const _crewWav = {'tewagi', 'gujaengi'};
 /// 크루 자기소개 녹음("나는 ○○야! …")
 String? crewClip(String id) => _crew.contains(id) ? 'voice/crew/$id.${_crewWav.contains(id) ? 'wav' : 'mp3'}' : null;
 
-/// 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리 녹음
+/// 해녀 이모 말풍선 "눈으로만 봅서예!" — 할머니 목소리 녹음
 const imoClip = 'voice/imo/line.mp3';
 
 /// 크루별 녹음 재생 빠르기 표 — 모두 1.0(원래 녹음 그대로), 웹 CREW_PLAYBACK 과 같음

@@ -38,7 +38,7 @@ export const CREW_CLIPS: Record<CrewId, string> = {
  */
 export const CREW_PLAYBACK: Record<CrewId, number> = { tewagi: 1.0, gujaengi: 1.0, sumbi: 1.0, sungsungi: 1.0 };
 
-/** 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리(음높이 0.86 · 떨림) */
+/** 해녀 이모 말풍선 "눈으로만 봅서예!" — 할머니 목소리(음높이 0.86 · 떨림) */
 export const IMO_CLIP = "/voice/imo/line.mp3";
 
 let current: HTMLAudioElement | null = null;
