@@ -4,7 +4,7 @@
 
 | 번호 | 제출 항목 | 파일 · 주소 | 설명 |
 |---|---|---|---|
-| 1 | 기능 구현 · 소개 영상 | [kkoma_intro.mp4](kkoma_intro.mp4) | 약 2분 55초 (1280×720, **한국어 음성 해설 · 돌담체 자막**). 실제 웹·앱 조작 장면 12가지 + 12-07 최종 고도화(바다 신호등 · 대표 포구 4곳 · 탐험 미션 156개 · 탐험 수첩 · 관찰 사진 · 커서 페이징 · AI 관리자 모드) 포함 |
+| 1 | 기능 구현 · 소개 영상 | [kkoma_intro.mp4](kkoma_intro.mp4) | **2분 34초** (1280×720, 한국어 음성 해설 · 돌담체 자막, 2026-12-08 로컬 실측판). 시작 세 줄 인사 · 해안 명소 26곳 · 바다 신호등 · 탐험 미션 · 낱말 카드 · 해녀 영상(2초 뒤 목소리) · 바닷속 친구 달력 · 쓰레기 줍기 · 약속 · 허니팁 · 플래너(동의 → 일정) · 4개 언어 · Flutter 앱 · 테스트 601건 · 마무리 인사 |
 | 2 | 포트폴리오 PDF | [kkoma_portfolio.pdf](kkoma_portfolio.pdf) | A4 **31쪽**. 개요 · 아키텍처 · 유스케이스 · 화면 · DB(001~011) · API(22개) · 12-07 최종 고도화 · 테스트 582건 · 스토어 준비 · QR 코드 |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://kkoma-tamheomdae.vercel.app> · 앱 <https://kkoma-tamheomdae-app.vercel.app> · 서버 <https://jeju-hanbakwi-api-rho.vercel.app/docs> · [qr_web.png](qr_web.png) · [qr_app.png](qr_app.png) · [qr_api.png](qr_api.png) | 휴대폰 카메라로 QR을 비추면 바로 열림 (2026-12-08 프로덕션 일괄 재배포 예정) |
 | 4 | 포트폴리오 PPTX | [kkoma_portfolio.pptx](kkoma_portfolio.pptx) | 16:9, **42장**. 발표용 슬라이드(기존 38장 최신화 + 12-07 고도화 · 관리자 모드 · 품질 검증 4장 추가) |
