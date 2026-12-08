@@ -33,10 +33,10 @@ export const CREW_CLIPS: Record<CrewId, string> = {
 };
 
 /**
- * 같은 녹음 목소리라도 크루마다 조금씩 다르게 들리도록 재생 속도(음높이도 함께 달라져요)를 달리 줍니다.
- * 구쟁이 — 제일 높고 앙증맞게, 숨비 — 빠르고 신나게, 테왁이 — 그대로, 숭숭이 — 낮고 느긋하게
+ * 크루별 녹음 재생 속도 표(1.0 이 원래 속도. 바꾸면 음높이도 함께 달라져요).
+ * 모두 1.0 — 원래 녹음 그대로(수첩과 크루 카드의 목소리가 같게). 크루마다 다르게 하고 싶으면 여기 값만 바꿔요
  */
-export const CREW_PLAYBACK: Record<CrewId, number> = { tewagi: 1.0, gujaengi: 1.14, sumbi: 1.07, sungsungi: 0.92 };
+export const CREW_PLAYBACK: Record<CrewId, number> = { tewagi: 1.0, gujaengi: 1.0, sumbi: 1.0, sungsungi: 1.0 };
 
 /** 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리(음높이 0.86 · 떨림) */
 export const IMO_CLIP = "/voice/imo/line.mp3";

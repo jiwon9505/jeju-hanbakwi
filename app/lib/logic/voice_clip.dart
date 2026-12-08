@@ -33,5 +33,5 @@ String? crewClip(String id) => _crew.contains(id) ? 'voice/crew/$id.${_crewWav.c
 /// 해녀 이모 말풍선 "눈으로만 봅서예! 손은 대지 맙서~" — 할머니 목소리 녹음
 const imoClip = 'voice/imo/line.mp3';
 
-/// 같은 녹음 목소리라도 크루마다 조금씩 다르게 들리도록 주는 재생 빠르기(웹 CREW_PLAYBACK 과 같음)
-const crewPlayback = {'tewagi': 1.0, 'gujaengi': 1.14, 'sumbi': 1.07, 'sungsungi': 0.92};
+/// 크루별 녹음 재생 빠르기 표 — 모두 1.0(원래 녹음 그대로), 웹 CREW_PLAYBACK 과 같음
+const crewPlayback = {'tewagi': 1.0, 'gujaengi': 1.0, 'sumbi': 1.0, 'sungsungi': 1.0};
