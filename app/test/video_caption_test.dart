@@ -28,16 +28,17 @@ void main() {
     expect(captionAt(const [], Duration.zero), isNull);
   });
 
-  test('앱에 든 번역 자막 12개가 모두 장면 3개 × 5초', () {
+  test('앱에 든 번역 자막 12개가 모두 장면 3개 × 5초 — 목소리가 2초 뒤에 시작해 자막도 2초부터', () {
     for (final id in ['bulteok', 'tewak', 'gujaengi', 'muljil']) {
       for (final lang in [Lang.en, Lang.ja, Lang.zh]) {
         final file = captionAsset('assets/haenyeo_video/$id.mp4', lang)!;
         final cues = parseVtt(File(file).readAsStringSync());
-        expect(cues.map((c) => c.start.inSeconds), [0, 5, 10], reason: file);
+        expect(cues.map((c) => c.start.inSeconds), [2, 7, 12], reason: file);
         expect(captionAt(cues, const Duration(seconds: 7)), isNotEmpty, reason: file);
       }
     }
     final en = parseVtt(File('assets/haenyeo_video/bulteok.en.vtt').readAsStringSync());
-    expect(captionAt(en, const Duration(seconds: 1)), 'Welcome! This is the bulteok.');
+    expect(captionAt(en, const Duration(seconds: 1)), isNull); // 목소리 나오기 전엔 자막 없음
+    expect(captionAt(en, const Duration(seconds: 3)), 'Welcome! This is the bulteok.');
   });
 }
