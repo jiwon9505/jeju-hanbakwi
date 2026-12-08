@@ -38,19 +38,19 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
         <span aria-hidden="true">👟🧤 </span>
         {t.plogTitle}
       </h3>
-      <p className="mt-2 text-[16px] leading-relaxed text-kid-ink/80">{t.plogLead}</p>
+      <p className="mt-2 text-[18px] leading-relaxed text-kid-ink/80">{t.plogLead}</p>
 
       {/* ① 가족이 걷기 좋은 모래 해변 */}
       <h4 className="mt-5 font-display text-xl">① {t.plogWhere}</h4>
       <ul className="mt-2 flex flex-wrap gap-2">
         {beaches.map(({ region, spot }) => (
-          <li key={spot.name.ko} className="rounded-pill border-2 border-kid-ink bg-kid-sky px-3 py-1 text-[15px]">
+          <li key={spot.name.ko} className="rounded-pill border-2 border-kid-ink bg-kid-sky px-3 py-1 text-[17px]">
             <span lang={lang === "ko" ? "ko" : undefined}>{spot.name[lang]}</span>
-            <span className="ml-1 text-[13px] text-kid-ink/60">· {REGION_TEXT[region][lang][0]}</span>
+            <span className="ml-1 text-[15px] text-kid-ink/60">· {REGION_TEXT[region][lang][0]}</span>
           </li>
         ))}
       </ul>
-      <a href="#coast" className="mt-2 inline-block text-[15px] underline">
+      <a href="#coast" className="mt-2 inline-block text-[17px] underline">
         {t.plogMap}
       </a>
 
@@ -69,15 +69,15 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
               {t[link.title]}
               <ExternalLink size={15} aria-hidden="true" />
             </span>
-            <span className="text-[14px] text-kid-ink/70">{t[link.desc]}</span>
+            <span className="text-[16px] text-kid-ink/70">{t[link.desc]}</span>
           </a>
         ))}
       </div>
 
       {/* ③ 미션 체크리스트 — 누르면 체크, 다 체크하면 미션 완료 */}
       <h4 className="mt-5 font-display text-xl">③ {t.plogSafe}</h4>
-      <p className="mt-1 text-[14px] text-kid-ink/70">{t.plogCheckHint}</p>
-      <ul className="mt-2 flex flex-col gap-1.5 text-[16px]">
+      <p className="mt-1 text-[16px] text-kid-ink/70">{t.plogCheckHint}</p>
+      <ul className="mt-2 flex flex-col gap-1.5 text-[18px]">
         {rules.map((r, i) => (
           <li key={r}>
             <label className="flex min-h-11 cursor-pointer items-start gap-2.5 rounded-[12px] px-2 py-1.5 hover:bg-kid-sky/60">
@@ -93,7 +93,7 @@ export function PloggingGuide({ lang, t }: { lang: Lang; t: UiText }) {
         ))}
       </ul>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span role="status" className={`rounded-pill border-2 border-kid-ink px-3 py-1 text-[15px] ${progress.done ? "bg-kid-lime-light" : "bg-white"}`}>
+        <span role="status" className={`rounded-pill border-2 border-kid-ink px-3 py-1 text-[17px] ${progress.done ? "bg-kid-lime-light" : "bg-white"}`}>
           {progress.done ? t.plogAllDone : progress.text}
         </span>
         {[

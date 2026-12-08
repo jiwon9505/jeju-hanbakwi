@@ -14,7 +14,7 @@ export function AgeButton({ age, lang, onClick }: { age: AgeKey | null; lang: La
       type="button"
       onClick={onClick}
       aria-label={`${a.button}: ${age ? `${a.label[age]} ${a.range[age]}` : "-"}`}
-      className="flex min-h-12 min-w-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-lime-light px-3 text-[15px]"
+      className="flex min-h-12 min-w-0 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-kid-lime-light px-3 text-[17px]"
     >
       <Baby size={20} aria-hidden="true" className="shrink-0" />
       {/* 휴대폰 머리줄에서 영어('Change age group')처럼 자리가 모자랄 때만 두 줄로 — 글자는 줄이지 않아요 */}
@@ -56,8 +56,8 @@ export function AgeDialog({ age, lang, onChoose, onClose }: { age: AgeKey | null
               <span className="text-base">{a.range[k]}</span>
             </button>
           ))}
-          <p className="text-[14px] text-kid-ink/70">{a.note}</p>
-          <button type="button" onClick={onClose} className="min-h-11 self-end rounded-pill border-2 border-kid-ink bg-white px-4 text-[15px]">
+          <p className="text-[16px] text-kid-ink/70">{a.note}</p>
+          <button type="button" onClick={onClose} className="min-h-11 self-end rounded-pill border-2 border-kid-ink bg-white px-4 text-[17px]">
             {a.later}
           </button>
         </div>

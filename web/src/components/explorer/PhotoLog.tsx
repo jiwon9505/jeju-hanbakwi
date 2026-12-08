@@ -11,13 +11,13 @@ import type { Lang } from "@/lib/explorer-types";
 import { PHOTO_TEXT, photoEntries } from "@/lib/photo-log";
 import type { Stamp } from "@/lib/progress";
 
-const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-4 text-[15px]";
+const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-4 text-[17px]";
 
 /** 두 안내: 얼굴이 나오지 않게 · 이 기기에만 */
 export function PhotoNotes({ lang }: { lang: Lang }) {
   const t = PHOTO_TEXT[lang];
   return (
-    <ul className="flex flex-col gap-0.5 text-[14px]">
+    <ul className="flex flex-col gap-0.5 text-[16px]">
       <li>🙈 {t.noFace}</li>
       <li className="flex items-start gap-1">
         <ShieldCheck size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
@@ -30,7 +30,7 @@ export function PhotoNotes({ lang }: { lang: Lang }) {
 function PhotoThumb({ lang, missionId, savedAt, name }: { lang: Lang; missionId: string; savedAt: number; name: string }) {
   const t = PHOTO_TEXT[lang];
   const v = usePhotoUrl(missionId, savedAt);
-  const box = "flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border-2 border-kid-ink bg-kid-sky text-center text-[14px]";
+  const box = "flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border-2 border-kid-ink bg-kid-sky text-center text-[16px]";
   if (v.status === "ready" && v.url) {
     return (
       <div className={box}>
@@ -51,7 +51,7 @@ function ConfirmBox({ lang, ask, onYes, onNo }: { lang: Lang; ask: string; onYes
   const t = PHOTO_TEXT[lang];
   return (
     <div role="alertdialog" aria-label={ask} className="mt-2 rounded-xl border-2 border-kid-ink bg-kid-coral-light p-3">
-      <p className="text-[15px]">{ask}</p>
+      <p className="text-[17px]">{ask}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" onClick={onYes} className={`${pill} bg-kid-ink text-white`}>{t.yes}</button>
         <button type="button" onClick={onNo} className={`${pill} bg-white`}>{t.no}</button>
@@ -84,7 +84,7 @@ function RemoveOne({ lang, missionId }: { lang: Lang; missionId: string }) {
         <Trash2 size={16} aria-hidden="true" />
         {t.remove}
       </button>
-      {failed && <p role="alert" className="mt-1 text-[14px]">⚠️ {t.removeError}</p>}
+      {failed && <p role="alert" className="mt-1 text-[16px]">⚠️ {t.removeError}</p>}
     </>
   );
 }
@@ -120,7 +120,7 @@ export function PhotoMission({ lang, missionId, stamp, savedAt }: MissionProps) 
         <input type="file" accept="image/*" capture="environment" onChange={onPick} disabled={state === "saving"} className="sr-only" />
       </label>
       {state !== "idle" && (
-        <p role={state === "error" || state === "not-image" ? "alert" : "status"} className="mt-1.5 text-[14px]">
+        <p role={state === "error" || state === "not-image" ? "alert" : "status"} className="mt-1.5 text-[16px]">
           {state === "saving" ? `🫧 ${t.saving}` : state === "ok" ? `📸 ${t.saved}` : state === "not-image" ? `⚠️ ${t.notImage}` : `⚠️ ${t.saveError}`}
         </p>
       )}
@@ -141,7 +141,7 @@ export function PhotoAlbum({ lang }: { lang: Lang }) {
     <section aria-labelledby="nb-photos">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="nb-photos" className="font-display text-xl">{t.title}</h3>
-        <span className="text-[15px]">{t.count(list.length)}</span>
+        <span className="text-[17px]">{t.count(list.length)}</span>
       </div>
       <PhotoNotes lang={lang} />
       {list.length === 0 ? (
@@ -152,7 +152,7 @@ export function PhotoAlbum({ lang }: { lang: Lang }) {
             {list.map((e) => (
               <li key={e.missionId} className="flex flex-col">
                 <PhotoThumb lang={lang} missionId={e.missionId} savedAt={e.savedAt} name={e.name} />
-                <span lang="ko" className="mt-1 text-[15px]">{e.name}</span>
+                <span lang="ko" className="mt-1 text-[17px]">{e.name}</span>
                 <RemoveOne lang={lang} missionId={e.missionId} />
               </li>
             ))}
@@ -173,7 +173,7 @@ export function PhotoAlbum({ lang }: { lang: Lang }) {
               {t.removeAll}
             </button>
           )}
-          {failed && <p role="alert" className="mt-1 text-[14px]">⚠️ {t.removeError}</p>}
+          {failed && <p role="alert" className="mt-1 text-[16px]">⚠️ {t.removeError}</p>}
         </>
       )}
     </section>

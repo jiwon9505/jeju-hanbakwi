@@ -209,7 +209,7 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
           {/* 지도 + 고른 명소 자세히 */}
           <div className="min-w-0 flex-[3_1_480px] rounded-[22px] border-[2.5px] border-kid-ink bg-white px-5 pb-5 pt-6">
             <JejuMap region={region} spots={spots} selected={selected} label={REGION_TEXT[region][lang][1]} badge={t.aiPhotoBadge} credit={`${t.mapCredit} · ${t.aiUse}`} />
-            <div className="mt-2.5 flex flex-wrap justify-between gap-2 text-[15px] text-kid-ink/70">
+            <div className="mt-2.5 flex flex-wrap justify-between gap-2 text-[17px] text-kid-ink/70">
               <span>{REGION_TEXT[region][lang][2]}</span>
               <span>{t.mapNote}</span>
             </div>
@@ -224,11 +224,11 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
                     type="button"
                     aria-pressed={on}
                     onClick={() => setSpotIndex(i)}
-                    className={`flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 border-kid-ink px-3 py-1.5 text-[15px] ${
+                    className={`flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border-2 border-kid-ink px-3 py-1.5 text-[17px] ${
                       on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
                     }`}
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-kid-ink text-[13px] text-white">{i + 1}</span>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-kid-ink text-[15px] text-white">{i + 1}</span>
                     {s.name[lang]}
                   </button>
                 );
@@ -250,7 +250,7 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="whitespace-nowrap rounded-pill border-2 border-kid-ink bg-white px-2.5 py-1 text-sm">{KIND_TEXT[sel.kind][lang]}</span>
-                  <span className="text-[15px] text-kid-ink/70">{sel.area[lang]}</span>
+                  <span className="text-[17px] text-kid-ink/70">{sel.area[lang]}</span>
                 </span>
               </div>
               {/* 고른 나이대 미션을 카드 맨 위에. 명소 id 는 서버 목록에서 찾으므로 그 목록을 기다려요 */}
@@ -283,7 +283,7 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
               <p className="text-lg leading-relaxed">{sel.overview[lang]}</p>
               {/* 아이와 지킬 것(DB kid_tip): 꼬마 탐험대의 핵심 안전 팁을 명소 카드마다 바로 보여 줍니다 */}
               {sel.kidTip && (
-                <div className="flex items-start gap-2 rounded-xl border-2 border-kid-ink bg-kid-mint-light px-3.5 py-2.5 text-[15px] leading-snug">
+                <div className="flex items-start gap-2 rounded-xl border-2 border-kid-ink bg-kid-mint-light px-3.5 py-2.5 text-[17px] leading-snug">
                   <ShieldCheck size={18} className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
                   <p className="min-w-0">
                     <strong className="mr-1.5">{t.kidTipLabel}:</strong>
@@ -307,9 +307,9 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
               <SpotInfoCard status={coast.status} view={spotInfoFor(sel.name.ko, coast.spots)} lang={lang} />
               {sel.word && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-kid-ink px-3.5 py-2.5 text-white">
-                  <span className="text-[15px]">{t.wordHere}</span>
-                  <span lang="ko" className="font-display text-[22px]">{sel.word}</span>
-                  {lang !== "ko" && <span className="text-[15px]">{wordReading(sel.word, lang)}</span>}
+                  <span className="text-[17px]">{t.wordHere}</span>
+                  <span lang="ko" className="font-display text-[24px]">{sel.word}</span>
+                  {lang !== "ko" && <span className="text-[17px]">{wordReading(sel.word, lang)}</span>}
                   <a href="#words" className="ml-auto text-sm text-white underline">{t.wordLink}</a>
                 </div>
               )}
@@ -321,18 +321,18 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
                   <button
                     type="button"
                     onClick={() => pickSpot(stepIndex(selected, -1, spots.length))}
-                    className="flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-3.5 text-[15px] shadow-pop"
+                    className="flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink bg-white px-3.5 text-[17px] shadow-pop"
                   >
                     <ChevronLeft size={18} aria-hidden="true" />
                     {t.spotPrev}
                   </button>
-                  <span className="text-[15px] text-kid-ink/70">
+                  <span className="text-[17px] text-kid-ink/70">
                     {selected + 1} / {spots.length}
                   </span>
                   <button
                     type="button"
                     onClick={() => pickSpot(stepIndex(selected, 1, spots.length))}
-                    className={`flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink px-3.5 text-[15px] shadow-pop ${TAB_ON[region]}`}
+                    className={`flex min-h-11 items-center gap-1 rounded-pill border-2 border-kid-ink px-3.5 text-[17px] shadow-pop ${TAB_ON[region]}`}
                   >
                     {t.spotNext}
                     <ChevronRight size={18} aria-hidden="true" />
@@ -346,7 +346,7 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
           <div className="flex min-w-0 flex-[2_1_340px] flex-col gap-2.5">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="font-display text-2xl">{spotListTitle(region, spots.length, lang)}</h3>
-              <span className="text-[15px] text-kid-ink/70">{t.tapHint}</span>
+              <span className="text-[17px] text-kid-ink/70">{t.tapHint}</span>
             </div>
             {spots.map((s, i) => {
               const on = i === selected;
@@ -360,16 +360,16 @@ export function CoastExplorer({ lang, t, age, onPickAge, onOpenNotebook }: { lan
                     on ? `${TAB_ON[region]} shadow-pop` : CARD_LIGHT[region]
                   }`}
                 >
-                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-kid-ink text-[17px] text-white">{i + 1}</span>
+                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-kid-ink text-[19px] text-white">{i + 1}</span>
                   <span className="flex min-w-0 grow flex-col gap-0.5">
                     <span className="text-xl">
                       {s.name[lang]}
-                      {lang !== "ko" && <span lang="ko" className="ml-1.5 text-[13px] text-kid-ink/70">{s.name.ko}</span>}
+                      {lang !== "ko" && <span lang="ko" className="ml-1.5 text-[15px] text-kid-ink/70">{s.name.ko}</span>}
                     </span>
-                    <span className="text-[15px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · {s.area[lang]}</span>
+                    <span className="text-[17px] text-kid-ink/80">{KIND_TEXT[s.kind][lang]} · {s.area[lang]}</span>
                   </span>
                   {s.mission && (
-                    <span className="shrink-0 rounded-pill bg-kid-ink px-2.5 py-1 text-[13px] text-white">{missionLabel(s.mission, lang)}</span>
+                    <span className="shrink-0 rounded-pill bg-kid-ink px-2.5 py-1 text-[15px] text-white">{missionLabel(s.mission, lang)}</span>
                   )}
                 </button>
               );
@@ -411,7 +411,7 @@ function SpotReferenceNote({ reference, lang }: { reference: ReturnType<typeof r
           {rt.official} ↗
         </a>
       )}
-      <span className="w-full text-[13px] text-kid-ink/70">{rt.source}</span>
+      <span className="w-full text-[15px] text-kid-ink/70">{rt.source}</span>
     </div>
   );
 }

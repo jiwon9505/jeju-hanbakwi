@@ -21,7 +21,7 @@ export function NearbyKids({ spotKo, lang, t }: { spotKo: string; lang: Lang; t:
         <span className="min-w-0">
           <span className="block text-lg leading-snug">
             {p.name[lang]}
-            {lang !== "ko" && <span lang="ko" className="ml-1.5 text-[13px] text-kid-ink/70">{p.name.ko}</span>}
+            {lang !== "ko" && <span lang="ko" className="ml-1.5 text-[15px] text-kid-ink/70">{p.name.ko}</span>}
             {p.animal && (
               <span className="ml-2 inline-flex items-center gap-1 rounded-pill bg-kid-mint px-2 py-0.5 align-middle text-xs">
                 <PawPrint size={12} aria-hidden="true" />
@@ -29,13 +29,13 @@ export function NearbyKids({ spotKo, lang, t }: { spotKo: string; lang: Lang; t:
               </span>
             )}
           </span>
-          <span className="block text-[13px] text-kid-ink/70">
+          <span className="block text-[15px] text-kid-ink/70">
             {KID_KIND_TEXT[p.kind][lang]} · {p.area[lang]} · {distanceLabel(near.km, lang)}
           </span>
-          <span className="mt-1 block text-[15px] leading-snug">{p.desc[lang]}</span>
+          <span className="mt-1 block text-[17px] leading-snug">{p.desc[lang]}</span>
         </span>
       </div>
-      <p className="mt-2 text-[13px] text-kid-ink/70">{t.nearbyNote}</p>
+      <p className="mt-2 text-[15px] text-kid-ink/70">{t.nearbyNote}</p>
     </div>
   );
 }

@@ -48,7 +48,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="font-display text-xl">{m.title}</h4>
         {age && (
-          <button type="button" onClick={onPickAge} className="min-h-12 rounded-pill border-2 border-kid-ink bg-white px-3 text-[14px]">
+          <button type="button" onClick={onPickAge} className="min-h-12 rounded-pill border-2 border-kid-ink bg-white px-3 text-[16px]">
             {a.label[age]} · {a.range[age]}
           </button>
         )}
@@ -65,7 +65,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
         <div className="mt-2 flex flex-col items-start gap-2">
           <p role="status" className="text-base">{m.error}</p>
           {onRetry && status === "error" && (
-            <button type="button" onClick={onRetry} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-4 text-[15px]">
+            <button type="button" onClick={onRetry} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink bg-white px-4 text-[17px]">
               <RotateCcw size={16} aria-hidden="true" />
               {m.retry}
             </button>
@@ -99,7 +99,7 @@ export function SpotMissions({ lang, age, onPickAge, status, missions, spotId, l
               })}
             </ol>
           )}
-          {lang !== "ko" && <p className="mt-2 text-[13px] text-kid-ink/70">({m.koOnly})</p>}
+          {lang !== "ko" && <p className="mt-2 text-[15px] text-kid-ink/70">({m.koOnly})</p>}
         </>
       )}
     </section>
@@ -114,14 +114,14 @@ function MissionItem({ mission, lang, done, onDone, onOpenNotebook, photo }: Ite
   const Icon = TYPE_ICON[mission.type];
   return (
     <li className="rounded-xl border-2 border-kid-ink bg-white px-3 py-2.5">
-      <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
+      <div className="flex flex-wrap items-center gap-1.5 text-[15px]">
         <span className="inline-flex items-center gap-1 rounded-pill bg-kid-ink px-2 py-0.5 text-white">
           <Icon size={14} aria-hidden="true" />
           {m.type[mission.type]}
         </span>
         {mission.near_water && <span className="rounded-pill border-2 border-kid-ink bg-kid-sky px-2 py-0.5">{m.water}</span>}
       </div>
-      <p lang="ko" className="mt-1.5 text-[17px] leading-snug">{mission.prompt}</p>
+      <p lang="ko" className="mt-1.5 text-[19px] leading-snug">{mission.prompt}</p>
       {mission.hint && (
         <p className="mt-1 text-base text-kid-ink/75">
           {m.hint} · <span lang="ko">{mission.hint}</span>
@@ -143,7 +143,7 @@ function MissionItem({ mission, lang, done, onDone, onOpenNotebook, photo }: Ite
         onClick={onDone}
         disabled={done}
         aria-pressed={done}
-        className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-4 text-[15px] ${
+        className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-pill border-2 border-kid-ink px-4 text-[17px] ${
           done ? "bg-kid-mint" : "bg-kid-orange text-white shadow-pop"
         }`}
       >
@@ -152,7 +152,7 @@ function MissionItem({ mission, lang, done, onDone, onOpenNotebook, photo }: Ite
       </button>
       {/* 스탬프를 찍었으면 바로 수첩으로 — 배지 · 크루 성장을 그 자리에서 볼 수 있게 */}
       {done && (
-        <button type="button" onClick={onOpenNotebook} className="ml-2 mt-2 inline-flex min-h-11 items-center gap-1.5 px-1 text-[15px] underline underline-offset-2">
+        <button type="button" onClick={onOpenNotebook} className="ml-2 mt-2 inline-flex min-h-11 items-center gap-1.5 px-1 text-[17px] underline underline-offset-2">
           <BookOpen size={18} aria-hidden="true" />
           {n.open}
         </button>

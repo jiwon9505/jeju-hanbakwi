@@ -81,12 +81,12 @@ export function ExplorerHome() {
             {/* 휴대폰(768 미만): 메뉴는 화면 아래 탭(BottomTabBar)으로, 여기엔 언어 · 음악 한 줄 / 넓은 화면: 한 줄에 모두 */}
             <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <nav aria-label={t.navLabel} className="hidden md:flex md:w-auto md:gap-1.5">
-                <a href="#coast" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="map" />{t.navCoast}</a>
-                <a href="#words" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="words" />{t.navWords}</a>
-                <a href="#sealife" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="sea" />{t.navSea}</a>
-                <a href="#manners" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(12px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2 bg-kid-ink text-white"><NavIcon name="promise" />{t.navManners}</a>
+                <a href="#coast" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(14px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="map" />{t.navCoast}</a>
+                <a href="#words" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(14px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="words" />{t.navWords}</a>
+                <a href="#sealife" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(14px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2"><NavIcon name="sea" />{t.navSea}</a>
+                <a href="#manners" className="flex min-h-11 flex-col items-center justify-center gap-0.5 keep-ko rounded-pill border-2 border-kid-ink px-1 py-1.5 text-center text-[clamp(14px,3.6vw,17px)] leading-tight no-underline sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2 bg-kid-ink text-white"><NavIcon name="promise" />{t.navManners}</a>
               </nav>
-              <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
+              <div className="flex items-center justify-between gap-2 sm:flex-wrap sm:justify-start sm:gap-3">
               <LangSwitch lang={lang} label={t.langLabel} onChange={setLang} />
               {/* 보호자 한눈 보기: 오늘 신호등 · 안전수칙 · 긴급 전화를 한 창에 */}
               <GuardianButton lang={lang} className="hidden sm:flex" />
@@ -100,7 +100,7 @@ export function ExplorerHome() {
               >
                 {music.playing ? <Music size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
               </button>
-              <div className="hidden gap-3 sm:flex">
+              <div className="hidden flex-wrap gap-3 sm:flex">
                 <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
                 <AgeButton age={age.age} lang={lang} onClick={age.open} />
               </div>

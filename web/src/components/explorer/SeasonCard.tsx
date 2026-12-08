@@ -17,7 +17,7 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
         <span aria-hidden="true">{SEASON_TEXT[season].icon}</span> {SEASON_TEXT[season].name[lang]}
       </span>
       {cell && cell.samples < FEW_SAMPLES && (
-        <span className="rounded-pill border-2 border-dashed border-kid-ink bg-white px-2 py-0.5 text-[13px]">{t.seaFew}</span>
+        <span className="rounded-pill border-2 border-dashed border-kid-ink bg-white px-2 py-0.5 text-[15px]">{t.seaFew}</span>
       )}
     </div>
   );
@@ -26,7 +26,7 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
     return (
       <div className="flex flex-col gap-3 rounded-card border-[2.5px] border-dashed border-kid-ink bg-white p-4">
         {head}
-        <p className="text-[15px] text-kid-ink/70">🫧 {t.seaNoData}</p>
+        <p className="text-[17px] text-kid-ink/70">🫧 {t.seaNoData}</p>
       </div>
     );
   }
@@ -41,26 +41,26 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
 
       {/* 출현종 수 — 가장 크게 */}
       <div className="flex items-baseline gap-1.5">
-        <span className="text-[15px]">{t.seaSpecies}</span>
+        <span className="text-[17px]">{t.seaSpecies}</span>
         <span className="font-display text-[40px] leading-none">{cell.species_count}</span>
         <span className="text-lg">{t.seaSpeciesUnit}</span>
       </div>
 
       {/* 생물량 — 아이콘 다섯 칸 중 몇 칸 */}
       <div>
-        <div className="text-[15px]">{t.seaBiomass}</div>
+        <div className="text-[17px]">{t.seaBiomass}</div>
         <div className="mt-0.5 flex items-center gap-2">
           <span className="text-xl tracking-tight" role="img" aria-label={`${level} / 5`}>
             {Array.from({ length: 5 }, (_, i) => (
               <span key={i} className={i < level ? "" : "opacity-20 grayscale"}>{icon}</span>
             ))}
           </span>
-          <span className="text-[15px]">{cell.biomass != null ? `${roundNumber(cell.biomass, locale)} g` : "—"}</span>
+          <span className="text-[17px]">{cell.biomass != null ? `${roundNumber(cell.biomass, locale)} g` : "—"}</span>
         </div>
       </div>
 
       {/* 개체수 — 해조류는 자료 없음 */}
-      <div className="text-[15px]">
+      <div className="text-[17px]">
         {cell.density != null ? (
           <>
             {t.seaDensity} <b className="text-lg">{roundNumber(cell.density, locale)}</b> {t.seaDensityUnit}
@@ -72,14 +72,14 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
 
       {/* 이 계절 대표 친구 — 수산물(어종)은 바구니 표시 */}
       <div>
-        <div className="text-[15px]">{t.seaTop}</div>
+        <div className="text-[17px]">{t.seaTop}</div>
         <ul className="mt-1 flex flex-wrap gap-1.5" lang={htmlLang(lang)}>
           {cell.top_species.map((name) => {
             const isCatch = cell.catch_species.includes(name);
             return (
               <li
                 key={name}
-                className={`rounded-pill border-2 border-kid-ink px-2.5 py-0.5 text-[15px] ${isCatch ? "bg-kid-yellow" : "bg-white"}`}
+                className={`rounded-pill border-2 border-kid-ink px-2.5 py-0.5 text-[17px] ${isCatch ? "bg-kid-yellow" : "bg-white"}`}
               >
                 {isCatch && <span role="img" aria-label={t.seaCatch}>🧺 </span>}
                 {seaName(name, lang)}
@@ -89,7 +89,7 @@ export function SeasonCard({ season, cell, taxon, maxBiomass, tone, lang, t }: {
         </ul>
       </div>
 
-      <div className="mt-auto text-[13px] text-kid-ink/70">
+      <div className="mt-auto text-[15px] text-kid-ink/70">
         {t.seaSamples} {cell.samples}{t.seaTimes} · {yearRange(cell.years)}
       </div>
     </div>

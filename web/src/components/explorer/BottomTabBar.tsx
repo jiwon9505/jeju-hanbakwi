@@ -23,7 +23,7 @@ export function BottomTabBar({ lang, t }: { lang: Lang; t: UiText }) {
               <a
                 href={b.href}
                 aria-current={on ? "location" : undefined}
-                className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[13px] leading-tight no-underline keep-ko ${on ? "bg-kid-yellow-light font-bold" : ""}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[15px] leading-tight no-underline keep-ko ${on ? "bg-kid-yellow-light font-bold" : ""}`}
               >
                 <NavIcon name={b.icon} size={on ? 30 : 26} />
                 {tabLabel(b.id, t, lang)}

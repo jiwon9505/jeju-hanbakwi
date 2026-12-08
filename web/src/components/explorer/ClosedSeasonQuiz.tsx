@@ -29,7 +29,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
         <span aria-hidden="true">❓ </span>
         {t.quizTitle}
       </span>
-      <span className="text-[15px] text-kid-ink/70">{t.quizSub}</span>
+      <span className="text-[17px] text-kid-ink/70">{t.quizSub}</span>
     </div>
   );
 
@@ -37,7 +37,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
     return (
       <div className={`${box} animate-pulse`} aria-busy="true">
         {title}
-        <p className="mt-2 text-[15px]">🫧 {t.quizLoading}</p>
+        <p className="mt-2 text-[17px]">🫧 {t.quizLoading}</p>
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
     return (
       <div role="status" className={`${box} border-dashed`}>
         {title}
-        <p className="mt-2 text-[15px]">{status === "error" ? `🔌 ${t.quizError}` : `🫧 ${t.quizEmpty}`}</p>
+        <p className="mt-2 text-[17px]">{status === "error" ? `🔌 ${t.quizError}` : `🫧 ${t.quizEmpty}`}</p>
       </div>
     );
   }
@@ -63,7 +63,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
     <div className={box}>
       {title}
       <p className="mt-3 text-lg leading-snug">
-        <span className="mr-1.5 rounded-pill bg-kid-ink px-2 py-0.5 text-[13px] text-white">
+        <span className="mr-1.5 rounded-pill bg-kid-ink px-2 py-0.5 text-[15px] text-white">
           {(cur.n % total) + 1} / {total}
         </span>
         <span aria-hidden="true">{TAXON_TEXT[view].icon} </span>
@@ -89,9 +89,9 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
                 if (isAnswer) playChime();
                 else playBoing();
               }}
-              className={`flex min-h-12 items-center gap-2 rounded-[14px] border-[2.5px] border-kid-ink px-3 py-2 text-left text-[17px] ${state} ${!done ? "shadow-pop" : ""}`}
+              className={`flex min-h-12 items-center gap-2 rounded-[14px] border-[2.5px] border-kid-ink px-3 py-2 text-left text-[19px] ${state} ${!done ? "shadow-pop" : ""}`}
             >
-              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-kid-ink text-[13px] text-white">
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-kid-ink text-[15px] text-white">
                 {MARK[i]}
               </span>
               {formatPeriod(c.start, c.end, lang)}
@@ -102,7 +102,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
       </div>
 
       {done && (
-        <div aria-live="polite" className="mt-3 rounded-[14px] border-2 border-kid-ink bg-kid-yellow-light p-3 text-[16px] leading-relaxed">
+        <div aria-live="polite" className="mt-3 rounded-[14px] border-2 border-kid-ink bg-kid-yellow-light p-3 text-[18px] leading-relaxed">
           <p className="font-display text-xl">{picked === answer ? `🎉 ${t.quizRight}` : `🤔 ${t.quizWrong}`}</p>
           <p className="mt-1">
             <b>{name}</b>
@@ -128,7 +128,7 @@ export function ClosedSeasonQuiz({ view, lang, t }: { view: SeaView; lang: Lang;
         </div>
       )}
 
-      <p className="mt-3 text-[13px] text-kid-ink/70">
+      <p className="mt-3 text-[15px] text-kid-ink/70">
         {t.quizRemind}{" "}
         <a href={data.source_url} target="_blank" rel="noreferrer" className="underline">
           {t.quizSource}: <span lang="ko">{data.law}</span>

@@ -49,7 +49,7 @@ export function JejuMap({
           </g>
           <ellipse cx="165" cy="85" rx="150" ry="78.4" fill="none" stroke="var(--color-kid-ink)" strokeOpacity="0.25" strokeWidth="1" />
         </svg>
-        <span className="absolute left-1 top-0 rounded-pill bg-kid-ink/80 px-2.5 py-0.5 text-[12px] text-white">{badge}</span>
+        <span className="absolute left-1 top-0 rounded-pill bg-kid-ink/80 px-2.5 py-0.5 text-[14px] text-white">{badge}</span>
         {spots.map((s, i) => {
           const pos = mapPercent(s.x, s.y);
           const on = i === selected;
@@ -67,7 +67,7 @@ export function JejuMap({
           );
         })}
       </div>
-      <figcaption className="px-1 pt-1.5 text-[12px] leading-snug text-kid-ink/60">{credit}</figcaption>
+      <figcaption className="px-1 pt-1.5 text-[14px] leading-snug text-kid-ink/60">{credit}</figcaption>
     </figure>
   );
 }

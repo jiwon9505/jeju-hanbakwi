@@ -36,9 +36,9 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
         <BadangWink className="badang-wink h-12 w-12 shrink-0" />
       </h3>
       <p className="mt-1 keep-ko font-display text-[clamp(18px,2.4vw,22px)] leading-snug">{t.foodTitle}</p>
-      <p className="mt-2 text-[16px] text-kid-ink/80">{t.foodLead}</p>
+      <p className="mt-2 text-[18px] text-kid-ink/80">{t.foodLead}</p>
       {/* 식당 링크는 외국인도 아는 구글 지도로 — 한국에선 네이버 지도가 더 정확하다는 것만 괄호로 알려요 */}
-      <p className="mt-1 text-[14px] text-kid-ink/70">{t.foodNaverTip}</p>
+      <p className="mt-1 text-[16px] text-kid-ink/70">{t.foodNaverTip}</p>
 
       {/* 갈래 고르기 — 누르면 바로 아래 내용만 바뀌어요(화면이 위아래로 움직이지 않게) */}
       <div role="group" aria-label={t.foodTitle} className="mt-4 flex flex-wrap gap-2">
@@ -57,7 +57,7 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
               <span aria-hidden="true" className="text-4xl">🎁</span>
               <span className="font-display text-2xl">{t.foodBenefit}</span>
             </div>
-            <p className="mt-1 text-[15px] leading-snug text-kid-ink/80">{t.foodBenefitLead}</p>
+            <p className="mt-1 text-[17px] leading-snug text-kid-ink/80">{t.foodBenefitLead}</p>
             {BENEFIT_GROUPS.map((g) => (
               <PlaceList
                 key={g}
@@ -74,18 +74,18 @@ export function KidFoodTip({ lang, t }: { lang: Lang; t: UiText }) {
               <div className="flex flex-wrap items-center gap-2">
                 <SeafoodPic pic={food.pic} className="h-14 w-14 shrink-0" />
                 <span lang="ko" className="font-display text-2xl">{food.name}</span>
-                {lang !== "ko" && SEA_FOOD_NAMES[food.name] && <span className="text-[15px] text-kid-ink/75">{SEA_FOOD_NAMES[food.name][lang]}</span>}
-                {food.seven && <span className="rounded-pill bg-kid-orange px-2 py-0.5 text-[12px] text-white">{t.foodSeven}</span>}
+                {lang !== "ko" && SEA_FOOD_NAMES[food.name] && <span className="text-[17px] text-kid-ink/75">{SEA_FOOD_NAMES[food.name][lang]}</span>}
+                {food.seven && <span className="rounded-pill bg-kid-orange px-2 py-0.5 text-[14px] text-white">{t.foodSeven}</span>}
               </div>
-              <p className="mt-1 text-[15px] leading-snug text-kid-ink/80">{food.note[lang]}</p>
+              <p className="mt-1 text-[17px] leading-snug text-kid-ink/80">{food.note[lang]}</p>
               <PlaceList title={`👨‍👩‍👧 ${t.foodPlaces}`} places={placesFor(food.name, KID_FOOD_PLACES)} lang={lang} t={t} />
             </div>
           ))
         )}
       </div>
 
-      <p className="mt-3 text-[14px] leading-snug">🌶️ {t.foodSpicy}</p>
-      <p className="mt-2 text-[13px] text-kid-ink/60">{t.foodNote}</p>
+      <p className="mt-3 text-[16px] leading-snug">🌶️ {t.foodSpicy}</p>
+      <p className="mt-2 text-[15px] text-kid-ink/60">{t.foodNote}</p>
     </div>
   );
 }
@@ -111,17 +111,17 @@ function PlaceList({ title, places, lang, t }: { title: string; places: Place[];
                 <span lang="ko" className="keep-ko text-lg">{p.name}</span>
                 {/* 노포(오래된 동네 맛집) 표시 */}
                 {p.since !== undefined && (
-                  <span className="ml-1.5 inline-block whitespace-nowrap rounded-pill border border-kid-ink bg-kid-coral-light px-2 py-0.5 align-middle text-[12px]">
+                  <span className="ml-1.5 inline-block whitespace-nowrap rounded-pill border border-kid-ink bg-kid-coral-light px-2 py-0.5 align-middle text-[14px]">
                     🏮 {oldShopLabel(p.since, lang)}
                   </span>
                 )}
                 {/* 휴대폰에선 이름 아래 줄에, 넓은 화면에선 이름 옆에 */}
-                <span className="block text-[14px] text-kid-ink/70 sm:ml-2 sm:inline">{p.area[lang]}</span>
-                {p.benefit && <span className="mt-0.5 block text-[14px] leading-snug">🎁 {p.benefit[lang]}</span>}
+                <span className="block text-[16px] text-kid-ink/70 sm:ml-2 sm:inline">{p.area[lang]}</span>
+                {p.benefit && <span className="mt-0.5 block text-[16px] leading-snug">🎁 {p.benefit[lang]}</span>}
                 {/* 근거 한 줄 — 평점 · 후기, 확인 못 한 것은 그렇다고 */}
-                {p.note && <span className="mt-0.5 block text-[13px] leading-snug text-kid-ink/75">ℹ️ {p.note[lang]}</span>}
+                {p.note && <span className="mt-0.5 block text-[15px] leading-snug text-kid-ink/75">ℹ️ {p.note[lang]}</span>}
               </span>
-              <span className="flex shrink-0 items-center gap-1 rounded-pill bg-kid-mint px-2 py-1 text-[13px]">
+              <span className="flex shrink-0 items-center gap-1 rounded-pill bg-kid-mint px-2 py-1 text-[15px]">
                 {/* 휴대폰에선 아이콘만 보여 동네 이름이 접히지 않게(읽어 주기는 그대로) */}
                 <span className="sr-only sm:not-sr-only">{t.foodGoogle}</span>
                 <ExternalLink size={14} aria-hidden="true" />

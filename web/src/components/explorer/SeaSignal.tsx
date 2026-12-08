@@ -24,7 +24,7 @@ export function SeaSignal({ lang, region, label, status, data }: { lang: Lang; r
   return (
     <div role="status" aria-live="polite" className="max-w-[640px] rounded-[18px] border-[2.5px] border-kid-ink bg-white px-4 py-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-[15px] text-kid-ink/70">
+        <span className="text-[17px] text-kid-ink/70">
           {t.title} · {label}
         </span>
         {status === "loading" ? (
@@ -33,7 +33,7 @@ export function SeaSignal({ lang, region, label, status, data }: { lang: Lang; r
           <span className="flex items-center gap-2 font-display text-xl">
             <span aria-hidden className={`inline-block size-5 rounded-full border-2 border-kid-ink ${LEVEL_DOT[c.level]}`} />
             {t.level[c.level]}
-            {reasons && <span className="font-sans text-[15px] text-kid-ink/70">({reasons})</span>}
+            {reasons && <span className="font-sans text-[17px] text-kid-ink/70">({reasons})</span>}
           </span>
         )}
       </div>
@@ -41,14 +41,14 @@ export function SeaSignal({ lang, region, label, status, data }: { lang: Lang; r
         <>
           <p className="mt-1.5 text-base">{t.advice[c.level]}</p>
           {c.level !== "unknown" && (
-            <p className="mt-1 text-[15px] text-kid-ink/70">
+            <p className="mt-1 text-[17px] text-kid-ink/70">
               {measureLine(c, lang)}
               {at && ` · ${at}`}
             </p>
           )}
         </>
       )}
-      <div className="mt-2 flex flex-wrap items-center gap-2 text-[14px]">
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[16px]">
         {links.map((l) => (
           <a key={l.key} href={l.url} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-1 rounded-pill border-2 border-kid-ink bg-kid-sky px-3">
             {linkLabel(l.key, lang)}

@@ -84,7 +84,7 @@ export function Manners({ t }: { t: UiText }) {
                 </span>
                 <span className="relative flex flex-col">
                   <span lang="ko">{HAENYEO_IMO_LINE}</span>
-                  <span className="mt-0.5 font-kid text-[13px] text-kid-ink/70">{t.badge}</span>
+                  <span className="mt-0.5 font-kid text-[15px] text-kid-ink/70">{t.badge}</span>
                 </span>
                 {/* 해녀 할머니 목소리로 듣기 */}
                 <HaenyeoImoListen label={t.listen} />

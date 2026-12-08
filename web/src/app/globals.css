@@ -63,7 +63,13 @@
   font-weight: 800;
 }
 
+/* 발표용 대형 화면: 기본 글씨를 16px → 19px 로 키워 rem 으로 쓴 글씨 · 여백이 함께 커집니다(약 1.19배). */
+html {
+  font-size: 19px;
+}
+
 body {
+  line-height: 1.6;
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);

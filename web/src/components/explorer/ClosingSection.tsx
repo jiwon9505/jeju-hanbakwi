@@ -49,7 +49,7 @@ export function ClosingSection({ lang, t }: { lang: Lang; t: UiText }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[13px] text-kid-ink/60">{t.contactNote}</p>
+          <p className="mt-3 text-[15px] text-kid-ink/60">{t.contactNote}</p>
         </div>
 
         {/* ③ Tip — 메뉴를 고르면 아이와 가기 좋은 식당 + 네이버 지도 */}

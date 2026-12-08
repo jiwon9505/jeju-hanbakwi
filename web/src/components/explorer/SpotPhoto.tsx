@@ -7,7 +7,7 @@ import type { LoadStatus } from "@/hooks/useCoastSpots";
 import type { SpotPhotoInfo } from "@/lib/coast-spots";
 import type { UiText } from "@/lib/explorer-i18n";
 
-const BOX = "flex aspect-[16/9] w-full items-center justify-center rounded-2xl border-2 border-dashed border-kid-ink bg-kid-sky px-4 text-center text-[15px] text-kid-ink/70";
+const BOX = "flex aspect-[16/9] w-full items-center justify-center rounded-2xl border-2 border-dashed border-kid-ink bg-kid-sky px-4 text-center text-[17px] text-kid-ink/70";
 
 /** badge: 사진 위 '실제 사진' · '그림' · 'AI 이미지' 표시(lib/spot-info.ts 의 imageKindFor). 모르면 그리지 않아요 */
 export function SpotPhoto({ status, photo, alt, t, badge }: { status: LoadStatus; photo: SpotPhotoInfo | null; alt: string; t: UiText; badge?: string | null }) {
@@ -20,9 +20,9 @@ export function SpotPhoto({ status, photo, alt, t, badge }: { status: LoadStatus
     <figure className="flex flex-col gap-1">
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border-2 border-kid-ink">
         <Image src={photo.url} alt={alt} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover" />
-        {badge && <span className="absolute left-2 top-2 rounded-pill bg-kid-ink/80 px-2.5 py-0.5 text-[12px] text-white">{badge}</span>}
+        {badge && <span className="absolute left-2 top-2 rounded-pill bg-kid-ink/80 px-2.5 py-0.5 text-[14px] text-white">{badge}</span>}
       </div>
-      <figcaption className="text-right text-[13px] text-kid-ink/70">
+      <figcaption className="text-right text-[15px] text-kid-ink/70">
         {/* 우리가 직접 그린 그림(/coast/… 상대 경로)은 출처 글을 고른 언어로, 다른 사진은 저작자 이름 그대로 */}
         {t.photoBy}: {photo.url.startsWith("/") ? t.photoOwn : photo.credit} ·{" "}
         <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline">
