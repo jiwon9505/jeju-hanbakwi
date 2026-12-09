@@ -65,15 +65,15 @@ export function ExplorerHome() {
       {/* 시작 화면이 떠 있는 동안 뒤의 화면은 누를 수도, 초점이 갈 수도 없게 */}
       <div inert={intro.phase !== "done"}>
         <header className="border-b-[2.5px] border-kid-ink">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-4">
-            <a href="#" className="flex items-center gap-2.5 no-underline">
-              <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-4 sm:gap-x-3 sm:px-6">
+            <a href="#" className="flex shrink-0 items-center gap-2 no-underline sm:gap-2.5">
+              <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" className="shrink-0">
                 <polygon points="50,0 61,30 95,20 72,46 100,62 66,66 70,100 50,74 30,100 34,66 0,62 28,46 5,20 39,30" fill="var(--color-kid-orange)" />
               </svg>
-              <span className="font-display text-2xl">{t.brand}</span>
+              <span className="whitespace-nowrap font-display text-2xl">{t.brand}</span>
             </a>
             {/* 휴대폰: 언어 줄이 좁아 탐험 수첩 · 나이대 · 보호자 단추는 이름 줄 오른쪽에 */}
-            <div className="flex items-center gap-2 sm:hidden">
+            <div className="flex items-center gap-1 sm:hidden">
               <NotebookButton lang={lang} onClick={() => setNotebook(true)} />
               <AgeButton age={age.age} lang={lang} onClick={age.open} />
               <GuardianButton lang={lang} className="flex" />

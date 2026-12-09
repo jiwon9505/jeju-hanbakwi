@@ -44,8 +44,8 @@ export function CrewGrid({ lang, t }: { lang: Lang; t: UiText }) {
         <span className="font-display text-[26px]">{t.crewTitle}</span>
         <span className="text-sm text-kid-ink/70">{t.crewSub}</span>
       </div>
-      {/* 카드가 232px 보다 좁아지면 한 줄에 하나씩 — 역할 줄이 두 줄로 꺾이거나 카드 밖으로 나가지 않게 */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(232px,1fr))] gap-4">
+      {/* 넓은 화면은 항상 2열 2행(테왁이·구쟁이 / 숨비·숭숭이, 3+1 로 어긋나지 않게). 휴대폰은 한 줄에 하나씩 */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {CREW_ORDER.map((id) => {
           const { name, sub, role, quote } = CREW_TEXT[lang][id];
           const on = speaking === id;
